@@ -30,7 +30,7 @@ import { createControllerOwnerGateRequests, readControllerOwnerGate } from "../d
 import { readDevelopmentControllerStateInTransaction } from "../db/development-controller-store.ts";
 
 /** These ports are server-internal trusted composition, never invocation input or UI.
- * B3 has only blocked production composition and explicitly internal fake test ports. */
+ * Production preparation_only persists bounded intents but never calls external ports. */
 export type ControllerExecutorObservation = Readonly<{ status: "settled" | "known_identity" | "unknown" | "not_started"; normalizedResult: unknown; resultFingerprint: string | null }>;
 export type DevelopmentControllerResult = Readonly<{ status: DevelopmentControllerDecision["status"] | "waiting_owner" | "live_unavailable" | "none";
   action: ControllerNextAction; state: DevelopmentControllerState | null; runtimeDispatchAllowed: false }>;
@@ -43,7 +43,7 @@ export function createDevelopmentController(raw: unknown) {
   const prepare = capturedMethod(fields.executorPort, "prepare"), start = capturedMethod(fields.executorPort, "start"), observe = capturedMethod(fields.executorPort, "observe"), reconcile = capturedMethod(fields.executorPort, "reconcile");
   const quality = capturedMethod(fields.qualityPort, "run"), security = capturedMethod(fields.securityPort, "run");
   const mode = exactOwnData(fields.executorPort, ["mode", "prepare", "start", "observe", "reconcile"]);
-  if (!readRouting || !prepareContext || !prepare || !start || !observe || !reconcile || !quality || !security || !mode || !["internal_fake", "blocked"].includes(mode.mode as string)) throw Error("invalid_development_controller_configuration");
+  if (!readRouting || !prepareContext || !prepare || !start || !observe || !reconcile || !quality || !security || !mode || !["internal_fake", "blocked", "preparation_only", "durable_scoped"].includes(mode.mode as string)) throw Error("invalid_development_controller_configuration");
   const executionMode = mode.mode;
   const repository = captureRoadmapData(fields.repository) as ControllerRepository;
   if (!repository || !exactOwnData(repository, ["repository", "allowedPaths"]) || !Array.isArray(repository.allowedPaths) || repository.allowedPaths.length < 1 || repository.allowedPaths.length > 64) throw Error("invalid_development_controller_configuration");
@@ -127,6 +127,7 @@ export function createDevelopmentController(raw: unknown) {
       const selected = planDevelopmentControllerStep(state, repository.allowedPaths), action = selected.action;
       const done = (d: DevelopmentControllerDecision) => result(d.status, action, d.state);
       if (action === "none" || action === "hard_stop" || action === "recovery_required") return result(action === "none" ? "none" : action === "hard_stop" ? "blocked" : "recovery_required", action, state);
+      if (executionMode === "preparation_only" && !["claim_ready_task", "require_plan_approval", "start_plan_execution", "create_development_run", "start_development_attempt", "start_corrective_attempt", "select_route"].includes(action)) return result("live_unavailable", action, state);
       if (action === "claim_ready_task") return done(await store.claimReady(command));
       if (action === "require_plan_approval") return await planning(command, state);
       if (action === "start_plan_execution") return done(await store.changeTaskState({ ...command, nextStatus: "running" }));
@@ -145,7 +146,7 @@ export function createDevelopmentController(raw: unknown) {
       if (action === "start_development_attempt") return done(await transition({ type: "start_attempt" }));
       if (action === "select_route") {
         const candidate = await route(state, run!.id); if (!candidate) return done(await store.changeTaskState({ ...command, nextStatus: "blocked" }));
-        if (executionMode !== "internal_fake") return result("live_unavailable", action, state);
+        if (executionMode !== "internal_fake" && executionMode !== "preparation_only" && executionMode !== "durable_scoped") return result("live_unavailable", action, state);
         const context = captureRoadmapData(await call(prepareContext!, { projectId: state.task.projectId, taskId: state.task.taskId, configuration: candidate.configuration }));
         const executionPolicy = captureRoadmapData(await call(prepare!, { ...candidate, context }));
         if (!executionPolicy) return result("live_unavailable", action, state);
@@ -153,7 +154,7 @@ export function createDevelopmentController(raw: unknown) {
       }
       const intent = run && controllerIntent(state, run.id);
       if (action === "start_executor") {
-        if (executionMode !== "internal_fake" || !intent) return result("live_unavailable", action, state);
+        if ((executionMode !== "internal_fake" && executionMode !== "durable_scoped") || !intent) return result("live_unavailable", action, state);
         const fresh = await route(state, run!.id);
         if (!fresh || roadmapFingerprint(fresh.route) !== roadmapFingerprint(intent.route)) return done(await store.changeTaskState({ ...command, nextStatus: "blocked" }));
         const d = await store.requestOperation({ ...command, developmentRunId: run!.id, expectedRunRevision: record!.revision, kind: "executor" });

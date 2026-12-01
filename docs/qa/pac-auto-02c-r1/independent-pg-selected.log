@@ -1,0 +1,56 @@
+TAP version 13
+# (node:14929) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unknown identity / lost start ACK remains blocked after restart {"unknownIdentity":true}
+ok 1 - unknown identity / lost start ACK remains blocked after restart {"unknownIdentity":true}
+  ---
+  duration_ms: 5276.823266
+  type: 'test'
+  ...
+# Subtest: unknown identity / lost start ACK remains blocked after restart {"startLoss":true}
+ok 2 - unknown identity / lost start ACK remains blocked after restart {"startLoss":true}
+  ---
+  duration_ms: 4481.190915
+  type: 'test'
+  ...
+# Subtest: independent Node process reconstructs historical recovery with no JS frame or start capability
+ok 3 - independent Node process reconstructs historical recovery with no JS frame or start capability
+  ---
+  duration_ms: 8543.93844
+  type: 'test'
+  ...
+# Subtest: two independent recovery processes cannot replace worker or duplicate financial reservation
+ok 4 - two independent recovery processes cannot replace worker or duplicate financial reservation
+  ---
+  duration_ms: 9315.362975
+  type: 'test'
+  ...
+# Subtest: transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure
+ok 5 - transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure
+  ---
+  duration_ms: 8718.701633
+  type: 'test'
+  ...
+# Subtest: lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry
+ok 6 - lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry
+  ---
+  duration_ms: 7379.872748
+  type: 'test'
+  ...
+# Subtest: settled result already observed by original Controller remains eligible for historical cleanup after restart
+ok 7 - settled result already observed by original Controller remains eligible for historical cleanup after restart
+  ---
+  duration_ms: 7374.453275
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53451.719964

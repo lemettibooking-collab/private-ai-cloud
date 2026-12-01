@@ -32,6 +32,10 @@ import { executorPredecessorsClear } from "./executor-predecessor-barrier.ts";
 import type { ExecutorControllerBinding } from "./executor-controller-binding";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { normalizeExecutorControllerBinding, lockExecutorControllerBinding } from "./executor-controller-binding.ts";
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { workerLifetimeStartPermission, recordWorkerProviderStart } from "./worker-lifetime-journal.ts";
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { validateWorkerStartPrincipal } from "./worker-lifetime-start-fence.ts";
 
 export type DurableExecutorState = "reserved" | "prepared" | "start_committed" | "cancelled" | "reconciliation_required" | "settled";
 export type DurableExecutorSnapshot = Readonly<{
@@ -60,6 +64,7 @@ export type PostgresExecutorConfiguration = Readonly<{
   // Trusted synchronous policy decision, not a caller flag. Never provider/slow work.
   authorizeStart(): boolean;
   controllerBinding?: ExecutorControllerBinding;
+  workerStartFence?: object;
 }>;
 const capabilities = new WeakMap<object, { workspace: string; snapshot: DurableExecutorSnapshot; used: boolean }>();
 /** Only the acknowledged transaction winner owns this ephemeral reference; never reconstructed from a DB row. */
@@ -111,10 +116,12 @@ export function createExecutorHistoricalOutcomeReader(input: unknown) {
 }
 function buildExecutorStore(input: unknown) {
   const fields = ["database", "tenant", "projectId", "configuration", "target", "requestPolicy", "financialPolicy", "authorizeStart"];
-  const c = exactOwnData(input, fields) ?? exactOwnData(input, [...fields, "controllerBinding"]);
+  const c = exactOwnData(input, fields) ?? exactOwnData(input, [...fields, "controllerBinding"])
+    ?? exactOwnData(input, [...fields, "controllerBinding", "workerStartFence"]);
   const connect = c && capturedMethod(c.database, "connect");
   if (!c || !connect || !isResolvedWorkflowRuntimeTenant(c.tenant) || !id(c.projectId) || typeof c.authorizeStart !== "function") throw Error("invalid_durable_executor_configuration");
   const tenant = c.tenant, workspace = tenant.workspaceDatabaseId, projectId = c.projectId, authorizeStart = c.authorizeStart as () => boolean;
+  const workerStartFence = c.workerStartFence;
   const configuration = freezeDeep(boundedData(c.configuration));
   const configured = createExecutorAdapterContract(configuration);
   if (!configured.adapter) throw Error("invalid_durable_executor_configuration");
@@ -212,11 +219,12 @@ function buildExecutorStore(input: unknown) {
   }
   async function run(raw: unknown, initialize: boolean, active: boolean,
     operation: (client: WorkflowRuntimeSqlClient, i: NormalizedExecutorInvocation, held: number, row: Record<string, unknown> | null,
-      authority: import("./executor-current-authority-store").ExecutorCurrentAuthoritySnapshot | null) => Promise<DurableExecutorDecision>, borrowedClient?: WorkflowRuntimeSqlClient) {
+      authority: import("./executor-current-authority-store").ExecutorCurrentAuthoritySnapshot | null) => Promise<DurableExecutorDecision>, borrowedClient?: WorkflowRuntimeSqlClient, providerStart = false) {
     if (uncertain) return denied("recovery_required");
     const d = contract.validateInvocation(raw); if (!d.normalizedInvocation) return denied(); const i = d.normalizedInvocation;
     try {
       const work = async (client: WorkflowRuntimeSqlClient) => {
+        if (providerStart && workerStartFence !== undefined && !await validateWorkerStartPrincipal(client, tenant, projectId, workerStartFence)) return denied("recovery_required");
         if (!await lockExecutorWorkspaceProject(client, tenant, projectId, active)) return denied();
         if (active && !await lockExecutorControllerBinding(client, tenant, projectId, authorityFacts, configuration, controllerBinding,
           { target, financialPolicy: { maximumExposureUsdMicros: maximum, totalExposureUsdMicros: total, reservationTtlMs: ttl }, requestPolicy, invocation: i })) return denied("conflict");
@@ -309,17 +317,19 @@ function buildExecutorStore(input: unknown) {
   async function commitProviderStart(raw: unknown, requestFingerprint: unknown): Promise<DurableExecutorDecision> {
     if (!fingerprint(requestFingerprint)) return denied();
     try { if (Reflect.apply(authorizeStart, undefined, []) !== true) return denied(); } catch { return denied(); }
-    const result = await run(raw, false, true, async (client, i, _held, row) => {
+    const result = await run(raw, false, true, async (client, i, _held, row, authority) => {
       if (!row) return denied();
       if (["start_committed", "reconciliation_required", "settled"].includes(row.state as string)) return denied("recovery_required");
       if (row.state !== "prepared" || row.request_fingerprint !== requestFingerprint || await clock(client) >= numeric(row.expires_ms)) return denied();
+      if (!await workerLifetimeStartPermission(client, workspace, projectId, i, controllerBinding, authority!.generation, workerStartFence)) return denied("recovery_required");
       const u = await client.query(`/* executor:start */ update executor_attempt_exposures set state = 'start_committed', reconciliation = 'usage_unknown',
         started_at = statement_timestamp(), updated_at = statement_timestamp(), event_version = event_version + 1
         where workspace_id = $1 and development_run_id = $2 and attempt_number = $3 and state = 'prepared'
           and request_fingerprint = $4 and expires_at > clock_timestamp()`, [...key(i), requestFingerprint]);
       requireFact(u.rowCount === 1); const fresh = await read(client, i); requireFact(fresh); await audit(client, i, fresh!, "start");
+      await recordWorkerProviderStart(client, workspace, projectId, requestFingerprint);
       return allowed("start_committed", snapshot(fresh!, i));
-    });
+    }, undefined, true);
     if (result.status !== "start_committed" || !result.snapshot) return result;
     // ONLY AFTER definite COMMIT acknowledgement. Neither persisted state nor a replay mints this reference.
     const capability: DurableExecutorStartCapability = Object.freeze({ kind: "durable_executor_start" });

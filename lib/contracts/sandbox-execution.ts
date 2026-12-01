@@ -241,14 +241,15 @@ export function createSandboxExecutionContract(configurationInput: unknown) {
     requireFact(writablePaths.every(p => within(p, readablePaths)), "scope_denied");
     requireFact([...readablePaths, ...writablePaths].every(p => !protectedPath(p) && !forbiddenPaths.some(q => overlaps(p, q))), "scope_denied");
     const rs = resources(s.resources);
-    const commands = unique(list(s.commands, command, 1, sandboxExecutionPlatformLimits.maxCommands), c => c.id);
+    // An empty profile is preparation-only: no local command/start capability.
+    const commands = unique(list(s.commands, command, 0, sandboxExecutionPlatformLimits.maxCommands), c => c.id);
     requireFact(commands.every(c => within(c.cwd, readablePaths) && !protectedPath(c.cwd)
       && !forbiddenPaths.some(p => overlaps(c.cwd, p)) && c.timeoutMs <= rs.commandMs && c.maxOutputBytes <= rs.outputBytes), "command_denied");
     const forbidden = ids(s.forbiddenActions); requireFact(isDeepStrictEqual(forbidden, [...sandboxForbiddenActions].sort(compare)), "scope_denied");
     const n = network(s.network);
     const secret = rec(s.secrets, ["mode", "refs", "inheritEnvironment"]), refs = ids(secret.refs);
     requireFact(secret.inheritEnvironment === false && ((secret.mode === "none" && !refs.length) || (secret.mode === "ephemeral" && refs.length > 0)), "secret_denied");
-    const a = rec(s.artifacts, ["maxFiles", "maxBytes", "maxLogBytes", "requiredCommandIds"]), requiredCommandIds = ids(a.requiredCommandIds, 1);
+    const a = rec(s.artifacts, ["maxFiles", "maxBytes", "maxLogBytes", "requiredCommandIds"]), requiredCommandIds = ids(a.requiredCommandIds, commands.length ? 1 : 0);
     requireFact(requiredCommandIds.every(id => commands.some(c => c.id === id)), "verification_required");
     const cleanup = rec(s.cleanup, ["mode", "retainArtifacts"]); requireFact(cleanup.mode === "always" && cleanup.retainArtifacts === true);
     return freezeDeep({ schemaVersion: 1, executionId, workspaceId, projectId, repository: { id: id(r.id), baseline: baseline(r.baseline) },
@@ -351,7 +352,7 @@ export function createSandboxExecutionContract(configurationInput: unknown) {
         s.fence++; s.owner = { workerId: a.actorId, expiresAt: Math.min(a.now + s.spec.resources.wallClockMs, a.expiresAt) }; kind = "ownership_claimed"; break;
       case "prepare": own(); requireFact(s.state === "admitted", "invalid_transition"); s.state = "preparing"; kind = "preparation_started"; break;
       case "ready": own(); requireFact(s.state === "preparing", "invalid_transition"); s.state = "ready"; kind = "sandbox_ready"; break;
-      case "start": own(); requireFact(s.state === "ready", "invalid_transition"); s.state = "running"; s.startedAt = a.now; kind = "execution_started"; break;
+      case "start": own(); requireFact(s.state === "ready" && s.spec.commands.length > 0, "invalid_transition"); s.state = "running"; s.startedAt = a.now; kind = "execution_started"; break;
       case "start_command": {
         own(); requireFact(s.state === "running" && s.startedAt !== null && a.now < s.startedAt + s.spec.resources.wallClockMs, "invalid_transition");
         requireFact(!s.commands.some(c => c.outcome === "running" || c.requestId === act.requestId) && s.commands.length < sandboxExecutionPlatformLimits.maxCommands, "command_denied");

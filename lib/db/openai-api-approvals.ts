@@ -21,6 +21,8 @@ import { readLatestRoadmapPlan } from "./roadmap-approvals.ts";
 import { deriveExecutorAuthorityFacts } from "../executors/executor-current-authority.ts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { lockExecutorWorkspaceProject, lockExecutorAuthority, executorAuthorityMatches } from "./executor-current-authority-store.ts";
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { workerProjectUnenrolled } from "./worker-lifetime-journal.ts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { lockExecutorControllerBinding, normalizeExecutorControllerBinding } from "./executor-controller-binding.ts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
@@ -124,7 +126,7 @@ export function createOpenAIApiApprovals(input:Readonly<{database:WorkflowRuntim
   async function consume(id:unknown,raw:unknown) {
     const i=normalizeOpenAIApiIntent(raw);if(!uuid(id)||!i||!bound(i))return deny();
     const result=await execute(async(c,actor)=>{
-      const a=await active(c,actor,i),b=await row(c,id,i);fact(approved(b,actor)&&b.state==="ready");
+      const a=await active(c,actor,i),b=await row(c,id,i);fact(await workerProjectUnenrolled(c,tenant.workspaceDatabaseId,projectId));fact(approved(b,actor)&&b.state==="ready");
       const {day}=await clock(c),used=await daily(c,day,i.limits.dailyBudgetUsdMicros);fact(used+i.maximumCostUsdMicros<=i.limits.dailyBudgetUsdMicros);
       await c.query(`update openai_api_daily_budgets set limit_usd_micros=$3 where workspace_id=$1 and budget_day=$2::date`,[tenant.workspaceDatabaseId,day,i.limits.dailyBudgetUsdMicros]);
       await c.query(`update ai044_api_approval_bindings set state='consumed',consumed_at=clock_timestamp(),decision_id=$3,owner_actor_id=$4,authority_generation=$5,canonical_run_fingerprint=$6,admission_fingerprint=$7,
@@ -137,6 +139,7 @@ export function createOpenAIApiApprovals(input:Readonly<{database:WorkflowRuntim
     const e=raw&&typeof raw==="object"?approvals.get(raw):null;if(!e||e.owner!==owner||e.used||!e.executorClaimed)return deny();e.used=true;
     const result=await execute(async(c,actor)=>{
       const a=await active(c,actor,e.intent),b=await row(c,e.id,e.intent);fact(approved(b,actor)&&b.state==="consumed"&&b.authority_generation===a.generation&&b.canonical_run_fingerprint===a.canonicalRunFingerprint&&b.admission_fingerprint===a.admissionFingerprint);
+      fact(await workerProjectUnenrolled(c,tenant.workspaceDatabaseId,projectId));
       const day=b.budget_day_text as string;
       fact(day===(await clock(c)).day); // A midnight crossing needs recovery, never a free new-day dispatch.
       const used=await daily(c,day,e.intent.limits.dailyBudgetUsdMicros);

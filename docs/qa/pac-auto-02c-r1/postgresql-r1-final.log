@@ -1,0 +1,164 @@
+TAP version 13
+# (node:46104) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh recovery root reconstructs known historical IDs, settles with GET only and physically cleans original worker
+ok 1 - fresh recovery root reconstructs known historical IDs, settles with GET only and physically cleans original worker
+  ---
+  duration_ms: 9116.859867
+  type: 'test'
+  ...
+# Subtest: expired transmission consent cannot authorize GET; fresh separate limited recovery consent can
+ok 2 - expired transmission consent cannot authorize GET; fresh separate limited recovery consent can
+  ---
+  duration_ms: 16299.195553
+  type: 'test'
+  ...
+# Subtest: unknown identity / lost start ACK remains blocked after restart {"unknownIdentity":true}
+ok 3 - unknown identity / lost start ACK remains blocked after restart {"unknownIdentity":true}
+  ---
+  duration_ms: 4679.060863
+  type: 'test'
+  ...
+# Subtest: unknown identity / lost start ACK remains blocked after restart {"startLoss":true}
+ok 4 - unknown identity / lost start ACK remains blocked after restart {"startLoss":true}
+  ---
+  duration_ms: 4229.298537
+  type: 'test'
+  ...
+# Subtest: independent Node process reconstructs historical recovery with no JS frame or start capability
+ok 5 - independent Node process reconstructs historical recovery with no JS frame or start capability
+  ---
+  duration_ms: 8293.775853
+  type: 'test'
+  ...
+# Subtest: two independent recovery processes cannot replace worker or duplicate financial reservation
+ok 6 - two independent recovery processes cannot replace worker or duplicate financial reservation
+  ---
+  duration_ms: 9415.527607
+  type: 'test'
+  ...
+# Subtest: GET failure remains unresolved with full hold and no new POST
+ok 7 - GET failure remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6063.853573
+  type: 'test'
+  ...
+# Subtest: GET running remains unresolved with full hold and no new POST
+ok 8 - GET running remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6092.902668
+  type: 'test'
+  ...
+# Subtest: GET forged remains unresolved with full hold and no new POST
+ok 9 - GET forged remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6022.10948
+  type: 'test'
+  ...
+# Subtest: GET echo remains unresolved with full hold and no new POST
+ok 10 - GET echo remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6164.691385
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed owner before GET
+ok 11 - deny revoked/changed owner before GET
+  ---
+  duration_ms: 5238.482394
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed profile before GET
+ok 12 - deny revoked/changed profile before GET
+  ---
+  duration_ms: 5184.756753
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed grant before GET
+ok 13 - deny revoked/changed grant before GET
+  ---
+  duration_ms: 5231.825937
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed expired-recovery before GET
+ok 14 - deny revoked/changed expired-recovery before GET
+  ---
+  duration_ms: 5926.526584
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed other-project before GET
+ok 15 - deny revoked/changed other-project before GET
+  ---
+  duration_ms: 5218.598711
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed other-attempt before GET
+ok 16 - deny revoked/changed other-attempt before GET
+  ---
+  duration_ms: 5282.039941
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed changed-request before GET
+ok 17 - deny revoked/changed changed-request before GET
+  ---
+  duration_ms: 5200.698043
+  type: 'test'
+  ...
+# Subtest: recovery revocation and changed idempotent approval payload deny without GET
+ok 18 - recovery revocation and changed idempotent approval payload deny without GET
+  ---
+  duration_ms: 6936.985725
+  type: 'test'
+  ...
+# Subtest: source revoked during successful GET cannot settle at the durable boundary
+ok 19 - source revoked during successful GET cannot settle at the durable boundary
+  ---
+  duration_ms: 5948.278682
+  type: 'test'
+  ...
+# Subtest: transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure
+ok 20 - transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure
+  ---
+  duration_ms: 8094.863976
+  type: 'test'
+  ...
+# Subtest: physical worktree drift prevents cleanup release even after factual settlement
+ok 21 - physical worktree drift prevents cleanup release even after factual settlement
+  ---
+  duration_ms: 6785.558616
+  type: 'test'
+  ...
+# Subtest: lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry
+ok 22 - lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry
+  ---
+  duration_ms: 6877.302493
+  type: 'test'
+  ...
+# Subtest: settled result already observed by original Controller remains eligible for historical cleanup after restart
+ok 23 - settled result already observed by original Controller remains eligible for historical cleanup after restart
+  ---
+  duration_ms: 6928.453175
+  type: 'test'
+  ...
+# Subtest: expired fresh recovery consent blocks retrieval until a separately approved replacement
+ok 24 - expired fresh recovery consent blocks retrieval until a separately approved replacement
+  ---
+  duration_ms: 10157.676974
+  type: 'test'
+  ...
+# Subtest: lost recovery-admission ACK is replayable after restart without repeated provider start
+ok 25 - lost recovery-admission ACK is replayable after restart without repeated provider start
+  ---
+  duration_ms: 7666.055529
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174514.260215

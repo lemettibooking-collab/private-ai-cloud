@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { roadmapFixture, roadmapMetadata } from "../fixtures/roadmap.mts";
+const live = await import(new URL("./helpers/live-pg.ts", import.meta.url).href) as typeof import("./helpers/live-pg");
+const owner = await import(new URL("../../lib/roadmap/roadmap-owner-commands.ts", import.meta.url).href) as typeof import("../../lib/roadmap/roadmap-owner-commands");
+const approvals = await import(new URL("../../lib/db/roadmap-approvals.ts", import.meta.url).href) as typeof import("../../lib/db/roadmap-approvals");
+const store = await import(new URL("../../lib/db/development-controller-store.ts", import.meta.url).href) as typeof import("../../lib/db/development-controller-store");
+const core = await import(new URL("../../lib/composition/trusted-development-preparation.ts", import.meta.url).href) as typeof import("../../lib/composition/trusted-development-preparation");
+const db = await live.useLiveDatabase("trusted_preparation");
+test("real Owner approval binds exact plan; identity revocation, foreign scope and forged input deny", async () => {
+  const f = await roadmapFixture(db, "trusted-prep"), task = await f.task("one");
+  await db.admin.query("insert into auth_identities(user_id,provider,provider_subject,status) values($1,'github','99002','active')", [f.ownerId]);
+  const session = { pacIdentity: { provider: "github", providerSubject: "99002" } };
+  const writer = owner.createRoadmapOwnerCommands({ database: f.database, tenant: f.tenant, identitySource: f.identitySource });
+  const common = { projectId: "project-a", taskId: task.taskId };
+  assert.equal((await writer.createMilestone({ commandId: "milestone", projectId: "project-a", milestoneId: "m1", title: "Delivery", goal: "Bounded delivery", priority: 1 })).status, "applied");
+  assert.equal((await writer.enroll({ ...common, commandId: "enroll", expectedVersion: 0, milestoneId: "m1", metadata: roadmapMetadata(), dependencyIds: [] })).status, "applied");
+  assert.equal((await writer.changeState({ ...common, commandId: "ready", expectedVersion: 1, nextStatus: "ready" })).status, "applied");
+  const controller = store.createDevelopmentControllerStore({ database: f.database, tenant: f.tenant });
+  assert.equal((await controller.claimReady({ ...common, commandId: "claim", expectedVersion: 2, expectedControllerRevision: 0 })).status, "applied");
+  assert.equal((await controller.changeTaskState({ ...common, commandId: "waiting", expectedVersion: 3, expectedControllerRevision: 1, nextStatus: "waiting_owner" })).status, "applied");
+  const requested = await approvals.createRoadmapApprovalRequests({ database: f.database, tenant: f.tenant }).requestPlanApproval({ ...common, commandId: "request", expectedVersion: 4 });
+  assert.ok("approvalRequestId" in requested);
+  assert.equal((await approvals.createRoadmapOwnerApprovalDecisions({ database: f.database, tenant: f.tenant, identitySource: f.identitySource }).decide({ ...common, commandId: "approve", expectedVersion: 4, approvalRequestId: requested.approvalRequestId, bindingFingerprint: requested.bindingFingerprint, decision: "approved" })).status, "applied");
+  const consumed = await controller.consumePlanApproval({ ...common, commandId: "consume", expectedVersion: 4, expectedControllerRevision: 2, approvalRequestId: requested.approvalRequestId });
+  assert.equal(consumed.status, "applied"); assert.ok(consumed.state?.approvedPlan);
+  const state = consumed.state, plan = state.approvedPlan; assert.ok(plan);
+  const profile = { ownerId: f.ownerId, projectId: "project-a", repositoryId: "repo-a", repositoryUrl: "https://github.com/pac/example", repositoryRevision: 0, baseline: "a".repeat(40), allowedPaths: ["lib/feature"] };
+  const service = core.createTrustedDevelopmentPreparation({ database: f.database, domainWorkspaceId: f.domain, profile });
+  const request = { projectId: "project-a", projectTaskId: task.taskId, developmentTaskId: "step-1", planId: plan.planId, planRevision: plan.revision, planFingerprint: plan.executionFingerprint, taskVersion: state.task.version, controllerRevision: state.revision };
+  const good = await service.prepare(request, session); assert.equal(good.status, "prepared"); assert.equal(good.context?.approvalRequestId, requested.approvalRequestId);
+  assert.equal(good.context?.repository.baseline, profile.baseline); assert.equal(good.runtimeDispatchAllowed, false);
+  assert.deepEqual(await service.prepare(request, session), good);
+  for (const patch of [{ planRevision: plan.revision + 1 }, { planFingerprint: "f".repeat(64) }, { projectId: "project-b" }, { taskVersion: state.task.version + 1 }, { repositoryId: "forged" }]) assert.equal((await service.prepare({ ...request, ...patch }, session)).status, "unavailable");
+  assert.equal((await service.prepare(request, null)).status, "unavailable");
+  for (const [table, predicate, inactive] of [["auth_identities", "provider_subject='99002'", "disabled"], ["workspace_members", `workspace_id='${f.workspaceId}'`, "disabled"], ["projects", `workspace_id='${f.workspaceId}' and project_key='project-a'`, "paused"]]) {
+    await db.admin.query(`update ${table} set status=$1 where ${predicate}`, [inactive]);
+    assert.equal((await service.prepare(request, session)).status, "unavailable");
+    await db.admin.query(`update ${table} set status='active' where ${predicate}`);
+  }
+  const changed = core.createTrustedDevelopmentPreparation({ database: f.database, domainWorkspaceId: f.domain, profile: { ...profile, repositoryRevision: 1 } });
+  assert.equal((await changed.prepare(request, session)).status, "unavailable");
+  const foreign = core.createTrustedDevelopmentPreparation({ database: f.database, domainWorkspaceId: "other-workspace", profile });
+  assert.equal((await foreign.prepare(request, session)).status, "unavailable");
+  const other = await roadmapFixture(db, "trusted-other");
+  await db.admin.query("insert into auth_identities(user_id,provider,provider_subject,status) values($1,'github','99003','active')", [other.ownerId]);
+  const otherSession = { pacIdentity: { provider: "github", providerSubject: "99003" } };
+  assert.equal((await service.prepare(request, otherSession)).status, "unavailable");
+  const foreignOwner = core.createTrustedDevelopmentPreparation({ database: f.database, domainWorkspaceId: other.domain, profile: { ...profile, ownerId: other.ownerId } });
+  assert.equal((await foreignOwner.prepare(request, otherSession)).status, "unavailable");
+  const deniedScope = core.createTrustedDevelopmentPreparation({ database: f.database, domainWorkspaceId: f.domain, profile: { ...profile, allowedPaths: ["src"] } });
+  assert.equal((await deniedScope.prepare(request, session)).status, "unavailable");
+  assert.equal((await controller.read("project-a", task.taskId))?.revision, state.revision);
+});

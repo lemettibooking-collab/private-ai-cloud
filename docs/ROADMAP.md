@@ -1,24 +1,26 @@
 # Private AI Cloud — Development Roadmap
 
-## Current Owner-approved sequencing — PAC-ROADMAP-UPDATE-02 (2026-11-14)
+## Current Owner-approved sequencing — PAC-ROADMAP-UPDATE-03 (2026-11-26)
 
-**Working Project Onboarding → AI Project Planning → Owner Approval → Managed
-Development Workflow → QA/Security/Corrective Loop → Verified PR → PAC
-Self-Development → Remaining Production Release Gates → Production Release.**
-The current decision is §1.5 and the critical path is §18. It supersedes only the
-production-first implementation priority of PAC-ROADMAP-UPDATE-01, preserved in
-§1.4. The v1.4 architecture, v1.5 private-execution boundaries and every applicable
-database, recovery, financial, security and release gate remain mandatory before
-the operations they protect. This is a development-priority change, with no live
-executor, spending, migration, Git publication or deployment authorization.
-Production release remains **BLOCKED**; `runtimeDispatchAllowed=false` and
-production/live executor dispatch remain BLOCKED. Existing VPS infrastructure is
-preserved; no fresh deployment is requested.
+**PAC-AUTO-MVP (P0, IN PROGRESS) → ACCEPTED PAC-AUTO-MVP →
+PAC-SEC-SELF-01 (P1, first major PAC self-development task) → PAC Scale.**
+The current decision is §1.6; the critical path is §18. Complete the bounded
+Single-Owner / Single-Worker managed Development Workflow before the expanded
+Durable Security Layer. Full Durable Policy Generation & Admission Fence and
+migration 0030 are not prerequisites for this first MVP. Trusted repository/path
+authority, production isolation, minimal credentials, idempotency, safe recovery,
+independent QA/Security and manual merge remain mandatory for its protected work.
+Decisions 01/02 are preserved in §1.4/§1.5. The v1.4 control-plane architecture,
+v1.5 managed-first/private-execution boundaries and applicable financial,
+authorization, database and release gates remain in force. This documentation
+change grants no runtime or external-operation authority:
+`runtimeDispatchAllowed=false`; production/live dispatch and production release
+remain BLOCKED pending their separate gates. Preserve existing VPS infrastructure.
 
 ## Owner-approved onboarding sequence — PAC-ONB-01 (2026-11-09)
 
 This capability order is the entry to the workflow-first implementation priority
-in §1.5. Reuse the existing foundations; their historical implementation/review
+in §1.6. Reuse the existing foundations; their historical implementation/review
 labels are retained. This documentation change neither accepts their gates nor
 declares them DONE. Applicable safety prerequisites still precede every operation.
 
@@ -73,10 +75,10 @@ PAC-PLAN-01-02 [project planning v1](architecture/project-planning-v1.md) record
 the strict source schema, additive 0024 draft/approval provenance migration and
 manual/AI capability split. No model/executor/queue invocation is introduced.
 
-**Version:** v1.6\
-**Date:** 2026-11-14\
+**Version:** v1.7\
+**Date:** 2026-11-26\
 **Status:** AUTHORITATIVE / CURRENT\
-**Revision:** PAC-ROADMAP-UPDATE-02 — Owner-approved development workflow first (not an architecture rebase)\
+**Revision:** PAC-ROADMAP-UPDATE-03 — autonomous MVP first, durable security self-development second (not an architecture rebase)\
 **Historical execution-status checkpoint:** 2026-10-27 (B3/Phase L integrated; Phase S candidate; paid financial gate blocked)\
 **Preserved B3 integrated checkpoint:** `4f64f5b5b519da855498d5d56131b94ee8601a26`\
 **Documentation baseline:** `ade8741ddc8121d107b6b0e62a452a09ce8dcb84`\
@@ -87,8 +89,9 @@ manual/AI capability split. No model/executor/queue invocation is introduced.
 forward before the AI-044 real feature proof. The recorded implementation
 checkpoint was IN REVIEW, with acceptance starting AI-045 IN PROGRESS for hosting
 only. PAC-ROADMAP-UPDATE-01 subsequently prioritized gated infrastructure release;
-PAC-ROADMAP-UPDATE-02 now supersedes that priority with workflow-first development.
-Both dated decisions remain historical evidence. Preserve the existing VPS and
+PAC-ROADMAP-UPDATE-02 superseded that priority with workflow-first development;
+PAC-ROADMAP-UPDATE-03 now orders the bounded MVP before durable security self-development.
+These dated decisions remain historical evidence. Preserve the existing VPS and
 infrastructure; no fresh deployment, reprovisioning or AI-045 gate closure is
 requested. Its database/security/recovery and release gates remain mandatory.
 AI-044 remains IN PROGRESS, not DONE. AI-052 remains PLANNED / BLOCKED
@@ -134,7 +137,7 @@ Development is milestone-driven. We do not close technical debt merely because i
 - A code/task commit should update roadmap status when the task changes the actual execution state of a roadmap item.
 - Later, when the executable-roadmap subsystem exists, machine-readable roadmap state may be added alongside this document, but this Markdown remains the human-readable strategic source until the Owner approves a replacement governance model.
 - `docs/README.md` classifies every document as current, supporting, historical or QA evidence. Older strategic documents (v0.3 / v0.4 / v0.5, ADR-001 copy) are historical; where they conflict with this roadmap, this roadmap wins.
-- The preserved v1.4 architecture decision record is `docs/ROADMAP_REBASE_V1.4.md`. The latest Owner-approved sequencing decision is PAC-ROADMAP-UPDATE-02 within v1.6 (§1.5 / §18); §1.4 preserves decision 01 and its mandatory release checkpoints. It supersedes older release-order assumptions while retaining v1.5 private-execution sequencing (§1.3 / AI-052) and all security/readiness gates. Approved revisions and decisions remain versioned and auditable; machine-generated proposals never activate themselves.
+- The preserved v1.4 architecture decision record is `docs/ROADMAP_REBASE_V1.4.md`. The latest Owner-approved sequencing is PAC-ROADMAP-UPDATE-03 in v1.7 (§1.6 / §18). Decisions 01/02 remain in §1.4/§1.5 with their historical facts and applicable gates. The bounded MVP precedes durable security self-development; v1.5 private execution (§1.3 / AI-052) and all applicable safety/readiness requirements remain in force. Roadmap priority never activates runtime authority. Approved revisions remain versioned and auditable; machine-generated proposals never activate themselves.
 
 ### 1.2 PAC-owned vs provider-owned (v1.4)
 
@@ -368,7 +371,11 @@ gates, including the working managed pipeline; it is **not a prerequisite for th
 managed-executor MVP**. Local/VPS/private coding stays BLOCKED until AI-052's own
 gates; infrastructure release is not self-hosted execution or automatic self-deploy.
 
-### 1.5 Current decision — PAC-ROADMAP-UPDATE-02: development workflow first
+### 1.5 Preserved decision — PAC-ROADMAP-UPDATE-02: development workflow first
+
+Historical decision record: its sequencing is refined by decision 03 (§1.6).
+The following records the original decision; it does not override the current
+bounded-MVP / security-self-development order. Its applicable gates remain in force.
 
 **Owner-approved 2026-11-14; revision 02 within roadmap v1.6.** This supersedes
 only decision 01's production-first implementation priority. Preserve its complete
@@ -435,6 +442,110 @@ AI-051 (§1.3 / §16); local/VPS/private coding is unavailable before its own ga
 `runtimeDispatchAllowed=false`; production/live dispatch remains BLOCKED. No
 implicit model invocation, Owner spending approval, commit, push, merge or deploy.
 
+### 1.6 Current decision — PAC-ROADMAP-UPDATE-03: autonomous MVP first
+
+**Owner-approved 2026-11-26; roadmap v1.7.** This changes development priority,
+not existing implementation/review results or security guarantees. Full durable
+policy architecture is a later self-development target, not a mandatory build
+dependency of the first bounded Single-Owner / Single-Worker MVP. An operation
+still stops when its applicable authority, isolation, financial or recovery
+requirements are unproven; neither single-worker assumptions nor roadmap text
+supply those proofs. This decision does not accept the blocked 03B designs or
+start 03C. Reuse the existing Controller, Approval Store, admission, journals and
+ExecutorRouter; do not introduce replacement orchestration or PAC-owned generic
+agent/sandbox runtimes.
+
+#### Stage 1 — PAC-AUTO-MVP — P0 / IN PROGRESS
+
+Deliver one working Single-Owner / Single-Worker Development Workflow:
+
+1. Owner creates a task.
+2. PAC forms a FeaturePlan using the existing planning contracts.
+3. Owner explicitly approves the versioned FeaturePlan.
+4. The existing Development Controller manages execution and dependency gates.
+5. An AI Development Agent, through the approved managed executor, implements
+   functionality in a bounded isolated environment.
+6. QA and independent Security Review verify the actual result.
+7. A bounded Corrective Loop fixes findings within the approved scope.
+8. The workflow produces a verifiable GitHub Pull Request with exact baseline,
+   patch, verification and review evidence.
+9. The Owner independently decides whether to merge; merge remains manual.
+
+**DONE:** at least one real development task completes the full cycle from an
+approved FeaturePlan to a verified PR, with successful independent acceptance of
+PAC-AUTO-MVP. Smart Algorithms remains the planned AI-044 engineering pilot;
+its historical proof/gate status is unchanged. That separate named milestone is
+not substituted for the minimum one-task MVP acceptance criterion.
+
+Required before protected operations: trusted repository identity and exact
+commit/path authority from server-side sources, enforceable isolated scope away
+from production, minimal scoped credentials, current Owner/tenant authorization,
+CAS/idempotency, atomic journals/audit, budgets and no duplicate paid dispatch,
+and fail-closed recovery of ambiguous outcomes. Single-Worker must be enforced,
+including restart/replay and prevention of a second effectful worker; a local flag,
+PID absence or timeout alone is not sufficient. Select and independently verify
+the minimum bounded authority/recovery design in a separate implementation task.
+Do not claim the blocked full durable fence is already provided or silently
+waive a required guarantee. No runtime is enabled by this roadmap update.
+
+#### Stage 2 — PAC-SEC-SELF-01 — P1 / PLANNED, blocked on MVP acceptance
+
+**PAC Self-Development — Durable Security Layer** is the first major task for
+PAC itself after **ACCEPTED PAC-AUTO-MVP**. Use the retained
+PAC-DEV-03B.1-R1 design and independent-review findings as inputs, not as an
+accepted implementation. The target includes:
+
+- Durable Policy Generation & Admission Fence and Parent/Child Admissions.
+- Migration `0030_project_development_policy_generation.sql`, only after separate
+  explicit Owner Approval; no migration is implemented by this decision.
+- Transactional Write Fences and namespace-aware journal receipts preserving
+  original CAS, idempotency and replay semantics.
+- Crash/restart/lost-ack recovery, race-condition and stale-worker protection.
+- Causal attribution for shared tables and DB role/credential isolation.
+- Verified Git snapshot/root provenance and holder-access lifecycle.
+- Independent Security Review and adversarial tests for the exact included scope.
+
+PAC may design, implement, run separately permitted tests and prepare PRs through
+its accepted workflow. It cannot grant itself new authority, change its own
+active protection, apply production migrations, merge or deploy. Changes to active
+policy/credentials/fences require separate Owner-controlled acceptance and
+activation; code under review cannot authorize its own privileges. Existing
+spending, Git publication and other external-operation approvals still apply.
+
+**DONE:** independently verified Security Layer with demonstrated guarantees for
+an explicitly included scope, resolved or fail-closed excluded findings, and
+separate Owner Acceptance. MVP acceptance neither passes this security gate nor
+approves 0030. The expanded security layer must not become an implementation
+prerequisite for PAC-AUTO-MVP merely because it was designed first.
+
+#### Stage 3 — PAC Scale — PLANNED after both preceding stages
+
+After PAC-AUTO-MVP is ACCEPTED and PAC-SEC-SELF-01 has separate Owner Acceptance,
+plan multi-worker orchestration, multi-user/multi-tenant expansion, expanded
+access policies, cross-process revocation and additional production security
+gates. Existing tenant isolation remains mandatory in the single-Owner MVP;
+scale is not permission to weaken it. Remaining production release work retains
+all operation-specific checkpoints in §1.4; infrastructure/private-runtime stages
+keep their existing dependencies and require separate activation approvals.
+
+#### Preserved implementation and acceptance checkpoint — 2026-11-26
+
+| Item | Preserved factual status / authority boundary |
+|---|---|
+| PAC-DEV-03A | ACCEPT_NARROW; frozen implementation unchanged; narrow Owner inspect / typed plan decision acceptance only |
+| PAC-DEV-03B / 03B.1 / 03B.1-R1 | BLOCKED / NOT READY; no full durable fence acceptance |
+| R0 | Only previously accepted safe profile: retain frozen 03A, no positive policy/root binding or new fence deployment |
+| PAC-DEV-03C | NOT STARTED; this sequencing decision does not authorize advance implementation |
+| Migration 0030 | NOT IMPLEMENTED; separate Owner Approval required |
+| Runtime / production | `runtimeDispatchAllowed=false`; no newly authorized live dispatch, migration, merge or deployment |
+
+PAC-DEV-02 E-01 remains CONDITIONAL and separately tracked. Historical findings,
+financial holds and unknown outcomes are not cleared by reprioritization. This
+roadmap accepts neither R1/R2 restricted design targets nor full security closure.
+All applicable Security/Approval/Recovery Gates remain mandatory; full durable
+architecture can be deferred only while a separately accepted bounded design
+proves the guarantees needed by each actual MVP operation.
+
 ## 2. Target product model
 
 Private AI Cloud is not a CRM and not merely a chat interface. It is a control plane for projects, AI capabilities, development workflows, approvals, budgets, audit, infrastructure, and later business-operation departments.
@@ -493,7 +604,8 @@ FeaturePlan remains the execution-planning unit even when it is not directly sho
 
 ## 4. Current development point
 
-Current implementation priority is the workflow-first decision 02 in §1.5 / §18.
+Current implementation priority is decision 03 in §1.6 / §18: PAC-AUTO-MVP,
+then PAC-SEC-SELF-01 after MVP acceptance, then scale.
 The task history below preserves implementation/gate facts; its numeric order is
 not the delivery sequence. Mandatory operation-specific gates in §1.4 still apply.
 This roadmap update closes no implementation, live-proof or operational gate.
@@ -557,7 +669,7 @@ The census recorded the current hardening debt and moved development to mileston
 - **B3 / AI-043.0–AI-043.5 and AI-043 — DONE** (`4f64f5b5b519da855498d5d56131b94ee8601a26`; consolidated independent PASS + exact integration, deterministic/fake-live-blocked scope including within-wave progress; not live provider readiness)
 - **AI-044 — LIVE READINESS IN PROGRESS / NOT DONE** (existing foundations retained; real engineering proof pending in Series B; paid/hosted Phase L issuer DENY-ONLY; no live proof claimed)
 - **AI-052 Private Execution Environment — PLANNED after AI-051** (first production-capable PAC-owned private/self-hosted coding environment; no implementation/dispatch authorization now)
-- **Roadmap v1.6 / decision 02 — Owner-approved development workflow first** (current §1.5 / §18; decision 01 priority superseded; release gates and v1.5 managed-first/private rules retained, AI-052 after AI-051)
+- **Roadmap v1.7 / decision 03 — Owner-approved autonomous MVP first** (current §1.6 / §18; PAC-AUTO-MVP P0 → ACCEPTED MVP → PAC-SEC-SELF-01 P1 → scale; decisions 01/02 retained as history; gates and AI-052 dependencies unchanged)
 - **Roadmap Rebase v1.4 — preserved vendor-neutral architecture baseline** (`docs/ROADMAP_REBASE_V1.4.md`; historical rebase, not repeated by v1.5)
 
 AI-037.1.1 passed independent re-gate and was committed/pushed through the Owner-approved repository workflow.
@@ -566,14 +678,20 @@ M1 Real Money Safety is DONE. The M1 Roadmap Review Gate first found one blocker
 
 ## 5. Milestone map
 
-Milestone IDs and accepted statuses are retained. Implementation priority is
-§1.5 / §18: complete Owner onboarding/planning and the managed M5/M6 workflow,
-prove the Smart Algorithms pilot, then PAC self-development and remaining M7
-release work. M7 operation-specific safety prerequisites remain blocking wherever
-they apply. M8 and AI-052 keep their approved dependencies; priority grants no
-runtime authority or new milestone acceptance.
+Milestone IDs and historical acceptance statuses are retained. Current priority
+is §1.6 / §18: PAC-AUTO-MVP first, PAC-SEC-SELF-01 as the first major PAC
+self-development task only after ACCEPTED MVP, then PAC Scale. Full durable fence
+and 0030 do not block the bounded MVP; its actual authority/isolation/recovery
+requirements still do. M7 release gates, M8 and AI-052 dependencies are preserved.
+The following new delivery tracks do not mark existing milestones DONE.
 
-| Milestone | Recorded status / v1.6 delivery placement | Goal | Exit criterion |
+| Delivery track | Priority / status | Dependency and exit criterion |
+|---|---|---|
+| PAC-AUTO-MVP | P0 / IN PROGRESS | Enforced Single-Owner / Single-Worker managed flow; at least one real approved FeaturePlan → verified PR; independent acceptance, manual Owner merge decision |
+| PAC-SEC-SELF-01 | P1 / PLANNED | Requires ACCEPTED PAC-AUTO-MVP; independently verified explicit-scope Durable Security Layer and separate Owner Acceptance; 0030 separately approved |
+| PAC Scale | Later / PLANNED | After accepted MVP and accepted PAC-SEC-SELF-01; multi-worker/access expansion remains separately gated |
+
+| Milestone | Recorded status / v1.7 delivery placement | Goal | Exit criterion |
 |---|---|---|---|
 | M1. Real Money Safety | DONE | Safely spend real money on model calls | No automatic duplicate paid dispatch; safe recovery path; timeout/lease guard; pool guard; minimum observability |
 | M2. Direct Model Provider Capability | IN REVIEW (M2.2 deferred by Owner) | Connect a real model through the `ModelProvider` abstraction | Real usage/cost/latency recorded; persistence failures do not silently create a second provider call |
@@ -1664,10 +1782,12 @@ call during rendering. Production/live dispatch remains BLOCKED.
 
 ## 14. M6 — Automated Engineering Proof
 
-**Managed workflow / Smart Algorithms acceptance in the current priority (§1.5).**
-Complete this real proof before PAC self-development and the remaining production
-release work. Every prerequisite for the actual live operation still applies;
-the new order is not a live permit or permission to bypass required safety work.
+**Managed workflow / Smart Algorithms proof retained under current priority (§1.6).**
+Retain the AI-044 proof and its exact acceptance requirements. Under decision 03,
+the immediate dependency for PAC-SEC-SELF-01 is ACCEPTED PAC-AUTO-MVP with at least
+one real task-to-verified-PR cycle; do not add the whole AI-044 workstream as an
+extra MVP build dependency. Every prerequisite for the actual live operation still
+applies; the new order is not a live permit or waiver of required safety work.
 The dated preparation narratives below retain their historical scope; they do not
 close live acceptance or promote AI-044 to DONE.
 
@@ -1743,9 +1863,10 @@ separately accepted. See [operator runbook](operations/vps-container-foundation.
 Foundation/image/backup smoke evidence does not close general release acceptance.
 AI-044 remains IN PROGRESS; AI-052 remains PLANNED / BLOCKED.
 
-Current implementation priority is the managed Owner workflow and AI-044 proof,
-then PAC self-development and remaining production release work (§1.5). The
-existing VPS/infrastructure is preserved; no fresh deployment is requested.
+Current implementation priority is PAC-AUTO-MVP, then PAC-SEC-SELF-01 only after
+ACCEPTED MVP, then scale (§1.6). AI-044 proof and remaining production release
+requirements retain their own acceptance gates. The existing VPS/infrastructure
+is preserved; no fresh deployment is requested.
 Mandatory database/security/recovery gates still precede the operations they
 protect. This supersedes scheduling, not historical evidence or authorization.
 AI-042.2 never grants a coding-container runtime.
@@ -1943,49 +2064,53 @@ now DONE, with production/live dispatch still BLOCKED.
 
 AI-038.2, AI-038.3, AI-038.3.1 and AI-038.3.2 are DONE: the Owner Console reads real runtime data with All Projects and real project switching, read-only. AI-038.4a (DONE) adds persistent Owner Tasks as read surfaces; AI-038.4b (DONE) adds Quick Create, the only UI write (draft task intent through the audited `createTask`). AI-039 (DONE) adds the second UI write: saving immutable draft FeaturePlan revisions of a ProjectTask, with no execution. AI-039.1 (DONE; direct API-key live smoke deferred by Owner) adds the Owner-approved planning request, which runs one budget-bounded planning Run and never saves a plan or changes the task. Other UI write actions need separate tasks.
 
-### Current development critical path — v1.6, decision 02 / workflow first
+### Current development critical path — v1.7, decision 03
 
-Accepted foundations remain available, not rebuilt: AI-041.1/041.2/041.3,
-AI-042.1/042.1a/042.2 and minimal managed closure, B3/AI-043 in its accepted
-deterministic/fake-live-blocked scope, plus existing onboarding/Knowledge/planning
-components. AI-042 overall and M4 are not DONE; no live permission is inferred.
+Reuse accepted AI-041/042/043 and onboarding/planning foundations; no duplicate
+Controller, Approval Store, Executor or generic agent runtime. Their bounded
+historical acceptance does not prove live engineering readiness. AI-042 overall,
+M4 and AI-044 retain their recorded incomplete/live-blocked statuses.
 
 ```text
-Working Project Onboarding
-  Project Creation → Repository Binding → Versioned Knowledge
-  → AI Project Planning / Interactive Clarification / Review
-  → Owner Approval of versioned plan and task graph
-  → Managed Development Workflow / task FeaturePlans / dependency readiness
-  → QA / Security / bounded Corrective Loop
-  → Verified PR → Owner final acceptance
-    First real end-to-end pilot: Smart Algorithms (AI-044; NOT DONE)
-  → PAC Self-Development using the same approved managed workflow
-  → Remaining Production Release Gates (A.1 / OP-1 / recovery evidence)
-  → PAC-DB-FINAL pre-release acceptance → Comprehensive Security Final Audit
-  → Separate Owner approval of exact SHA / artifact / authorized migrations
-  → Production Release → separate actual post-deploy HTTP / DB / security checks
+PAC-AUTO-MVP — P0 / IN PROGRESS — Single-Owner / Single-Worker
+  Owner task → PAC FeaturePlan → explicit Owner plan approval
+  → trusted repository / exact commit / allowed paths / isolated managed route
+  → existing Development Controller → bounded AI implementation
+  → QA → independent Security Review → scoped Corrective Loop
+  → verifiable GitHub PR → independent MVP acceptance
+  → Owner independently decides manual merge (not required automatic progression)
+ACCEPTED PAC-AUTO-MVP
+  → PAC-SEC-SELF-01 — P1 / first major PAC self-development task
+  → Durable Security Layer from 03B.1-R1 inputs
+  → independent verification + separate Owner Acceptance
+  → PAC Scale (multi-worker / multi-user expansion / stronger revocation)
 ```
 
-This is implementation priority, not permission to execute any step now. Apply
-mandatory safety gates before each protected operation, irrespective of its place
-in this list. Initial implementation/data-flow verification uses fake/local,
-zero-egress paths. F2/F3 are deferred, not resolved or risk-accepted (§1.5).
-PAC-DB-FINAL's pre-release and separate actual post-deployment phases remain
-mandatory; staging/rehearsal evidence cannot prove the deployed database.
+The minimum MVP proof is one real task from approved FeaturePlan to verified PR;
+no full durable fence or 0030 prerequisite. Before any real operation, separately
+verify its bounded trusted authority, physical isolation, credentials, budgets,
+CAS/idempotency, journal and recovery guarantees. Missing applicable guarantees
+still mean STOP; priority does not accept the failed 03B designs or start 03C.
+Initial connection tests remain fake/local and zero-egress. Real execution, Git
+publication and spend require exact separately authorized scopes and gates.
 
-Decision 02 supersedes decision 01's production-first priority, preserving its
-release conditions (§1.4). M6 real proof still needs factual supported access,
-exact plan/context/admission, budgets, authority, QA/Security and separate one-shot
-Owner approval. Independent gates remain mandatory. `runtimeDispatchAllowed=false`
-and production/live dispatch remain BLOCKED. PAC self-development neither
-supplies live authority nor authorizes automatic commit/push/merge/deploy.
+The planned Smart Algorithms / AI-044 pilot and retained production release
+checkpoints continue in their own scope. F2/F3 are deferred, unresolved and
+unaccepted (§1.5); PAC-DB-FINAL, OP-1 recovery, backup/restore, comprehensive
+security audit and separate actual post-deployment checks remain mandatory for
+their protected release operations. Production release still requires explicit
+Owner approval of exact SHA/artifact and any authorized migrations.
 
-v1.5 private-execution rules are unchanged: AI-052 follows AI-051 and the required
-managed pipeline/readiness gates. Qwen/DeepSeek remain deferred; no unsupported
-Codex Cloud, Claude, SIWC or other access/capability becomes a mandatory assumed
-route. Local/VPS/private coding remains BLOCKED before AI-052's own gates. Earlier
-private-runtime implementation still needs a new explicit Owner roadmap-change
-approval, which cannot waive the security/readiness gates.
+Decision 03 supersedes previous sequencing only. `runtimeDispatchAllowed=false`;
+production/live dispatch remains BLOCKED. PAC self-development cannot alter its
+own active protection or grant itself powers; migration 0030 requires separate
+Owner Approval, and production migration/merge/deploy are not authorized.
+
+v1.5 private-execution rules remain: managed provider execution first; AI-052
+follows AI-051 and its accepted predecessors/readiness gates. Local/VPS/private
+coding remains BLOCKED before AI-052's own gates. Earlier private-runtime work
+requires a new explicit Owner roadmap-change approval; no unsupported managed
+route or PAC-owned sandbox is assumed by PAC-AUTO-MVP.
 
 ### Store/recovery debt
 
@@ -2006,6 +2131,8 @@ alone does not authorize local/VPS coding execution before AI-052's own gates.
 
 | Milestone | Definition of Done |
 |---|---|
+| PAC-AUTO-MVP | At least one real task completes approved FeaturePlan → verified PR, with enforced Single-Owner / Single-Worker scope, independent QA/Security and MVP acceptance; Owner alone decides manual merge |
+| PAC-SEC-SELF-01 | After ACCEPTED PAC-AUTO-MVP: independently verified explicit-scope Durable Security Layer and separate Owner Acceptance; no self-granted authority or production migration/merge/deploy |
 | Real Money Safety | No automatic duplicate paid dispatch; failure enters safe recovery; timeout/lease and pool lifecycle are safe; minimum observability exists |
 | Real Provider | Real provider works through abstraction; usage/cost/audit are trustworthy |
 | Owner Product | Projects-first interface exposes real runs/approvals/roadmap without tenant bypass and without unnecessary top-level complexity |
@@ -2035,7 +2162,7 @@ It must support both:
 - manual Feature Mode
 - Fix / Investigate mode
 
-The first complete real-world engineering pilot remains Smart Algorithms: a real feature moving from approved roadmap to Verified PR and final Owner acceptance. In the current implementation priority (§1.5), that proof precedes PAC self-development and remaining production release work. Applicable live/database/security prerequisites still precede each protected operation; no live or deployment authority follows from the order. Private Exchange remains a later, higher-risk engineering proof.
+The first complete real-world engineering pilot remains Smart Algorithms: a real feature moving from approved roadmap to Verified PR and final Owner acceptance. Under current decision 03 (§1.6), PAC-AUTO-MVP requires at least one independently accepted real task-to-verified-PR cycle before PAC-SEC-SELF-01; the Smart Algorithms pilot remains the named AI-044 proof, not a newly completed gate. Applicable live/database/security prerequisites still precede each protected operation; no live or deployment authority follows from the order. Private Exchange remains a later, higher-risk engineering proof.
 
 One control plane can serve multiple Projects, including Private AI Cloud,
 Smart Algorithms, Trading Terminal and Private Exchange. PAC itself may be a
@@ -2058,16 +2185,34 @@ still belongs to the separate `ModelProvider` abstraction.
 | Field | Value |
 |---|---|
 | Document | Private AI Cloud Development Roadmap |
-| Version | v1.6 — decision 02, Owner-approved development workflow first |
+| Version | v1.7 — decision 03, autonomous MVP first / durable security self-development second |
 | Status | Current / Authoritative |
 | Canonical source | `docs/ROADMAP.md` |
 | PDF | Generated snapshot only |
 | Change control | New strategic version requires Owner approval |
-| Priority | Decision 02: Owner workflow → managed proof / Smart Algorithms → PAC self-development → remaining production gates → release; applicable gates remain mandatory, v1.5 private restrictions and v1.4 architecture retained |
-| Decision record | PAC-ROADMAP-UPDATE-02 (Owner-approved 2026-11-14), §1.5 / §18; supersedes decision 01 priority (§1.4), retaining its gates; v1.5 private sequencing in §1.3 / AI-052; architecture: `docs/ROADMAP_REBASE_V1.4.md` |
+| Priority | PAC-AUTO-MVP P0 → ACCEPTED MVP → PAC-SEC-SELF-01 P1 → PAC Scale; full durable fence/0030 are not MVP build prerequisites; applicable gates, v1.5 private restrictions and v1.4 architecture retained |
+| Decision record | PAC-ROADMAP-UPDATE-03 (Owner-approved 2026-11-26), §1.6 / §18; decisions 01/02 preserved in §1.4/§1.5; v1.5 private sequencing in §1.3 / AI-052; architecture: `docs/ROADMAP_REBASE_V1.4.md` |
 | Document index | `docs/README.md` |
 
-### v1.6 revision 02 change summary — Owner-approved development workflow first
+### v1.7 change summary — autonomous MVP, then durable security self-development
+
+- Record PAC-ROADMAP-UPDATE-03, Owner-approved 2026-11-26 (§1.6).
+- Prioritize PAC-AUTO-MVP P0 / IN PROGRESS and its one-real-task verified-PR
+  acceptance, with enforced Single-Owner / Single-Worker scope and manual merge.
+- Schedule PAC-SEC-SELF-01 P1 as the first major PAC self-development task only
+  after ACCEPTED MVP; use 03B.1-R1 findings without claiming their gate passed.
+- Defer the full durable security architecture and separately approved migration
+  0030 from the MVP build dependencies; preserve every applicable authority,
+  isolation, financial, approval and recovery requirement for actual operations.
+- Keep 03A ACCEPT_NARROW, 03B/03B.1-R1 BLOCKED / NOT READY, R0 the only previously
+  accepted safe profile, 03C NOT STARTED, 0030 NOT IMPLEMENTED and dispatch false.
+- Place scale after both stages; retain release gates, managed-first architecture,
+  AI-052 dependencies and historical decisions. No source/runtime/deployment work.
+
+### v1.6 revision 02 change summary — historical workflow-first priority
+
+Historical summary; sequencing is refined by v1.7 decision 03 (§1.6 / §18).
+Its historical facts and applicable gates are preserved.
 
 - Record PAC-ROADMAP-UPDATE-02 dated 2026-11-14 and replace the implementation
   critical path consistently (§1.5 / §18), preserving decision 01 as history.
@@ -2108,8 +2253,9 @@ force. The following bullets record the original decision, not the current order
 
 ### v1.5 change summary — Owner-approved private execution sequencing
 
-Historical version/checkpoint record; current release order is superseded by
-v1.6 decision 02 (§1.5 / §18). The architectural/private-execution rules remain in force.
+Historical version/checkpoint record; subsequent sequencing decisions are
+preserved in §1.4/§1.5, with current v1.7 decision 03 in §1.6 / §18. The
+architectural/private-execution rules remain in force.
 
 - Strategic sequencing change, **not an architecture rebase**. Preserve the
   v1.4 vendor-neutral control plane, managed-first approach, separate ModelProvider

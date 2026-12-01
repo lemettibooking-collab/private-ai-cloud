@@ -1,0 +1,5 @@
+(node:58853) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/sandbox/single-worker-worktree-storage.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+REPRODUCED: second callback acquired root mutex while first simulated worker remained active; activeWorkers=2

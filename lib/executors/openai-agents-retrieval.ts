@@ -1,3 +1,5 @@
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { executorCredentialEcho } from "./executor-credential-isolation.ts";
 import type { ExecutorTarget } from "./executor-start-boundary";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { normalizeExecutorTarget } from "./executor-start-boundary.ts";
@@ -123,7 +125,7 @@ function page(value: unknown, mode: "resource" | "conversation" = "resource"): R
 }
 /** TEST HARNESS ONLY. No credential resolver, SDK, fetch fallback or production unlock.
  * The injected function must be in-process; a trusted-server compromise is outside this boundary. */
-export function createOpenAIAgentsTestRetrievalClient(targetInput: unknown, fakeGet: ExecutorRetrievalGet, timeoutMs: number = executorRetrievalLimits.getTimeoutMs): ExecutorRetrievalTestClient {
+function createRetrievalClient(targetInput: unknown, fakeGet: ExecutorRetrievalGet, timeoutMs: number = executorRetrievalLimits.getTimeoutMs, rejectText?: (text: string) => boolean): ExecutorRetrievalTestClient {
   const target = normalizeExecutorTarget(targetInput);
   if (target.providerId !== "openai" || typeof fakeGet !== "function" || !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > executorRetrievalLimits.getTimeoutMs) retrievalInvalid();
   const client = Object.freeze({ kind: "executor_test_retrieval" as const });
@@ -147,7 +149,7 @@ export function createOpenAIAgentsTestRetrievalClient(targetInput: unknown, fake
           if (bytes > executorRetrievalLimits.jsonBytes || ++chunks > executorRetrievalLimits.chunks) retrievalInvalid();
           text += decoder.decode(next.value, { stream: true });
         }
-        text += decoder.decode(); return boundedData(JSON.parse(text));
+        text += decoder.decode(); if (rejectText?.(text)) retrievalInvalid(); return boundedData(JSON.parse(text));
       };
       try {
         return await Promise.race([work(), new Promise<never>((_resolve, reject) => {
@@ -172,4 +174,20 @@ export function createOpenAIAgentsTestRetrievalClient(targetInput: unknown, fake
 export function openExecutorRetrievalPass(input: unknown, target: ExecutorTarget): RetrievalPort | null {
   const c = input && typeof input === "object" ? clients.get(input) : null;
   return c && c.target.providerId === target.providerId && c.target.modelId === target.modelId && c.target.accountId === target.accountId ? c.open() : null;
+}
+
+/** Existing deterministic harness, sharing only the bounded read-only protocol parser. */
+export function createOpenAIAgentsTestRetrievalClient(target: unknown, get: ExecutorRetrievalGet, timeoutMs: number = executorRetrievalLimits.getTimeoutMs) {
+  return createRetrievalClient(target, get, timeoutMs);
+}
+/** Protected production GET only. Current authorization is checked after credential lookup
+ * for EACH bounded read, including every pagination request. No create/start fallback. */
+export function createOpenAIAgentsRetrievalClient(input: { target: unknown; get: ExecutorRetrievalGet;
+  credential(): Promise<string> | string; authorize(): Promise<boolean>; timeoutMs?: number }) {
+  let credential: string | null = null;
+  return createRetrievalClient(input.target, async (url, init) => {
+    const key = await input.credential(); credential = key;
+    if (typeof key !== "string" || !/^[a-zA-Z0-9_-]{16,512}$/u.test(key) || !await input.authorize() || init.signal.aborted) retrievalInvalid();
+    return input.get(url, { ...init, headers: { ...init.headers, Authorization: `Bearer ${key}` } });
+  }, input.timeoutMs, text => credential !== null && (text.includes(credential) || executorCredentialEcho(JSON.parse(text), credential)));
 }

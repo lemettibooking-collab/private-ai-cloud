@@ -28,6 +28,8 @@ import { replayRoadmapOwnerCommand, recordRoadmapOwnerCommand } from "../roadmap
 import { deriveExecutorAuthorityFacts } from "../executors/executor-current-authority.ts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { lockExecutorWorkspaceProject, lockExecutorAuthority, executorAuthorityMatches } from "./executor-current-authority-store.ts";
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { workerProjectUnenrolled } from "./worker-lifetime-journal.ts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { normalizeExecutorControllerBinding, lockExecutorControllerBinding } from "./executor-controller-binding.ts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
@@ -197,7 +199,7 @@ export function createAI044SubscriptionApprovals(raw: unknown) {
     const r = exactOwnData(raw, ["approvalRequestId", "intent"]), i = r && normalizeSubscriptionIntent(r.intent);
     if (!r || !uuid(r.approvalRequestId) || !i || !bound(i)) return deny(); const approvalRequestId = r.approvalRequestId;
     const result = await execute(async (client, actor) => {
-      const a = await active(client, actor, i); const b = await row(client, approvalRequestId, i);
+      const a = await active(client, actor, i); if (consume) fact(await workerProjectUnenrolled(client, tenant.workspaceDatabaseId, projectId)); const b = await row(client, approvalRequestId, i);
       fact(approved(b, actor)); if (b.state !== "ready") return deny("recovery_required");
       if (!consume) return allow("ready", approvalRequestId, i);
       const paid = await client.query(`/* subscription:current-paid-attempt */ select development_run_id from executor_attempt_exposures where workspace_id=$1 and development_run_id=$2 and attempt_number=$3 limit 1`, [tenant.workspaceDatabaseId, i.attempt.developmentRunId, i.attempt.number]);
@@ -218,6 +220,7 @@ export function createAI044SubscriptionApprovals(raw: unknown) {
     if (!e || e.owner !== owner || e.used) return deny(); e.used = true;
     const result = await execute(async (client, actor) => {
       const a = await active(client, actor, e.intent), b = await row(client, e.approvalRequestId, e.intent);
+      fact(await workerProjectUnenrolled(client, tenant.workspaceDatabaseId, projectId));
       fact(approved(b, actor) && b.state === "consumed" && b.authority_generation === a.generation && b.canonical_run_fingerprint === a.canonicalRunFingerprint && b.admission_fingerprint === a.admissionFingerprint);
       await client.query(`/* subscription:fence */ update ai044_subscription_approval_bindings set state='started',started_at=clock_timestamp() where workspace_id=$1 and approval_request_id=$2 and state='consumed'`, [tenant.workspaceDatabaseId, e.approvalRequestId]);
       await audit(client, actor, e.approvalRequestId, "started", e.intent); return allow("started", e.approvalRequestId, e.intent);

@@ -53,7 +53,7 @@ async function allPages(get: (after: string | null) => Promise<RetrievalPage>, m
 }
 /** INTERNAL TEST composition only. Captures trusted methods once; never receives a start issuer.
  * Production root is a separate constant-deny facade, not a switch on this function. */
-export function createOpenAIAgentsRetrievalTestReconciler(input: unknown) {
+function createReconciler(input: unknown) {
   if (typeof window !== "undefined") throw Error("executor_reconciliation_server_only");
   const c = exactOwnData(input, ["configuration", "target", "store", "retrievalClient"]);
   if (!c) throw Error("invalid_executor_reconciler_configuration");
@@ -148,3 +148,9 @@ export function createOpenAIAgentsRetrievalTestReconciler(input: unknown) {
     },
   });
 }
+
+/** Deterministic harness wrapper; production never calls a test-named entry. */
+export function createOpenAIAgentsRetrievalTestReconciler(input: unknown) { return createReconciler(input); }
+/** Read-only production reconciliation. The branded client supplies authorization +
+ * credential-isolated GET, while this existing algorithm verifies factual saved evidence. */
+export function createOpenAIAgentsReconciler(input: unknown) { return Object.freeze({ ...createReconciler(input), realRetrieval: "read_only" as const }); }

@@ -1,0 +1,86 @@
+(node:51183) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ nullable approved-pointer fields cannot bypass SQL grouped CHECK via NULL (94.168906ms)
+✔ run JSON missing canonical required identity fields cannot pass CHECK via NULL (150.076439ms)
+✔ recorded operation requires non-NULL evidence fingerprint, not nullable comparison (155.398205ms)
+✔ direct SQL task approved/completed cannot gain authority from fabricated same-tx journal (247.12493ms)
+✔ generic controller Owner approval cannot exist without typed exact binding (8.388381ms)
+✔ M12 pending final Owner gate cannot be bypassed by direct complete command (6720.670754ms)
+✔ M17 stale Owner request after factual task cancellation cannot be approved (5519.674405ms)
+✔ cancelled snapshot with unresolved started exposure blocks overlapping work until historical settlement (3112.392411ms)
+✔ populated0018→0019→0020 preserves legacy tasks/plans plus enrolled roadmap facts without backfill (4612.628815ms)
+(node:51185) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B3 checkpoint B openai: actual durable pipeline to settled result, fresh controller each tick (3854.975717ms)
+✔ B3 checkpoint B anthropic: actual durable pipeline to settled result, fresh controller each tick (3139.666722ms)
+✔ B3 exact tick replay returns historical committed state and never calls executor twice (2388.75861ms)
+✔ B3 Router selection is not start authority and creates zero executor rights (2116.037772ms)
+✔ B3 concurrent attempt start: one persisted operation, one fence winner, one provider transmission (3094.918398ms)
+✔ B3 ambiguous transmission cannot be retried by exact replay, new command, restart or executor switch (2961.438577ms)
+✔ B3 missing immutable plan enters Owner planning boundary with zero executor operations (319.86665ms)
+✔ B3 caller cannot choose taskClass/provider/executor or smuggle getter into controller command (220.158553ms)
+✔ B3 C openai: full QA, independent Security, final Owner acceptance, one completion (4774.720411ms)
+✔ B3 C anthropic: full QA, independent Security, final Owner acceptance, one completion (4792.244475ms)
+✔ B3 C corrective openai→anthropic: repair routing, shared authority, full QA/Security rerun (5730.137389ms)
+✔ B3 C corrective anthropic→openai: repair routing, shared authority, full QA/Security rerun (5376.100198ms)
+✔ B3 C repeated failure stops at attempt two; distinct failures stop at maximum three (10969.149283ms)
+✔ B3 C final Owner rejection blocks; technical completion is not acceptance (2687.808722ms)
+✔ B3 C scope expansion creates one Owner gate; hard stop cannot create an overridable gate (6852.44661ms)
+✔ B3 C known session recovery uses retrieval only; crash after fence before identity never regains start (4686.403474ms)
+✔ B3 C exact final gate request and Owner decision races have one factual queue/decision/completion (4187.816288ms)
+✔ B3 C cancellation invalidates pending exact Owner result approval; no stale override (1916.239984ms)
+✔ B3 C missing or self-certified QA/Security evidence never advances the execution (2630.061471ms)
+✔ B3 C changed candidate availability after selection blocks actual start (661.876975ms)
+✔ B3 C analysis-only report uses factual report evidence and still requires full gates/Owner acceptance (1103.627683ms)
+✔ B3 C analysis correction remains report-only across provider switch while trusted class becomes repair (2079.813194ms)
+✔ B3 C plan waves disjoint nodes coexist; completed nodes never rerun (4621.951377ms)
+✔ B3 C plan waves overlap serializes; completed nodes never rerun (3404.737196ms)
+✔ B3 C same corrective attempt race has one factual attempt transition and no duplicate dispatch (1779.575956ms)
+✔ B3 C final Owner decision racing cancellation never completes a cancelled task (984.896107ms)
+✔ B3 C only Owner-accepted completion unlocks the next roadmap ProjectTask (1090.02212ms)
+✔ B3 blocked production mode cannot invoke context, prepare, provider or gate ports (294.408877ms)
+✔ B3 approval-request ticks replay their exact immutable state and reject changed revision (1025.713939ms)
+✔ B3 corrective frontier disjoint openai: two factual starts before either terminal outcome, restart one/both and complete (1956.667544ms)
+✔ B3 corrective frontier disjoint anthropic: two factual starts before either terminal outcome, restart one/both and complete (2411.243315ms)
+✔ B3 corrective frontier overlap: second start remains blocked through first implementation and full gates (1934.750683ms)
+✔ B3 corrective frontier concurrent controllers: each disjoint node has one legitimate start and one operation (1831.436415ms)
+(node:51186) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG OS process restart: reserve/prepare/start survive separate Node processes; no capability resurrection (16504.47643ms)
+✔ PG restart: durable reservation, preparation and aggregate exposure survive recreation (351.293522ms)
+✔ PG independent connections: same attempt has exactly one committed start; restart cannot reissue (713.500798ms)
+✔ PG factual attempts: changed invocation ID cannot reserve again; legitimate corrective 2/3 can (806.648066ms)
+✔ PG aggregate: ten independent connections cannot race above durable total; policy cannot be replaced (1237.603176ms)
+✔ PG concurrency x10: independent sessions commit exactly one start, never a restart/replay capability (3006.150584ms)
+✔ PG double cancel x10: release exactly once, never reopen cancelled attempt (2243.79576ms)
+✔ PG start-vs-cancel x10: one legal outcome, no post-start release (3344.439326ms)
+✔ PG one-way binding: changed context/fingerprint cannot rebind or start (134.760855ms)
+✔ PG binding conflict: changing executor does not create a new factual attempt (249.678216ms)
+✔ PG binding conflict: changing version does not create a new factual attempt (167.336808ms)
+✔ PG binding conflict: changing repository does not create a new factual attempt (320.002514ms)
+✔ PG binding conflict: changing baseline does not create a new factual attempt (216.963669ms)
+✔ PG binding conflict: changing account does not create a new factual attempt (130.802469ms)
+✔ PG binding conflict: changing model does not create a new factual attempt (263.125083ms)
+✔ PG binding conflict: changing mode does not create a new factual attempt (192.25531ms)
+✔ PG binding conflict: changing invocation does not create a new factual attempt (220.278879ms)
+✔ PG workspace/account isolation: foreign tenant cannot inspect, prepare, cancel or commit another tenant's attempt (267.629096ms)
+✔ PG policy/project/tenant revocation is checked inside the start transaction (203.344507ms)
+✔ PG expiry: lock wait does not authorize a reservation expired while waiting; expiry never releases by itself (1268.289532ms)
+✔ PG reconciliation/evidence: sticky unknown state holds full micros; zero/best-effort usage never settles (151.274891ms)
+✔ PG COMMIT ambiguity: acknowledged server commit with lost client acknowledgement returns NO capability; recreate remains fenced (124.026647ms)
+✔ PG corruption: counter drift/impossible state fails closed before start (175.893503ms)
+✔ PG direct writes: constraints/FKs reject invalid shapes, cross-tenant project, duplicate attempt and missing audit (166.899003ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107652.733801

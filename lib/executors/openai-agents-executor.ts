@@ -15,6 +15,9 @@ import { boundedData, exactRecord, freezeDeep, HandoffBlocked } from "../local-h
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { openAIAgentsFinalText, openAIAgentsProposal } from "./openai-agents-result.ts";
 
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { executorCredentialEcho } from "./executor-credential-isolation.ts";
+
 type Boundary = ReturnType<typeof createExecutorStartBoundary>;
 type Settings = Readonly<{ modelId: string; accountId: string; timeoutMs: number; credential(): string; workspaceIdentity?: string }>;
 export type ExecutorFetch = (url: string, init: Readonly<{ method: "POST"; headers: Readonly<Record<string, string>>;
@@ -143,7 +146,8 @@ async function readTurn(response: Response, target: ExecutorTarget, credential: 
           else if (!line.startsWith("event:") && !line.startsWith("id:")) invalid();
         }
         if (!data.length) continue; const text = data.join("\n"); if (text.includes(credential)) invalid();
-        await handle(boundedData(JSON.parse(text)));
+        const parsed = boundedData(JSON.parse(text)); if (executorCredentialEcho(parsed, credential)) invalid();
+        await handle(parsed);
       }
     }
     if (buffer.trim()) invalid();
@@ -227,3 +231,61 @@ export function createOpenAIAgentsIdentityTestTransport(boundary: Boundary, sett
     uncertain: async () => { await Reflect.apply(uncertain, undefined, []); },
   }));
 }
+
+/** Durable production path. Only an acknowledged start capability can prepare the
+ * identity observer. Dependency injection replaces external IO, never authority. */
+export function createDurableOpenAIAgentsTransport(input: {
+  configuration: unknown; invocation: unknown; context: unknown; target: ExecutorTarget;
+  maximumExposureUsdMicros: number; workspaceIdentity: string;
+  store: ReturnType<typeof import("../db/executor-start-store").createPostgresExecutorStartStore>;
+  startCapability: unknown; authorizeTransmission(): Promise<boolean>;
+  credential(): Promise<string> | string; post: ExecutorFetch; timeoutMs: number;
+}) {
+  let used = false;
+  return Object.freeze({ async transmit() {
+    if (used) return Object.freeze({ status: "recovery_required" as const }); used = true;
+    const controller = new AbortController(); let timer: ReturnType<typeof setTimeout> | undefined;
+    const unknown = async () => {
+      try { await input.store.markProviderIdentityUnknown(input.invocation); } catch { /* hold */ }
+      try { await input.store.markReconciliationRequired(input.invocation); } catch { /* hold */ }
+      return Object.freeze({ status: "recovery_required" as const });
+    };
+    try {
+      if (!Number.isSafeInteger(input.timeoutMs) || input.timeoutMs < 1 || input.timeoutMs > limits.timeoutMs) return await unknown();
+      const adapter = durableAdapter(input.configuration).adapter;
+      const invocation = adapter?.validateInvocation(input.invocation).normalizedInvocation; if (!adapter || !invocation) return await unknown();
+      const request = createOpenAIAgentsCanonicalRequest(invocation, input.context, input.target, input.maximumExposureUsdMicros, input.workspaceIdentity);
+      const correlation = await input.store.prepareProviderCorrelation(input.invocation, input.context, input.startCapability);
+      if (!correlation.providerCapability || correlation.providerIdentity?.requestFingerprint !== request.requestFingerprint) return await unknown();
+      const observer = input.store.createProviderIdentityObserver(input.invocation, correlation.providerCapability);
+      // Credentials stay outside Git/DB. Recheck after lookup, immediately at the IO edge.
+      const key = await input.credential();
+      if (typeof key !== "string" || !/^[a-zA-Z0-9_-]{16,512}$/u.test(key) || request.body.includes(key)) return await unknown();
+      if (!await input.authorizeTransmission() || !await observer.beforeTransmission(request.requestFingerprint)
+        || !await input.authorizeTransmission()) return await unknown();
+      const work = async () => {
+        const response = await input.post("https://api.openai.com/v1/agents/sessions", { method: "POST", redirect: "error", signal: controller.signal,
+          headers: { "Content-Type": "application/json", Accept: "text/event-stream", "OpenAI-Beta": "agents=v1", Authorization: `Bearer ${key}` }, body: request.body });
+        if (!response.ok || controller.signal.aborted) { void response.body?.cancel().catch(() => {}); return await unknown(); }
+        const turn = await readTurn(response, input.target, key, controller.signal, request.spendLimitCents, observer, request.correlationFingerprint);
+        if (controller.signal.aborted || turn.terminal !== "completed" || turn.answer === null || turn.budgetExceeded) return await unknown();
+        const d = adapter.evaluateResult(invocation, openAIAgentsProposal(JSON.parse(turn.answer), invocation));
+        if (d.verdict !== "allow" || !d.normalizedResult || executorCredentialEcho(d.normalizedResult, key)) return await unknown();
+        const receipt = await durableCapture(input.configuration, { capture: async () => ({ terminality: "definitive_terminal",
+          normalizedResult: d.normalizedResult, usage: turn.observedUsage, providerConsumedCents: null }) }).capture(input.invocation, request.requestFingerprint);
+        if (!receipt || controller.signal.aborted) return await unknown();
+        const result = await input.store.recordDefinitiveOutcomeAndSettle(input.invocation, request.requestFingerprint, receipt);
+        return Object.freeze({ status: result.snapshot?.state === "settled" ? "settled" as const : "recovery_required" as const });
+      };
+      const timeout = new Promise<{ status: "recovery_required" }>(resolve => {
+        timer = setTimeout(() => { controller.abort(); void unknown().then(resolve); }, input.timeoutMs);
+      });
+      return await Promise.race([work(), timeout]);
+    } catch { return await unknown(); }
+    finally { if (timer !== undefined) clearTimeout(timer); controller.abort(); }
+  } });
+}
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { createExecutorAdapterContract as durableAdapter } from "../contracts/executor-adapter.ts";
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { createExecutorOutcomeCapture as durableCapture } from "./executor-outcome.ts";

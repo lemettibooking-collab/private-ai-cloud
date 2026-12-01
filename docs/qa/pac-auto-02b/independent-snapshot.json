@@ -1,0 +1,9 @@
+{
+  "lib/composition/controller-preparation.ts": "5382c9fce08da135a2c5939824b0b1df4c50ec93523d9f7c98b437c807884d0b",
+  "lib/composition/controller-preparation-grant.ts": "dc314fe7fb909f41e91067b92e7e1e97ae20173dfccb6342047128ba5db515ca",
+  "lib/composition/controller-preparation.server.ts": "16d07e5c5d328356e81cccd91a3cdb0e7a1245161c4fdf2202778619e34bc591",
+  "lib/roadmap/development-controller.ts": "03ea8fd3fd7dca76778826703088b384ad51a0712959fcf290d9f1711234480e",
+  "tests/controller-preparation.test.mts": "1c3d40c3ef07ccb142f548adb7943bd28f604d120c784bd81e9f1943a04e3b79",
+  "tests/fixtures/controller-preparation.mts": "cd5ba1796971841580d77700302feb671bffa25edf5a71f3dbd2c4643202de73",
+  "tests/pg/controller-preparation-e2e.test.mts": "02418ffbd74832e0342f45fbb53a68ffc2d691c80d5191878d9744897ed60e7c"
+}

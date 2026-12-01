@@ -51,6 +51,9 @@ async function mock(options: { failure?: string; error?: unknown; rollbackFails?
     if (text.includes("executor:workspace")) return one({ domain_workspace_id: "workspace-primary", status: "active" });
     if (text.includes("executor:project")) return one({ status: "active" });
     if (text.includes("executor:controller-guard-init")) return { rows: [], rowCount: 0 };
+    if (text.includes("worker:journal")) return { rows: [], rowCount: 0 }; // Explicit never-enrolled legacy fixture.
+    if (text.includes("worker:enrollment")) return { rows: [], rowCount: 0 };
+    if (text.includes("worker:checkpoints")) return { rows: [], rowCount: 0 };
     if (text.includes("executor:controller-guard")) return one({ project_key: "project-a" });
     if (text.includes("executor:controller-mapping")) return options.controllerMapped ? one({ project_key: "project-a", project_task_key: "owner-task-a" }) : { rows: [], rowCount: 0 };
     if (text.includes("executor:authority-lock")) { const f = authority.deriveExecutorAuthorityFacts(executorConfiguration());
