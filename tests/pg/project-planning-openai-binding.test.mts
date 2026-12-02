@@ -32,9 +32,10 @@ async function fixture(count=1){
  return{projectId,sources};
 }
 
-const {mkdtemp,rm}=await import('node:fs/promises');
+const {mkdtemp,rm,realpath}=await import('node:fs/promises');
+const {tmpdir}=await import('node:os');const {join}=await import('node:path');
 const credentialModule=await import(new URL('../../lib/integrations/openai-api/openai-api-credential-store.ts',import.meta.url).href);
-const root=await mkdtemp('/private/tmp/pac-planning-api-');
+const root=await mkdtemp(join(await realpath(tmpdir()),'pac-planning-api-'));
 const credentials=credentialModule.createOpenAIApiCredentialStore(root+'/credentials');
 const limits={model:'gpt-test-2026-01-01',maxContextBytes:100000,maxInputTokens:1000,maxOutputTokens:1000,maxInvocationCostUsdMicros:1000,dailyBudgetUsdMicros:10000};
 const actor={ownerUserId:owner,domainWorkspaceId:A.domain};

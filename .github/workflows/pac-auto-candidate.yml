@@ -25,9 +25,9 @@ jobs:
       run: |
         set -euo pipefail
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-        printf '%s  %s\n' dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128 docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        test "$(wc -l < docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256)" -eq 766
-        sha256sum -c docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
     - name: Set up exact Node
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
       with:
@@ -90,8 +90,8 @@ jobs:
         test "$(node --version)" = v24.22.2
         test "$(npm --version)" = 11.8.0
         test ! -e .env.local
-        printf '%s  %s\n' dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128 docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        sha256sum -c docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
         failed=0
         run_stage() {
           name="$1"; shift
@@ -111,21 +111,48 @@ jobs:
       if: "${{ always() }}"
       run: |
         set -euo pipefail
-        if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         sudo -u pacverify env -i PATH=/usr/bin:/bin HOME=/home/pacverify USER=pacverify bash --noprofile --norc <<'INTEGRITY'
         set -euo pipefail
+        if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         cd /tmp/pac-auto-verify/source
-        printf '%s  %s\n' dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128 docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        sha256sum -c docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
         git -c core.hooksPath=/dev/null diff --check
+        echo PAC_DIFF_CHECK_PASS
         echo PAC_FINAL_INTEGRITY_PASS
         INTEGRITY
     - name: Remove disposable verification resources
       if: "${{ always() }}"
       run: |
         set -euo pipefail
-        if [ -f /tmp/pac-auto-verify/postgres/data/postmaster.pid ]; then
-          sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pac-auto-verify/postgres/data -m fast -w stop
+        pgdata=/tmp/pac-auto-verify/postgres/data
+        if sudo test -d "$pgdata"; then
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            status=0
+          else
+            status=$?
+          fi
+          if [ "$status" -eq 0 ] || sudo test -f "$pgdata/postmaster.pid"; then
+            if ! sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" -m fast -w stop; then
+              echo PG_FALLBACK_STOP_FAILED
+              exit 1
+            fi
+          elif [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; then
+            echo PG_FALLBACK_STATUS_UNKNOWN
+            exit 1
+          fi
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            echo PG_FALLBACK_STILL_RUNNING
+            exit 1
+          else
+            status=$?
+          fi
+          if sudo test -f "$pgdata/postmaster.pid" || { [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; }; then
+            echo PG_FALLBACK_TERMINATION_UNVERIFIED
+            exit 1
+          fi
+          echo PG_FALLBACK_STOP_VERIFIED
         fi
         sudo rm -rf /tmp/pac-auto-verify
         echo PAC_VERIFICATION_RESOURCES_REMOVED
@@ -139,14 +166,33 @@ jobs:
       with:
         ref: "${{ github.sha }}"
         persist-credentials: false
-        fetch-depth: 1
+        fetch-depth: 0
     - name: Verify exact candidate manifest before execution
       run: |
         set -euo pipefail
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-        printf '%s  %s\n' dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128 docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        test "$(wc -l < docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256)" -eq 766
-        sha256sum -c docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
+    - name: Verify required historical baselines
+      run: |
+        set -euo pipefail
+        require_object() {
+          if ! git cat-file -e "$1"; then
+            echo "HISTORICAL_BASELINE_UNAVAILABLE=$1"
+            exit 1
+          fi
+        }
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a^{commit}
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46^{commit}
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/db/executor-current-authority-store.ts
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/db/executor-start-store.ts
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/db/executor-predecessor-barrier.ts
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/planning/project-planning-contract.ts
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/planning/project-planning-generation.ts
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/composition/owner-project-planning-generation.ts
+        echo PAC_HISTORICAL_BASELINES_PASS
     - name: Set up exact Node
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
       with:
@@ -214,8 +260,8 @@ jobs:
         test "$(node --version)" = v24.22.2
         test "$(npm --version)" = 11.8.0
         test ! -e .env.local
-        printf '%s  %s\n' dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128 docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        sha256sum -c docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
         failed=0
         run_stage() {
           name="$1"; shift
@@ -234,9 +280,16 @@ jobs:
           original=$?
           trap - EXIT INT TERM
           if [ -f "$pgroot/data/postmaster.pid" ]; then
-            pg_ctl -D "$pgroot/data" -m fast -w stop || original=1
+            if ! pg_ctl -D "$pgroot/data" -m fast -w stop; then echo PG_CLEANUP_STOP_FAILED; exit 1; fi
           fi
-          if pg_ctl -D "$pgroot/data" status >/dev/null 2>&1; then echo PG_CLEANUP_FAILED; exit 1; fi
+          if pg_ctl -D "$pgroot/data" status >/dev/null 2>&1; then
+            echo PG_CLEANUP_FAILED; exit 1
+          else
+            status=$?
+          fi
+          if [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || [ -f "$pgroot/data/PG_VERSION" ]; }; then
+            echo PG_CLEANUP_STATUS_UNKNOWN; exit 1
+          fi
           rm -rf "$pgroot"
           echo PG_STOPPED_AND_REMOVED
           exit "$original"
@@ -260,21 +313,48 @@ jobs:
       if: "${{ always() }}"
       run: |
         set -euo pipefail
-        if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         sudo -u pacverify env -i PATH=/usr/bin:/bin HOME=/home/pacverify USER=pacverify bash --noprofile --norc <<'INTEGRITY'
         set -euo pipefail
+        if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         cd /tmp/pac-auto-verify/source
-        printf '%s  %s\n' dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128 docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        sha256sum -c docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
         git -c core.hooksPath=/dev/null diff --check
+        echo PAC_DIFF_CHECK_PASS
         echo PAC_FINAL_INTEGRITY_PASS
         INTEGRITY
     - name: Remove disposable verification resources
       if: "${{ always() }}"
       run: |
         set -euo pipefail
-        if [ -f /tmp/pac-auto-verify/postgres/data/postmaster.pid ]; then
-          sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pac-auto-verify/postgres/data -m fast -w stop
+        pgdata=/tmp/pac-auto-verify/postgres/data
+        if sudo test -d "$pgdata"; then
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            status=0
+          else
+            status=$?
+          fi
+          if [ "$status" -eq 0 ] || sudo test -f "$pgdata/postmaster.pid"; then
+            if ! sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" -m fast -w stop; then
+              echo PG_FALLBACK_STOP_FAILED
+              exit 1
+            fi
+          elif [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; then
+            echo PG_FALLBACK_STATUS_UNKNOWN
+            exit 1
+          fi
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            echo PG_FALLBACK_STILL_RUNNING
+            exit 1
+          else
+            status=$?
+          fi
+          if sudo test -f "$pgdata/postmaster.pid" || { [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; }; then
+            echo PG_FALLBACK_TERMINATION_UNVERIFIED
+            exit 1
+          fi
+          echo PG_FALLBACK_STOP_VERIFIED
         fi
         sudo rm -rf /tmp/pac-auto-verify
         echo PAC_VERIFICATION_RESOURCES_REMOVED
