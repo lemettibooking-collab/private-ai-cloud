@@ -97,4 +97,4 @@ export function controllerIntent(state: DevelopmentControllerState, runId: strin
   const run = state.runs.find(r => r.run.id === runId)?.run;
   return run ? state.attempts.find(a => a.developmentRunId === runId && a.attemptNumber === run.currentAttemptNumber) ?? null : null;
 }
-export type ControllerRepository = Readonly<{ repository: ExecutorRepositoryRef; allowedPaths: readonly string[] }>;
+export type ControllerRepository = Readonly<{ repository: ExecutorRepositoryRef; allowedPaths: readonly string[]; readContextPaths?: readonly string[] }>;

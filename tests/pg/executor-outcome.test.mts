@@ -316,3 +316,18 @@ test("PG complete outcome suite has no deadlocks and aggregate equals active hel
   const r = await db.admin.query("select b.held_exposure_usd_micros::text as held,(select coalesce(sum(e.maximum_exposure_usd_micros),0)::text from executor_attempt_exposures e where e.workspace_id=b.workspace_id and e.state not in ('cancelled','settled')) as actual from executor_exposure_budgets b");
   for (const row of r.rows) assert.equal(row.held, row.actual);
 });
+
+test("PG terminal overrun is durably observed without result settlement or increasing authorization", async () => {
+  const v = await started("financial-terminal-overrun"), before = await facts("financial-terminal-overrun");
+  const result = await settle(v, "succeeded", undefined, { providerConsumedCents: 2 });
+  assert.equal(result.verdict, "deny");
+  const snapshot = await v.s.inspect(v.raw);
+  assert.equal(snapshot.snapshot?.providerConsumedCents, 2);
+  assert.equal(snapshot.snapshot?.observedCostUsdMicros, null);
+  assert.equal(snapshot.snapshot?.heldExposureUsdMicros, 10000);
+  const f = await facts("financial-terminal-overrun");
+  assert.equal(f.results.length, 0); assert.equal(f.settles, 0); assert.equal(f.held, before.held);
+  const again = await setup("financial-terminal-overrun");
+  assert.equal((await again.s.inspect(again.raw)).snapshot?.providerConsumedCents, 2);
+  assert.equal((await again.s.commitProviderStart(again.raw, v.fp)).startCapability, null);
+});

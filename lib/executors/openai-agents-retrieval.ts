@@ -80,8 +80,8 @@ export function validateRetrievedSession(input: Record<string, unknown>, expecte
   if (tool.type !== "programmatic_tool_calling" || tool.enabled !== false || !Array.isArray(s.required_actions) || s.required_actions.length
     || !Array.isArray(s.vault_ids) || s.vault_ids.length) retrievalInvalid();
   const spend = exactRecord(s.spend_control, ["limit", "consumed"]);
-  if (spend.limit !== cap || !natural(spend.limit) || !(spend.consumed === null || natural(spend.consumed))
-    || (typeof spend.consumed === "number" && spend.consumed > cap)) retrievalInvalid();
+  // A delayed, rounded-down observation may exceed the requested budget. Preserve it; it is not final billing.
+  if (spend.limit !== cap || !natural(spend.limit) || !(spend.consumed === null || natural(spend.consumed))) retrievalInvalid();
   const created = stamp(s.created_at), active = stamp(s.last_active_at); if (active < created) retrievalInvalid();
   sessionError(s.error, s.status);
   retrievalUsage(s.usage);

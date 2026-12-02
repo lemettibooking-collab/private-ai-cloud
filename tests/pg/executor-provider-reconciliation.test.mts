@@ -223,3 +223,29 @@ for (const kind of ["cursor-loop", "missing-cursor", "oversized-cursor", "duplic
   const d = await f.create().reconcile(f.raw); assertHeld(d); await held(f);
   assert.doesNotMatch(JSON.stringify(d), /private-input-canary/u); assert.ok(f.state.calls.every(c => c.method === "GET"));
 });
+
+test("financial G3: above-limit observation survives restart without increasing allocation or another POST", async () => {
+  const f = await started("g3-overrun"); f.state.session.spend_control.consumed = 3; f.state.session.status = "in_progress";
+  const first = await f.create().reconcile(f.raw); assertHeld(first); assert.equal(first.reason, "provider_budget_overrun");
+  let snapshot = (await f.store.inspect(f.raw)).snapshot!; assert.equal(snapshot.providerConsumedCents, 3); assert.equal(snapshot.providerSpendLimitCents, 1);
+  assert.equal(snapshot.maximumExposureUsdMicros, 10000); assert.equal(snapshot.heldExposureUsdMicros, 10000); assert.equal(snapshot.observedCostUsdMicros, null);
+  const restarted = durable.createPostgresExecutorStartStore(f.config); f.state.session.spend_control.consumed = 0;
+  assertHeld(await f.create(restarted).reconcile(f.raw)); snapshot = (await restarted.inspect(f.raw)).snapshot!;
+  assert.equal(snapshot.providerConsumedCents, 3); assert.equal(snapshot.state, "reconciliation_required");
+  assert.equal((await restarted.reserve(f.raw, { maximumExposureUsdMicros: 10000 })).verdict, "deny");
+  assert.equal((await restarted.commitProviderStart(f.raw, f.observation.requestFingerprint)).verdict, "deny");
+  assert.ok(f.state.calls.every(c => c.method === "GET")); await held(f);
+});
+test("financial G3: valid spend observation persists even when subsequent turn evidence is malformed", async () => {
+  const f = await started("g3-cost-before-turn"); f.state.session.spend_control.consumed = 1; f.state.turn.usage.total_tokens++;
+  assertHeld(await f.create().reconcile(f.raw)); const snapshot = (await f.store.inspect(f.raw)).snapshot!;
+  assert.equal(snapshot.providerConsumedCents, 1); assert.equal(snapshot.observedCostUsdMicros, null); await held(f);
+});
+test("financial G3: rounded zero and missing usage never become known zero billing", async () => {
+  const f = await started("g3-rounded-zero"); f.state.session.spend_control.consumed = 0; Object.assign(f.state.turn, { usage: null });
+  assert.equal((await f.create().reconcile(f.raw)).status, "settled"); const closed = await settled(f);
+  assert.equal(closed.snapshot?.providerConsumedCents, 0); assert.equal(closed.snapshot?.observedCostUsdMicros, null);
+  f.state.session.spend_control.consumed = 2;
+  const late = await f.create().reconcile(f.raw); assertHeld(late); assert.equal(late.financialObservation?.reportedConsumedCents, 2);
+  assert.equal(late.financialObservation?.actualBillingUsdMicros, null); assert.equal((await f.store.inspect(f.raw)).snapshot?.maximumExposureUsdMicros, 10000);
+});

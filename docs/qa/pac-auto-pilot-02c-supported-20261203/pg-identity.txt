@@ -1,0 +1,1 @@
+PostgreSQL 16.15 (Homebrew); server_encoding=UTF8; role=pac_supported_test; host=127.0.0.1; port=55583

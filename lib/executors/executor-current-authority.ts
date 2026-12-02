@@ -68,7 +68,8 @@ export function deriveExecutorAuthorityFacts(input: unknown): ExecutorAuthorityF
         completedTaskIds: [...c.admission.completedTaskIds as string[]].sort(compare),
         activeTaskIds: [...c.admission.activeTaskIds as string[]].sort(compare),
         repositoryAllowlist: [...c.admission.repositoryAllowlist as string[]].sort(compare),
-        identity: contract.adapter.identity, capabilities: contract.adapter.capabilities, repository: c.repository }),
+        identity: contract.adapter.identity, capabilities: contract.adapter.capabilities, repository: c.repository,
+        ...(Object.hasOwn(c, "readContextPaths") ? { readContextPaths: [...c.readContextPaths!].sort(compare) } : {}) }),
       // Separate domain: preserve the historical FULL digest above byte-for-byte.
       // Stable admission excludes only the intentionally replaceable executor declaration.
       admissionScopeFingerprint: digest({ policy: "development_task_admission_scope_v1", plan: plan.value,
@@ -76,6 +77,7 @@ export function deriveExecutorAuthorityFacts(input: unknown): ExecutorAuthorityF
         ownerApprovalSatisfied: admission.ownerApprovalSatisfied, taskOwnerApprovalGranted: c.admission.taskOwnerApprovalGranted,
         completedTaskIds: [...c.admission.completedTaskIds as string[]].sort(compare),
         activeTaskIds: [...c.admission.activeTaskIds as string[]].sort(compare),
-        repositoryAllowlist: [...c.admission.repositoryAllowlist as string[]].sort(compare), repository: c.repository }) });
+        repositoryAllowlist: [...c.admission.repositoryAllowlist as string[]].sort(compare), repository: c.repository,
+        ...(Object.hasOwn(c, "readContextPaths") ? { readContextPaths: [...c.readContextPaths!].sort(compare) } : {}) }) });
   } catch { throw Error("invalid_executor_authority_configuration"); }
 }

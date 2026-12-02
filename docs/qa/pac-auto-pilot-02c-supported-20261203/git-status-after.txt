@@ -1,0 +1,76 @@
+ M lib/composition/controller-executor.server.ts
+ M lib/composition/controller-executor.ts
+ M lib/composition/controller-preparation.ts
+ M lib/composition/trusted-runtime-profile.ts
+ M lib/contracts/executor-adapter.ts
+ M lib/db/executor-start-store.ts
+ M lib/executors/executor-current-authority.ts
+ M lib/executors/executor-provider-request.ts
+ M lib/executors/openai-agents-executor.ts
+ M lib/executors/openai-agents-reconciliation.ts
+ M lib/executors/openai-agents-request.ts
+ M lib/executors/openai-agents-retrieval.ts
+ M lib/roadmap/development-controller-policy.ts
+ M lib/roadmap/development-controller.ts
+ M tests/fixtures/controller-preparation.mts
+ M tests/fixtures/controller-recovery.mts
+ M tests/fixtures/executor-provider-reconciliation.mts
+ M tests/pg/controller-executor-e2e.test.mts
+ M tests/pg/executor-outcome.test.mts
+ M tests/pg/executor-provider-reconciliation.test.mts
+?? PAC-AUTO-PILOT-02C-FINAL-VERIFICATION.md
+?? PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md
+?? PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256
+?? PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/CHANGED-FILES.sha256
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/GIT-CHANGED-FILES.sha256
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/INTEGRITY.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/POSTGRES-CLEANUP.txt
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/TEST-RESULTS.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/build.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/build.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/git-status-after.txt
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/git-status-before.txt
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/history-fixture-provenance.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/install-config-attempt.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/install-config-attempt.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/install.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/install.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/isolated-git-diff-check.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/isolated-git-diff-check.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/lint.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/lint.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/pg-identity.txt
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/pg-no-history.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/pg-no-history.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/pg.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/pg.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/attacks-initial-harness.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/attacks-initial-harness.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/attacks.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/attacks.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/manifest-after.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/manifest-before.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/pg.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/pg.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/summary.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/unit.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/review/unit.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/source-diff-check.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/source-diff-check.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/source.patch
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/toolchain-provenance.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/typecheck.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/typecheck.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/unit.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/unit.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/versions-config-attempt.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/versions-config-attempt.log
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/versions.json
+?? docs/qa/pac-auto-pilot-02c-supported-20261203/versions.log
+?? lib/composition/controller-financial-risk-consent.ts
+?? lib/executors/openai-agents-financial-semantics.ts
+?? tests/controller-financial-risk-consent.test.mts
+?? tests/executor-independent-context.test.mts
+?? tests/openai-financial-semantics.test.mts
+?? tests/pg/independent-context-scope.test.mts

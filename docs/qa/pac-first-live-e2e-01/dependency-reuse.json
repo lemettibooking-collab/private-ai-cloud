@@ -1,0 +1,10 @@
+{
+  "npm_ci_attempt_exit": 1,
+  "cause": "ENOSPC",
+  "reused": "Physical node_modules previously installed with npm ci in accepted supported verification; moved, not copied or symlinked",
+  "source": "/private/tmp/pac-02c-supported-20261202/candidate/node_modules",
+  "target": "/private/tmp/pac-first-live-candidate-01/node_modules",
+  "package_lock_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988",
+  "dependency_versions_changed": false,
+  "cleanup": "Only own generated prior .next and npm _cacache; original accepted worktree/dependencies preserved"
+}

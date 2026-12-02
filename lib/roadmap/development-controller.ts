@@ -46,7 +46,7 @@ export function createDevelopmentController(raw: unknown) {
   if (!readRouting || !prepareContext || !prepare || !start || !observe || !reconcile || !quality || !security || !mode || !["internal_fake", "blocked", "preparation_only", "durable_scoped"].includes(mode.mode as string)) throw Error("invalid_development_controller_configuration");
   const executionMode = mode.mode;
   const repository = captureRoadmapData(fields.repository) as ControllerRepository;
-  if (!repository || !exactOwnData(repository, ["repository", "allowedPaths"]) || !Array.isArray(repository.allowedPaths) || repository.allowedPaths.length < 1 || repository.allowedPaths.length > 64) throw Error("invalid_development_controller_configuration");
+  if (!repository || !(exactOwnData(repository, ["repository", "allowedPaths"]) || exactOwnData(repository, ["repository", "allowedPaths", "readContextPaths"])) || !Array.isArray(repository.allowedPaths) || repository.allowedPaths.length < 1 || repository.allowedPaths.length > 64) throw Error("invalid_development_controller_configuration");
   const store = createDevelopmentControllerStore({ database, tenant });
   const approvals = createRoadmapApprovalRequests({ database, tenant });
   const ownerGates = createControllerOwnerGateRequests({ database, tenant });
@@ -76,7 +76,8 @@ export function createDevelopmentController(raw: unknown) {
     if (!selectedCandidate) return null;
     const configuration: ExecutorAdapterConfiguration = { identity: decision.selectedRoute.executor,
       capabilities: { tasks: selectedCandidate.capabilities, modes: selectedCandidate.modes, artifacts: selectedCandidate.artifacts },
-      repository: repository.repository, admission: currentAdmission, developmentRun: run };
+      repository: repository.repository, admission: currentAdmission, developmentRun: run,
+      ...(Object.hasOwn(repository, "readContextPaths") ? { readContextPaths: repository.readContextPaths } : {}) };
     const invocation: ExecutorInvocationInput = { schemaVersion: 1, invocationId: controllerInvocationId(run.id, run.currentAttemptNumber), identity: configuration.identity,
       planId: run.planId, taskId: run.taskId, repository: repository.repository, capability: analysis ? "repository_analysis" : "coding", mode: analysis ? "analysis_only" : "patch_proposal",
       attempt: { developmentRunId: run.id, number: run.currentAttemptNumber, kind: run.currentAttemptNumber === 1 ? "initial" : "corrective" } };

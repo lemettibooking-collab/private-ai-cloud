@@ -60,7 +60,8 @@ export function prepareExecutorProviderRequest(policy: unknown, invocationInput:
     // Compatibility allocation for the existing durable schema, not a universal provider hard cap.
     // A new provider's financial/rounding guarantees need a separately reviewed prerequisite.
     if (evidence.limitCents !== Math.floor(maximumExposureUsdMicros / 10000) || evidence.enforcement !== "provider_defense_only"
-      || typeof evidence.inFlightOverrunPossible !== "boolean") return null;
+      || typeof evidence.inFlightOverrunPossible !== "boolean"
+      || (target.providerId === "openai" && evidence.inFlightOverrunPossible !== true)) return null;
     return freezeDeep({ providerId: p.providerId, target, baseBody: result.baseBody, body: result.body,
       baseRequestFingerprint: result.baseRequestFingerprint as string, correlationFingerprint: correlation, requestFingerprint: result.requestFingerprint as string,
       providerBudgetDefenseEvidence: { limitCents: evidence.limitCents as number, enforcement: "provider_defense_only", inFlightOverrunPossible: evidence.inFlightOverrunPossible } });

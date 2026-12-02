@@ -127,8 +127,9 @@ export function createTrustedRuntimeProfileResolver(config: {
             || p.approvalRequestId !== profile.approvalRequestId || !run || run.run.status !== "implementing" || run.run.currentAttemptNumber !== profile.attemptNumber) throw Error("trusted_profile_unavailable");
           const intent = s.attempts.find(i => i.developmentRunId === profile.developmentRunId && i.attemptNumber === profile.attemptNumber);
           if (!intent || intent.intentFingerprint !== profile.intentFingerprint) throw Error("trusted_profile_unavailable");
-          const c = intent.configuration as { repository: { id: string; baseline: string }; developmentRun: unknown; admission: { plan: unknown } };
-          if (c.repository.id !== profile.repository.repositoryId || c.repository.baseline !== profile.baseline
+          const c = intent.configuration as { repository: { id: string; baseline: string }; developmentRun: unknown; admission: { plan: unknown }; readContextPaths?: readonly string[] };
+          if ((Object.hasOwn(c, "readContextPaths") && !isDeepStrictEqual(c.readContextPaths, profile.readPaths))
+            || c.repository.id !== profile.repository.repositoryId || c.repository.baseline !== profile.baseline
             || intent.runRevision !== run.revision || !isDeepStrictEqual(c.developmentRun, run.run) || !isDeepStrictEqual(c.admission.plan, p.plan)
             || run.run.admittedAllowedPaths.some(path => !profile.writePaths.some(grant => repositoryPathContains(grant, path)))) throw Error("trusted_profile_unavailable");
           const facts = deriveExecutorAuthorityFacts(c), authority = await lockExecutorAuthority(client, tenant.workspaceDatabaseId, profile.developmentRunId);

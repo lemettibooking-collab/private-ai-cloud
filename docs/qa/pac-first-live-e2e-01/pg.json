@@ -1,0 +1,9 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "test:pg"
+  ],
+  "exit_code": 0,
+  "seconds": 368.56
+}

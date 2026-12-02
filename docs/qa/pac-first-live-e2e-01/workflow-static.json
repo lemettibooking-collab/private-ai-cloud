@@ -1,0 +1,17 @@
+{
+  "actionlint": "1.7.12 PASS",
+  "yaml_parse": "PASS",
+  "bash_run_blocks": 14,
+  "bash_syntax": "PASS",
+  "branch_only": "ci/pac-first-live-candidate-01",
+  "full_history_both_jobs": true,
+  "permissions": {
+    "contents": "read"
+  },
+  "integrity_checkpoints": 6,
+  "no_openai_credentials": true,
+  "full_test_commands": [
+    "npm test",
+    "npm run test:pg"
+  ]
+}

@@ -7,6 +7,7 @@ import { controllerPreparationFixture } from "./controller-preparation.mts";
 import { fakeEvents } from "./executor-provider-identity.mts";
 // @ts-expect-error Direct Node TypeScript requires extension.
 import { savedSession, savedTurn, savedPage, savedAnswer } from "./executor-provider-reconciliation.mts";
+const financial = await import(new URL("../../lib/composition/controller-financial-risk-consent.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-financial-risk-consent");
 const liveCore = await import(new URL("../../lib/composition/controller-executor.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor");
 const recovery = await import(new URL("../../lib/composition/controller-executor-recovery.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor-recovery");
 const hash = await import(new URL("../../lib/roadmap/roadmap-contract.ts", import.meta.url).href) as typeof import("../../lib/roadmap/roadmap-contract");
@@ -34,8 +35,11 @@ export async function controllerRecoveryFixture(db: LiveDatabase, label: string,
   const expiresAt = Date.now() + (options.shortConsent ? 10000 : 50000);
   const approved = await runtime.authorizeTransmission({ commandId: "original-transmission", receiptFingerprint: hash.roadmapFingerprint(receipt), requestFingerprint: receipt.requestFingerprint,
     maximumExposureUsdMicros: 10000, transmission: true, egress: true, expiresAt }, f.session); assert.equal(approved.status, "authorized"); assert.ok("authorizationId" in approved);
+  // Explicit synthetic Owner decision for the NEW original-start contract; GET-only recovery is unchanged.
+  const risk = await runtime.approveFinancialRisk({ commandId:"original-financial-risk",requestFingerprint:receipt.requestFingerprint,expiresAt,acknowledgements:financial.financialRiskAcknowledgements },f.session);
+  assert.equal(risk.status,"approved");assert.ok("consentId" in risk);
   const state = await runtime.inspect(f.base, f.session); assert.ok("state" in state && state.state);
-  await runtime.advanceExecution({ authorizationId: approved.authorizationId, command: { ...f.base, commandId: "original-start", expectedVersion: state.state.taskVersion, expectedControllerRevision: state.state.controllerRevision } }, f.session);
+  await runtime.advanceExecution({ authorizationId: approved.authorizationId, financialConsentId:risk.consentId, command: { ...f.base, commandId: "original-start", expectedVersion: state.state.taskVersion, expectedControllerRevision: state.state.controllerRevision } }, f.session);
   if (!options.unknownIdentity && !options.startLoss) {
     const known = await db.admin.query("select session_id,turn_id from executor_provider_executions where workspace_id=$1", [f.workspaceId]);
     assert.equal(known.rowCount, 1, "fixture must start before its consent expires");

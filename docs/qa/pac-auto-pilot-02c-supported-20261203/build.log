@@ -1,0 +1,93 @@
+
+> private-ai-cloud@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 267ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 33.7s
+  Running TypeScript ...
+  Finished TypeScript in 69s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/33) ...
+  Generating static pages using 7 workers (8/33) 
+  Generating static pages using 7 workers (16/33) 
+  Generating static pages using 7 workers (24/33) 
+✓ Generating static pages using 7 workers (33/33) in 298ms
+Turbopack build encountered 1 warning:
+./lib/integrations/openai-api/openai-api-pricing.server.ts:15:18
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m13 |[0m   [36mlet[0m file;
+  [90m14 |[0m   [36mtry[0m {
+[33m[1m>[0m [90m15 |[0m     file = [36mawait[0m open(path, constants.[33mO_RDONLY[0m | constants.[33mO_NOFOLLOW[0m);
+  [90m   |[0m                  [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m16 |[0m     [36mconst[0m s = [36mawait[0m file.stat();
+  [90m17 |[0m     [36mif[0m (!s.isFile() || s.uid !== process.getuid?.() || (s.mode & [35m0o777[0m) !== [35m0o600[0m || s.nli...
+  [90m18 |[0m     [36mconst[0m b = [33mBuffer[0m.alloc([35m16385[0m), r = [36mawait[0m file.read(b,[35m0[0m,b.length,[35m0[0m);
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.open(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import trace:
+  Server Component:
+    ./lib/integrations/openai-api/openai-api-pricing.server.ts
+    ./lib/composition/owner-openai-api-proof.server.ts
+    ./app/workflows/development-execution/proof/page.tsx
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/auth/[...nextauth]
+├ ○ /apple-icon.png
+├ ƒ /approvals
+├ ƒ /approvals/[approvalId]
+├ ƒ /attention
+├ ƒ /chat
+├ ƒ /dashboard
+├ ƒ /departments
+├ ƒ /integrations/chatgpt/callback
+├ ƒ /knowledge
+├ ƒ /knowledge/[documentId]
+├ ƒ /operations
+├ ƒ /projects
+├ ƒ /projects/[projectId]
+├ ƒ /projects/[projectId]/planning
+├ ƒ /reports
+├ ƒ /roadmap
+├ ƒ /runs
+├ ƒ /runs/[runId]
+├ ƒ /settings
+├ ƒ /settings/assistants
+├ ƒ /settings/integrations
+├ ƒ /settings/operator-console
+├ ƒ /settings/roles
+├ ƒ /settings/security
+├ ƒ /tasks
+├ ƒ /tasks/[taskId]
+├ ƒ /tasks/[taskId]/development
+├ ƒ /tasks/new
+├ ƒ /workflows
+├ ƒ /workflows/codex-task/run
+├ ƒ /workflows/development-execution/proof
+├ ƒ /workflows/development-execution/run
+├ ƒ /workflows/development-plan/run
+├ ƒ /workflows/qa-review/run
+├ ƒ /workflows/runs/[runId]
+├ ƒ /workflows/support-reply/run
+└ ƒ /workflows/telegram-content/run
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { chmod, lstat, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import type { LiveDatabase } from "../pg/helpers/live-pg";
 import type { ControllerPreparationGrant } from "../../lib/composition/controller-preparation-grant";
@@ -19,16 +19,18 @@ const runtime = await import(new URL("../../lib/composition/controller-preparati
 /** Synthetic authorization in a throwaway DB/repository only. No internal_fake ports,
  * direct intent/run inserts, manually approved plan status or real external calls.
  */
-export async function controllerPreparationFixture(db: LiveDatabase, label: string) {
+export async function controllerPreparationFixture(db: LiveDatabase, label: string, scope?: { readFiles: Readonly<Record<string, string>>; writePaths: readonly string[] }) {
   const scratch = await realpath(await mkdtemp(join(tmpdir(), "pac-controller-prep-"))), root = join(scratch, "repository");
   await mkdir(root, { mode: 0o700 });
   const gitAt = (cwd: string, ...args: string[]) => execFileSync("/usr/bin/git", ["-c", "core.hooksPath=/dev/null", ...args], { cwd, encoding: "utf8",
     env: { NODE_ENV: "test", PATH: "/usr/bin:/bin", LC_ALL: "C", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null", GIT_TERMINAL_PROMPT: "0" } }).trim();
   gitAt(root, "init", "--quiet"); await chmod(join(root, ".git"), 0o700);
-  await mkdir(join(root, "src")); await writeFile(join(root, "src/a.ts"), "export const factualContext = 7;\n");
-  gitAt(root, "add", "--", "src/a.ts"); gitAt(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@pac.test", "commit", "--quiet", "-m", "synthetic baseline");
+  const readFiles = scope?.readFiles ?? { "src/a.ts": "export const factualContext = 7;\n" };
+  const writePaths = scope?.writePaths ?? ["src/a.ts"];
+  for (const [path, content] of Object.entries(readFiles)) { await mkdir(dirname(join(root, path)), { recursive: true }); await writeFile(join(root, path), content); }
+  gitAt(root, "add", "--", ...Object.keys(readFiles)); gitAt(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@pac.test", "commit", "--quiet", "-m", "synthetic baseline");
   const baseline = gitAt(root, "rev-parse", "HEAD"), f = await roadmapFixture(db, label), task = await f.task("pilot", "feature", false);
-  const plan = roadmapPlan(); plan.tasks[0].allowedPaths = ["src/a.ts"];
+  const plan = roadmapPlan(); plan.tasks[0].allowedPaths = [...writePaths];
   assert.equal((await f.planWriter.saveDraftRevision({ idempotencyKey: `prep-${label}-plan-000`, taskId: task.taskId, plan })).status, "created");
   const subject = String(BigInt(`0x${randomBytes(6).toString("hex")}`));
   await db.admin.query("insert into auth_identities(user_id,provider,provider_subject,status) values($1,'github',$2,'active')", [f.ownerId, subject]);
@@ -41,7 +43,7 @@ export async function controllerPreparationFixture(db: LiveDatabase, label: stri
   const never = async () => { throw Error("no external port in fixture bootstrap"); };
   // The original BLOCKED Controller only requests approval; it cannot prepare/execute.
   const blocked = controllerCore.createDevelopmentController({ database: f.database, tenant: f.tenant,
-    repository: { repository: { id: "repo-a", baseline }, allowedPaths: ["src/a.ts"] }, routingSource: { read: () => null }, contextSource: { prepare: () => null },
+    repository: { repository: { id: "repo-a", baseline }, allowedPaths: writePaths }, routingSource: { read: () => null }, contextSource: { prepare: () => null },
     executorPort: { mode: "blocked", prepare: () => null, start: never, observe: never, reconcile: never }, qualityPort: { run: never }, securityPort: { run: never } });
   let approvalTaskVersion = 0;
   for (let i = 0; i < 5; i++) {
@@ -59,7 +61,7 @@ export async function controllerPreparationFixture(db: LiveDatabase, label: stri
     developmentTaskId: "step-1", planId: approved.planId, planRevision: approved.revision, planFingerprint: approved.executionFingerprint, approvalRequestId: binding.approval_request_id, approvalTaskVersion,
     repositoryUrl: "https://github.com/pac/example", repositoryRevision: 0, baseline,
     repository: { workspaceId: f.domain, projectId: "project-a", repositoryId: "repo-a", root, commonDirectory: join(root, ".git"), rootIdentity: await fileIdentity(root), commonIdentity: await fileIdentity(join(root, ".git")), protectedBranches: ["main"] },
-    readPaths: ["src/a.ts"], writePaths: ["src/a.ts"], routing: { candidates: [candidate()], policy: requirement().policy },
+    readPaths: Object.keys(readFiles), writePaths: [...writePaths], routing: { candidates: [candidate()], policy: requirement().policy },
     target: { providerId: "openai", modelId: "explicit-test-model", accountId: "account-a" }, financialPolicy: { maximumExposureUsdMicros: 10000, totalExposureUsdMicros: 1000000, reservationTtlMs: 60000 } };
   const storageDirectory = join(scratch, "records"), sandboxRoot = join(scratch, "worktrees"); await mkdir(storageDirectory, { mode: 0o700 }); await mkdir(sandboxRoot, { mode: 0o700 });
   let installed: unknown = grant;

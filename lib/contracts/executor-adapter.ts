@@ -14,6 +14,9 @@ import { evaluateDevelopmentTaskAdmission, isSystemForbiddenRepositoryPath, repo
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { boundedData, exactRecord, safeRepositoryPath, ensureSafeEvidence, freezeDeep, compare, localHandoffLimits } from "../local-handoff/local-handoff-policy.ts";
 
+// @ts-expect-error Node direct TypeScript requires extension.
+import { ai044SubscriptionContextPath } from "../executors/ai044-subscription-context.ts";
+
 export const executorAdapterLimits = Object.freeze({
   maxIdLength: 64, maxVersionLength: 32, maxChanges: 64,
   maxContentBytes: 128 * 1024, maxReportBytes: 16 * 1024,
@@ -36,6 +39,8 @@ export type ExecutorAdapterConfiguration = Readonly<{
   identity: ExecutorIdentity; capabilities: ExecutorCapabilities;
   repository: ExecutorRepositoryRef; admission: DevelopmentTaskAdmissionInput;
   developmentRun: DevelopmentExecutionRun;
+  /** Optional trusted exact-file input scope. Absence preserves legacy write-bound context. */
+  readContextPaths?: readonly string[];
 }>;
 export type ExecutorInvocationInput = Readonly<{
   schemaVersion: 1; invocationId: string; identity: ExecutorIdentity;
@@ -45,7 +50,9 @@ export type ExecutorInvocationInput = Readonly<{
 }>;
 export type NormalizedExecutorInvocation = ExecutorInvocationInput & Readonly<{
   task: Pick<DevelopmentTask, "title" | "goal" | "scope" | "nonGoals" | "acceptanceCriteria">;
+  /** Modification authority only; never expanded by readContextPaths. */
   allowedPaths: readonly string[];
+  readContextPaths?: readonly string[];
   invocationAuthorized: false;
 }>;
 export type ExecutorChange = Readonly<{
@@ -171,7 +178,14 @@ function invocationAttempt(input: unknown): ExecutorAttemptIdentity {
  */
 export function createExecutorAdapterContract(input: unknown): ExecutorAdapterConfigurationDecision {
   try {
-    const c = record(boundedData(input), ["identity", "capabilities", "repository", "admission", "developmentRun"], "$", "invalid_configuration");
+    const snapshot = boundedData(input);
+    const explicitReads = !!snapshot && typeof snapshot === "object" && Object.hasOwn(snapshot, "readContextPaths");
+    const c = record(snapshot, ["identity", "capabilities", "repository", "admission", "developmentRun", ...(explicitReads ? ["readContextPaths"] : [])], "$", "invalid_configuration");
+    let readContextPaths: string[] | undefined;
+    if (explicitReads) {
+      if (!Array.isArray(c.readContextPaths) || !c.readContextPaths.length || c.readContextPaths.length > 8 || new Set(c.readContextPaths).size !== c.readContextPaths.length) reject("invalid_configuration", "readContextPaths");
+      readContextPaths = c.readContextPaths.map(ai044SubscriptionContextPath).sort(compare);
+    }
     const configuredIdentity = identity(c.identity, "identity", "invalid_configuration");
     const configuredRepository = repository(c.repository, "repository", "invalid_configuration");
     const caps = record(c.capabilities, ["tasks", "modes", "artifacts"], "capabilities", "invalid_configuration");
@@ -224,7 +238,7 @@ export function createExecutorAdapterContract(input: unknown): ExecutorAdapterCo
           attempt: { ...configuredAttempt },
           capability: r.capability as ExecutorCapability, mode: r.mode as ExecutorExecutionMode,
           task: { title: taskData.title, goal: taskData.goal, scope: [...taskData.scope], nonGoals: [...taskData.nonGoals], acceptanceCriteria: [...taskData.acceptanceCriteria] },
-          allowedPaths: [...paths], invocationAuthorized: false,
+          allowedPaths: [...paths], ...(readContextPaths ? { readContextPaths: [...readContextPaths] } : {}), invocationAuthorized: false,
         });
         receipts.add(normalizedInvocation);
         return freezeDeep({ verdict: "allow", reasons: [], invocationAuthorized: false, normalizedInvocation });
@@ -251,7 +265,7 @@ export function createExecutorAdapterContract(input: unknown): ExecutorAdapterCo
             let path: string;
             try { path = safeRepositoryPath(change.path); } catch { return reject("evidence_path_denied", `${p}.path`); }
             safeEvidence(path, `${p}.path`);
-            if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !receipt.allowedPaths.some(parent => repositoryPathContains(parent, path))) reject("evidence_path_denied", `${p}.path`);
+            if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !(receipt.readContextPaths ? receipt.allowedPaths.includes(path) : receipt.allowedPaths.some(parent => repositoryPathContains(parent, path)))) reject("evidence_path_denied", `${p}.path`);
             seen.add(path);
             if (change.operation === "delete") {
               if (change.content !== null || change.sha256 !== null) reject("invalid_result", p);

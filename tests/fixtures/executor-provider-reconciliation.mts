@@ -70,10 +70,15 @@ export function memoryReconciler(options: { session?: string | null; turn?: stri
     turnId: options.turn === undefined ? "turn_a" : options.turn, identityState: "turn_observed", recoveryRequired: false, createdAt: 1, updatedAt: 2 };
   const e = { projectId: "project-a", attempt: i.attempt, identity: i.identity, invocationId: i.invocationId, planId: i.planId, taskId: i.taskId,
     repository: i.repository, capability: i.capability, mode: i.mode, target: executorTarget(), requestFingerprint: fingerprint,
-    state: "reconciliation_required", startedAt: 1, providerSpendLimitCents: 1 };
+    state: "reconciliation_required", startedAt: 1, providerSpendLimitCents: 1, providerConsumedCents: null as number | null, observedUsage: null as unknown };
   const observation = () => ({ verdict: "allow", status: "observed", providerIdentity: structuredClone(p), snapshot: structuredClone(e), startCapability: null, providerCapability: null });
   const store = {
     inspectProviderIdentity: async () => observation(),
+    recordEvidence: async (_raw: unknown, input: { usage: unknown; providerConsumedCents: number | null }) => {
+      if (e.providerConsumedCents !== null && (input.providerConsumedCents === null || input.providerConsumedCents < e.providerConsumedCents)) return { verdict: "deny" };
+      e.providerConsumedCents = input.providerConsumedCents; e.observedUsage = input.usage; return { verdict: "allow" };
+    },
+    markReconciliationRequired: async () => ({ verdict: "allow" }),
     markProviderIdentityUnknown: async () => { marks++; p.recoveryRequired = true; return { verdict: "deny" }; },
     recordProviderSession: async (_raw: unknown, input: { sessionId: string }) => { p.sessionId = input.sessionId; return observation(); },
     recordProviderTurn: async (_raw: unknown, input: { turnId: string }) => { p.turnId = input.turnId; return observation(); },

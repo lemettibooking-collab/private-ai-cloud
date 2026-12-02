@@ -55,7 +55,8 @@ function failure(i: NormalizedExecutorInvocation, status: "rejected" | "failed" 
 }
 /** Bounded supported SSE subset, not a copy of the SDK schema or a PAC-owned agent loop. */
 async function readTurn(response: Response, target: ExecutorTarget, credential: string, signal: AbortSignal, spendLimitCents: number,
-  observer: ExecutorProviderIdentityObserver | null, correlationFingerprint: string): Promise<{
+  observer: ExecutorProviderIdentityObserver | null, correlationFingerprint: string,
+  observeSpend?: (consumed: number | null) => Promise<void>): Promise<{
   terminal: "completed" | "failed" | null; answer: string | null; observedUsage: unknown; budgetExceeded: boolean;
 }> {
   if (!response.headers.get("content-type")?.startsWith("text/event-stream") || !response.body) invalid();
@@ -91,7 +92,9 @@ async function readTurn(response: Response, target: ExecutorTarget, credential: 
         || !Array.isArray(s.required_actions) || s.required_actions.length || !Array.isArray(s.vault_ids) || s.vault_ids.length) invalid();
       const tool = exactRecord(a.tools[0], ["type", "enabled"]); if (tool.type !== "programmatic_tool_calling" || tool.enabled !== false) invalid();
       if (observer && exactRecord(s.metadata, ["pac_execution"]).pac_execution !== correlationFingerprint) invalid();
-      sessionId = identifier(s.id); await acknowledge(); return;
+      sessionId = identifier(s.id); await acknowledge();
+      if (observeSpend) await observeSpend(spend.consumed as number | null);
+      return;
     }
     if (!sessionId || e.session_id !== sessionId) invalid();
     const currentTurn = identifier(e.turn_id); if (turnId && turnId !== currentTurn) invalid(); turnId = currentTurn;
@@ -238,7 +241,7 @@ export function createDurableOpenAIAgentsTransport(input: {
   configuration: unknown; invocation: unknown; context: unknown; target: ExecutorTarget;
   maximumExposureUsdMicros: number; workspaceIdentity: string;
   store: ReturnType<typeof import("../db/executor-start-store").createPostgresExecutorStartStore>;
-  startCapability: unknown; authorizeTransmission(): Promise<boolean>;
+  startCapability: unknown; authorizeTransmission(): Promise<boolean>; financialRiskBeforePost?(): Promise<boolean>;
   credential(): Promise<string> | string; post: ExecutorFetch; timeoutMs: number;
 }) {
   let used = false;
@@ -263,11 +266,17 @@ export function createDurableOpenAIAgentsTransport(input: {
       if (typeof key !== "string" || !/^[a-zA-Z0-9_-]{16,512}$/u.test(key) || request.body.includes(key)) return await unknown();
       if (!await input.authorizeTransmission() || !await observer.beforeTransmission(request.requestFingerprint)
         || !await input.authorizeTransmission()) return await unknown();
+      if (input.financialRiskBeforePost && !await input.financialRiskBeforePost()) return await unknown();
       const work = async () => {
         const response = await input.post("https://api.openai.com/v1/agents/sessions", { method: "POST", redirect: "error", signal: controller.signal,
           headers: { "Content-Type": "application/json", Accept: "text/event-stream", "OpenAI-Beta": "agents=v1", Authorization: `Bearer ${key}` }, body: request.body });
         if (!response.ok || controller.signal.aborted) { void response.body?.cancel().catch(() => {}); return await unknown(); }
-        const turn = await readTurn(response, input.target, key, controller.signal, request.spendLimitCents, observer, request.correlationFingerprint);
+        const turn = await readTurn(response, input.target, key, controller.signal, request.spendLimitCents, observer, request.correlationFingerprint, async consumed => {
+          if (consumed === null) return; // No usable observation; never substitute zero.
+          const recorded = await input.store.recordEvidence(input.invocation, { usage: null, providerConsumedCents: consumed });
+          if (recorded.verdict !== "allow") invalid();
+          if (consumed > request.spendLimitCents) { await input.store.markReconciliationRequired(input.invocation); invalid(); }
+        });
         if (controller.signal.aborted || turn.terminal !== "completed" || turn.answer === null || turn.budgetExceeded) return await unknown();
         const d = adapter.evaluateResult(invocation, openAIAgentsProposal(JSON.parse(turn.answer), invocation));
         if (d.verdict !== "allow" || !d.normalizedResult || executorCredentialEcho(d.normalizedResult, key)) return await unknown();

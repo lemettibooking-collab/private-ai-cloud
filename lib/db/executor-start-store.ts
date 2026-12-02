@@ -46,6 +46,7 @@ export type DurableExecutorSnapshot = Readonly<{
   maximumExposureUsdMicros: number; heldExposureUsdMicros: number; providerSpendLimitCents: number;
   requestFingerprint: string | null; state: DurableExecutorState; reconciliation: string;
   observedUsage: Readonly<{ inputTokens: number; outputTokens: number; totalTokens: number }> | null;
+  /** Delayed rounded-down provider observation, not an invoice or exact actual cost. */
   providerConsumedCents: number | null; observedCostUsdMicros: null;
   createdAt: number; updatedAt: number; expiresAt: number; preparedAt: number | null; startedAt: number | null;
   terminalResultFingerprint: string | null; settledAt: number | null;
@@ -117,11 +118,15 @@ export function createExecutorHistoricalOutcomeReader(input: unknown) {
 function buildExecutorStore(input: unknown) {
   const fields = ["database", "tenant", "projectId", "configuration", "target", "requestPolicy", "financialPolicy", "authorizeStart"];
   const c = exactOwnData(input, fields) ?? exactOwnData(input, [...fields, "controllerBinding"])
-    ?? exactOwnData(input, [...fields, "controllerBinding", "workerStartFence"]);
+    ?? exactOwnData(input, [...fields, "controllerBinding", "workerStartFence"])
+    ?? exactOwnData(input, [...fields, "controllerBinding", "workerStartFence", "startConsent"]);
   const connect = c && capturedMethod(c.database, "connect");
   if (!c || !connect || !isResolvedWorkflowRuntimeTenant(c.tenant) || !id(c.projectId) || typeof c.authorizeStart !== "function") throw Error("invalid_durable_executor_configuration");
   const tenant = c.tenant, workspace = tenant.workspaceDatabaseId, projectId = c.projectId, authorizeStart = c.authorizeStart as () => boolean;
   const workerStartFence = c.workerStartFence;
+  const consentLock = c.startConsent === undefined ? null : capturedMethod(c.startConsent, "lock");
+  const consentConsume = c.startConsent === undefined ? null : capturedMethod(c.startConsent, "consume");
+  if (c.startConsent !== undefined && (!consentLock || !consentConsume)) throw Error("invalid_durable_executor_configuration");
   const configuration = freezeDeep(boundedData(c.configuration));
   const configured = createExecutorAdapterContract(configuration);
   if (!configured.adapter) throw Error("invalid_durable_executor_configuration");
@@ -225,6 +230,7 @@ function buildExecutorStore(input: unknown) {
     try {
       const work = async (client: WorkflowRuntimeSqlClient) => {
         if (providerStart && workerStartFence !== undefined && !await validateWorkerStartPrincipal(client, tenant, projectId, workerStartFence)) return denied("recovery_required");
+        if (providerStart && consentLock) await Reflect.apply(consentLock, undefined, [client]);
         if (!await lockExecutorWorkspaceProject(client, tenant, projectId, active)) return denied();
         if (active && !await lockExecutorControllerBinding(client, tenant, projectId, authorityFacts, configuration, controllerBinding,
           { target, financialPolicy: { maximumExposureUsdMicros: maximum, totalExposureUsdMicros: total, reservationTtlMs: ttl }, requestPolicy, invocation: i })) return denied("conflict");
@@ -322,6 +328,7 @@ function buildExecutorStore(input: unknown) {
       if (["start_committed", "reconciliation_required", "settled"].includes(row.state as string)) return denied("recovery_required");
       if (row.state !== "prepared" || row.request_fingerprint !== requestFingerprint || await clock(client) >= numeric(row.expires_ms)) return denied();
       if (!await workerLifetimeStartPermission(client, workspace, projectId, i, controllerBinding, authority!.generation, workerStartFence)) return denied("recovery_required");
+      if (consentConsume) await Reflect.apply(consentConsume, undefined, [client]);
       const u = await client.query(`/* executor:start */ update executor_attempt_exposures set state = 'start_committed', reconciliation = 'usage_unknown',
         started_at = statement_timestamp(), updated_at = statement_timestamp(), event_version = event_version + 1
         where workspace_id = $1 and development_run_id = $2 and attempt_number = $3 and state = 'prepared'
@@ -434,11 +441,24 @@ function buildExecutorStore(input: unknown) {
       if (!validated || validated.normalizedResult.status === "outcome_unknown" || validated.resultFingerprint !== evidence.resultFingerprint) return denied();
       const previous = snapshot(row, i), usage = evidence.usage ?? previous.observedUsage;
       const consumed = evidence.providerConsumedCents ?? previous.providerConsumedCents;
-      if ((usage && previous.observedUsage && (usage.inputTokens < previous.observedUsage.inputTokens || usage.outputTokens < previous.observedUsage.outputTokens))
-        || (consumed !== null && (consumed > previous.providerSpendLimitCents || (previous.providerConsumedCents !== null && consumed < previous.providerConsumedCents)))) {
+      // SQL terminal settlement forbids over-budget observations. Preserve the fact, not a clamp/zero,
+      // then retain the original internal hold. No reservation or authorization amount is increased.
+      if (consumed !== null && consumed > previous.providerSpendLimitCents) {
+        if (previous.providerConsumedCents === null || consumed > previous.providerConsumedCents) {
+          const observed = await client.query(`/* executor:observe-overrun */ update executor_attempt_exposures
+            set provider_consumed_cents=$4,updated_at=clock_timestamp(),event_version=event_version+1
+            where workspace_id=$1 and development_run_id=$2 and attempt_number=$3 and state in ('start_committed','reconciliation_required')`, [...key(i), consumed]);
+          requireFact(observed.rowCount === 1); const fresh = await read(client, i); requireFact(fresh); await audit(client, i, fresh!, "observe");
+        }
         if (row.state === "start_committed") await reconcile(client, i);
         return denied("recovery_required");
       }
+      if ((usage && previous.observedUsage && (usage.inputTokens < previous.observedUsage.inputTokens || usage.outputTokens < previous.observedUsage.outputTokens))
+        || (consumed !== null && previous.providerConsumedCents !== null && consumed < previous.providerConsumedCents)) {
+        if (row.state === "start_committed") await reconcile(client, i);
+        return denied("recovery_required");
+      }
+      // Internal terminal-proposal closure ONLY: observedCostUsdMicros stays null, never zero/final billing.
       // INSERT precedes release. Deferred FKs and aggregate integrity require ALL four facts
       // at COMMIT. No success/result escapes if the COMMIT acknowledgement is lost.
       const inserted = await client.query(`/* executor:outcome-insert */ insert into executor_attempt_results

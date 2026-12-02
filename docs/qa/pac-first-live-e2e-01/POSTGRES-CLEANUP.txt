@@ -1,0 +1,1 @@
+PostgreSQL 16.15 (Homebrew), UTF8; read-only count of all non-template databases other than postgres = 0. pg_ctl -m fast -w stop exited0/server stopped; postmaster.pid absent. Task-created pgdata deleted. No production cluster accessed.

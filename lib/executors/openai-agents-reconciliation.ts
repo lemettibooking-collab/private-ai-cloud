@@ -23,16 +23,18 @@ export type ExecutorReconciliationDecision = Readonly<{
   verdict: "allow" | "deny"; status: "settled" | "idempotent" | "pending_reconciliation" | "recovery_required" | "unavailable";
   reason: string | null; normalizedResult: NormalizedExecutorResult | null; resultFingerprint: string | null;
   startCapability: null; providerCapability: null; automaticRetryAllowed: false; providerMutationAllowed: false;
+  financialObservation?: Readonly<{ requestedLimitCents: number; reportedConsumedCents: number | null; actualBillingUsdMicros: null; overRequestedLimit: boolean }>;
 }>;
 type Store = ReturnType<typeof createPostgresExecutorStartStore>;
-const methods = ["inspectProviderIdentity", "recordProviderSession", "recordProviderTurn", "markProviderIdentityUnknown", "recordDefinitiveOutcomeAndSettle"] as const;
+const methods = ["inspectProviderIdentity", "recordProviderSession", "recordProviderTurn", "markProviderIdentityUnknown", "recordDefinitiveOutcomeAndSettle", "recordEvidence", "markReconciliationRequired"] as const;
 export function blockedExecutorReconciliation(): ExecutorReconciliationDecision {
   return decision("unavailable", "executor_live_retrieval_blocked");
 }
 function decision(status: ExecutorReconciliationDecision["status"], reason: string | null,
-  normalizedResult: NormalizedExecutorResult | null = null, resultFingerprint: string | null = null): ExecutorReconciliationDecision {
+  normalizedResult: NormalizedExecutorResult | null = null, resultFingerprint: string | null = null, financialObservation?: ExecutorReconciliationDecision["financialObservation"]): ExecutorReconciliationDecision {
   return freezeDeep({ verdict: normalizedResult ? "allow" : "deny", status, reason, normalizedResult, resultFingerprint,
-    startCapability: null, providerCapability: null, automaticRetryAllowed: false, providerMutationAllowed: false });
+    startCapability: null, providerCapability: null, automaticRetryAllowed: false, providerMutationAllowed: false,
+    ...(financialObservation ? { financialObservation } : {}) });
 }
 /** Exhaust all pages BEFORE using discoveries or output. No partial-page success/absence proof. */
 async function allPages(get: (after: string | null) => Promise<RetrievalPage>, maxPages: number, maxCount: number) {
@@ -65,9 +67,10 @@ function createReconciler(input: unknown) {
   return Object.freeze({ realDispatch: "blocked" as const, realRetrieval: "blocked" as const,
     async reconcile(rawInput: unknown): Promise<ExecutorReconciliationDecision> {
       let raw: unknown, inspected = false;
+      let financialObservation: ExecutorReconciliationDecision["financialObservation"];
       const held = async (status: "pending_reconciliation" | "recovery_required" | "unavailable", reason: string) => {
         if (inspected) { try { await store.markProviderIdentityUnknown(raw); } catch { /* full hold, no restart */ } }
-        return decision(status, reason);
+        return decision(status, reason, null, null, financialObservation);
       };
       try {
         raw = freezeDeep(boundedData(rawInput)); const i = adapter.validateInvocation(raw).normalizedInvocation;
@@ -94,6 +97,19 @@ function createReconciler(input: unknown) {
         }
         const session = validateRetrievedSession(await client.retrieveSession(sessionId), sessionId, p.correlationFingerprint, target.modelId, e.providerSpendLimitCents);
         if (p.sessionId === null && (await store.recordProviderSession(raw, { ...observation, sessionId })).verdict !== "allow") return held("recovery_required", "provider_identity_conflict");
+        const knownConsumed = session.consumed === null ? e.providerConsumedCents ?? null
+          : e.providerConsumedCents == null ? session.consumed : Math.max(session.consumed, e.providerConsumedCents);
+        financialObservation = { requestedLimitCents: e.providerSpendLimitCents, reportedConsumedCents: knownConsumed,
+          actualBillingUsdMicros: null, overRequestedLimit: knownConsumed !== null && knownConsumed > e.providerSpendLimitCents };
+        // Persist known spend before turn scanning/terminality. Never erase prior usage or a larger reading.
+        if (e.state !== "settled" && session.consumed !== null) {
+          const recorded = await store.recordEvidence(raw, { usage: e.observedUsage ?? null, providerConsumedCents: session.consumed });
+          if (recorded.verdict !== "allow") return held("recovery_required", "provider_spend_observation_conflict");
+        }
+        if (financialObservation.overRequestedLimit) {
+          if (e.state !== "settled") await store.markReconciliationRequired(raw);
+          return held("recovery_required", "provider_budget_overrun");
+        }
         if (session.status === "requires_action") return held("recovery_required", "provider_action_unexpected");
         if (session.status === "in_progress") return held("pending_reconciliation", "provider_session_running");
         if (turnId === null) {
@@ -143,7 +159,7 @@ function createReconciler(input: unknown) {
         if (!receipt) return held("recovery_required", "executor_evidence_denied");
         const settled = await store.recordDefinitiveOutcomeAndSettle(raw, p.requestFingerprint, receipt);
         if (settled.verdict !== "allow" || !settled.normalizedResult || !settled.resultFingerprint || !["settled", "idempotent"].includes(settled.status)) return held("recovery_required", "executor_settlement_unavailable");
-        return decision(settled.status as "settled" | "idempotent", null, settled.normalizedResult, settled.resultFingerprint);
+        return decision(settled.status as "settled" | "idempotent", null, settled.normalizedResult, settled.resultFingerprint, financialObservation);
       } catch { return held("unavailable", "executor_retrieval_unavailable"); }
     },
   });

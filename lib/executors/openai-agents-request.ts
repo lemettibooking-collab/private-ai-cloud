@@ -23,10 +23,11 @@ function safe(text: string): void {
 function context(input: unknown, i: NormalizedExecutorInvocation) {
   const c = exactRecord(boundedData(input), ["files"]);
   if (!Array.isArray(c.files) || c.files.length > 8) invalid();
+  if (i.readContextPaths && (c.files.length !== i.readContextPaths.length || !i.readContextPaths.length || i.readContextPaths.length > 8 || new Set(i.readContextPaths).size !== i.readContextPaths.length)) invalid();
   let bytes = 0; const seen = new Set<string>();
   const files = c.files.map(value => {
     const f = exactRecord(value, ["path", "content"]), path = safeRepositoryPath(f.path);
-    if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !i.allowedPaths.some(parent => repositoryPathContains(parent, path))
+    if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !(i.readContextPaths ? i.readContextPaths.includes(path) : i.allowedPaths.some(parent => repositoryPathContains(parent, path)))
       || typeof f.content !== "string" || Buffer.byteLength(f.content) > 8192) invalid();
     seen.add(path); bytes += Buffer.byteLength(f.content); if (bytes > 32768) invalid(); safe(f.content);
     return { path, content: f.content };
@@ -40,7 +41,7 @@ function construct(invocation: NormalizedExecutorInvocation, contextInput: unkno
   if (target.providerId !== "openai" || !Number.isSafeInteger(maximumExposureUsdMicros)
     || maximumExposureUsdMicros < 10000 || maximumExposureUsdMicros > 1000000000) invalid();
   const payload = { invocationId: i.invocationId, identity: i.identity, planId: i.planId, taskId: i.taskId, repository: i.repository, attempt: i.attempt,
-    capability: i.capability, mode: i.mode, task: i.task, allowedPaths: i.allowedPaths, context: context(contextInput, i) };
+    capability: i.capability, mode: i.mode, task: i.task, allowedPaths: i.allowedPaths, ...(i.readContextPaths ? { readContextPaths: i.readContextPaths } : {}), context: context(contextInput, i) };
   const spendLimitCents = Math.floor(maximumExposureUsdMicros / 10000);
   const base = { agent: { model: target.modelId, instructions, multi_agent: { enabled: false },
     tools: [{ type: "programmatic_tool_calling", enabled: false }], text: { format: { type: "text" }, verbosity: "low" } },
@@ -65,6 +66,6 @@ export function createOpenAIAgentsRequestPolicy() {
     const r = construct(i, context, target, amount, workspace);
     return { providerId: "openai", target, baseBody: r.baseBody, body: r.body, baseRequestFingerprint: r.baseRequestFingerprint,
       correlationFingerprint: r.correlationFingerprint, requestFingerprint: r.requestFingerprint,
-      providerBudgetDefenseEvidence: { limitCents: r.spendLimitCents, enforcement: "provider_defense_only", inFlightOverrunPossible: false } };
+      providerBudgetDefenseEvidence: { limitCents: r.spendLimitCents, enforcement: "provider_defense_only", inFlightOverrunPossible: true } };
   });
 }

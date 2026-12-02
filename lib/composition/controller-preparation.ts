@@ -97,7 +97,9 @@ export function createControllerPreparationRuntime(settings: Settings, onPrepare
     const c = r.configuration as ExecutorAdapterConfiguration, run = c.developmentRun;
     fact(c.repository.id === g.repository.repositoryId && c.repository.baseline === g.baseline && run.taskId === g.developmentTaskId && run.planId === g.planId
       && run.admittedAllowedPaths.every(p => g.writePaths.some(grant => repositoryPathContains(grant, p)))
-      && g.readPaths.every(p => run.admittedAllowedPaths.some(grant => repositoryPathContains(grant, p))));
+      && (Object.hasOwn(c, "readContextPaths")
+        ? roadmapFingerprint(c.readContextPaths) === roadmapFingerprint(g.readPaths)
+        : g.readPaths.every(p => run.admittedAllowedPaths.some(grant => repositoryPathContains(grant, p)))));
     current(g);
     for (const path of [g.repository.root, g.repository.commonDirectory]) {
       const stat = await lstat(path); fact(stat.uid === process.getuid?.() && (stat.mode & 0o077) === 0);
@@ -112,7 +114,7 @@ export function createControllerPreparationRuntime(settings: Settings, onPrepare
   }
   function controller(database: WorkflowRuntimeDatabase, tenant: ResolvedWorkflowRuntimeTenant, g: ControllerPreparationGrant) {
     const never = async () => { throw Error("preparation_only_external_operation_denied"); };
-    return createDevelopmentController({ database, tenant, repository: { repository: { id: g.repository.repositoryId, baseline: g.baseline }, allowedPaths: g.writePaths },
+    return createDevelopmentController({ database, tenant, repository: { repository: { id: g.repository.repositoryId, baseline: g.baseline }, allowedPaths: g.writePaths, readContextPaths: g.readPaths },
       routingSource: Object.freeze({ read: () => { current(g); return g.routing; } }), contextSource: Object.freeze({ prepare: (raw: unknown) => context(raw, g) }),
       executorPort: Object.freeze({ mode: "preparation_only", prepare(raw: unknown) {
         const r = exactOwnData(raw, ["configuration", "invocation", "route", "context"]); fact(r); current(g);

@@ -1,0 +1,24 @@
+{
+  "original": {
+    "matched": 776,
+    "mismatched": [],
+    "previous_775_matched": 775,
+    "after_independent_review": true
+  },
+  "isolated_copy": {
+    "matched": 776,
+    "mismatched": [],
+    "previous_775_matched": 775,
+    "after_independent_review": true
+  },
+  "candidate_manifest_entries": 776,
+  "candidate_manifest_sha256": "4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d",
+  "historical_manifests_unchanged": true,
+  "verification_artifacts_excluded_from_input_manifest": true,
+  "package_lock_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988",
+  "previous_manifest_sha256": "87d31914983e26d74464187da4651294f55c36d385a810282ffd0972065db068",
+  "previous_manifest_matches_previous_report": true,
+  "original_node_modules_symlink_preserved": "/tmp/pac-auto-pilot-02b/node_modules",
+  "cluster_stopped_and_deleted": true,
+  "independent_manifest_sha256": "4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d"
+}
