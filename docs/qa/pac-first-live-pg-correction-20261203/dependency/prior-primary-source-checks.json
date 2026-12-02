@@ -1,0 +1,44 @@
+{
+  "checked_on": "2026-12-02",
+  "sources": [
+    {
+      "package": "cross-spawn",
+      "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m",
+      "release": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0",
+      "affected": ">=7.0.0 <7.1.0",
+      "fixed": "7.1.0",
+      "condition": "Windows batch files/cmd.exe; maintainer explicitly says other platforms unaffected",
+      "severity_note": "npm/GitHub reviewed Critical; maintainer source High; keep auditCritical"
+    },
+    {
+      "package": "postcss",
+      "url": "https://github.com/postcss/postcss/security/advisories/GHSA-r28c-9q8g-f849",
+      "affected": "<=8.5.17",
+      "fixed": "8.5.18",
+      "impact": "attacker CSS sourceMappingURL may disclose readable .map sourcesContent through outputmap"
+    },
+    {
+      "package": "postcss",
+      "url": "https://github.com/postcss/postcss/security/advisories/GHSA-fxqj-rqcc-2cmp",
+      "affected": "<=8.5.22",
+      "fixed": "8.5.23",
+      "release": "https://github.com/postcss/postcss/releases/tag/8.5.23",
+      "impact": "residual traversal/absolute read when from unset"
+    },
+    {
+      "package": "minimatch",
+      "url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249",
+      "affected": ">=7 <11.0.1",
+      "fixed": "11.0.1",
+      "condition": "attacker patterns with optimizationLevel>=2 amplification"
+    },
+    {
+      "package": "minimatch",
+      "url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-c859-jr93-m5j4",
+      "affected": ">=7.4.0 <=11.0.7",
+      "fixed": "11.0.8",
+      "release": "https://github.com/isaacs/minimatch/releases/tag/v11.0.8",
+      "impact": "escape output can over/undermatch literal strings; possible unsafe ACL decisions if used assecurityboundary"
+    }
+  ]
+}

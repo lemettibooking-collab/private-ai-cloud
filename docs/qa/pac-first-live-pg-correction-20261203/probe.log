@@ -1,0 +1,40 @@
+TAP version 13
+# (node:49574) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-first-live-candidate-01/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-first-live-candidate-01/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# PAC_ROOT_CAUSE_SQLSTATE=55P03
+# Subtest: enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals
+not ok 1 - enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals
+  ---
+  duration_ms: 186.522936
+  type: 'test'
+  location: '/private/tmp/pac-first-live-pg-correction-20261203/probe/original-deterministic-red.mts:151:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'unavailable'
+    - 'ok'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ok'
+  actual: 'unavailable'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pac-first-live-pg-correction-20261203/probe/original-deterministic-red.mts:157:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2244.455079

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern",
+    "^enrollment and FeaturePlan save coexist|^enrollment-first task lock",
+    "/private/tmp/pac-first-live-candidate-01/tests/pg/project-roadmap-enrollment.test.mts"
+  ],
+  "exit_code": 0,
+  "seconds": 2.43
+}

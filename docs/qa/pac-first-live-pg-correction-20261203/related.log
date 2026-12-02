@@ -1,0 +1,70 @@
+(node:80611) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-first-live-candidate-01/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-first-live-candidate-01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ create: revision 1 of a server-generated plan key, canonical stored plan, exactly one audit; the task is untouched (22.78001ms)
+✔ idempotency: exact replay is the same revision with no new row or audit; same key + changed intent or other task → conflict (20.263613ms)
+✔ revisions increment deterministically; the plan key is stable; old revisions stay byte-identical and cannot be updated (14.748952ms)
+✔ race: concurrent double submit with one key creates exactly one revision and one audit (43.113864ms)
+✔ race: concurrent saves with different keys allocate contiguous unique revisions (task row lock + unique key) (53.639182ms)
+✔ fail closed: non-draft task, paused / archived project, unknown / foreign task, non-Owner, no session — nothing is written (25.356384ms)
+✔ invalid FeaturePlan (cycle, self / missing dependency, empty lists, smuggled status) → no write (3.124051ms)
+✔ DB constraints block direct cross-tenant / cross-project / lineage / audit corruption (7.094035ms)
+✔ read: the real authenticated chain returns validated revisions with no internal fields; Owner Console loader states (43.996081ms)
+✔ history is bounded: 21 revisions → newest 20 shown, factual total, truncated (106.425637ms)
+✔ corrupted persisted plans fail the read closed — never repaired, never partial; no new revision is offered (66.777679ms)
+✔ P-1: an AI candidate (fake planner, real authenticated chain) writes nothing; only the Owner's explicit save creates a revision (44.96347ms)
+(node:80627) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-first-live-candidate-01/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-first-live-candidate-01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ manual_import: committed approval → enrollment → saved FeaturePlan → explicit ready preserves planning history (360.030127ms)
+✔ ai_generated: committed approval → enrollment → saved FeaturePlan → explicit ready preserves planning history (967.136688ms)
+✔ pending/rejected, forged, cross-project, paused and original-identity substitutions deny before mutation (611.664304ms)
+✔ concurrent enrollment deduplicates; changed-intent replay cannot overwrite; audit failure is atomic; lost COMMIT reconciles (544.091502ms)
+✔ initial materialization stays strict; corrupted creation evidence and conflicting enrollment deny (136.039663ms)
+✔ incompatible requirements deny atomically; whole-project graph cap includes ordinary tasks (1291.012853ms)
+✔ ordinary createTask serializes with graph admission and cannot overflow a managed project (1105.705692ms)
+✔ FeaturePlan saves and readiness races are coherent; dependencies remain the existing claim gate (508.233086ms)
+✔ incompatible metadata, milestone collision and a forged whole-project graph roll back without rewrites (224.856171ms)
+✔ enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals (244.492369ms)
+ℹ coexist_feature_first SQLSTATE=55P03 (not 40P01); no partial facts; explicit post-commit retry and replays OK
+✔ enrollment-first task lock serializes FeaturePlan save without an enrollment retry (171.128697ms)
+ℹ coexist_enrollment_first real lock waiter observed; SQLSTATE errors=0; commit and replays OK
+✔ authorized Owner in another tenant cannot enroll identical project selectors (85.463962ms)
+✔ task-first FeaturePlan save, project approval replay and enrollment do not form a lock wait cycle (136.012248ms)
+✔ initial materialization and later Roadmap journaling keep distinct unmodified DB fences (119.259094ms)
+✔ partial per-task journal failure rolls back the complete batch and its milestone (76.629088ms)
+✔ manual historical enrollment actor remains pinned while a different current Owner can read and admit readiness (519.544422ms)
+✔ manual_import: current dependency projection follows authorized versioned removal/addition and preserves original evidence (287.381285ms)
+✔ ai_generated: current dependency projection follows authorized versioned removal/addition and preserves original evidence (724.632219ms)
+✔ originally independent task projects newly added current dependencies and factual predecessor state (197.412209ms)
+✔ current dependency projection fails closed on missing predecessors or inconsistent current journal (154.444604ms)
+(node:80657) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-first-live-candidate-01/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-first-live-candidate-01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ineligible: recovery beside an in-flight releaseClaim is denied by the read-only preflight and takes no locks (1380.481075ms)
+ℹ recovery={"status":"denied","reasons":["execution_not_outcome_unknown","claim_active","invocation_missing"]} in 16 ms while the writer held its lock
+ℹ deadlocks before=0 after=0
+✔ ineligible: recovery beside in-flight outcome recording is denied without a locking transaction; the outcome commits once (RED on the pre-corrective code: 40P01) (1435.305521ms)
+ℹ recovery={"status":"denied","reasons":["execution_not_outcome_unknown","claim_active","invocation_result_not_recorded","budget_not_settled"]} in 16 ms while the writer held its lock
+ℹ deadlocks before=0 after=0
+✔ potentially eligible: a live writer holding the claim row lock makes recovery fail fast with 55P03 (denied, retryable); the writer commits (1549.376081ms)
+ℹ recovery={"status":"denied","reasons":["recovery_lock_unavailable"]} in 17 ms while the writer held its lock
+ℹ deadlocks before=0 after=0 writer=committed:void
+✔ potentially eligible: a live writer holding the invocation row lock makes recovery fail fast with 55P03 (denied, retryable); the writer commits (1406.198105ms)
+ℹ recovery={"status":"denied","reasons":["recovery_lock_unavailable"]} in 17 ms while the writer held its lock
+ℹ deadlocks before=0 after=0 writer=committed:idempotent
+✔ potentially eligible: a live writer holding the invocation (paid failed result) row lock makes recovery fail fast with 55P03 (denied, retryable); the writer commits (1467.855019ms)
+ℹ recovery={"status":"denied","reasons":["recovery_lock_unavailable"]} in 17 ms while the writer held its lock
+ℹ deadlocks before=0 after=0 writer=committed:idempotent
+✔ recovery beside live writers left no non-idle pooled session and no uncaught exception (1.028097ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21175.862036

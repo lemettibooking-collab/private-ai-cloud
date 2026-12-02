@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-03",
+  "parent": "dd67e067e87f6fd0da06fbd05a861fc21778b568",
+  "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+  "toolchain": {
+    "node": "24.22.2",
+    "npm": "11.8.0",
+    "postgresql": "16.15",
+    "encoding": "UTF8"
+  },
+  "results": {
+    "focused": {
+      "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^enrollment and FeaturePlan save coexist|^enrollment-first task lock",
+        "tests/pg/project-roadmap-enrollment.test.mts"
+      ],
+      "exit_code": 0,
+      "seconds": 2.92,
+      "totals": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "related": {
+      "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/pg/project-roadmap-enrollment.test.mts",
+        "tests/pg/feature-plan-revisions.test.mts",
+        "tests/pg/workflow-runtime-recovery-concurrency.test.mts"
+      ],
+      "exit_code": 0,
+      "seconds": 21.3,
+      "totals": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "pg": {
+      "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/ai044-subscription-approvals.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/ai044-subscription-controller.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/ai044-subscription-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/ai044-subscription-run.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/authenticated-owner-read-runtime.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/chatgpt-owner-authority.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/claude-managed-executor.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/controller-executor-e2e.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/controller-executor-recovery.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/controller-preparation-e2e.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/deployment-migrations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/development-approval-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/development-controller-integrity.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/development-controller-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/development-controller-store.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/development-controller.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-authority-rebinding-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-authority-rebinding.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-controller-binding.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-current-authority.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-outcome.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-portability-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-portability.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-predecessor-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-predecessor.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-provider-constraint-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-provider-constraint.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-provider-identity.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-provider-reconciliation.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-routing-isolation.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/executor-start-store.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/feature-plan-planning.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/feature-plan-revisions.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/github-session-auth.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/independent-context-scope.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/openai-api-proof.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/owner-ai044-proof-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/owner-ai044-proof.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/owner-console-read.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/owner-project-create.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/owner-read-runtime.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/owner-task-create.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/postgres-session-safety.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-planning-generated-approval.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-planning-generation-ui.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-planning-generation.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-planning-openai-binding.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-planning.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-registry.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-resources.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-roadmap-enrollment.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-task-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/project-tasks.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/roadmap-foundation-mutations.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/roadmap-foundation.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/roadmap-owner-read.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/trusted-development-preparation.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/trusted-runtime-profile.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/worker-lifecycle.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-hd12.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-operational-signals.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-provider-start-lease.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-real-provider.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-reconciliation.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-recovery-concurrency.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-recovery.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-snapshot.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-tenant-facade.test.mts",
+        "/private/tmp/pac-first-live-candidate-01/tests/pg/workflow-runtime-tenant-integrity.test.mts"
+      ],
+      "exit_code": 0,
+      "seconds": 1133.78,
+      "totals": {
+        "tests": 931,
+        "pass": 931,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "unit": {
+      "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--test-concurrency=1"
+      ],
+      "exit_code": 0,
+      "seconds": 124.15,
+      "totals": {
+        "tests": 3598,
+        "pass": 3598,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "lint": {
+      "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "seconds": 106.23
+    },
+    "typecheck": {
+      "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 20.73
+    },
+    "build": {
+      "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 33.72
+    }
+  },
+  "production_script_files_unchanged": 369,
+  "lockfile_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988",
+  "corrected_manifest_sha256": "64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac",
+  "corrected_input_paths": 776,
+  "only_input_delta": "tests/pg/project-roadmap-enrollment.test.mts",
+  "runtimeDispatchAllowed": false,
+  "cleanup": {
+    "server_version": "16.15 (Homebrew)",
+    "encoding": "UTF8",
+    "disposable_cluster_only": true,
+    "remaining_disposable_databases": 0,
+    "cluster_stopped": true,
+    "pg_ctl_stop_exit_code": 0,
+    "pg_ctl_stopped_status_exit_code": 3,
+    "cluster_removed": true,
+    "final_cluster_enospc_events": 0,
+    "generated_build_output_removed_after_success": true,
+    "production_database_access": false
+  },
+  "scope": "Local macOS supported-toolchain verification; not a hosted Linux CI PASS",
+  "resource_disposition": "Final full PG explicit69files --test-concurrency=1 after ENOSPC. Full npm test -- --test-concurrency=1. In-test concurrency and all assertions retained.",
+  "known_warning": "Unchanged tests/pg/feature-plan-revisions.test.mts:308 _sequence unused; lint0 errors/1warning. Node typeless-package warnings unchanged.",
+  "restrictions": {
+    "push": false,
+    "ci_rerun": false,
+    "deployment": false,
+    "merge": false,
+    "provider_calls": false,
+    "activation": false
+  },
+  "diff_check": {
+    "existing_patch_git_diff_check_exit_code": 0,
+    "new_nonraw_files_whitespace_diagnostics": 0,
+    "raw_evidence_formatting": [
+      {
+        "path": "docs/qa/pac-first-live-pg-correction-20261203/attempts/build-before-type-fix.log",
+        "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/attempts/build-before-type-fix.log:45: new blank line at EOF.\n",
+        "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+      },
+      {
+        "path": "docs/qa/pac-first-live-pg-correction-20261203/build.log",
+        "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/build.log:15: trailing whitespace.\n+  Generating static pages using 7 workers (8/33) \ndocs/qa/pac-first-live-pg-correction-20261203/build.log:16: trailing whitespace.\n+  Generating static pages using 7 workers (16/33) \ndocs/qa/pac-first-live-pg-correction-20261203/build.log:17: trailing whitespace.\n+  Generating static pages using 7 workers (24/33) \ndocs/qa/pac-first-live-pg-correction-20261203/build.log:93: new blank line at EOF.\n",
+        "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+      },
+      {
+        "path": "docs/qa/pac-first-live-pg-correction-20261203/independent/40P01.log",
+        "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/independent/40P01.log:16: trailing whitespace.\n+    \ndocs/qa/pac-first-live-pg-correction-20261203/independent/40P01.log:21: trailing whitespace.\n+    \n",
+        "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+      },
+      {
+        "path": "docs/qa/pac-first-live-pg-correction-20261203/independent/XX000.log",
+        "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/independent/XX000.log:16: trailing whitespace.\n+    \ndocs/qa/pac-first-live-pg-correction-20261203/independent/XX000.log:21: trailing whitespace.\n+    \n",
+        "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+      },
+      {
+        "path": "docs/qa/pac-first-live-pg-correction-20261203/lint.log",
+        "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/lint.log:10: new blank line at EOF.\n",
+        "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+      },
+      {
+        "path": "docs/qa/pac-first-live-pg-correction-20261203/probe.log",
+        "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/probe.log:17: trailing whitespace.\n+    \ndocs/qa/pac-first-live-pg-correction-20261203/probe.log:20: trailing whitespace.\n+    \n",
+        "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+      },
+      {
+        "path": "docs/qa/pac-first-live-pg-correction-20261203/typecheck.log",
+        "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/typecheck.log:4: new blank line at EOF.\n",
+        "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+      }
+    ],
+    "integrity_guard_exemptions_added": false,
+    "scope": "Every newly added file checked against /dev/null; tracked patch checked by git diff --check. Nonraw source, tests, CI, manifests and reports have no whitespace diagnostics."
+  }
+}

@@ -25,9 +25,9 @@ jobs:
       run: |
         set -euo pipefail
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-        printf '%s  %s\n' 4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        test "$(wc -l < PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256)" -eq 776
-        sha256sum -c PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256)" -eq 776
+        sha256sum -c PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256
         publication=docs/qa/pac-first-live-e2e-01/PUBLICATION-MANIFEST.sha256
         # Pin publication metadata to the checked-out reviewed commit, avoiding a self-hash cycle.
         test "$(git hash-object "$publication")" = "$(git rev-parse "HEAD:$publication")"
@@ -37,7 +37,7 @@ jobs:
           path="${entry:66}"
           case "/$path/" in */../*|*/./*|*//*|*\\*) echo PUBLICATION_PATH_INVALID; exit 1 ;; esac
           case "$path" in
-            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*) ;;
+            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*|docs/qa/pac-first-live-pg-correction-20261203/*) ;;
             *) echo PUBLICATION_PATH_NOT_ADMITTED; exit 1 ;;
           esac
         done < "$publication"
@@ -45,7 +45,7 @@ jobs:
         test -z "$(git ls-tree -r HEAD | awk '$1 != "100644" && $1 != "100755" {print $0}')"
         # Exact tree coverage: the frozen input plus separately accounted publication files only.
         expected_paths=$(mktemp)
-        { sed -E 's/^[0-9a-f]{64}  //' PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
+        { sed -E 's/^[0-9a-f]{64}  //' PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
         test -z "$(uniq -d "$expected_paths")"
         git -c core.quotepath=false ls-tree -r --name-only HEAD | LC_ALL=C sort | diff - "$expected_paths"
         rm "$expected_paths"
@@ -115,8 +115,8 @@ jobs:
         test "$(node --version)" = v24.22.2
         test "$(npm --version)" = 11.8.0
         test ! -e .env.local
-        printf '%s  %s\n' 4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        sha256sum -c PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        sha256sum -c PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256
         publication=docs/qa/pac-first-live-e2e-01/PUBLICATION-MANIFEST.sha256
         # Pin publication metadata to the checked-out reviewed commit, avoiding a self-hash cycle.
         test "$(git hash-object "$publication")" = "$(git rev-parse "HEAD:$publication")"
@@ -126,7 +126,7 @@ jobs:
           path="${entry:66}"
           case "/$path/" in */../*|*/./*|*//*|*\\*) echo PUBLICATION_PATH_INVALID; exit 1 ;; esac
           case "$path" in
-            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*) ;;
+            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*|docs/qa/pac-first-live-pg-correction-20261203/*) ;;
             *) echo PUBLICATION_PATH_NOT_ADMITTED; exit 1 ;;
           esac
         done < "$publication"
@@ -134,7 +134,7 @@ jobs:
         test -z "$(git ls-tree -r HEAD | awk '$1 != "100644" && $1 != "100755" {print $0}')"
         # Exact tree coverage: the frozen input plus separately accounted publication files only.
         expected_paths=$(mktemp)
-        { sed -E 's/^[0-9a-f]{64}  //' PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
+        { sed -E 's/^[0-9a-f]{64}  //' PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
         test -z "$(uniq -d "$expected_paths")"
         git -c core.quotepath=false ls-tree -r --name-only HEAD | LC_ALL=C sort | diff - "$expected_paths"
         rm "$expected_paths"
@@ -165,9 +165,9 @@ jobs:
         set -euo pipefail
         if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         cd /tmp/pac-auto-verify/source
-        printf '%s  %s\n' 4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        test "$(wc -l < PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256)" -eq 776
-        sha256sum -c PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256)" -eq 776
+        sha256sum -c PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256
         publication=docs/qa/pac-first-live-e2e-01/PUBLICATION-MANIFEST.sha256
         # Pin publication metadata to the checked-out reviewed commit, avoiding a self-hash cycle.
         test "$(git hash-object "$publication")" = "$(git rev-parse "HEAD:$publication")"
@@ -177,7 +177,7 @@ jobs:
           path="${entry:66}"
           case "/$path/" in */../*|*/./*|*//*|*\\*) echo PUBLICATION_PATH_INVALID; exit 1 ;; esac
           case "$path" in
-            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*) ;;
+            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*|docs/qa/pac-first-live-pg-correction-20261203/*) ;;
             *) echo PUBLICATION_PATH_NOT_ADMITTED; exit 1 ;;
           esac
         done < "$publication"
@@ -185,7 +185,7 @@ jobs:
         test -z "$(git ls-tree -r HEAD | awk '$1 != "100644" && $1 != "100755" {print $0}')"
         # Exact tree coverage: the frozen input plus separately accounted publication files only.
         expected_paths=$(mktemp)
-        { sed -E 's/^[0-9a-f]{64}  //' PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
+        { sed -E 's/^[0-9a-f]{64}  //' PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
         test -z "$(uniq -d "$expected_paths")"
         git -c core.quotepath=false ls-tree -r --name-only HEAD | LC_ALL=C sort | diff - "$expected_paths"
         rm "$expected_paths"
@@ -246,9 +246,9 @@ jobs:
       run: |
         set -euo pipefail
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-        printf '%s  %s\n' 4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        test "$(wc -l < PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256)" -eq 776
-        sha256sum -c PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256)" -eq 776
+        sha256sum -c PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256
         publication=docs/qa/pac-first-live-e2e-01/PUBLICATION-MANIFEST.sha256
         # Pin publication metadata to the checked-out reviewed commit, avoiding a self-hash cycle.
         test "$(git hash-object "$publication")" = "$(git rev-parse "HEAD:$publication")"
@@ -258,7 +258,7 @@ jobs:
           path="${entry:66}"
           case "/$path/" in */../*|*/./*|*//*|*\\*) echo PUBLICATION_PATH_INVALID; exit 1 ;; esac
           case "$path" in
-            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*) ;;
+            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*|docs/qa/pac-first-live-pg-correction-20261203/*) ;;
             *) echo PUBLICATION_PATH_NOT_ADMITTED; exit 1 ;;
           esac
         done < "$publication"
@@ -266,7 +266,7 @@ jobs:
         test -z "$(git ls-tree -r HEAD | awk '$1 != "100644" && $1 != "100755" {print $0}')"
         # Exact tree coverage: the frozen input plus separately accounted publication files only.
         expected_paths=$(mktemp)
-        { sed -E 's/^[0-9a-f]{64}  //' PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
+        { sed -E 's/^[0-9a-f]{64}  //' PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
         test -z "$(uniq -d "$expected_paths")"
         git -c core.quotepath=false ls-tree -r --name-only HEAD | LC_ALL=C sort | diff - "$expected_paths"
         rm "$expected_paths"
@@ -360,8 +360,8 @@ jobs:
         test "$(node --version)" = v24.22.2
         test "$(npm --version)" = 11.8.0
         test ! -e .env.local
-        printf '%s  %s\n' 4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        sha256sum -c PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        sha256sum -c PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256
         publication=docs/qa/pac-first-live-e2e-01/PUBLICATION-MANIFEST.sha256
         # Pin publication metadata to the checked-out reviewed commit, avoiding a self-hash cycle.
         test "$(git hash-object "$publication")" = "$(git rev-parse "HEAD:$publication")"
@@ -371,7 +371,7 @@ jobs:
           path="${entry:66}"
           case "/$path/" in */../*|*/./*|*//*|*\\*) echo PUBLICATION_PATH_INVALID; exit 1 ;; esac
           case "$path" in
-            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*) ;;
+            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*|docs/qa/pac-first-live-pg-correction-20261203/*) ;;
             *) echo PUBLICATION_PATH_NOT_ADMITTED; exit 1 ;;
           esac
         done < "$publication"
@@ -379,7 +379,7 @@ jobs:
         test -z "$(git ls-tree -r HEAD | awk '$1 != "100644" && $1 != "100755" {print $0}')"
         # Exact tree coverage: the frozen input plus separately accounted publication files only.
         expected_paths=$(mktemp)
-        { sed -E 's/^[0-9a-f]{64}  //' PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
+        { sed -E 's/^[0-9a-f]{64}  //' PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
         test -z "$(uniq -d "$expected_paths")"
         git -c core.quotepath=false ls-tree -r --name-only HEAD | LC_ALL=C sort | diff - "$expected_paths"
         rm "$expected_paths"
@@ -442,9 +442,9 @@ jobs:
         set -euo pipefail
         if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         cd /tmp/pac-auto-verify/source
-        printf '%s  %s\n' 4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
-        test "$(wc -l < PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256)" -eq 776
-        sha256sum -c PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256
+        printf '%s  %s\n' 64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256)" -eq 776
+        sha256sum -c PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256
         publication=docs/qa/pac-first-live-e2e-01/PUBLICATION-MANIFEST.sha256
         # Pin publication metadata to the checked-out reviewed commit, avoiding a self-hash cycle.
         test "$(git hash-object "$publication")" = "$(git rev-parse "HEAD:$publication")"
@@ -454,7 +454,7 @@ jobs:
           path="${entry:66}"
           case "/$path/" in */../*|*/./*|*//*|*\\*) echo PUBLICATION_PATH_INVALID; exit 1 ;; esac
           case "$path" in
-            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*) ;;
+            .github/workflows/pac-first-live-candidate.yml|PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REGATE.md|PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256|PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256|PAC-AUTO-PILOT-02C-SUPPORTED-VERIFICATION.md|docs/qa/pac-auto-pilot-02c-supported-20261203/*|docs/qa/pac-first-live-e2e-01/*|docs/qa/pac-first-live-pg-correction-20261203/*) ;;
             *) echo PUBLICATION_PATH_NOT_ADMITTED; exit 1 ;;
           esac
         done < "$publication"
@@ -462,7 +462,7 @@ jobs:
         test -z "$(git ls-tree -r HEAD | awk '$1 != "100644" && $1 != "100755" {print $0}')"
         # Exact tree coverage: the frozen input plus separately accounted publication files only.
         expected_paths=$(mktemp)
-        { sed -E 's/^[0-9a-f]{64}  //' PAC-AUTO-PILOT-02C-SUPPORTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
+        { sed -E 's/^[0-9a-f]{64}  //' PAC-FIRST-LIVE-E2E-01-CORRECTED-CANDIDATE-MANIFEST.sha256 "$publication"; printf '%s\n' "$publication"; } | LC_ALL=C sort > "$expected_paths"
         test -z "$(uniq -d "$expected_paths")"
         git -c core.quotepath=false ls-tree -r --name-only HEAD | LC_ALL=C sort | diff - "$expected_paths"
         rm "$expected_paths"

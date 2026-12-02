@@ -1,0 +1,43 @@
+{
+  "existing_patch_git_diff_check_exit_code": 0,
+  "new_nonraw_files_whitespace_diagnostics": 0,
+  "raw_evidence_formatting": [
+    {
+      "path": "docs/qa/pac-first-live-pg-correction-20261203/attempts/build-before-type-fix.log",
+      "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/attempts/build-before-type-fix.log:45: new blank line at EOF.\n",
+      "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+    },
+    {
+      "path": "docs/qa/pac-first-live-pg-correction-20261203/build.log",
+      "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/build.log:15: trailing whitespace.\n+  Generating static pages using 7 workers (8/33) \ndocs/qa/pac-first-live-pg-correction-20261203/build.log:16: trailing whitespace.\n+  Generating static pages using 7 workers (16/33) \ndocs/qa/pac-first-live-pg-correction-20261203/build.log:17: trailing whitespace.\n+  Generating static pages using 7 workers (24/33) \ndocs/qa/pac-first-live-pg-correction-20261203/build.log:93: new blank line at EOF.\n",
+      "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+    },
+    {
+      "path": "docs/qa/pac-first-live-pg-correction-20261203/independent/40P01.log",
+      "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/independent/40P01.log:16: trailing whitespace.\n+    \ndocs/qa/pac-first-live-pg-correction-20261203/independent/40P01.log:21: trailing whitespace.\n+    \n",
+      "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+    },
+    {
+      "path": "docs/qa/pac-first-live-pg-correction-20261203/independent/XX000.log",
+      "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/independent/XX000.log:16: trailing whitespace.\n+    \ndocs/qa/pac-first-live-pg-correction-20261203/independent/XX000.log:21: trailing whitespace.\n+    \n",
+      "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+    },
+    {
+      "path": "docs/qa/pac-first-live-pg-correction-20261203/lint.log",
+      "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/lint.log:10: new blank line at EOF.\n",
+      "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+    },
+    {
+      "path": "docs/qa/pac-first-live-pg-correction-20261203/probe.log",
+      "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/probe.log:17: trailing whitespace.\n+    \ndocs/qa/pac-first-live-pg-correction-20261203/probe.log:20: trailing whitespace.\n+    \n",
+      "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+    },
+    {
+      "path": "docs/qa/pac-first-live-pg-correction-20261203/typecheck.log",
+      "diagnostics": "docs/qa/pac-first-live-pg-correction-20261203/typecheck.log:4: new blank line at EOF.\n",
+      "disposition": "Verbatim raw evidence formatting retained; source/CI/manifest checks are not exempted."
+    }
+  ],
+  "integrity_guard_exemptions_added": false,
+  "scope": "Every newly added file checked against /dev/null; tracked patch checked by git diff --check. Nonraw source, tests, CI, manifests and reports have no whitespace diagnostics."
+}

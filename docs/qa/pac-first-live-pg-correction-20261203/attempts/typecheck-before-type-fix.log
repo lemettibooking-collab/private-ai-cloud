@@ -1,0 +1,10 @@
+
+> private-ai-cloud@0.1.0 typecheck
+> tsc --noEmit --incremental false
+
+tests/pg/project-roadmap-enrollment.test.mts(192,94): error TS2345: Argument of type 'Promise<any> | undefined' is not assignable to parameter of type 'Promise<any>'.
+  Type 'undefined' is not assignable to type 'Promise<any>'.
+tests/pg/project-roadmap-enrollment.test.mts(199,86): error TS2345: Argument of type 'Promise<any> | undefined' is not assignable to parameter of type 'Promise<any>'.
+  Type 'undefined' is not assignable to type 'Promise<any>'.
+tests/pg/project-roadmap-enrollment.test.mts(200,97): error TS2345: Argument of type 'Promise<any> | undefined' is not assignable to parameter of type 'Promise<any>'.
+  Type 'undefined' is not assignable to type 'Promise<any>'.

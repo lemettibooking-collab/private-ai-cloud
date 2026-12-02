@@ -1,0 +1,121 @@
+{
+  "all": {
+    "command": [
+      "npm",
+      "audit",
+      "--package-lock-only",
+      "--ignore-scripts",
+      "--fetch-retries=0",
+      "--fetch-timeout=30000",
+      "--json"
+    ],
+    "exit_code": 1,
+    "seconds": 64.03,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 1,
+      "critical": 1,
+      "total": 10
+    },
+    "error": null
+  },
+  "production": {
+    "command": [
+      "npm",
+      "audit",
+      "--package-lock-only",
+      "--ignore-scripts",
+      "--fetch-retries=0",
+      "--fetch-timeout=30000",
+      "--json",
+      "--omit=dev"
+    ],
+    "exit_code": 0,
+    "seconds": 1.21,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "error": null
+  },
+  "same_10_package_findings": true,
+  "locked_instances": {
+    "@tailwindcss/postcss": [
+      {
+        "path": "node_modules/@tailwindcss/postcss",
+        "version": "4.3.1",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/eslint-plugin": [
+      {
+        "path": "node_modules/@typescript-eslint/eslint-plugin",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/parser": [
+      {
+        "path": "node_modules/@typescript-eslint/parser",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/type-utils": [
+      {
+        "path": "node_modules/@typescript-eslint/type-utils",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/typescript-estree": [
+      {
+        "path": "node_modules/@typescript-eslint/typescript-estree",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/utils": [
+      {
+        "path": "node_modules/@typescript-eslint/utils",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "cross-spawn": [
+      {
+        "path": "node_modules/cross-spawn",
+        "version": "7.0.6",
+        "dev": true
+      }
+    ],
+    "minimatch": [
+      {
+        "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "dev": true
+      }
+    ],
+    "postcss": [
+      {
+        "path": "node_modules/postcss",
+        "version": "8.5.15",
+        "dev": true
+      }
+    ],
+    "typescript-eslint": [
+      {
+        "path": "node_modules/typescript-eslint",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ]
+  },
+  "lock_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988"
+}

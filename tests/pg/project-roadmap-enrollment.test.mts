@@ -148,11 +148,91 @@ test('incompatible metadata, milestone collision and a forged whole-project grap
  const writer=ownerCommands.createRoadmapOwnerCommands({database,tenant,identitySource:{resolve:()=>({userId:owner})}});assert.equal((await writer.createMilestone({commandId:'collision-'+(++serial),projectId:b.f.projectId,milestoneId:p.milestoneId,title:'Existing milestone',goal:'Must not overwrite',priority:0})).status,'applied');const before=await stateCounts(b.f.projectId);assert.notEqual((await service.enroll({...b.selector,previewFingerprint:p.previewFingerprint})).status,'ok');assert.deepEqual(await stateCounts(b.f.projectId),before);
  const x=await backlog(),preview=await previewOf(x),i=live.installQueryInterceptor(),original=await stateCounts(x.f.projectId);i.rules.push(live.rule('forged unrelated graph',(sql:string)=>sql.includes('from project_tasks t left join roadmap_task_dependencies'),async(_c:any,sql:any,v:any,send:any)=>{const r=await send(sql,v);return{...r,rowCount:r.rowCount+1,rows:[...r.rows,{task_key:'unrelated',status:'draft',priority:'P2',deps:['missing-task']}]};}));try{assert.notEqual((await service.enroll({...x.selector,previewFingerprint:preview.previewFingerprint})).status,'ok');}finally{i.restore();}assert.deepEqual(await stateCounts(x.f.projectId),original);
 });
-test('enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals',async()=>{
- const b=await backlog(),preview=await previewOf(b);const both=await Promise.all([service.enroll({...b.selector,previewFingerprint:preview.previewFingerprint}),saveFeature(b)]);assert.equal(both[0].status,'ok');
+
+// Exercise the real two-transaction orderings. Capture only the SQLSTATE at the
+// exact production task lock; public `unavailable` alone is never sufficient.
+async function coexistenceFacts(b:any){
+ const project=b.f.projectId;
+ const facts=await db.admin.query(`select
+  (select count(*)::int from roadmap_owner_commands where workspace_id=$1 and result->>'projectId'=$2) commands,
+  (select count(*)::int from audit_events where workspace_id=$1 and metadata->>'projectId'=$2 and event_type='project.backlog_enrolled') enrollment_audits,
+  (select count(*)::int from project_task_feature_plans where workspace_id=$1 and project_key=$2) plans,
+  (select count(*)::int from audit_events where workspace_id=$1 and metadata->>'projectId'=$2 and event_type='task.feature_plan_revision_created') plan_audits,
+  (select count(*)::int from approval_requests where workspace_id=$1 and original_payload->>'projectId'=$2) approvals,
+  (select count(*)::int from approval_decisions d join approval_requests a on a.workspace_id=d.workspace_id and a.id=d.approval_request_id where a.workspace_id=$1 and a.original_payload->>'projectId'=$2) decisions`,[A.id,project]);
+ return{state:await stateCounts(project),...facts.rows[0]};
+}
+function coexistenceBarrier(){
+ let reach!:()=>void,release!:()=>void;
+ return{reached:new Promise<void>(r=>reach=r),released:new Promise<void>(r=>release=r),reach:()=>reach(),release:()=>release()};
+}
+async function awaitCoexistenceBarrier(barrier:Promise<void>,operation:Promise<any>){
+ await Promise.race([barrier,operation.then(()=>{throw Error('operation completed before deterministic lock barrier');})]);
+}
+async function proveEnrollmentCoexistence(t:any,b:any,preview:any,saveFirst:boolean){
+ const before=await coexistenceFacts(b),saveGate=coexistenceBarrier(),enrollGate=coexistenceBarrier(),saveAttempt=coexistenceBarrier();
+ const input={idempotencyKey:'coexist-plan-'+(++serial),taskId:b.taskIds[0],plan:roadmapPlan()};
+ const intent={...b.selector,previewFingerprint:preview.previewFingerprint},codes:string[]=[];
+ const i=live.installQueryInterceptor();let savePid=0,saveAcquired=false;
+ i.rules.push(live.rule('coexist FeaturePlan task lock',live.sqlTag('feature-plan-mutation:task-lock'),async(c:any,sql:any,v:any,send:any)=>{
+  assert.equal(v[1],input.taskId);savePid=c.processID;saveAttempt.reach();
+  const result=await send(sql,v);saveAcquired=true;
+  if(saveFirst){saveGate.reach();await saveGate.released;}return result;
+ }));
+ const taskLock=live.rule('coexist exact enrollment task lock',live.sqlTag('project-roadmap:task-lock'),async(_c:any,sql:any,v:any,send:any)=>{
+  if(v[2]!==input.taskId){taskLock.fired=0;return send(sql,v);}
+  assert.equal(v[0],A.id);assert.equal(v[1],b.f.projectId);
+  assert.ok(/for update nowait/iu.test(typeof sql==='string'?sql:sql.text),'production enrollment task lock must remain NOWAIT');
+  try{const result=await send(sql,v);if(!saveFirst){enrollGate.reach();await enrollGate.released;}return result;}
+  catch(error:any){codes.push(typeof error?.code==='string'?error.code:'non_sqlstate');throw error;}
+ });i.rules.push(taskLock);
+ let saving:Promise<any>|undefined,enrolling:Promise<any>|undefined;
+ try{
+  if(saveFirst){
+   saving=Promise.resolve(planWriter.saveDraftRevision(input));await awaitCoexistenceBarrier(saveGate.reached,saving);
+   enrolling=Promise.resolve(service.enroll(intent));const denied=await enrolling;
+   assert.deepEqual(codes,['55P03'],'only the observed PostgreSQL lock_not_available qualifies');
+   assert.equal(denied.status,'unavailable');
+   assert.deepEqual(await coexistenceFacts(b),before,'denied transaction leaves no partial graph, journal, approval or audit');
+   saveGate.release();assert.equal((await saving).status,'created');
+  }else{
+   enrolling=Promise.resolve(service.enroll(intent));await awaitCoexistenceBarrier(enrollGate.reached,enrolling);
+   saving=Promise.resolve(planWriter.saveDraftRevision(input));await awaitCoexistenceBarrier(saveAttempt.reached,saving);
+   assert.ok(Number.isInteger(savePid)&&savePid>0);let waiting=false;
+   const deadline=Date.now()+10000;
+   while(Date.now()<deadline){const activity=await db.admin.query('select wait_event_type from pg_stat_activity where pid=$1',[savePid]);if(activity.rows[0]?.wait_event_type==='Lock'){waiting=true;break;}await live.sleep(10);}
+   assert.ok(waiting,'real FeaturePlan query is waiting on the enrollment task lock');assert.equal(saveAcquired,false);
+   enrollGate.release();assert.equal((await enrolling).status,'ok');assert.equal((await saving).status,'created');assert.deepEqual(codes,[]);
+  }
+ }finally{saveGate.release();enrollGate.release();await Promise.allSettled([saving,enrolling].filter(Boolean));i.restore();}
+ if(saveFirst){
+  const afterSave=await coexistenceFacts(b);
+  assert.deepEqual(afterSave.state,before.state,'save commits without any enrollment facts');
+  assert.equal(afterSave.commands,before.commands);assert.equal(afterSave.enrollment_audits,before.enrollment_audits);
+  const retried=await service.enroll(intent);assert.equal(retried.status,'ok');assert.equal(retried.value.status,'applied');
+ }
+ const final=await coexistenceFacts(b);
+ assert.equal(final.state.roadmap_milestones.n,1);assert.equal(final.state.roadmap_task_dependencies.n,1);
+ assert.equal(final.state.roadmap_task_events.n,b.taskIds.length);assert.equal(final.commands,before.commands+1);
+ assert.equal(final.enrollment_audits,before.enrollment_audits+1);assert.equal(final.plans,before.plans+1);assert.equal(final.plan_audits,before.plan_audits+1);
+ assert.equal(final.approvals,before.approvals);assert.equal(final.decisions,before.decisions);assert.deepEqual(final.state.project_planning_drafts,before.state.project_planning_drafts);
+ const tasks=await db.admin.query('select task_key,status,state_version,milestone_key from project_tasks where workspace_id=$1 and project_key=$2 order by task_key',[A.id,b.f.projectId]);
+ assert.deepEqual(tasks.rows.map((row:any)=>row.task_key),[...b.taskIds].sort());
+ assert.ok(tasks.rows.every((row:any)=>row.status==='draft'&&row.state_version===1&&row.milestone_key===preview.milestoneId));
+ const replay=await service.enroll(intent);assert.equal(replay.status,'ok');assert.equal(replay.value.status,'replayed');
+ assert.equal((await planWriter.saveDraftRevision(input)).status,'replayed');assert.deepEqual(await coexistenceFacts(b),final,'exact replays create no duplicate journals, approvals or revisions');
+ t.diagnostic(saveFirst?'coexist_feature_first SQLSTATE=55P03 (not 40P01); no partial facts; explicit post-commit retry and replays OK':'coexist_enrollment_first real lock waiter observed; SQLSTATE errors=0; commit and replays OK');
+}
+
+test('enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals',{timeout:30000},async(t)=>{
+ const b=await backlog(),preview=await previewOf(b);await proveEnrollmentCoexistence(t,b,preview,true);
  const intent=await readyIntent(b),before=await stateCounts(b.f.projectId),i=live.installQueryInterceptor();i.rules.push(live.rule('readiness audit failure',(sql:string)=>sql.includes("'roadmap.task_transition'"),async()=>{throw Error('synthetic audit failure');}));try{assert.notEqual((await service.ready(intent)).status,'ok');}finally{i.restore();}assert.deepEqual(await stateCounts(b.f.projectId),before);
  const lost=live.installQueryInterceptor();lost.rules.push(live.rule('lost readiness commit',live.sqlTag('task-mutation:commit'),async(_c:any,sql:any,v:any,send:any)=>{await send(sql,v);throw Error('synthetic lost commit');}));try{const result=await service.ready(intent);assert.equal(result.status,'ok');assert.equal(result.value.status,'replayed');}finally{lost.restore();}
  assert.equal((await service.ready({...intent,featurePlanFingerprint:'b'.repeat(64)})).status,'conflict');assert.equal((await planning.decide(b.decision)).status,'ok');
+});
+
+test('enrollment-first task lock serializes FeaturePlan save without an enrollment retry',{timeout:30000},async(t)=>{
+ const b=await backlog(),preview=await previewOf(b);await proveEnrollmentCoexistence(t,b,preview,false);
 });
 
 test('authorized Owner in another tenant cannot enroll identical project selectors',async()=>{
