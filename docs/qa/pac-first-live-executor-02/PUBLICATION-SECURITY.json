@@ -1,0 +1,13 @@
+{
+  "scope": "Changed/new publication source, workflow, raw test logs and evidence only. No secret stores or environment files inspected.",
+  "files_scanned": 66,
+  "material_findings": [],
+  "workflow_has_no_secrets_context": true,
+  "real_key_or_production_grant_provisioned": false,
+  "checker_sha256": "35a611620d5d5385a63f42c1f448ba4c3870d9af1969ed41f9cf7c2cc9732d96",
+  "workflow_sha256": "d0e7e4d6dd0c1112b6177fe6f1da1fc537adc5a3739d79d6878b3eba6a786d32",
+  "review_sha256": "631ac31c9b41a059c8641ce00e5ce1c23c716a8ffcd349322368f217d41bd960",
+  "limitations": "Pattern scan supplements independent scoped review; no general absence-of-vulnerabilities claim.",
+  "raw_log_scan_before_lossless_compression": true,
+  "log_archive": "LOG-ARCHIVE.json"
+}

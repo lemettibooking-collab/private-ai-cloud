@@ -196,10 +196,15 @@ test("O. dependency direction: UI → Server Action → server composition → o
   const serverActionFiles = applicationFiles().filter((path) => /^\s*["']use server["'];/u.test(source(path)));
   // AI-039.2 adds a fourth module: the ChatGPT plan integration actions (pinned below).
   // AI-044.2 adds exactly ONE explicit Owner proof action, not a generic executor endpoint.
-  assert.deepEqual(serverActionFiles, ["app/knowledge/actions.ts", "app/projects/[projectId]/actions.ts", "app/projects/[projectId]/planning/actions.ts", "app/projects/actions.ts", "app/settings/integrations/actions.ts", "app/settings/integrations/openai-api-actions.ts", "app/tasks/[taskId]/development/actions.ts", "app/tasks/[taskId]/development/draft-actions.ts", "app/tasks/new/actions.ts", "app/workflows/development-execution/proof/actions.ts", "app/workflows/development-execution/proof/api-actions.ts"]);
+  assert.deepEqual(serverActionFiles, ["app/knowledge/actions.ts", "app/projects/[projectId]/actions.ts", "app/projects/[projectId]/planning/actions.ts", "app/projects/actions.ts", "app/settings/integrations/actions.ts", "app/settings/integrations/openai-api-actions.ts", "app/tasks/[taskId]/development/actions.ts", "app/tasks/[taskId]/development/draft-actions.ts", "app/tasks/new/actions.ts", "app/workflows/development-execution/pilot/actions.ts", "app/workflows/development-execution/proof/actions.ts", "app/workflows/development-execution/proof/api-actions.ts"]);
   // AI-044.4: local API configuration only; the exact three actions are pinned in its tests.
   assert.match(code("lib/composition/owner-ai044-proof.ts"), /import \{ lockOwnerAuthority \} from "\.\.\/tasks\/owner-task-mutations\.ts"/u);
   assert.deepEqual([...code("app/workflows/development-execution/proof/actions.ts").matchAll(/^export\s+async\s+function\s+(\w+)/gmu)].map(m => m[1]), ["ownerAI044ProofAction"]);
+  // PAC-FIRST-LIVE-EXECUTOR-02: exactly one scoped Owner pilot action, no generic executor method.
+  const pilotAction = code("app/workflows/development-execution/pilot/actions.ts");
+  assert.deepEqual([...pilotAction.matchAll(/^export\s+async\s+function\s+(\w+)/gmu)].map(m => m[1]), ["ownerControllerPilotAction"]);
+  assert.deepEqual([...pilotAction.matchAll(/from\s+["']([^"']+)["']/gu)].map(m => m[1]).sort(), ["@/lib/composition/owner-controller-pilot.server", "next/navigation"]);
+  assert.match(pilotAction, /await submitOwnerControllerPilot\(form\)/u);
   const integrationActions = code("app/settings/integrations/actions.ts");
   assert.deepEqual([...integrationActions.matchAll(/^export\s+(?:async\s+)?(?:function|const|let|class)\s+(\w+)/gmu)].map((match) => match[1]),
     ["connectChatGPTAction", "disconnectChatGPTAction", "refreshChatGPTModelsAction", "selectChatGPTModelAction"]);

@@ -229,6 +229,7 @@ const coverage: Readonly<Record<string, "owner" | "prototype" | "retired">> = {
   "/operations": "prototype", "/workflows/codex-task/run": "prototype", "/workflows/development-plan/run": "prototype",
   "/workflows/development-execution/run": "prototype",
   "/workflows/development-execution/proof": "owner",
+  "/workflows/development-execution/pilot": "owner",
 };
 
 const pageRoutes = () => walk("app").filter((path) => path.endsWith("/page.tsx") || path === "app/page.tsx")

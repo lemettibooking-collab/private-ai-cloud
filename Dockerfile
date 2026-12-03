@@ -26,6 +26,9 @@ RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
 FROM base AS runtime
 ENV NODE_ENV=production
+# Trusted physical Git context validation/worktree driver uses fixed /usr/bin/git.
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=production-dependencies /app/node_modules ./node_modules
 # next start loads the existing TypeScript next.config.ts; retain its exact locked compiler.
 COPY --from=build /app/node_modules/typescript ./node_modules/typescript

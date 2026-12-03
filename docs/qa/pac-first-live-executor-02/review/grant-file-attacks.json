@@ -1,0 +1,55 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "cases": [
+    {
+      "kind": "valid",
+      "outcome": "shape-read-only"
+    },
+    {
+      "kind": "missing",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "file-mode",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "directory-mode",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "hardlink",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "symlink",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "malformed",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "extra-field",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "revoked",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "wrong-provider",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "oversize",
+      "outcome": "DENY"
+    },
+    {
+      "kind": "directory-file",
+      "outcome": "DENY"
+    }
+  ],
+  "scope": "Shape/host file protection only; synthetic grant has no DB or physical repository authority"
+}

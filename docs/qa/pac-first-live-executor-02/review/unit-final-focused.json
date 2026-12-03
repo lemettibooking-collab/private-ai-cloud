@@ -1,0 +1,33 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/owner-controller-pilot.test.mts",
+    "tests/owner-console-visual.test.mts",
+    "tests/owner-console-i18n.test.mts",
+    "tests/owner-task-create.test.mts"
+  ],
+  "exit_code": 0,
+  "seconds": 2.85,
+  "hashes_before": {
+    "lib/composition/owner-controller-pilot.ts": "c64ca32a2327e8885ca2bf3d96facede714590d59120632fba7d448b3b29cab8",
+    "lib/composition/owner-controller-pilot.server.ts": "1d1afa7906131f3e19c1cc11454200818119f641685484b1cd5c867a3a04ecc3",
+    "lib/composition/controller-pilot-grant-file.ts": "7b1fca1e954038c4d3ccbadd5c8f22405835d05a8c2f6cc6db3e13986dff5229",
+    "lib/i18n/controller-pilot-copy.ts": "27e9621a27927d32b7389e079886822575c6552b89525aebac9d445ea6b7b53e",
+    "tests/owner-controller-pilot.test.mts": "d3882f551ab1ba457187dd6889779cdd36079523d9e22735febe6c08122316db",
+    "tests/owner-console-visual.test.mts": "ecef9e59894a2e5b315f4d6c49d5479b33a8ac7866410832482209ed7774615d",
+    "tests/owner-console-i18n.test.mts": "015e6ef1cce3110c3d46139292d739c2372c0d90d571dc63370c1b8a4d979635",
+    "tests/owner-task-create.test.mts": "3f4591ae310caf6fb69f88f6bf2a9990b4afb250f0f42dd2308e2156e28045c9"
+  },
+  "hashes_after": {
+    "lib/composition/owner-controller-pilot.ts": "c64ca32a2327e8885ca2bf3d96facede714590d59120632fba7d448b3b29cab8",
+    "lib/composition/owner-controller-pilot.server.ts": "1d1afa7906131f3e19c1cc11454200818119f641685484b1cd5c867a3a04ecc3",
+    "lib/composition/controller-pilot-grant-file.ts": "7b1fca1e954038c4d3ccbadd5c8f22405835d05a8c2f6cc6db3e13986dff5229",
+    "lib/i18n/controller-pilot-copy.ts": "27e9621a27927d32b7389e079886822575c6552b89525aebac9d445ea6b7b53e",
+    "tests/owner-controller-pilot.test.mts": "d3882f551ab1ba457187dd6889779cdd36079523d9e22735febe6c08122316db",
+    "tests/owner-console-visual.test.mts": "ecef9e59894a2e5b315f4d6c49d5479b33a8ac7866410832482209ed7774615d",
+    "tests/owner-console-i18n.test.mts": "015e6ef1cce3110c3d46139292d739c2372c0d90d571dc63370c1b8a4d979635",
+    "tests/owner-task-create.test.mts": "3f4591ae310caf6fb69f88f6bf2a9990b4afb250f0f42dd2308e2156e28045c9"
+  }
+}

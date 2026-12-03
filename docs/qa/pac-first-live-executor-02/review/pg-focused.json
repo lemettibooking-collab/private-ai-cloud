@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "/private/tmp/pac-first-live-executor-02/tests/pg/owner-controller-pilot.test.mts"
+  ],
+  "exit_code": 0,
+  "seconds": 79.03,
+  "tests": 13,
+  "pass": 13,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "log_sha256": "bc833aafecce5762179d455c2807e72a44f0c660d68f095651deea09f78ce823"
+}

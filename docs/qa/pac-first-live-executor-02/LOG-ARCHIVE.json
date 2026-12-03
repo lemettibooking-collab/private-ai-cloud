@@ -1,0 +1,180 @@
+{
+  "storage": "Lossless gzip; original terminal CR/trailing whitespace preserved. No log text modified. Raw logs remain in private evidence control.",
+  "logs": {
+    "results/build.log": {
+      "artifact": "results/build.log.gz",
+      "raw_sha256": "742540e3255b7a4f84abb92c6fc59f8d7860f04fdf2640bfe93ff5d32f202230",
+      "artifact_sha256": "1fc61a281344f09e7efde9f74d9810128334f20be887b45f29092551c0f27cb1",
+      "raw_bytes": 9560,
+      "artifact_bytes": 2040
+    },
+    "results/focused-unit.log": {
+      "artifact": "results/focused-unit.log.gz",
+      "raw_sha256": "a97319f6cdcbe8ed58664b8b44e19a1871d543682e59a7cb044fa77a139b18ab",
+      "artifact_sha256": "8b825fdb221e3f5ea6fd356f5835c0e77c747f16cdc7f92fd611755147e967e1",
+      "raw_bytes": 11110,
+      "artifact_bytes": 3891
+    },
+    "results/lint.log": {
+      "artifact": "results/lint.log.gz",
+      "raw_sha256": "544cd2046162601bd842ff0be5f3deb3ce47c49332893c3040075bfbe1282f0e",
+      "artifact_sha256": "bc538d32db7531f607765ca84a2eb8550562417e9426935d483e8c101b14630f",
+      "raw_bytes": 254,
+      "artifact_bytes": 210
+    },
+    "results/pg.log": {
+      "artifact": "results/pg.log.gz",
+      "raw_sha256": "d80be4214a342430f5eae0632ec34fa9d1ddc962704a7180069b246e083869d3",
+      "artifact_sha256": "6520066d1a098826d1d2cad887a2c9f7bc7c7759e07b1cc494b4379748b1f085",
+      "raw_bytes": 139656,
+      "artifact_bytes": 33425
+    },
+    "results/typecheck.log": {
+      "artifact": "results/typecheck.log.gz",
+      "raw_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "artifact_sha256": "0da7ba2fa78ad225273a93b1f3db254f0320176f2c9a959af6b4e99d5248c054",
+      "raw_bytes": 72,
+      "artifact_bytes": 90
+    },
+    "results/unit.log": {
+      "artifact": "results/unit.log.gz",
+      "raw_sha256": "08b47877326a3de8db63fc15ed8aed95140d1f72fd8ba2685d26880cde4a9cf4",
+      "artifact_sha256": "04580923b88a8e28276e9e993c44d5928533e76b6b690025f7684e67f0987d3a",
+      "raw_bytes": 375150,
+      "artifact_bytes": 96709
+    },
+    "review/corpus-direct-checker-bypass.log": {
+      "artifact": "review/corpus-direct-checker-bypass.log.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "raw_bytes": 0,
+      "artifact_bytes": 20
+    },
+    "review/corpus-direct-valid.log": {
+      "artifact": "review/corpus-direct-valid.log.gz",
+      "raw_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19",
+      "artifact_sha256": "1d8c8e6511ffe7dcc8c213149a69ef007427eba14ba6ded2b95ca012eba503c9",
+      "raw_bytes": 95,
+      "artifact_bytes": 115
+    },
+    "review/corpus-evidence-tamper.log": {
+      "artifact": "review/corpus-evidence-tamper.log.gz",
+      "raw_sha256": "e1ce41c762e89aa406cb928f9058f5c8ccbff99b474d3ed2d4c54e86788f2b89",
+      "artifact_sha256": "c5fd594671ca90523ae77dc9b90efbad735b73d9e9dcf1c8a4aceb8a1f0303df",
+      "raw_bytes": 911,
+      "artifact_bytes": 509
+    },
+    "review/corpus-extra-staged.log": {
+      "artifact": "review/corpus-extra-staged.log.gz",
+      "raw_sha256": "c386541ba460c3a3c4eccd51c8d07c500eec9bae2b36aef5ed9e8e2274c20e60",
+      "artifact_sha256": "42fe028888bb84fc9439b89ab858f431a59198e995f16a227581939972c8ade4",
+      "raw_bytes": 1431,
+      "artifact_bytes": 591
+    },
+    "review/corpus-extra-untracked.log": {
+      "artifact": "review/corpus-extra-untracked.log.gz",
+      "raw_sha256": "5de9ce40e1b3489c39684be9fe5ff283cf321c253cc1e5411dbd36043f6c2365",
+      "artifact_sha256": "fe6dffe82db346482c138f0b9864327c8418ce02a2b7b810f7010a6f795bf551",
+      "raw_bytes": 683,
+      "artifact_bytes": 414
+    },
+    "review/corpus-frozen-git-replacement-denied.log": {
+      "artifact": "review/corpus-frozen-git-replacement-denied.log.gz",
+      "raw_sha256": "27a2315e54c988f337b1ef60117cc7bf2bfb58df2e5c883ae7af7d722c579a45",
+      "artifact_sha256": "86ab5af958b97e57983ff19828092d27ed8f8d7a38524b3a6ea874955d546665",
+      "raw_bytes": 2804,
+      "artifact_bytes": 857
+    },
+    "review/corpus-manifest-missing-inventory-entry.log": {
+      "artifact": "review/corpus-manifest-missing-inventory-entry.log.gz",
+      "raw_sha256": "7d45de494c49cb4a80a010c82be7473de77477cf6500986fb3a5f58c69d34ca6",
+      "artifact_sha256": "79bceeb826e4638b7e6195b4e8af667e77194b48923c45f04aa19525b78ce1b7",
+      "raw_bytes": 2613,
+      "artifact_bytes": 924
+    },
+    "review/corpus-manifest-self-tamper.log": {
+      "artifact": "review/corpus-manifest-self-tamper.log.gz",
+      "raw_sha256": "1de22fca2ea410c1b0037e82cabbfbe7cad39dde127c8d4272de5a6f7cabc230",
+      "artifact_sha256": "39ff33faaad21a5223d94adc1dffe9285539763dc5c1cd1b0b598a631c2abbb4",
+      "raw_bytes": 1948,
+      "artifact_bytes": 669
+    },
+    "review/corpus-missing-bracket-source.log": {
+      "artifact": "review/corpus-missing-bracket-source.log.gz",
+      "raw_sha256": "a28f45ac14bf01afaa7364ac33bcf9688ca2a873dacc8a1a95754046abf06caa",
+      "artifact_sha256": "5f3b8be650c4ab5abb2d143f6d559f65e3655d9f7e12195a62b863cfce75fc4b",
+      "raw_bytes": 631,
+      "artifact_bytes": 380
+    },
+    "review/corpus-protected-checker-tamper.log": {
+      "artifact": "review/corpus-protected-checker-tamper.log.gz",
+      "raw_sha256": "225ef78e0d0341489917921ffa08f69f322c6de2f8eda318e772769febc328df",
+      "artifact_sha256": "1bf9b62d3e0aff1a8acba08658d3e42488e5cc45ac4f798fc6fcf9d7d408ab14",
+      "raw_bytes": 907,
+      "artifact_bytes": 507
+    },
+    "review/corpus-protected-valid.log": {
+      "artifact": "review/corpus-protected-valid.log.gz",
+      "raw_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19",
+      "artifact_sha256": "1d8c8e6511ffe7dcc8c213149a69ef007427eba14ba6ded2b95ca012eba503c9",
+      "raw_bytes": 95,
+      "artifact_bytes": 115
+    },
+    "review/corpus-restored-clean.log": {
+      "artifact": "review/corpus-restored-clean.log.gz",
+      "raw_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19",
+      "artifact_sha256": "1d8c8e6511ffe7dcc8c213149a69ef007427eba14ba6ded2b95ca012eba503c9",
+      "raw_bytes": 95,
+      "artifact_bytes": 115
+    },
+    "review/corpus-source-tamper.log": {
+      "artifact": "review/corpus-source-tamper.log.gz",
+      "raw_sha256": "63cce6b37773f3a60ad1b2801b50a190d12d315fcafe147043452e15728c2e7a",
+      "artifact_sha256": "e3f1ee85958936db8507a83fea3abd4e96146419388930352884f47e7f7ee5cd",
+      "raw_bytes": 908,
+      "artifact_bytes": 517
+    },
+    "review/corpus-unfrozen-git-replacement-bypass.log": {
+      "artifact": "review/corpus-unfrozen-git-replacement-bypass.log.gz",
+      "raw_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19",
+      "artifact_sha256": "1d8c8e6511ffe7dcc8c213149a69ef007427eba14ba6ded2b95ca012eba503c9",
+      "raw_bytes": 95,
+      "artifact_bytes": 115
+    },
+    "review/corpus-workflow-tamper.log": {
+      "artifact": "review/corpus-workflow-tamper.log.gz",
+      "raw_sha256": "30ff4c0488cf72b04480451045758354ba8bfb0d42f49641dcd09cd9a278fd8f",
+      "artifact_sha256": "b7649dd5f9b5ebf1b793cb5ccac03ad41ef8220016b0db4e8a3784bf2dc28724",
+      "raw_bytes": 904,
+      "artifact_bytes": 515
+    },
+    "review/corpus-wrong-expected-commit.log": {
+      "artifact": "review/corpus-wrong-expected-commit.log.gz",
+      "raw_sha256": "4cd76cc8a69d5a4872f37f9cd29566e89eadc6fe60d1a7b80029fc9227a3fa1f",
+      "artifact_sha256": "70574de682de21764febf2e63d9bbcf3c6ec44bd73546f24111b4bda394fc7dd",
+      "raw_bytes": 788,
+      "artifact_bytes": 443
+    },
+    "review/pg-focused.log": {
+      "artifact": "review/pg-focused.log.gz",
+      "raw_sha256": "bc833aafecce5762179d455c2807e72a44f0c660d68f095651deea09f78ce823",
+      "artifact_sha256": "4a229aa0cc40097c63da13c9173e7eebb7bd7447641c6f14ed0a258c6033d4cd",
+      "raw_bytes": 2052,
+      "artifact_bytes": 704
+    },
+    "review/pg-role-revocation.log": {
+      "artifact": "review/pg-role-revocation.log.gz",
+      "raw_sha256": "57f4e9dd7f35b61e633ae98d7b40c6ea7aebcd42f38296c7adbe2b07f4ebf1b5",
+      "artifact_sha256": "55159ad289b345877f0ea85700df5c4e4fcae779d54cf7238f7e9e0759899ed4",
+      "raw_bytes": 705,
+      "artifact_bytes": 482
+    },
+    "review/unit-final-focused.log": {
+      "artifact": "review/unit-final-focused.log.gz",
+      "raw_sha256": "9efe8352b60f21a1243f89d4a5a5d90cef18329f7e659a547d49d74ef309952c",
+      "artifact_sha256": "4c8a12669b76459dea73c8cc61f0f4ce09d5f5a5f2b59570448974434d12c5e4",
+      "raw_bytes": 7778,
+      "artifact_bytes": 3185
+    }
+  }
+}

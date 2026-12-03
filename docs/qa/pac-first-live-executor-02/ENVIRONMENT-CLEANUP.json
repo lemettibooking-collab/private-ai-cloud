@@ -1,0 +1,14 @@
+{
+  "server_version": "16.15 (Homebrew)",
+  "encoding": "UTF8",
+  "max_connections": "100",
+  "fsync": "on",
+  "full_page_writes": "on",
+  "synchronous_commit": "on",
+  "remaining_test_databases": 0,
+  "node": "v24.22.2",
+  "npm": "11.8.0",
+  "cluster_stopped": true,
+  "pg_ctl_stopped_status": 3,
+  "cluster_removed": true
+}

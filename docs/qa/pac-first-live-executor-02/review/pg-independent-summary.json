@@ -1,0 +1,54 @@
+{
+  "before": {
+    "server_version_num": 160015,
+    "encoding": "UTF8",
+    "remaining_databases": 0
+  },
+  "results": {
+    "pg-focused": {
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "/private/tmp/pac-first-live-executor-02/tests/pg/owner-controller-pilot.test.mts"
+      ],
+      "exit_code": 0,
+      "seconds": 79.03,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log_sha256": "bc833aafecce5762179d455c2807e72a44f0c660d68f095651deea09f78ce823"
+    },
+    "pg-role-revocation": {
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        ": owner-revoked$",
+        "/private/tmp/pac-first-live-executor-02-evidence/review/role-revocation.mts"
+      ],
+      "exit_code": 0,
+      "seconds": 7.96,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log_sha256": "57f4e9dd7f35b61e633ae98d7b40c6ea7aebcd42f38296c7adbe2b07f4ebf1b5"
+    }
+  },
+  "after": {
+    "server_version_num": 160015,
+    "encoding": "UTF8",
+    "remaining_databases": 0
+  },
+  "source_hashes": {
+    "lib/composition/owner-controller-pilot.ts": "c64ca32a2327e8885ca2bf3d96facede714590d59120632fba7d448b3b29cab8",
+    "lib/composition/owner-controller-pilot.server.ts": "1d1afa7906131f3e19c1cc11454200818119f641685484b1cd5c867a3a04ecc3",
+    "lib/composition/controller-pilot-grant-file.ts": "7b1fca1e954038c4d3ccbadd5c8f22405835d05a8c2f6cc6db3e13986dff5229",
+    "tests/pg/owner-controller-pilot.test.mts": "5e5aa43e572bdb9030068146559b8d9c148887133be0cf8e85555bb9d8ac83d2"
+  },
+  "source_unchanged": true
+}

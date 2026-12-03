@@ -1,0 +1,49 @@
+{
+  "gate": "PASS",
+  "scope": "local trusted-entry integration and CI preparation; live execution and hosted Linux/Docker remain pending",
+  "base": "30ae94d242411fcba28494c5bf12bc76b3bbfefb",
+  "independent_unit": {
+    "pass": 53,
+    "fail": 0
+  },
+  "independent_pg": {
+    "pass": 13,
+    "fail": 0
+  },
+  "independent_db_membership_revocation": {
+    "pass": 1,
+    "fail": 0
+  },
+  "main_unit": {
+    "pass": 3631,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "main_pg": {
+    "pass": 952,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "files": 71
+  },
+  "remaining_test_databases_before": 0,
+  "remaining_test_databases_after": 0,
+  "corpus_fixture": {
+    "complete_files": 937,
+    "expected_outcomes": 16,
+    "matched_outcomes": 16,
+    "fixture_deleted": true
+  },
+  "checker_sha256": "35a611620d5d5385a63f42c1f448ba4c3870d9af1969ed41f9cf7c2cc9732d96",
+  "workflow_sha256": "d0e7e4d6dd0c1112b6177fe6f1da1fc537adc5a3739d79d6878b3eba6a786d32",
+  "existing_base_files_verified": 925,
+  "existing_production_dependency_files_unchanged": 375,
+  "runtimeDispatchAllowed": false,
+  "provider_calls": 0,
+  "candidate_edited_by_reviewer": false,
+  "docker_linux": "PENDING_HOSTED_NO_LOCAL_DAEMON",
+  "baseline_fifo_availability_debt": "same-UID unsafe policy/key may await before transport timer; regular-file provisioning required; no spend retry",
+  "final_committed_tree_receipt": "PENDING_EVIDENCE_CLOSURE_AND_LOCAL_COMMIT",
+  "report_sha256": "631ac31c9b41a059c8641ce00e5ce1c23c716a8ffcd349322368f217d41bd960"
+}
