@@ -40,7 +40,7 @@ import { createControllerFinancialRiskConsent } from "./controller-financial-ris
 import { lockRoadmapProject } from "../db/roadmap-store.ts";
 import type { WorkflowRuntimeSqlClient } from "../db/workflow-runtime-store";
 type Settings = Parameters<typeof createControllerPreparationRuntime>[0];
-type IO = { post: ExecutorFetch; get?: ExecutorRetrievalGet; credential(): Promise<string> | string; timeoutMs: number };
+type IO = { post: ExecutorFetch; get?: ExecutorRetrievalGet; preparePost?(request: Readonly<{ requestFingerprint: string }>): Promise<boolean>; credential(): Promise<string> | string; timeoutMs: number };
 const blocked = () => Object.freeze({ status: "blocked" as const, runtimeDispatchAllowed: false as const });
 const key = (stage: string, binding: unknown) => `ce-${stage}-${roadmapFingerprint(binding).slice(0, 28)}`;
 /** Closed server composition. No default project, profile, approval, credential or financial
@@ -184,7 +184,7 @@ export function createControllerExecutorRuntime(settings: Settings, io: IO) {
               const fenced = makeStore(f, fence!, {lock:consent.lock,consume:async (client:WorkflowRuntimeSqlClient)=>{await approval(f,id,true,client);await consent.consume(client,financialConsentId);}}); const start = await fenced.commitProviderStart(f.intent.invocation, f.request.requestFingerprint); fact(start.startCapability);
               await createDurableOpenAIAgentsTransport({ configuration: f.configuration, invocation: f.intent.invocation, context: f.intent.context, target: f.g.target,
                 maximumExposureUsdMicros: f.g.financialPolicy.maximumExposureUsdMicros, workspaceIdentity: f.tenant.workspaceDatabaseId, store: fenced, startCapability: start.startCapability,
-                authorizeTransmission: () => authorized(f, id, session), financialRiskBeforePost:()=>consent.beforePost(financialConsentId,c=>approval(f,id,false,c)), credential: io.credential, post: io.post, timeoutMs: io.timeoutMs }).transmit();
+                authorizeTransmission: () => authorized(f, id, session), preparePost: io.preparePost, financialRiskBeforePost:()=>consent.beforePost(financialConsentId,c=>approval(f,id,false,c)), credential: io.credential, post: io.post, timeoutMs: io.timeoutMs }).transmit();
             }, async observe() {
               const result = await store.inspectOutcome(f.intent.invocation);
               if (result.snapshot?.state === "settled" && result.normalizedResult) return { status: "settled", normalizedResult: result.normalizedResult };

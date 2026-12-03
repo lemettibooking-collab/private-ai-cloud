@@ -69,10 +69,10 @@ export function sessionCorrelation(s: Record<string, unknown>): unknown {
   return (metadata as Record<string, unknown>).pac_execution;
 }
 export function validateRetrievedSession(input: Record<string, unknown>, expectedId: string, correlation: string, modelId: string, cap: number) {
-  const s = retrievalRecord(input, ["id", "object", "agent", "environment", "error", "status", "required_actions", "vault_ids", "usage", "created_at", "last_active_at", "metadata", "spend_control"]);
+  const s = retrievalRecord(projectOpenAIAgentsMetadata(input, "session"), ["id", "object", "agent", "environment", "error", "status", "required_actions", "vault_ids", "usage", "created_at", "last_active_at", "metadata", "spend_control"]);
   if (retrievalId(s.id) !== expectedId || s.object !== "agent.session" || sessionCorrelation(s) !== correlation
     || !["idle", "in_progress", "requires_action", "failed"].includes(s.status as string)) retrievalInvalid();
-  const a = retrievalRecord(s.agent, ["id", "model", "instructions", "multi_agent", "tools", "name", "reasoning", "service_tier", "text"], ["id", "model", "multi_agent", "tools"]);
+  const a = retrievalRecord(projectOpenAIAgentsMetadata(s.agent, "agent"), ["id", "model", "instructions", "multi_agent", "tools", "name", "reasoning", "service_tier", "text"], ["id", "model", "multi_agent", "tools"]);
   const agentId = retrievalId(a.id), m = retrievalRecord(a.multi_agent, ["enabled", "max_concurrent_subagents"], ["enabled"]);
   if (a.model !== modelId || m.enabled !== false || (m.max_concurrent_subagents !== undefined && m.max_concurrent_subagents !== null && m.max_concurrent_subagents !== 0)
     || exactRecord(s.environment, ["type"]).type !== "none" || !Array.isArray(a.tools) || a.tools.length !== 1) retrievalInvalid();
@@ -88,7 +88,7 @@ export function validateRetrievedSession(input: Record<string, unknown>, expecte
   return freezeDeep({ id: expectedId, agentId, status: s.status as string, consumed: spend.consumed as number | null });
 }
 export function validateRetrievedTurn(input: Record<string, unknown>, sessionId: string, agentId: string, expectedId?: string) {
-  const t = exactRecord(input, ["id", "agent_id", "object", "session_id", "subagent_id", "status", "error", "usage", "created_at", "started_at", "completed_at"]);
+  const t = exactRecord(projectOpenAIAgentsMetadata(input, "turn"), ["id", "agent_id", "object", "session_id", "subagent_id", "status", "error", "usage", "created_at", "started_at", "completed_at"]);
   const id = retrievalId(t.id);
   if ((expectedId !== undefined && id !== expectedId) || t.session_id !== sessionId || t.agent_id !== agentId
     || t.object !== "agent.session.turn" || t.subagent_id !== null
@@ -162,9 +162,9 @@ function createRetrievalClient(targetInput: unknown, fakeGet: ExecutorRetrievalG
     const query = (after: string | null, items = false) => `?order=asc&limit=${executorRetrievalLimits.pageSize}${after === null ? "" : `&after=${items ? encodeURIComponent(conversationCursor(after)) : segment(after)}`}`;
     return Object.freeze({
       listSessions: async (after: string | null) => page(await get(query(after))),
-      retrieveSession: async (id: string) => retrievalRecord(await get(`/${segment(id)}`), ["id", "object", "agent", "environment", "error", "status", "required_actions", "vault_ids", "usage", "created_at", "last_active_at", "metadata", "spend_control"]),
+      retrieveSession: async (id: string) => retrievalRecord(projectOpenAIAgentsMetadata(await get(`/${segment(id)}`), "session"), ["id", "object", "agent", "environment", "error", "status", "required_actions", "vault_ids", "usage", "created_at", "last_active_at", "metadata", "spend_control"]),
       listTurns: async (id: string, after: string | null) => page(await get(`/${segment(id)}/turns${query(after)}`)),
-      retrieveTurn: async (id: string, turn: string) => retrievalRecord(await get(`/${segment(id)}/turns/${segment(turn)}`), ["id", "agent_id", "object", "session_id", "subagent_id", "status", "error", "usage", "created_at", "started_at", "completed_at"]),
+      retrieveTurn: async (id: string, turn: string) => retrievalRecord(projectOpenAIAgentsMetadata(await get(`/${segment(id)}/turns/${segment(turn)}`), "turn"), ["id", "agent_id", "object", "session_id", "subagent_id", "status", "error", "usage", "created_at", "started_at", "completed_at"]),
       listTurnItems: async (id: string, turn: string, after: string | null) => page(await get(`/${segment(id)}/turns/${segment(turn)}/items${query(after, true)}`), "conversation"),
     });
   } });
@@ -191,3 +191,5 @@ export function createOpenAIAgentsRetrievalClient(input: { target: unknown; get:
     return input.get(url, { ...init, headers: { ...init.headers, Authorization: `Bearer ${key}` } });
   }, input.timeoutMs, text => credential !== null && (text.includes(credential) || executorCredentialEcho(JSON.parse(text), credential)));
 }
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { projectOpenAIAgentsMetadata } from "./openai-agents-protocol.ts";

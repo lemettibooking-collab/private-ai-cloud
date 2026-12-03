@@ -17,6 +17,8 @@ import { openAIAgentsFinalText, openAIAgentsProposal } from "./openai-agents-res
 
 // @ts-expect-error Direct Node TypeScript requires extension.
 import { executorCredentialEcho } from "./executor-credential-isolation.ts";
+// @ts-expect-error Direct Node TypeScript requires extension.
+import { projectOpenAIAgentsMetadata } from "./openai-agents-protocol.ts";
 
 type Boundary = ReturnType<typeof createExecutorStartBoundary>;
 type Settings = Readonly<{ modelId: string; accountId: string; timeoutMs: number; credential(): string; workspaceIdentity?: string }>;
@@ -74,17 +76,17 @@ async function readTurn(response: Response, target: ExecutorTarget, credential: 
     if (!observedSession) observedSession = true; else if (turnId) observedTurn = true;
   };
   const handle = async (input: unknown): Promise<void> => {
-    const e = input as Record<string, unknown>; if (!e || typeof e !== "object" || Array.isArray(e)) invalid();
+    const e = projectOpenAIAgentsMetadata(input, "event");
     const eventId = identifier(e.event_id); if (ids.has(eventId) || ids.size >= limits.events) invalid(); ids.add(eventId);
     if (terminal) invalid();
     if (e.type === "agent.session.created") {
       record(e, ["type", "event_id", "session"]); if (sessionId) invalid();
-      const s = record(e.session, ["id", "object", "agent", "environment", "error", "status", "required_actions", "vault_ids", "usage", "created_at", "last_active_at", "metadata", "spend_control"],
+      const s = record(projectOpenAIAgentsMetadata(e.session, "session"), ["id", "object", "agent", "environment", "error", "status", "required_actions", "vault_ids", "usage", "created_at", "last_active_at", "metadata", "spend_control"],
         ["id", "object", "agent", "environment", "error", "status", "required_actions", "vault_ids", "spend_control"]);
       const spend = exactRecord(s.spend_control, ["limit", "consumed"]);
       if (!Number.isSafeInteger(spend.limit) || spend.limit !== spendLimitCents
         || !(spend.consumed === null || (Number.isSafeInteger(spend.consumed) && (spend.consumed as number) >= 0))) invalid();
-      const a = record(s.agent, ["id", "model", "instructions", "multi_agent", "tools", "name", "reasoning", "service_tier", "text"], ["model", "multi_agent", "tools"]);
+      const a = record(projectOpenAIAgentsMetadata(s.agent, "agent"), ["id", "model", "instructions", "multi_agent", "tools", "name", "reasoning", "service_tier", "text"], ["model", "multi_agent", "tools"]);
       const multi = record(a.multi_agent, ["enabled", "max_concurrent_subagents"], ["enabled"]);
       const env = exactRecord(s.environment, ["type"]);
       if (s.object !== "agent.session" || s.error !== null || !["idle", "in_progress"].includes(s.status as string) || env.type !== "none"
@@ -107,7 +109,7 @@ async function readTurn(response: Response, target: ExecutorTarget, credential: 
     }
     if (e.type === "agent.session.turn.completed" || e.type === "agent.session.turn.failed" || e.type === "agent.session.turn.cancelled") {
       record(e, ["type", "event_id", "session_id", "turn_id", "turn", "usage"], ["type", "event_id", "session_id", "turn_id", "turn"]);
-      const t = record(e.turn, ["id", "agent_id", "object", "session_id", "subagent_id", "status", "error", "usage", "created_at", "started_at", "completed_at"],
+      const t = record(projectOpenAIAgentsMetadata(e.turn, "turn"), ["id", "agent_id", "object", "session_id", "subagent_id", "status", "error", "usage", "created_at", "started_at", "completed_at"],
         ["id", "object", "session_id", "subagent_id", "status", "error"]);
       if (t.id !== turnId || t.session_id !== sessionId || t.object !== "agent.session.turn" || t.subagent_id !== null) invalid();
       const completed = e.type === "agent.session.turn.completed";
@@ -242,6 +244,7 @@ export function createDurableOpenAIAgentsTransport(input: {
   maximumExposureUsdMicros: number; workspaceIdentity: string;
   store: ReturnType<typeof import("../db/executor-start-store").createPostgresExecutorStartStore>;
   startCapability: unknown; authorizeTransmission(): Promise<boolean>; financialRiskBeforePost?(): Promise<boolean>;
+  preparePost?(request: Readonly<{ requestFingerprint: string }>): Promise<boolean>;
   credential(): Promise<string> | string; post: ExecutorFetch; timeoutMs: number;
 }) {
   let used = false;
@@ -261,6 +264,7 @@ export function createDurableOpenAIAgentsTransport(input: {
       const correlation = await input.store.prepareProviderCorrelation(input.invocation, input.context, input.startCapability);
       if (!correlation.providerCapability || correlation.providerIdentity?.requestFingerprint !== request.requestFingerprint) return await unknown();
       const observer = input.store.createProviderIdentityObserver(input.invocation, correlation.providerCapability);
+      if (input.preparePost && !await input.preparePost(request)) return await unknown();
       // Credentials stay outside Git/DB. Recheck after lookup, immediately at the IO edge.
       const key = await input.credential();
       if (typeof key !== "string" || !/^[a-zA-Z0-9_-]{16,512}$/u.test(key) || request.body.includes(key)) return await unknown();
