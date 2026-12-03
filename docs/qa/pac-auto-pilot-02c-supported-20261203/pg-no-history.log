@@ -1,0 +1,1466 @@
+
+> private-ai-cloud@0.1.0 test:pg
+> node --test tests/pg/*.test.mts
+
+(node:58374) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG subscription queue request is not approval and grants no capability (553.402648ms)
+✔ PG approval binds exact read set independently of admitted write scope (564.320023ms)
+✔ PG subscription generic FeaturePlan repository and new baseline need no cancelled target SHA (459.059019ms)
+✔ PG subscription exact Owner approval commits one use, fresh private fence and canonical result (444.175751ms)
+✔ PG consumed approval replay and recreated factory never issue another right (653.206449ms)
+✔ PG concurrent exact approval consumers yield exactly one committed capability (619.868785ms)
+✔ PG current authority revoked after consumption blocks pre-provider fence (381.671268ms)
+✔ PG wrong client/model/context/plan binding deny without consuming approval (544.567854ms)
+✔ PG stale one-shot approval fails closed using factual DB clock (1919.186131ms)
+✔ PG ambiguous subscription evidence blocks redispatch and successor predecessor barrier (564.925265ms)
+✔ PG definitive failure stores exact canonical result and clears predecessor only after terminal capture (404.18646ms)
+✔ PG raw queue approval without typed binding or immutable decision is rejected (403.156414ms)
+✔ PG approval bindings/Owner decisions/captured results cannot be rewritten or deleted (385.182645ms)
+✔ PG malformed result, wrong invocation or self-QA cannot become durable terminal evidence (465.050986ms)
+✔ PG subscription consumption forbids a second paid right for the exact attempt (426.055622ms)
+✔ PG an existing paid right forbids subscription consumption for the exact attempt (532.489296ms)
+✔ PG consume lost COMMIT acknowledgement never issues a capability after restart (738.261651ms)
+✔ PG fence lost COMMIT acknowledgement never issues a capability after restart (543.944134ms)
+(node:58375) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ subscription B3: stores exact manifest and subscription policy without a fictional paid budget (792.88627ms)
+✔ subscription B3: mismatched contextFingerprint cannot save a coherent attempt (681.843508ms)
+✔ subscription B3: mismatched invocation cannot save a coherent attempt (438.893322ms)
+✔ subscription B3: mismatched profile cannot save a coherent attempt (506.403278ms)
+✔ subscription B3: mismatched accessMode cannot save a coherent attempt (616.0915ms)
+✔ subscription B3: mismatched manifest cannot save a coherent attempt (513.209094ms)
+✔ subscription B3: independently reads durable result, then reuses QA and corrective attempt lifecycle (1094.474867ms)
+✔ subscription B3: ambiguous ledger is not a definitive failure or a retry-ready step (718.218698ms)
+✔ subscription B3 mapped ROOT: actual controller intent, exact Owner queue, one fake Responses call, durable result and unchanged QA flow (1467.391102ms)
+✔ PG AI044 Phase S behavioral M15 killed in isolated copy (12980.910414ms)
+✔ PG AI044 Phase S behavioral M6 killed in isolated copy (14032.060138ms)
+✔ PG AI044 Phase S behavioral M7 killed in isolated copy (13074.007159ms)
+✔ PG AI044 Phase S behavioral M8 killed in isolated copy (11526.923317ms)
+✔ PG AI044 Phase S behavioral M11 killed in isolated copy (13801.204862ms)
+✔ PG AI044 Phase S behavioral M13 killed in isolated copy (14429.641723ms)
+(node:58377) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG PhaseS SIWC preview request uses exactly four supported keys without an output-token cap (981.025497ms)
+✔ PG PhaseS exact per-plan reference policy cannot escalate writes or reuse approval for another read set (838.705465ms)
+✔ PG FeaturePlan-driven subscription pipeline accepts non-Portfolio write scope, baseline and verification contract (769.835154ms)
+✔ PG PhaseS all final gates precede exactly one subscription POST; replay is zero token reads/dispatch (730.886888ms)
+✔ PG PhaseS exception persists safe outcome, never retries or falls back (814.730128ms)
+✔ PG PhaseS ambiguous persists safe outcome, never retries or falls back (523.051337ms)
+✔ PG PhaseS incomplete persists safe outcome, never retries or falls back (584.718001ms)
+✔ PG PhaseS failed persists safe outcome, never retries or falls back (639.640729ms)
+✔ PG PhaseS limit persists safe outcome, never retries or falls back (678.23473ms)
+✔ PG PhaseS secret persists safe outcome, never retries or falls back (725.791883ms)
+✔ PG PhaseS revoked current authority before consume cannot read token (441.208046ms)
+✔ PG PhaseS authority loss during credential resolution blocks pre-provider fence (590.572179ms)
+✔ PG PhaseS mutable database dependency cannot replace captured Owner/approval readers (697.748707ms)
+✔ PG PhaseS genuine unlocked or escaped OAuth lease cannot bypass the credential/fence boundary (754.468149ms)
+✔ PG PhaseS cancellation after authorized POST cannot be overwritten by late provider completion (993.362137ms)
+(node:58378) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ schema precondition: a foreign workspace role cannot be assigned to a membership in A (5.902684ms)
+✔ L. active user + active membership + Owner role in A → backend reads only A (20.920211ms)
+✔ global system Owner role assigned to a membership in A → Owner in A only (the one global case 0007 permits) (4.651596ms)
+✔ M–V. every non-Owner principal is the same opaque denial for A (31.81166ms)
+✔ cross-tenant: Owner of A is not Owner of B, and Owner of B reads only B (10.753864ms)
+✔ W. suspended / archived workspaces are denied before identity resolution, even for their Owner (1.404922ms)
+✔ no identity → unauthenticated; the public API offers no workspace, role or actor parameter (1.858629ms)
+✔ revocation applies to the NEXT request composition — membership disable and Owner-assignment removal (33.598734ms)
+✔ the Owner check is one tenant-scoped statement; no membership/role row of another workspace is read (3.061628ms)
+✔ AI-038.1 live teardown (0.684587ms)
+(node:58379) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ session Owner: only the PAC Owner of the trusted workspace; member, other-workspace Owner and no session are refused (41.295014ms)
+✔ callback re-check: a bound Owner loses authority when membership is disabled; malformed bindings are refused without queries (16.503884ms)
+✔ OpenAI API: real PAC Owner authorization before local I/O; key never enters PostgreSQL (245.53265ms)
+(node:58380) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ C PG shared lifecycle, session-only identity, synthetic exact settlement and fresh-store recovery (428.396935ms)
+✔ C PG timeout retains full hold, exact replay/new instance never redispatches (306.750866ms)
+✔ C PG missing retains full hold, exact replay/new instance never redispatches (260.221734ms)
+✔ C PG invalid retains full hold, exact replay/new instance never redispatches (316.779216ms)
+✔ C PG action retains full hold, exact replay/new instance never redispatches (401.799948ms)
+✔ C PG overrun retains full hold, exact replay/new instance never redispatches (302.992056ms)
+✔ C PG predecessor blocks corrective attempt; historical inspection/settlement after advance clears it (302.368485ms)
+✔ C PG lost correlation COMMIT acknowledgement emits no capability and no fake Create (220.170708ms)
+✔ C PG stale/revoked authority cannot start a prepared Claude request (136.659785ms)
+(node:58465) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup (12782.873379ms)
+✔ Owner consent missing prevents transmission (5768.336877ms)
+✔ Owner consent revoked prevents transmission (6574.510302ms)
+✔ Owner consent wrong-fingerprint prevents transmission (5977.268975ms)
+✔ Owner consent wrong-exposure prevents transmission (5836.117714ms)
+✔ Owner consent unauthenticated prevents transmission (5657.941277ms)
+✔ ambiguous/revoked/lost start retains hold: {"unknown":true} (9032.271686ms)
+✔ ambiguous/revoked/lost start retains hold: {"timeout":true} (9182.799536ms)
+✔ ambiguous/revoked/lost start retains hold: {"revokeAtCredential":true} (7651.844089ms)
+✔ ambiguous/revoked/lost start retains hold: {"loss":true} (7621.014036ms)
+✔ two concurrent Controller ticks and a restarted worker cannot duplicate a transmission (10267.981693ms)
+✔ missing/revoked protected profile prevents activation before any finance or credential access (6014.189973ms)
+✔ unknown POST outcome is recovered by authenticated GET-only factual reconciliation without another start (12977.600177ms)
+✔ deny exact expired boundary (5484.733564ms)
+✔ deny exact budget-conflict boundary (6908.48574ms)
+✔ deny exact audit-deleted boundary (6580.754375ms)
+✔ escaped credential in nested SSE proposal cannot settle or appear in audit/results (9434.276912ms)
+✔ financial risk consent denies missing independently of transmission (6493.93828ms)
+✔ financial risk consent denies revoked independently of transmission (7116.219102ms)
+✔ financial risk consent denies request independently of transmission (7369.167997ms)
+✔ financial risk consent denies owner independently of transmission (5647.902519ms)
+✔ financial risk consent denies policy independently of transmission (5531.333104ms)
+✔ financial risk consent denies audit independently of transmission (6569.223265ms)
+✔ financial risk consent denies extra-audit independently of transmission (6846.744723ms)
+✔ financial risk consent denies request-row independently of transmission (6694.939983ms)
+✔ financial risk consent denies decision independently of transmission (6779.353557ms)
+✔ financial risk consent denies journal independently of transmission (9203.104231ms)
+✔ financial exact concurrent approval and duplicate ticks yield one decision and one simulated POST (10065.360298ms)
+✔ financial separate Owner decision rejects expired (6050.926634ms)
+✔ financial separate Owner decision rejects too-long (6097.891428ms)
+✔ financial separate Owner decision rejects missing-ack (5552.291971ms)
+✔ financial separate Owner decision rejects false-ack (3759.57655ms)
+✔ financial separate Owner decision rejects foreign-session (3262.694508ms)
+✔ financial approval cannot transfer to changed account (3589.077321ms)
+✔ financial approval cannot transfer to changed model (3635.241879ms)
+✔ financial approval cannot transfer to changed project (3604.871561ms)
+✔ financial expired recorded consent denies without reservation (5072.125977ms)
+✔ financial lost approval ACK survives restart without another decision or POST (5938.21714ms)
+✔ financial lost start ACK survives restart without another decision or POST (4819.382359ms)
+✔ financial lost post ACK survives restart without another decision or POST (5604.889329ms)
+✔ financial and transmission consume roll back atomically with failed durable START (5026.586393ms)
+✔ financial revoke queued ahead of START on existing durable project guard wins (4666.522476ms)
+✔ financial consent never substitutes for missing transmission approval (3946.610146ms)
+✔ risk-approved fake overrun remains durable and cannot be erased by revocation or cleanup (5944.640914ms)
+✔ financial revocation after durable start but before POST retains exposure and denies transmission (5954.084229ms)
+✔ concurrent differing financial decisions cannot create a second consent for one attempt (3561.726008ms)
+✔ registered repository revision changed before IO denies transmission (4831.856372ms)
+✔ orphan final POST audit is rejected before transmission and preserves unresolved hold (5588.576723ms)
+(node:58470) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fresh recovery root reconstructs known historical IDs, settles with GET only and physically cleans original worker (19120.570217ms)
+✔ expired transmission consent cannot authorize GET; fresh separate limited recovery consent can (21857.733439ms)
+✔ unknown identity / lost start ACK remains blocked after restart {"unknownIdentity":true} (9380.009565ms)
+✔ unknown identity / lost start ACK remains blocked after restart {"startLoss":true} (8000.41694ms)
+✔ independent Node process reconstructs historical recovery with no JS frame or start capability (18058.963201ms)
+✔ two independent recovery processes cannot replace worker or duplicate financial reservation (18187.780997ms)
+✔ GET failure remains unresolved with full hold and no new POST (11645.218495ms)
+✔ GET running remains unresolved with full hold and no new POST (12647.022716ms)
+✔ GET forged remains unresolved with full hold and no new POST (12088.99704ms)
+✔ GET echo remains unresolved with full hold and no new POST (12369.379955ms)
+✔ deny revoked/changed owner before GET (10457.099424ms)
+✔ deny revoked/changed profile before GET (9956.111609ms)
+✔ deny revoked/changed grant before GET (10371.643448ms)
+✔ deny revoked/changed expired-recovery before GET (11197.048283ms)
+✔ deny revoked/changed other-project before GET (10416.023632ms)
+✔ deny revoked/changed other-attempt before GET (10673.331991ms)
+✔ deny revoked/changed changed-request before GET (10526.321643ms)
+✔ recovery revocation and changed idempotent approval payload deny without GET (12389.047327ms)
+✔ source revoked during successful GET cannot settle at the durable boundary (7001.819473ms)
+✔ transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure (9069.018576ms)
+✔ physical worktree drift prevents cleanup release even after factual settlement (7764.257354ms)
+✔ lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry (7803.352467ms)
+✔ settled result already observed by original Controller remains eligible for historical cleanup after restart (7875.794404ms)
+✔ expired fresh recovery consent blocks retrieval until a separately approved replacement (12137.586927ms)
+✔ lost recovery-admission ACK is replayable after restart without repeated provider start (8689.84804ms)
+(node:58482) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ real preparation-only Controller → exact approved intent → authority → profile → lifetime → Git → locked canonical request, with no reservation/transmission (11924.700146ms)
+✔ fresh Owner checks and source revocation before COMMIT preserve Controller CAS and prevent stale intent (1796.979068ms)
+✔ Controller CAS replay/concurrency and protected-source/input revocation cannot create alternative intent or worker (6062.740745ms)
+✔ unknown budget read and authority revoked after request inspection deny final boundary (11407.678739ms)
+✔ physical prepared-worktree drift is denied on retry instead of trusting idempotent journal state (7387.372845ms)
+✔ preparation_only cannot observe/reconcile a pending execution or fabricate any gate evidence (1289.099027ms)
+(node:58661) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ migration PG: full real 0001–0029 applied once, no seed, checksummed replay and readiness (2537.394323ms)
+✔ migration PG: checksum drift blocks before later SQL, original history retained (873.270094ms)
+✔ migration PG: failure is atomic, later SQL not applied, retry requires corrected trusted file (680.507184ms)
+✔ migration PG: failed append preserves prior committed migration, no history for failure (481.198326ms)
+✔ migration PG: simultaneous migrators serialize; loser fails closed without applying (361.708365ms)
+✔ migration PG: concurrent fresh bootstrap cannot apply any migration twice (322.320274ms)
+✔ migration PG: unknown/gapped metadata or existing unmanaged schema is never auto-adopted (415.92427ms)
+✔ migration PG: CLI runs only explicit apply, returns fixed safe output and replay counts (3338.677484ms)
+✔ B3 M12 final Owner acceptance skipped: live behavioral mutant killed (13200.49701ms)
+ℹ Original real-PG scenario exit0; mutant imported/executed actual pipeline then violated Owner assertion; no compile/import-only kill. M12 attacks both service and DB backstop in disposable copies.
+✔ B3 M17 stale Owner approval accepted: live behavioral mutant killed (14930.259261ms)
+ℹ Original real-PG scenario exit0; mutant imported/executed actual pipeline then violated Owner assertion; no compile/import-only kill. M12 attacks both service and DB backstop in disposable copies.
+(node:58822) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ nullable approved-pointer fields cannot bypass SQL grouped CHECK via NULL (81.531364ms)
+✔ run JSON missing canonical required identity fields cannot pass CHECK via NULL (61.333327ms)
+✔ recorded operation requires non-NULL evidence fingerprint, not nullable comparison (63.977283ms)
+✔ direct SQL task approved/completed cannot gain authority from fabricated same-tx journal (193.486526ms)
+✔ generic controller Owner approval cannot exist without typed exact binding (7.945014ms)
+✔ M12 pending final Owner gate cannot be bypassed by direct complete command (2673.074394ms)
+✔ M17 stale Owner request after factual task cancellation cannot be approved (2527.696274ms)
+✔ cancelled snapshot with unresolved started exposure blocks overlapping work until historical settlement (1093.994207ms)
+✔ populated0018→0019→0020 preserves legacy tasks/plans plus enrolled roadmap facts without backfill (2220.879391ms)
+✔ B3 M8 unknown executor outcome redispatched: compiled behavioral PostgreSQL mutant killed (14445.158681ms)
+ℹ original exit0; mutant import exit0; real PostgreSQL behavioral assertions exit1; disposable copies/databases removed
+✔ B3 M9 Router selection treated as start authority: compiled behavioral PostgreSQL mutant killed (10867.198299ms)
+ℹ original exit0; mutant import exit0; real PostgreSQL behavioral assertions exit1; disposable copies/databases removed
+✔ B3 M15 common predecessor barrier bypassed on corrective executor switch: compiled behavioral PostgreSQL mutant killed (11113.015506ms)
+ℹ original exit0; mutant import exit0; real PostgreSQL behavioral assertions exit1; disposable copies/databases removed
+(node:59555) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ controller claim+exact plan approval durable across fresh store restart (251.892804ms)
+✔ controller command replay before next-action selection returns exact original state (135.573089ms)
+✔ same commandId changed intent conflicts with no new revision (105.068836ms)
+✔ parallel controller state CAS permits exactly one transition (108.478226ms)
+✔ createRun uses approved exact plan, persists canonical snapshot/history, starts parent running (194.034554ms)
+✔ two controllers cannot create/start the same DevelopmentTask twice (251.673823ms)
+✔ run transition is accepted AI011 event, revision CAS/history survive restart (361.002463ms)
+✔ caller cannot fabricate executor patch/failure or Quality/Security PASS (380.969861ms)
+✔ caller cannot directly approve/complete parent through task state API (154.740165ms)
+✔ missing/unapproved/stale exact plan prevents consumption (126.042761ms)
+✔ forged approved plan/admission payload never creates another plan/task (220.800141ms)
+✔ same-plan dependencies prevent later wave before predecessor completion (218.720547ms)
+✔ same-plan independent disjoint wave nodes can create without duplicating scheduler (359.366717ms)
+✔ cross-ProjectTask overlapping admitted paths serialize/block (401.041008ms)
+✔ direct SQL snapshot/version overwrite and history mutation rejected (366.637061ms)
+✔ Owner cannot reset execution-bearing task back to draft (196.603752ms)
+✔ lost controller COMMIT ACK reconciles historical state by command, no duplicate writes (138.588384ms)
+✔ unknown controller COMMIT outcome remains recovery_required without retry (132.465599ms)
+✔ hostile command getters/proxies rejected before any query (0.306334ms)
+✔ controller connection-class08 error destroys session after successful rollback (175.464695ms)
+✔ plan approval optional controller revision binds exact intent and rejects changed/stale revision (174.205244ms)
+✔ immutable controller readRevision is scoped, fresh/deeply frozen and issues no authority/write (233.768701ms)
+(node:60109) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B3 checkpoint B openai: actual durable pipeline to settled result, fresh controller each tick (1744.768996ms)
+✔ B3 checkpoint B anthropic: actual durable pipeline to settled result, fresh controller each tick (881.242561ms)
+✔ B3 exact tick replay returns historical committed state and never calls executor twice (940.184613ms)
+✔ B3 Router selection is not start authority and creates zero executor rights (542.843487ms)
+✔ B3 concurrent attempt start: one persisted operation, one fence winner, one provider transmission (1501.832589ms)
+✔ B3 ambiguous transmission cannot be retried by exact replay, new command, restart or executor switch (1394.782916ms)
+✔ B3 missing immutable plan enters Owner planning boundary with zero executor operations (202.002809ms)
+✔ B3 caller cannot choose taskClass/provider/executor or smuggle getter into controller command (78.391394ms)
+✔ B3 C openai: full QA, independent Security, final Owner acceptance, one completion (2205.043763ms)
+✔ B3 C anthropic: full QA, independent Security, final Owner acceptance, one completion (2506.796517ms)
+✔ B3 C corrective openai→anthropic: repair routing, shared authority, full QA/Security rerun (3503.246697ms)
+✔ B3 C corrective anthropic→openai: repair routing, shared authority, full QA/Security rerun (3155.723707ms)
+✔ B3 C repeated failure stops at attempt two; distinct failures stop at maximum three (7084.530629ms)
+✔ B3 C final Owner rejection blocks; technical completion is not acceptance (2211.559664ms)
+✔ B3 C scope expansion creates one Owner gate; hard stop cannot create an overridable gate (3853.387986ms)
+✔ B3 C known session recovery uses retrieval only; crash after fence before identity never regains start (3031.544886ms)
+✔ B3 C exact final gate request and Owner decision races have one factual queue/decision/completion (3074.236066ms)
+✔ B3 C cancellation invalidates pending exact Owner result approval; no stale override (1944.375886ms)
+✔ B3 C missing or self-certified QA/Security evidence never advances the execution (2817.956804ms)
+✔ B3 C changed candidate availability after selection blocks actual start (523.609551ms)
+✔ B3 C analysis-only report uses factual report evidence and still requires full gates/Owner acceptance (1975.359344ms)
+✔ B3 C analysis correction remains report-only across provider switch while trusted class becomes repair (2558.277884ms)
+✔ B3 C plan waves disjoint nodes coexist; completed nodes never rerun (6990.786692ms)
+✔ B3 C plan waves overlap serializes; completed nodes never rerun (7261.477327ms)
+✔ B3 C same corrective attempt race has one factual attempt transition and no duplicate dispatch (2792.275315ms)
+✔ B3 C final Owner decision racing cancellation never completes a cancelled task (2072.250307ms)
+✔ B3 C only Owner-accepted completion unlocks the next roadmap ProjectTask (2065.402197ms)
+✔ B3 blocked production mode cannot invoke context, prepare, provider or gate ports (540.104083ms)
+✔ B3 approval-request ticks replay their exact immutable state and reject changed revision (1751.870074ms)
+✔ B3 corrective frontier disjoint openai: two factual starts before either terminal outcome, restart one/both and complete (4442.761566ms)
+✔ B3 corrective frontier disjoint anthropic: two factual starts before either terminal outcome, restart one/both and complete (3989.059951ms)
+✔ B3 corrective frontier overlap: second start remains blocked through first implementation and full gates (4136.278258ms)
+✔ B3 corrective frontier concurrent controllers: each disjoint node has one legitimate start and one operation (3709.117979ms)
+✔ R1 scope omits repository: original GREEN, executing behavioral mutant killed (2181.720803ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after executing unit/real PG behavior; repository untouched.
+✔ R2 scope omits admitted paths: original GREEN, executing behavioral mutant killed (3062.83336ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after executing unit/real PG behavior; repository untouched.
+✖ R3 advance ignores changed stable scope: original GREEN, executing behavioral mutant killed (1267.697667ms)
+✖ R4 same-attempt full rewrite allowed: original GREEN, executing behavioral mutant killed (992.250738ms)
+✖ R5 legacy NULL executor switch allowed: original GREEN, executing behavioral mutant killed (1762.559464ms)
+✖ R6 revoke rewrites full fingerprint: original GREEN, executing behavioral mutant killed (1414.85284ms)
+✖ R7 stale exposure starts after rebind: original GREEN, executing behavioral mutant killed (832.847857ms)
+✖ R8 provider switch bypasses predecessor: original GREEN, executing behavioral mutant killed (904.941853ms)
+(node:60957) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+fatal: not a git repository (or any of the parent directories): .git
+node:internal/test_runner/harness:124
+      throw err;
+      ^
+
+Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts
+fatal: not a git repository (or any of the parent directories): .git
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any of the parent directories): .git\n'
+  ],
+  pid: 61012,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+}
+
+Node.js v24.22.2
+✖ tests/pg/executor-authority-rebinding.test.mts (1478.173668ms)
+(node:61013) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B3 PG mapped Run requires exact intent binding, including through legacy authority/start factories (685.557709ms)
+✔ B3 PG binding pins invocation, target account/model and financial policy before first reservation (471.941676ms)
+✔ B3 PG cancellation before authority registration prevents late registration/reservation (255.417143ms)
+✔ B3 PG cancellation after reservation prevents start and atomically journals revocation (366.464944ms)
+✔ B3 PG cancel/start race x10: cancel wins; no deadlock or duplicate provider right (4115.262408ms)
+✔ B3 PG cancel/start race x10: start wins; no deadlock or duplicate provider right (4988.008354ms)
+✔ B3 PG historical definitive settlement survives cancellation without altering cancelled parent (490.31405ms)
+✔ B3 PG borrowed historical reader reuses one owned transaction/client and exposes no start methods (465.26546ms)
+✔ B3 PG controller terminal transition reuses accepted finance integrity validation (539.17781ms)
+✔ B3 PG controller terminal transition reuses accepted provenance integrity validation (542.822907ms)
+✔ B3 PG controller terminal transition reuses accepted audit integrity validation (525.178076ms)
+(node:61233) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG stale canonical snapshot alone cannot reserve or obtain start commitment (49.90203ms)
+✔ PG register active generation 1 and journal atomically (35.414878ms)
+✔ PG exact register replay deterministic fresh/frozen, configuration immutable (39.794884ms)
+✔ PG conflicting register cannot silently overwrite Run facts (60.438613ms)
+✔ PG store recreation preserves active authority and inspection never issues capability (159.788538ms)
+✔ PG reservation binds immutable generation and both authority fingerprints (67.977535ms)
+✔ PG revoked authority blocks reserve, bind and stale start; pre-start exposure remains cancellable (124.440948ms)
+✔ PG revoke idempotent, generation irreversible; same attempt cannot reactivate (165.784743ms)
+✔ PG independent OS process revocation fences already-created stale factory after restart (1451.745796ms)
+✔ PG canonical corrective 2 then 3 advancement preserves journal and generation (137.789226ms)
+✔ PG revoked attempt may advance only to new canonical corrective attempt/generation (68.62609ms)
+✔ PG skipped attempt and valid-looking repaired prior history denied (108.115371ms)
+✔ PG authority advance invalidates stale reservation/bind/start, cannot rebind historical exposure (104.375594ms)
+✔ PG revoke/start race x10: start wins current-authority lock; legal serialized outcome only (1382.8775ms)
+✔ PG revoke/start race x10: mutation wins current-authority lock; legal serialized outcome only (1441.949006ms)
+✔ PG advance/start race x10: start wins current-authority lock; legal serialized outcome only (1659.627873ms)
+✔ PG advance/start race x10: mutation wins current-authority lock; legal serialized outcome only (1325.18299ms)
+✔ PG Project pause committed while start waits is re-evaluated and denied (91.356103ms)
+✔ PG archived Project cannot start even with active authority (58.947415ms)
+✔ PG cross-workspace authority indistinguishable from absent; zero foreign snapshots (35.796674ms)
+✔ PG changed plan cannot register/advance/bind/start over existing authority (136.590147ms)
+✔ PG changed task cannot register/advance/bind/start over existing authority (108.629494ms)
+✔ PG changed admission cannot register/advance/bind/start over existing authority (123.479101ms)
+✔ PG changed run cannot register/advance/bind/start over existing authority (129.043922ms)
+✔ PG revoke lost COMMIT acknowledgement latches closed; reconnect observes factual generation (100.046393ms)
+✔ PG advance lost COMMIT acknowledgement latches closed; reconnect observes factual generation (118.633632ms)
+✔ PG direct DB constraints deny generation rollback/reuse, identity rewrite, bad shape and missing journal (99.485064ms)
+✔ PG normal control: authority + fence commits once, no provider dispatch or capability reconstruction (108.212694ms)
+✔ PG concurrent registration x10 creates only one generation/event without silent overwrite (75.808863ms)
+✔ PG valid-shaped authority transition without matching journal rolls back at COMMIT (52.44993ms)
+(node:61372) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG outcome success: durable result + settled exposure + exactly one release + immutable journal (170.466999ms)
+✔ PG outcome restart returns complete byte-identical patch/report, independently validated and fresh/frozen (259.29352ms)
+✔ PG exact replay idempotent, no second release/result/event; inputs unchanged (246.69287ms)
+✔ PG bounded large proposal survives JSON escaping and restart byte-for-byte without truncation (346.614512ms)
+✔ PG independent OS-process restart recovers result, never reconstructs provider start (1314.494225ms)
+✔ PG conflicting terminal replay never overwrites first result (119.033521ms)
+✔ PG concurrent exact settlements x10: independent connections release once (2246.462763ms)
+✔ PG concurrent conflicting settlements x10: independent connections release once (1854.316621ms)
+✔ PG definitive rejected settles only with trusted terminal evidence (104.444122ms)
+✔ PG definitive failed settles only with trusted terminal evidence (116.730134ms)
+✔ PG failed-shaped result without terminal evidence is not sufficient (83.83863ms)
+✔ PG outcome_unknown keeps FULL exposure, no result, no start replay (82.025503ms)
+✔ PG real injected transport timeout: ambiguity remains held, never terminal storage (143.281119ms)
+✔ PG real injected transport 5xx: ambiguity remains held, never terminal storage (214.628529ms)
+✔ PG real injected transport invalid: ambiguity remains held, never terminal storage (236.119239ms)
+✔ PG real injected transport budget: ambiguity remains held, never terminal storage (119.910627ms)
+✔ PG later trusted reconciliation settles exact previously ambiguous start (146.340252ms)
+✔ PG settled result cannot reopen through reconciliation, cancel or late evidence (150.332612ms)
+✔ PG concurrent reconcile-first/reconciliation race x10 cannot reopen or lose result (1675.441871ms)
+✔ PG concurrent settle-first/reconciliation race x10 cannot reopen or lose result (1982.459081ms)
+✔ PG authority revoked after start does not block historical result (188.92221ms)
+✔ PG authority advanced after start does not block historical result (131.175437ms)
+✔ PG Project paused after start preserves historical result (129.788643ms)
+✔ PG Project archived after start preserves historical result (114.757357ms)
+✔ PG foreign workspace has neither result read nor settlement authority (177.756081ms)
+✔ PG changed request/invocation/attempt/repository cannot settle or read factual result (89.288462ms)
+✔ PG reserved attempt cannot acquire terminal result (121.818791ms)
+✔ PG prepared attempt cannot acquire terminal result (106.454567ms)
+✔ PG cancelled attempt cannot acquire terminal result (142.051508ms)
+✔ PG settlement COMMIT ack loss: null success, latched closed, restart observes ONE result/release (185.183659ms)
+✔ PG rollback at executor:outcome-insert preserves prior held exposure with no result (90.030255ms)
+✔ PG rollback at executor:settlement-release preserves prior held exposure with no result (159.685064ms)
+✔ PG rollback at executor:audit preserves prior held exposure with no result (83.274599ms)
+✔ PG usage missing/zero is allowed evidence, never fictional exact USD cost (102.210239ms)
+✔ PG latest monotonic usage survives missing terminal evidence fields, consumed cents never becomes billing (123.857485ms)
+✔ PG contradictory cap evidence cannot settle and retains full held exposure (164.249207ms)
+✔ PG contradictory usage evidence cannot settle and retains full held exposure (89.152789ms)
+✔ PG contradictory consumed evidence cannot settle and retains full held exposure (171.430385ms)
+✔ PG corrupted fingerprint read fails closed even after restart (109.502195ms)
+✔ PG corrupted payload read fails closed even after restart (237.735704ms)
+✔ PG corrupted journal read fails closed even after restart (280.227803ms)
+✔ PG corrupted exposure read fails closed even after restart (122.491595ms)
+✔ PG corrupted budget read fails closed even after restart (154.96686ms)
+✔ PG direct constraints reject result absence/overwrite/rebinding/delete/backwards state and journal changes (325.46211ms)
+✔ PG production composition remains blocked: zero credential reads/network, no result fabrication (113.892629ms)
+✔ PG populated 0013 → 0014 → 0015 → 0016 preserves all legacy evidence without fabricated authority/results/provider IDs (2369.3673ms)
+✔ PG complete outcome suite has no deadlocks and aggregate equals active held exposures (2.55136ms)
+✔ PG terminal overrun is durably observed without result settlement or increasing authorization (125.840304ms)
+✔ M1 Claude provider omitted from correlation: original GREEN, behavioral mutant killed (3088.481175ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M2 Claude policy accepts OpenAI target: original GREEN, behavioral mutant killed (3884.235458ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M3 unknown outcome fallback duplicates Create: original GREEN, behavioral mutant killed (3885.554277ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M4 known-ID read client gains mutation capability: original GREEN, behavioral mutant killed (2976.7841ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M5 missing ID becomes retryable: original GREEN, behavioral mutant killed (3334.003654ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M6 idle becomes unconditional terminal success: original GREEN, behavioral mutant killed (2347.927019ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M7 conflicting duplicate silently ignored: original GREEN, behavioral mutant killed (2803.147907ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M8 configuration drift ignored: original GREEN, behavioral mutant killed (3663.576276ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M9 provider switch bypasses predecessor: original GREEN, behavioral mutant killed (11231.626304ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+✔ M10 common Owner/verification/retry result semantics weakened: original GREEN, behavioral mutant killed (3254.018456ms)
+ℹ Original exit0; mutant exit1/ERR_ASSERTION after actual execution; no repository source mutation.
+(node:62095) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ D PG openai: complete common pipeline, restart, historical read-only recovery, settle/replay once (791.537574ms)
+✔ D PG openai: timeout, one transmission/full hold/no automatic retry (416.161092ms)
+✔ D PG openai: malformed, one transmission/full hold/no automatic retry (487.795042ms)
+✔ D PG openai: missing, one transmission/full hold/no automatic retry (512.581615ms)
+✔ D PG openai: overshoot, one transmission/full hold/no automatic retry (468.342726ms)
+✔ D PG openai: exact duplicate identity idempotent, conflicting identity never replaces it (339.797527ms)
+✔ D PG openai: stale authority, changed context/repository/executor and provider swaps fail closed (135.240177ms)
+✔ D PG openai: start race across ten independent stores has one acknowledged provider right (1078.594563ms)
+✔ D PG anthropic: complete common pipeline, restart, historical read-only recovery, settle/replay once (512.686294ms)
+✔ D PG anthropic: timeout, one transmission/full hold/no automatic retry (314.195013ms)
+✔ D PG anthropic: malformed, one transmission/full hold/no automatic retry (460.72711ms)
+✔ D PG anthropic: missing, one transmission/full hold/no automatic retry (318.149677ms)
+✔ D PG anthropic: overshoot, one transmission/full hold/no automatic retry (395.910681ms)
+✔ D PG anthropic: exact duplicate identity idempotent, conflicting identity never replaces it (176.800405ms)
+✔ D PG anthropic: stale authority, changed context/repository/executor and provider swaps fail closed (116.710205ms)
+✔ D PG anthropic: start race across ten independent stores has one acknowledged provider right (980.916183ms)
+✔ D PG switch openai->anthropic: reconciliation/zero usage never clears predecessor; definitive settlement does (430.919812ms)
+✔ D PG switch anthropic->openai: reconciliation/zero usage never clears predecessor; definitive settlement does (480.828228ms)
+✔ D PG identical Session strings remain provider/account scoped; foreign workspace cannot rebind (465.04207ms)
+✔ D PG one aggregate budget admits both providers and releases only through shared definitive settlement (436.126356ms)
+✔ M1 remove barrier: real PG original GREEN; behavioral mutant killed (7562.952308ms)
+ℹ M1 remove barrier: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+✔ M2 scope by account: real PG original GREEN; behavioral mutant killed (8838.157552ms)
+ℹ M2 scope by account: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+✔ M3 reconciliation treated clear: real PG original GREEN; behavioral mutant killed (9573.264514ms)
+ℹ M3 reconciliation treated clear: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+✔ M4 expiry treated clear: real PG original GREEN; behavioral mutant killed (13468.105121ms)
+ℹ M4 expiry treated clear: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+✔ M5 reserve-only barrier: real PG original GREEN; behavioral mutant killed (7806.864892ms)
+ℹ M5 reserve-only barrier: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+✔ M6 zero tokens treated clear: real PG original GREEN; behavioral mutant killed (8725.085902ms)
+ℹ M6 zero tokens treated clear: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+✔ M7 historical settlement needs current authority: real PG original GREEN; behavioral mutant killed (8120.651265ms)
+ℹ M7 historical settlement needs current authority: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+✔ M8 query wrong Run: real PG original GREEN; behavioral mutant killed (8871.532542ms)
+ℹ M8 query wrong Run: original=exit0; mutant=exit1/ERR_ASSERTION; actual PG statements executed; temp copies cleaned
+(node:62638) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B1 core RED/GREEN: advance allowed, successor blocked until definitive historical settlement (220.322928ms)
+✔ B1 reconciliation: all active stages blocked; historical evidence/identity/retrieval still settles (660.525053ms)
+✔ B1 account/model independence {"accountId":"account-b"} (250.971301ms)
+✔ B1 account/model independence {"modelId":"model-b"} (134.579519ms)
+✔ B1 account/model independence {"accountId":"account-b","modelId":"model-b"} (211.881569ms)
+✔ B1 pre-start reserved does not block; stale factory cannot start (136.809873ms)
+✔ B1 pre-start prepared does not block; stale factory cannot start (181.214209ms)
+✔ B1 pre-start cancelled does not block; stale factory cannot start (239.294748ms)
+✔ B1 any earlier attempt blocks, not only immediate predecessor (232.552481ms)
+✔ B1 Run/workspace isolation: unrelated started work does not block corrective admission (195.174822ms)
+✔ B1 restart: DB-only barrier survives store recreation; historical fresh store clears it (253.952579ms)
+✔ B1 TTL/zero usage: factual expiry never clears reconciliation hold (2126.157989ms)
+✔ B1 legacy prepared successor: replay/prepare/start all recheck barrier before idempotency (239.13622ms)
+✔ B1 race start/advance x10: start wins; never two committed starts (1463.664384ms)
+✔ B1 race start/advance x10: advance wins; never two committed starts (1781.905667ms)
+✔ B1 race settlement/reserve x10: settlement wins budget lock (2344.662723ms)
+✔ B1 race settlement/reserve x10: successor wins budget lock (2149.922933ms)
+✔ B1 predecessor query DB failure latches closed, emits no raw data or successor hold (205.239504ms)
+✔ B1 malformed predecessor response is not absence and latches the store closed (198.678192ms)
+✔ B1 lost settlement COMMIT ACK: no result escapes; fresh factual settlement alone clears barrier (249.000445ms)
+✔ B1 no deadlocks or duplicate provider rights in barrier race suite (5.105675ms)
+fatal: not a git repository (or any of the parent directories): .git
+node:internal/test_runner/harness:124
+      throw err;
+      ^
+
+Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts
+fatal: not a git repository (or any of the parent directories): .git
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any of the parent directories): .git\n'
+  ],
+  pid: 62839,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+}
+
+Node.js v24.22.2
+✖ tests/pg/executor-provider-constraint-mutations.test.mts (433.156912ms)
+(node:62840) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+fatal: not a git repository (or any of the parent directories): .git
+node:internal/test_runner/harness:124
+      throw err;
+      ^
+
+Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts
+fatal: not a git repository (or any of the parent directories): .git
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any of the parent directories): .git\n'
+  ],
+  pid: 62890,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+}
+
+Node.js v24.22.2
+✖ tests/pg/executor-provider-constraint.test.mts (1204.455614ms)
+(node:62891) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+fatal: not a git repository (or any of the parent directories): .git
+node:internal/test_runner/harness:124
+      throw err;
+      ^
+
+Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts
+fatal: not a git repository (or any of the parent directories): .git
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any of the parent directories): .git\n'
+  ],
+  pid: 62935,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+}
+
+Node.js v24.22.2
+✖ tests/pg/executor-provider-identity.test.mts (966.766391ms)
+(node:62939) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG W5 exact saved IDs -> completed proposal -> atomic settlement; replay no double release (674.000619ms)
+✔ PG OS-process restart none -> retrieval -> durable result, no capability resurrection (2339.626424ms)
+✔ PG OS-process restart session -> retrieval -> durable result, no capability resurrection (2406.597902ms)
+✔ PG OS-process restart turn -> retrieval -> durable result, no capability resurrection (2206.066294ms)
+✔ PG session-only discovers exactly one root; persists through fresh store (184.357904ms)
+✔ PG correlation-only exactly one exhaustive session match persists session and turn (231.946044ms)
+✔ PG correlation zero: full hold, no absence proof (166.821941ms)
+✔ PG correlation multiple: full hold, no absence proof (158.366841ms)
+✔ PG correlation incomplete: full hold, no absence proof (153.583493ms)
+✔ PG nonterminal queued stays held (196.728076ms)
+✔ PG nonterminal in_progress stays held (253.129831ms)
+✔ PG nonterminal waiting stays held (186.230038ms)
+✔ PG completed final answer across pages, reasoning discarded (314.187321ms)
+✔ PG completed missing final answer stays recovery_required (295.750844ms)
+✔ PG terminal failed settles static failed result (291.283381ms)
+✔ PG terminal cancelled settles static failed result (416.085244ms)
+✔ PG final corrective: failed with null error settles factual provider failure (191.989901ms)
+✔ PG final corrective: cancelled structured error keeps full hold and no terminal result (298.267084ms)
+✔ PG missing usage permits factual terminality, never invents cost (194.383864ms)
+✔ PG usage-arithmetic contradiction holds exposure (359.740492ms)
+✔ PG usage-regression contradiction holds exposure (356.605753ms)
+✔ PG consumed-overcap contradiction holds exposure (284.674882ms)
+✔ PG consumed-regression contradiction holds exposure (147.536647ms)
+✔ PG historical recovery after revoked (254.547943ms)
+✔ PG historical recovery after advanced (252.45786ms)
+✔ PG historical recovery after paused (202.474395ms)
+✔ PG historical recovery after archived (203.384089ms)
+✔ PG independent-store concurrent turn reconciliation x10: single result/release and idempotent discovery (3492.804906ms)
+✔ PG independent-store concurrent none reconciliation x10: single result/release and idempotent discovery (3731.973193ms)
+✔ PG conflicting terminal result cannot overwrite result or release twice (355.93623ms)
+✔ PG foreign tenant opaque: zero retrieval, no partial output (167.189971ms)
+✔ PG foreign accountId: zero provider GET (117.795284ms)
+✔ PG foreign modelId: zero provider GET (138.212558ms)
+✔ PG production composition cannot read credentials, retrieve or create provider execution (118.436826ms)
+✔ PG GET unavailable never retries, redispatches or settles (181.626337ms)
+✔ PG independent conflicting identity recovery x10: first fact never overwritten (3148.530021ms)
+✔ PG independent conflicting result recovery x10: first fact never overwritten (3473.333263ms)
+✔ PG lost settlement COMMIT ACK: no partial output; fresh recovery replay reads committed result (271.607486ms)
+✔ PG final uniqueness/deadlock audit (3.996105ms)
+✔ PG corrective: official opaque item cursor + failed-session string + bound initial user -> durable terminal recovery (290.221416ms)
+✔ PG corrective cursor-loop: no terminal result, full hold (211.461216ms)
+✔ PG corrective missing-cursor: no terminal result, full hold (167.592864ms)
+✔ PG corrective oversized-cursor: no terminal result, full hold (165.153712ms)
+✔ PG corrective duplicate-item: no terminal result, full hold (209.449122ms)
+✔ PG corrective extra-user: no terminal result, full hold (249.296982ms)
+✔ PG corrective changed-user: no terminal result, full hold (313.077524ms)
+✔ PG corrective user-only: no terminal result, full hold (227.543095ms)
+✔ PG corrective nonfailed-error: no terminal result, full hold (218.40417ms)
+✔ financial G3: above-limit observation survives restart without increasing allocation or another POST (238.861103ms)
+✔ financial G3: valid spend observation persists even when subsequent turn evidence is malformed (210.882128ms)
+✔ financial G3: rounded zero and missing usage never become known zero billing (283.52288ms)
+(node:63554) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B2 PG openai: Router ALLOW cannot reserve/start/rebind durable authority (107.985296ms)
+✔ B2 PG anthropic: Router ALLOW cannot reserve/start/rebind durable authority (96.489947ms)
+(node:63726) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG OS process restart: reserve/prepare/start survive separate Node processes; no capability resurrection (7414.244371ms)
+✔ PG restart: durable reservation, preparation and aggregate exposure survive recreation (144.356723ms)
+✔ PG independent connections: same attempt has exactly one committed start; restart cannot reissue (257.067883ms)
+✔ PG factual attempts: changed invocation ID cannot reserve again; legitimate corrective 2/3 can (402.81028ms)
+✔ PG aggregate: ten independent connections cannot race above durable total; policy cannot be replaced (570.778608ms)
+✔ PG concurrency x10: independent sessions commit exactly one start, never a restart/replay capability (1807.741724ms)
+✔ PG double cancel x10: release exactly once, never reopen cancelled attempt (1301.152911ms)
+✔ PG start-vs-cancel x10: one legal outcome, no post-start release (1126.416297ms)
+✔ PG one-way binding: changed context/fingerprint cannot rebind or start (98.253609ms)
+✔ PG binding conflict: changing executor does not create a new factual attempt (98.133572ms)
+✔ PG binding conflict: changing version does not create a new factual attempt (113.656588ms)
+✔ PG binding conflict: changing repository does not create a new factual attempt (145.903688ms)
+✔ PG binding conflict: changing baseline does not create a new factual attempt (105.378048ms)
+✔ PG binding conflict: changing account does not create a new factual attempt (113.933136ms)
+✔ PG binding conflict: changing model does not create a new factual attempt (106.13356ms)
+✔ PG binding conflict: changing mode does not create a new factual attempt (102.05972ms)
+✔ PG binding conflict: changing invocation does not create a new factual attempt (114.922653ms)
+✔ PG workspace/account isolation: foreign tenant cannot inspect, prepare, cancel or commit another tenant's attempt (152.11526ms)
+✔ PG policy/project/tenant revocation is checked inside the start transaction (84.859957ms)
+✔ PG expiry: lock wait does not authorize a reservation expired while waiting; expiry never releases by itself (1214.176172ms)
+✔ PG reconciliation/evidence: sticky unknown state holds full micros; zero/best-effort usage never settles (139.483261ms)
+✔ PG COMMIT ambiguity: acknowledged server commit with lost client acknowledgement returns NO capability; recreate remains fenced (103.52241ms)
+✔ PG corruption: counter drift/impossible state fails closed before start (64.995332ms)
+✔ PG direct writes: constraints/FKs reject invalid shapes, cross-tenant project, duplicate attempt and missing audit (91.450659ms)
+(node:64122) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ candidate: ONE real planning Run through the runtime — ledger, budget, fence, usage / cost, durable result — then the strict parser; nothing saved (925.469995ms)
+✔ idempotency: the exact replay re-derives the candidate from the durable result with ZERO provider calls; a changed request under the same key is a conflict (98.862066ms)
+✔ budget denied: the aggregate planning window refuses the reservation BEFORE any generation; nothing is consumed (307.105773ms)
+✔ provider failures are honest and never retried: 429 → provider_unavailable (budget released); timeout → recovery_required (budget held, replay never redispatches) (726.407624ms)
+✔ untrusted output: fenced / malformed JSON and invented repository paths are rejected (never repaired), while usage stays settled and the result durable (962.92111ms)
+✔ boundaries: no egress without the Owner's approval, no planner without config, non-plannable and non-Owner requests do nothing (38.689947ms)
+✔ migration 0012 constraints: results only for succeeded invocations, immutable, tenant-bound; planning requests settle exactly once (14.589278ms)
+✔ durable result ledger semantics: same settlement replays idempotently, a different step result is a conflict, and the read fails closed on tampering (85.588157ms)
+✔ no credential leaks: the fake API key appears in no table, audit record, decision or outcome (36.575532ms)
+(node:64551) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ create: revision 1 of a server-generated plan key, canonical stored plan, exactly one audit; the task is untouched (24.544885ms)
+✔ idempotency: exact replay is the same revision with no new row or audit; same key + changed intent or other task → conflict (25.806393ms)
+✔ revisions increment deterministically; the plan key is stable; old revisions stay byte-identical and cannot be updated (23.270998ms)
+✔ race: concurrent double submit with one key creates exactly one revision and one audit (114.709051ms)
+✔ race: concurrent saves with different keys allocate contiguous unique revisions (task row lock + unique key) (121.855159ms)
+✔ fail closed: non-draft task, paused / archived project, unknown / foreign task, non-Owner, no session — nothing is written (43.582286ms)
+✔ invalid FeaturePlan (cycle, self / missing dependency, empty lists, smuggled status) → no write (4.032062ms)
+✔ DB constraints block direct cross-tenant / cross-project / lineage / audit corruption (9.220595ms)
+✔ read: the real authenticated chain returns validated revisions with no internal fields; Owner Console loader states (64.679158ms)
+✔ history is bounded: 21 revisions → newest 20 shown, factual total, truncated (271.33373ms)
+✔ corrupted persisted plans fail the read closed — never repaired, never partial; no new revision is offered (155.147126ms)
+✔ P-1: an AI candidate (fake planner, real authenticated chain) writes nothing; only the Owner's explicit save creates a revision (100.978144ms)
+(node:64840) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ migration 0008: auth_identities exists with its constraints and index; no identity row is seeded (2931.009999ms)
+✔ A–C, I. active mapping resolves; missing / disabled mapping and email-only matches are denied (5.519525ms)
+✔ D. mapping revocation applies to the next request: disable → deny, re-enable → resolve, delete → deny (18.713971ms)
+✔ E–F and schema guards: duplicate subject, unknown user, bad provider/subject/status are rejected by the database (5.741799ms)
+✔ G, J. malformed subjects never reach the lookup; the mapping layer issues one statement and no workspace query (1.443448ms)
+✔ end-to-end: GitHub subject → auth_identities → PAC user → AI-038.1 Owner check → backend reads only A's Run (17.459221ms)
+✔ cross-account / cross-tenant: the session changes only the PAC user, never the configured workspace (30.806515ms)
+✔ hostile session claims (role, workspace, userId, email) grant nothing beyond the PAC mapping (9.265438ms)
+✔ AI-038.2a live teardown (1.288726ms)
+(node:64848) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ original Controller prepares eight baseline files with five writes; durable replay/fences never broaden writes (55185.530038ms)
+✔ revoked/changed scope and actual filesystem symlink deny without transmission or reservation (5945.499777ms)
+✔ missing real profile still denies without touching a DB (0.635152ms)
+(node:64850) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ API PG: factual PREPARE/request/approve zero calls; explicit invoke exactly one POST; actual usage settles max reserve (1936.615826ms)
+✔ API PG: REJECT never counts/dispatches and cannot become approved (1840.676173ms)
+✔ API PG: concurrent invoke/double click at most one POST, reconstructed roots cannot redispatch (1358.773004ms)
+✔ API PG: ambiguous provider outcome durably holds full maximum across restart/new command (1692.835507ms)
+✔ API PG: unknown-price denies before any provider/count request (636.460115ms)
+✔ API PG: stale-price denies before any provider/count request (580.734814ms)
+✔ API PG: wrong-model denies before any provider/count request (683.802491ms)
+✔ API PG: low-cost denies before any provider/count request (767.031816ms)
+✔ API PG: context-bound denies before any provider/count request (614.789741ms)
+✔ API PG: wrong-mode denies before any provider/count request (484.814677ms)
+✔ API PG: approved model change cannot reuse an approval (1284.963948ms)
+✔ API PG: approved key change cannot reuse an approval (1306.053862ms)
+✔ API PG: approved limits change cannot reuse an approval (1383.249702ms)
+✔ API PG: approved expired change cannot reuse an approval (1350.634336ms)
+✔ API PG: approved revoked change cannot reuse an approval (1066.716937ms)
+✔ API PG: approved missing-session change cannot reuse an approval (1225.419774ms)
+✔ API PG: approved changed-read-context change cannot reuse an approval (1330.104102ms)
+✔ API PG: daily reservation atomic for two distinct factual tasks in the same workspace (2689.072484ms)
+✔ API PG: native count overflow releases safely before inference; full accounting row is factual zero (1809.113043ms)
+✔ API PG: cancel after reservation before fence denies inference, retains unresolved hold (1423.222693ms)
+✔ API PG: read-only context cannot become writable; malformed patch is paid canonical failure (1191.393188ms)
+✔ API PG: a different task/attempt/payload cannot reuse persisted immutable approval (1191.49833ms)
+✔ API PG: direct store cannot approve a changed model/context under the old factual controller binding (896.396579ms)
+✔ API PG: real non-Owner member cannot use an approved Owner selection or read the key (1330.073369ms)
+✔ API PG: lost consumed COMMIT acknowledgement never issues provider right or redispatch (1366.109014ms)
+✔ API PG: lost started COMMIT acknowledgement never issues provider right or redispatch (1811.632464ms)
+✔ API PG: cancellation after fence permits factual cost settlement, never overwrites cancelled DevelopmentRun (1498.393848ms)
+✔ API PG: non-default actual provider billing tier cannot release the standard-price reservation (1396.532964ms)
+✔ Owner proof M18: missing in-transaction Owner recheck killed by actual revocation/enrollment assertion (11939.054108ms)
+✔ Owner proof M19: automatic invoke on APPROVE killed by executed zero-POST assertion (14397.565148ms)
+(node:65199) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Owner proof PG: fresh requests prepare/request/approve with ZERO POST, explicit invoke ONE, canonical durable result and replay blocked (2188.605229ms)
+✔ Owner proof PG: concurrent explicit invokes across separate roots still dispatch at most once (1633.858957ms)
+✔ Owner proof PG: actual Owner role revocation after approval blocks invoke and zero token reads (1222.025099ms)
+✔ Owner proof PG: revocation between exact-context prepare and intent commit blocks durable enrollment (680.767434ms)
+✔ Owner proof PG: REJECT is durable, zero POST and cannot be converted into invocation (1003.050553ms)
+✔ Owner proof PG: ambiguous POST holds one-shot state across process-equivalent replay/new command (1706.033028ms)
+✔ Owner proof PG: post-dispatch identity loss stays opaque and uncertain with one durable start and no retry right (1746.213306ms)
+✔ Owner proof PG: unauthenticated denies without provider POST (619.268835ms)
+✔ Owner proof PG: non-owner denies without provider POST (596.347072ms)
+✔ Owner proof PG: expired denies without provider POST (1118.383319ms)
+✔ Owner proof PG: changed-model denies without provider POST (1424.403137ms)
+✔ Owner proof PG: changed-context denies without provider POST (1087.08314ms)
+✔ Owner proof PG: changed-selection denies without provider POST (1246.826141ms)
+(node:66726) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A. All Projects lists only workspace A's registry projects (25.188185ms)
+✔ B–D. project-a and project-b scopes return only their own A runs; B/project-a never leaks (34.369119ms)
+✔ E. All Projects run aggregation contains A/project-a and A/project-b with factual labels, never B (130.582857ms)
+✔ F–H. All Projects approvals hold both A groups; project views hold only factually-owned approvals (144.463553ms)
+✔ I. a foreign, unknown, malformed or duplicate project selector is the same opaque project_unavailable (203.907238ms)
+✔ J. membership revocation applies on the next request, whatever project is selected (52.09264ms)
+✔ K. Run Detail opened under the wrong selected project is not presented under that project (37.860918ms)
+✔ shell: the bell counts the whole workspace queue; identity states still map correctly (16.982526ms)
+(node:67071) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Owner creates a persisted active project with exactly one bounded actor audit; read path discovers it (83.576576ms)
+✔ anonymous, non-Owner, foreign Owner, disabled membership and forged workspace cannot write (31.671242ms)
+✔ same Project ID is independent across workspaces; changed intent conflicts without mutation (34.025962ms)
+✔ ten concurrent identical creates and exact retries produce one project and one audit (115.147908ms)
+✔ ten competing payloads serialize on the existing uniqueness constraint (85.131077ms)
+✔ audit failure rolls back the project; successful commit with lost acknowledgement safely replays (151.581416ms)
+✔ legacy/missing/contradictory creation evidence is never accepted as an identical retry (22.007022ms)
+✔ 101st project has an authenticated exact lookup and scoped Dashboard, with no tenant fallback (81.96681ms)
+✔ C1: revocation committed after mapping resolution but before BEGIN denies the exact session, despite another active identity (69.113013ms)
+✔ C1: revoker holding the row wins; waiting identity SHARE rechecks the active predicate (61.724045ms)
+✔ C1: creation holding identity SHARE wins before status revocation or delete; subsequent request denies (103.01865ms)
+✔ C1: mutating the original session after capture never switches to a still-active alternative subject (14.347537ms)
+✔ identical create retry after future GitHub Binding conflicts and never overwrites the binding (34.228245ms)
+(node:67089) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-038.0 live: the Owner bundle for A reads only A's Run for the shared runtime id (37.477407ms)
+✔ AI-038.0 live: usage, audit timeline and approval queue contain only A (35.807479ms)
+✔ AI-038.0 live: a Run that exists only in B is unavailable from A, identical to a missing Run (13.466052ms)
+✔ AI-038.0 live: there is no API to retarget the bundle — no identity parameter exists and envelopes are rejected (6.253215ms)
+✔ AI-038.0 live: a bundle for B sees only B, and a missing or inactive workspace cannot be composed (19.010024ms)
+✔ AI-038.0 live: no raw workspace database UUID and no connection string appears in any result (0.597901ms)
+✔ AI-038.0 live teardown (1.154948ms)
+(node:67138) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A / L. Owner creates a draft task through the UI binding; factual Task Detail has 0 runs; nothing else starts (112.001045ms)
+✔ B / N. the same form submitted twice → same task (replay), one row, one audit; nothing internal leaks (67.545986ms)
+✔ C. concurrent double submit of one form → one task, one task.created, one task id; the rest replay (109.765662ms)
+✔ D. same form key with a changed intent → generic conflict; no second task (255.876729ms)
+✔ E / F / G. unauthenticated, non-Owner, revoked membership and cross-workspace attempts create nothing (134.123134ms)
+✔ H / I. paused, archived and unknown projects fail closed in the backend (even if the UI were bypassed) (55.547036ms)
+✔ after all: still no run, model or network activity (1.683508ms)
+(node:67443) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ sessions carry the adapter-owned server backstops and reject client query_timeout (17.951584ms)
+✔ A1: server error inside a transaction plus successful ROLLBACK reuses the same clean session (136.728249ms)
+✔ A2: failed statement plus failed ROLLBACK destroys the session; no partial write becomes durable (96.135318ms)
+✔ A3: backend terminated while checked out idle in transaction does not crash the process (94.388872ms)
+✔ A5 (AI-037.4a): BEGIN + release without COMMIT/ROLLBACK (status T) discards the session (21.79125ms)
+✔ A6 (AI-037.4a): failed statement inside a transaction without ROLLBACK (status E) discards the session (22.411923ms)
+✔ A7 (AI-037.4a): failed statement + successful ROLLBACK (status I) reuses the same clean session (12.220837ms)
+✔ A8 (AI-037.4a): non-fatal ERROR outside a transaction (status I) keeps the session reusable (12.117701ms)
+✔ A4: every pooled session returned for reuse was idle (transaction status I) (1.854226ms)
+(node:67469) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ generated one/four source save, reload, approval and replay preserve exact plan and mapping (2911.396408ms)
+✔ save rejects forged fingerprint, project, unknown output and unauthorized identity (1883.839078ms)
+✔ concurrent generated saves create one pending draft and no tasks (1493.423399ms)
+✔ historical exact source versions, normalized multi-source references and dependencies survive approval (1115.795429ms)
+✔ current Owner, original identity and active project required for generated save and decisions (829.857251ms)
+✔ manual/generated revision allocation and approval races share one project sequence (906.853361ms)
+✔ audit failure and lost commit reconcile generated save/approval without partial tasks (1799.701198ms)
+✔ task collision rolls entire generated approval back (1033.926381ms)
+✔ SQL rejects invalid origins, mismatched provenance, immutable edits and direct terminal insertion (647.971108ms)
+✔ historical save/read/approval require no current policy or new provider request (867.106556ms)
+✔ forged durable output/source snapshots deny save and approval with unchanged state (3586.074762ms)
+✔ durable operation reload retains exact save selector for historical idempotent replay (951.254148ms)
+✔ 0028 populated manual upgrade preserves approved/pending rows and original bytes (3278.567501ms)
+✔ numeric lexemes preserve durable save approval replay and exact fingerprints (17516.785263ms)
+✔ numeric SQL normalization rejects different references and preserves sorted evidence (9014.99842ms)
+✔ 0028 to 0029 populated upgrade preserves drafts and saves an older durable numeric generation (2604.21437ms)
+✔ forged normalized reference cannot pass the generated SQL draft guard (882.749184ms)
+✔ new Unicode-invalid output settles invalid_output with factual output and no draft (3775.469944ms)
+fatal: not a git repository (or any of the parent directories): .git
+✖ historical unsupported Unicode verifies original evidence before projecting and never saves (54.100931ms)
+fatal: not a git repository (or any of the parent directories): .git
+✖ historical multilingual and supplementary proposals remain saveable and approvable (51.267362ms)
+fatal: not a git repository (or any of the parent directories): .git
+✖ Unicode-invalid fake OpenAI output retains incurred cost, raw evidence and one invocation (1154.549765ms)
+✔ manual Unicode imports retain valid title content and reject invalid title escapes (288.231455ms)
+(node:67473) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ transport to persisted runtime: prepare is read-only, consent invokes once, durable reload invokes zero (2655.46058ms)
+✔ production unbound and denied identities create no runs or invocations (42.151344ms)
+✔ changed offer, selection, policy, missing consent and foreign project reads fail closed (911.663618ms)
+✔ invalid output and unknown outcome remain truthful on reload and never redispatch (1503.626736ms)
+(node:67763) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one/four sources: actual runtime -> durable proposal; exact replay does not dispatch (2578.011682ms)
+✔ changed reviewed policy, no consent, revoked original identity and paused project dispatch zero (140.288887ms)
+✔ malformed output is durably charged and rejected; unknown outcome never redispatches (2113.962421ms)
+✔ same operation concurrent replay dispatches at most once; fixed binding shares aggregate windows (1248.431909ms)
+✔ concurrent different operations cannot reset aggregate reservation windows (1028.454155ms)
+✔ restart/replay and alternate original identity never mint invocation authority; DB provenance immutable (810.64084ms)
+✔ cross-purpose budget scope is factual workspace/project/workflow binding, not global (699.515975ms)
+✔ audit rollback and lost request settlement ACK never dispatch twice (2169.571901ms)
+✔ cross-project/source version and actor manifest substitutions fail; no secret/public content projection (180.961185ms)
+✔ historical exact Knowledge versions survive new upload; foreign source links and raw-result tampering deny (929.719039ms)
+▶ lifecycle INSERT accepts started only, even with complete forged terminal audit and source evidence
+  ✔ started (9.534264ms)
+  ✔ proposal_available (2.534455ms)
+  ✔ invalid_output (2.424907ms)
+  ✔ budget_denied (3.066959ms)
+  ✔ provider_unavailable (3.271888ms)
+  ✔ recovery_required (2.252939ms)
+  ✔ authorization_denied (2.594783ms)
+✔ lifecycle INSERT accepts started only, even with complete forged terminal audit and source evidence (943.437673ms)
+(node:67783) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ OpenAI fake SDK: real adapter/runtime native count -> one proposal -> durable read/replay (2038.633594ms)
+✔ final provider-start denies project/identity/consent/policy revocation after native count (3072.191453ms)
+✔ pre-count aggregate denial and unknown tier retain exposure; invalid proposal still settles cost (1789.59614ms)
+✔ native count failure retains full preflight exposure and replay never recounts (786.855152ms)
+✔ changed credential generation fails before native count (159.325564ms)
+✔ workspace/day ceiling includes concurrent executor exposure before planner count (4022.263751ms)
+✔ UTC rollover at reserve denies dispatch and preserves immutable exposure (191.385682ms)
+✔ UTC rollover at count denies dispatch and preserves immutable exposure (1406.653657ms)
+✔ UTC rollover at start denies dispatch and preserves immutable exposure (1247.538615ms)
+(node:68221) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preview is read-only; explicit approval creates only ordinary draft ProjectTasks and factual links (183.830995ms)
+✔ 68-record synthetic fixture survives source/revision persistence without FeaturePlan semantics changes (1027.624536ms)
+✔ missing/non-Owner/foreign identities cannot read source or planning state or decide (163.986762ms)
+✔ source SHA/version/project substitution is denied; historical exact versions remain factual (65.54878ms)
+✔ concurrent identical imports/replayed approvals create no duplicates; changed/stale input conflicts (389.223378ms)
+✔ competing imports and stale/contradictory decisions fail without replacing an approved plan (308.194366ms)
+✔ rejection never creates tasks; approve/reject race commits exactly one decision (174.835161ms)
+✔ audit failure rolls back and ambiguous COMMIT safely reconciles for save AND approval (225.357356ms)
+✔ original identity/member/role revoked after mapping and before transaction deny save AND approval (332.551929ms)
+✔ DB rejects plan/approval provenance edits, forged decisions, and cross-project sources (99.08163ms)
+✔ malformed/cyclic documents have preview findings and cannot save; AI prepare performs zero inference (32.644724ms)
+✔ new approval guards leave unrelated existing approval CRUD unchanged (7.282591ms)
+✔ cross-project document provenance cannot be inserted through direct SQL (43.619979ms)
+✔ authority locks fence original identity revocation until save/approval commits (169.748975ms)
+✔ history cap permits exact import replay and historical rejection, never revision21 (1013.96519ms)
+✔ same project/source IDs in separate workspaces stay isolated through preview and activation (203.112996ms)
+✔ C1: pending links and provisional task roll back at deferred COMMIT (64.869382ms)
+✔ C2: pending approved_by is rejected at COMMIT with unchanged facts (62.715188ms)
+✔ C2: pending rejected_by is rejected at COMMIT with unchanged facts (66.358789ms)
+✔ C2: pending resolved_at is rejected at COMMIT with unchanged facts (46.986063ms)
+✔ C2: pending combined is rejected at COMMIT with unchanged facts (58.563769ms)
+✔ C1/C2: service read/save/decide reject inconsistent pending resolver snapshots (710.224522ms)
+✔ C1: save replay validates pending link and decision evidence (129.088947ms)
+✔ C1: wrong source/key/task payload link cannot commit an otherwise valid approval (286.281768ms)
+✔ C1/C2: historical approved/rejected save and decision replay keep current tasks intact (223.849617ms)
+✔ C1/C2: terminal opposite resolver/missing decision/audit snapshots deny all replay/read (1183.219127ms)
+✔ C1: historical replay/read require matching task creation audit evidence (139.719117ms)
+✔ 03A four source intake is canonical, project-scoped, exact historical and makes zero durable state changes (265.882007ms)
+✔ 03A authorization precedes private source reads and retains paused/archived access rules (40.60188ms)
+✔ 03A original identity, membership and Owner-role revocation before transaction deny intake (100.598053ms)
+✔ 03A project lock holds a coherent source pack while a new upload waits (105.415077ms)
+✔ 03A oversize planning sources deny without truncation, writes or provider calls (193.322293ms)
+(node:69144) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A–C. listProjects: each Owner sees only its own workspace's discoverable projects; archived excluded (29.413461ms)
+✔ D–F. listRuns(project-a) returns only A/project-a runs, newest first; same key in B is isolated (34.736693ms)
+✔ G. a foreign, unknown or archived projectId is the same opaque unavailable; it never crosses the tenant (58.990886ms)
+✔ H. no project or run discovery without an authenticated active Owner of THIS workspace (40.340765ms)
+✔ I. membership revocation applies to the next project/run discovery (19.877081ms)
+✔ J. the database rejects credential-bearing, non-HTTPS or path repository metadata and duplicate identities (26.433769ms)
+✔ query shape: one tagged registry statement per discovery call, every one bound to the trusted tenant (20.750982ms)
+✔ AI-038.3.1 corrective: a run whose denormalized project_id disagrees with its factual snapshot is never routed to that project (160.468668ms)
+(node:69162) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Owner configures only unverified GitHub metadata; no access/SHA is fabricated (57.845819ms)
+✔ unauthenticated/non-Owner/foreign Owner reads and writes deny before project/document access (48.436922ms)
+✔ binding exact retries/concurrent duplicates are idempotent; stale competing writes cannot overwrite (129.543514ms)
+✔ direct SQL metadata changes advance revision too; stale and ABA writes cannot overwrite (32.331479ms)
+✔ UTF-8 Markdown/YAML exact bytes/hash, BOM and immutable history survive readback (82.971533ms)
+✔ workspace/project isolation and IDOR: same filename/key never crosses the selected project (129.831012ms)
+✔ concurrent duplicate uploads and stale appends never corrupt versions or duplicate audits (134.363533ms)
+✔ append-only DB versions reject UPDATE/DELETE and composite FK rejects cross-workspace reference (19.480694ms)
+✔ audit failure rolls back and lost COMMIT acknowledgement safely replays for BOTH operations (96.21379ms)
+✔ original identity, membership and role revocation before mutation deny BOTH operations (38.101277ms)
+✔ oversized/malformed input and storage quotas deny with no partial new document (28.113153ms)
+✔ corrupt returned content hash fails closed and never yields partial content (24.117515ms)
+✔ missing/contradictory upload audit never authorizes an identical replay (21.370075ms)
+✔ repository replay rejects contradictory audit entity type or forged resulting revision (30.769476ms)
+(node:69273) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ manual_import: committed approval → enrollment → saved FeaturePlan → explicit ready preserves planning history (677.735924ms)
+✔ ai_generated: committed approval → enrollment → saved FeaturePlan → explicit ready preserves planning history (2551.67624ms)
+✔ pending/rejected, forged, cross-project, paused and original-identity substitutions deny before mutation (1558.38412ms)
+✔ concurrent enrollment deduplicates; changed-intent replay cannot overwrite; audit failure is atomic; lost COMMIT reconciles (811.472361ms)
+✔ initial materialization stays strict; corrupted creation evidence and conflicting enrollment deny (188.911717ms)
+✔ incompatible requirements deny atomically; whole-project graph cap includes ordinary tasks (2658.162018ms)
+✔ ordinary createTask serializes with graph admission and cannot overflow a managed project (2888.589569ms)
+✔ FeaturePlan saves and readiness races are coherent; dependencies remain the existing claim gate (1495.411125ms)
+✔ incompatible metadata, milestone collision and a forged whole-project graph roll back without rewrites (340.973465ms)
+✔ enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals (289.705697ms)
+✔ authorized Owner in another tenant cannot enroll identical project selectors (133.065403ms)
+✔ task-first FeaturePlan save, project approval replay and enrollment do not form a lock wait cycle (225.339398ms)
+✔ initial materialization and later Roadmap journaling keep distinct unmodified DB fences (250.654429ms)
+✔ partial per-task journal failure rolls back the complete batch and its milestone (190.975218ms)
+✔ manual historical enrollment actor remains pinned while a different current Owner can read and admit readiness (1293.602843ms)
+✔ manual_import: current dependency projection follows authorized versioned removal/addition and preserves original evidence (456.311398ms)
+✔ ai_generated: current dependency projection follows authorized versioned removal/addition and preserves original evidence (1799.521113ms)
+✔ originally independent task projects newly added current dependencies and factual predecessor state (435.999933ms)
+✔ current dependency projection fails closed on missing predecessors or inconsistent current journal (206.218155ms)
+(node:69479) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ createTask: server-generated id, draft intent, one audit; replay is the same task with no new audit; changed intent is a conflict (140.470653ms)
+✔ createTask input: the browser cannot choose a task id or workspace; hostile shapes write nothing (2.470087ms)
+✔ createTask authority: unauthenticated, non-Owner, foreign Owner, revoked membership; paused / archived / foreign project (143.920041ms)
+✔ RACE: identical concurrent creates produce ONE task and ONE audit; both callers get the same task (80.743098ms)
+✔ RACE: same key with conflicting intents produces ONE task; every other caller gets a generic conflict (22.289866ms)
+✔ RACE: a concurrent project pause cannot slip between the project check and the commit (677.343564ms)
+✔ attachRun: same-project factual run → attached + one audit; repeat → already_attached, no new audit; cross-project / foreign run → unavailable (67.358468ms)
+✔ RACE: two tasks claiming one run → one attached, one conflict; one link and one audit (40.498111ms)
+✔ attachRun validates the canonical runtime snapshot before linking: corrupted column or snapshot fail closed (54.668939ms)
+✔ audit and data hygiene: task audits carry only public ids; nothing triggered a run, model or executor (4.401807ms)
+(node:69492) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A/C/L/K. listTasks sees only A tasks of discoverable projects (paused yes, archived no), newest updated first (23.945716ms)
+✔ B. listProjectTasks is project-isolated; views filter by status (30.509277ms)
+✔ D. Task Detail returns only factual same-project linked runs (15.886075ms)
+✔ E/F/G. the database rejects cross-project and cross-workspace links and a run linked to two tasks (14.092684ms)
+✔ H/I/M. unknown, foreign, archived and malformed tasks are opaque; selected project mismatch is opaque; no internal UUIDs (116.236921ms)
+✔ console: dashboard current / recently completed and My Attention, global and project (198.854616ms)
+✔ J. membership revocation affects the next task read (28.488886ms)
+✔ query shape: one statement per task read (16.73336ms)
+✔ B3 A1 incomplete dependency ignored: executing behavioral mutant killed (7778.693699ms)
+ℹ Original exit0; mutant imported/executed real PG and assertion failed; no source edits.
+✔ B3 A2 two ready claims accepted: executing behavioral mutant killed (7106.140828ms)
+ℹ Original exit0; mutant imported/executed real PG and assertion failed; no source edits.
+✔ B3 A4 stale immutable plan revision accepted: executing behavioral mutant killed (8363.729461ms)
+ℹ Original exit0; mutant imported/executed real PG and assertion failed; no source edits.
+✔ B3 A5 CAS ignored: executing behavioral mutant killed (7373.769996ms)
+ℹ Original exit0; mutant imported/executed real PG and assertion failed; no source edits.
+✔ B3 A6 changed command intent replayed: executing behavioral mutant killed (7293.005791ms)
+ℹ Original exit0; mutant imported/executed real PG and assertion failed; no source edits.
+✔ B3 A7 ambiguous COMMIT blindly reenters work: executing behavioral mutant killed (5576.994743ms)
+ℹ Original exit0; mutant imported/executed real PG and assertion failed; no source edits.
+(node:69783) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ milestone Owner-only, one idempotent write/audit; changed intent conflicts (62.011335ms)
+✔ legacy tasks remain unenrolled/readable/manual, cannot claim (118.79304ms)
+✔ enrollment metadata version/journal immutable and same command changed payload conflicts (141.804258ms)
+✔ trusted task class comes from persisted type; taskClass injection denied (52.421357ms)
+✔ atomic claim across independent stores: exactly one winner/event (78.920852ms)
+✔ claim replay exact snapshot, stale CAS and changed command intent rejected (71.40679ms)
+✔ stale expected version while task still ready never claims (87.67521ms)
+✔ dependency incomplete/failed/recovery_required blocks claim; no event (259.548459ms)
+✔ completed dependency permits claim; ready missing plan is claimed without invented approval (64.23114ms)
+✔ service rejects dependency cycle without partial version or edge change (84.210636ms)
+✔ same-project and tenant dependency integrity enforced by DB/service (85.328565ms)
+✔ direct SQL dependency mutation requires fresh same-transaction task journal/version (78.05653ms)
+✔ direct SQL state/version change without journal and enrolled INSERT both rejected (44.709999ms)
+✔ paused project and blocked milestone cannot claim (60.86802ms)
+✔ generic existing approval queue binds exact draft/materialized plan and Owner decision (133.222063ms)
+✔ concurrent duplicate approval creation/decision exactly once (104.94001ms)
+✔ task changed while approval pending invalidates Owner decision (107.431636ms)
+✔ latest plan revision invalidates historical pending approval even without task version change (136.953936ms)
+✔ Owner replanning returns claimed task to draft for existing immutable plan save (108.877869ms)
+✔ lost COMMIT ACK reconciles by command evidence, no blind second write (75.964974ms)
+✔ unknown commit outcome fails closed and produces no claim (90.914893ms)
+✔ connection-class08 failure destroys the session even after successful ROLLBACK (70.033269ms)
+✔ forged tenant config rejected, hostile mutation inputs do not execute getters (0.607005ms)
+✔ direct SQL generic approval cannot fake decision, actor, payload or immutable binding (115.786897ms)
+✔ migration0019 populated0018 preserves legacy task/plan rows and creates zero authority backfill (1496.412555ms)
+(node:69789) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Owner read reconstructs real enrolled work and dependency readiness; legacy work stays manual (203.690756ms)
+✔ Owner project scope does not fall back or leak other tenant/project work (222.31543ms)
+✔ Owner view projects openai factual route/attempt/full gates/pending final acceptance without raw state (2655.22ms)
+✔ Owner view projects anthropic factual route/attempt/full gates/pending final acceptance without raw state (1874.79304ms)
+✔ Owner revocation is checked before any roadmap raw data read (101.467032ms)
+✔ Owner read creates no guards/controller/approval/audit facts (129.21789ms)
+✔ tampered stored execution fingerprint fails entire Owner view closed (110.992412ms)
+(node:70119) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/db/postgres.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ real Owner approval binds exact plan; identity revocation, foreign scope and forged input deny (753.831358ms)
+(node:70276) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ synthetic profile resolves exact Git + approved run authority; missing/stale/revoked/path/unknown states deny (3229.664024ms)
+(node:70418) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+lifetime counterexample prevented: activeWorkers never exceeded 1
+✔ lifetime prevents activeWorkers=2 after actual storage lock release; terminal cleanup admits a different run (9877.30854ms)
+✔ two separate Node processes race one durable claim; crash before preparation has no PID/lease takeover (7304.794399ms)
+✔ crash after start intent, unknown outcome, old authority and revoked profile remain blocked (6549.724854ms)
+✔ actual durable provider-start fence wins once; lost acknowledgement holds lifetime until accepted terminal and cleanup (7684.008582ms)
+✔ deleting active audit suffix cannot downgrade enrolled project to previously released worker (2050.661769ms)
+(node:70479) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ HD-12: settled provider success + definitive post-dispatch CAS failure never dispatches the Step again (714.711061ms)
+ℹ dispatches=invocation-step-one-one first=denied retry=recovery_required
+✔ HD-12 boundary: an ambiguous provider outcome stays unresolved and blocks redispatch (455.739483ms)
+✔ HD-12 boundary: a failure before provider dispatch keeps the existing retry semantics (514.210404ms)
+✔ HD-12 boundary: a definitive FREE provider failure (0 tokens, 0 cost) + post-dispatch CAS failure keeps the existing retry semantics (548.836653ms)
+✔ AI-037.1.2 (F-1): a PAID definitive provider failure + post-dispatch CAS failure never dispatches the Step again (295.464903ms)
+ℹ dispatches=invocation-step-one-one first=denied retry=recovery_required executions=[["execution-step-one-one",1,1,"outcome_unknown"]] signals={"db_failure":1,"db_session_destroyed":0,"recovery_required":2,"outcome_unknown":1,"ambiguous_commit":0,"provider_redispatch":0}
+✔ AI-037.1.2 control: a PAID definitive failure whose Step failure commits normally is terminal, not a recovery incident (248.743334ms)
+✔ HD-12 control: without a CAS failure the Step completes with exactly one dispatch (311.618432ms)
+(node:70720) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an ordinary first provider dispatch emits no failure, recovery or redispatch signal (536.550285ms)
+✔ HD-12 → Owner recovery → later paid retry: each signal counts its own factual event exactly once (766.746375ms)
+✔ an ambiguous provider outcome counts one outcome_unknown (execution), not one per ledger row (282.075299ms)
+✔ a lost COMMIT acknowledgement counts one ambiguous_commit, one db_failure and one destroyed session (122.064788ms)
+✔ a throwing sink never changes runtime results, and the snapshot carries only the six names (316.631006ms)
+✔ a prior execution that passed the provider-start fence but never dispatched is NOT evidence of redispatch (396.821198ms)
+✔ a definitive provider failure is a real prior dispatch: the retry that reaches the provider again counts once (501.89233ms)
+✔ known limitation: a dispatch whose outcome was never recorded leaves no proof, so its retry under-counts (never over-counts) (369.282575ms)
+✔ current side must be factual: a retry whose provider.run throws before dispatch is not a redispatch; the later real one is (470.149288ms)
+(node:70942) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-037.6a: a long preflight that leaves less than timeout + margin of lease never reaches generation (450.785989ms)
+ℹ response={"verdict":"deny","status":"recovery_required","revision":1,"reasons":["agent_runtime_denied"]} dispatches=0
+✔ AI-037.6a control: a preflight that leaves enough lease proceeds to exactly one generation (631.348022ms)
+✔ AI-037.6a: time spent waiting for the invocation/budget lock is counted by the final provider-start check (1803.522964ms)
+ℹ response={"verdict":"deny","status":"recovery_required","revision":1,"reasons":["agent_runtime_denied"]} dispatches=0
+(node:71229) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ M2.0 composed runtime: construction makes zero SDK calls, one collector receives adapter, store and service signals, close() is idempotent (773.159628ms)
+✔ M2.1 success: composed runtime, real adapter, live PG — one generation with exact usage, cost, budget, identity, audit (401.003433ms)
+✔ M2.1 token count MISMATCH: reported input tokens differ from preflight → outcome_unknown, no usage fabricated, no automatic redispatch (356.975507ms)
+✔ M2.1 paid content_filter + normal persistence: failed, settled once, terminal failed Run, one dispatch, no recovery incident (439.436808ms)
+✔ M2.1 paid content_filter + lost final persistence: AI-037.1.2 holds — outcome_unknown, recovery_required, spend once, no redispatch (294.565403ms)
+✔ M2.1 definitive FREE failure 400 bad request: 0 tokens / 0 cost, reservation released; after lost persistence an ordinary retry is allowed (705.202895ms)
+✔ M2.1 definitive FREE failure 401 authentication: 0 tokens / 0 cost, reservation released; after lost persistence an ordinary retry is allowed (410.607791ms)
+✔ M2.1 definitive FREE failure 403 permission: 0 tokens / 0 cost, reservation released; after lost persistence an ordinary retry is allowed (550.978526ms)
+✔ M2.1 definitive FREE failure 404 not found: 0 tokens / 0 cost, reservation released; after lost persistence an ordinary retry is allowed (342.598179ms)
+✔ M2.1 definitive FREE failure 422 unprocessable: 0 tokens / 0 cost, reservation released; after lost persistence an ordinary retry is allowed (348.126231ms)
+✔ M2.1 definitive FREE failure 429 rate limit: 0 tokens / 0 cost, reservation released; after lost persistence an ordinary retry is allowed (371.610791ms)
+✔ M2.1 definitive 429 with normal persistence: single-attempt smoke Step ends in terminal failed Run, one dispatch (204.020106ms)
+✔ M2.1 fail-closed timeout: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (264.937448ms)
+✔ M2.1 fail-closed connection failure: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (211.886219ms)
+✔ M2.1 fail-closed 500 internal error: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (208.639314ms)
+✔ M2.1 fail-closed 503 service unavailable: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (194.944319ms)
+✔ M2.1 fail-closed unknown / unmapped error: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (173.64682ms)
+✔ M2.1 fail-closed unsupported response status: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (273.112574ms)
+✔ M2.1 fail-closed response error state: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (245.453958ms)
+✔ M2.1 fail-closed missing usage: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (259.646475ms)
+✔ M2.1 fail-closed token arithmetic mismatch: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (169.461042ms)
+✔ M2.1 fail-closed output tokens above the authorized ceiling: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (207.59177ms)
+✔ M2.1 fail-closed response model identity mismatch: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (191.091903ms)
+✔ M2.1 fail-closed malformed output: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (269.241937ms)
+✔ M2.1 fail-closed incompatible incomplete_details: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (377.735158ms)
+✔ M2.1 fail-closed non-object response: outcome_unknown, reservation held, no invented usage, ordinary retry blocked, one dispatch (271.872865ms)
+✔ M2.1 persistence A: provider success + lost final CAS → outcome_unknown, blocked, spend once (AI-037.1) (288.047754ms)
+✔ M2.1 persistence C1: lost COMMIT acknowledgement of the recorded provider outcome is reconciled from durable state, never re-sent (245.909263ms)
+✔ M2.1 persistence C2: lost COMMIT acknowledgement of the final Run CAS (COMMIT landed) is reconciled, never re-sent (225.722639ms)
+✔ M2.1 persistence C3: connection lost before the final Run CAS COMMIT (COMMIT never landed) → outcome_unknown, blocked, no redispatch (317.477346ms)
+✔ M2.1 persistence D: DB failure before provider-start authority (invocation reservation) → no preflight spend, no dispatch (207.413677ms)
+✔ M2.1 persistence E: DB failure after preflight, inside the provider-start fence → no dispatch, reservation released (154.087406ms)
+✔ M2.1 lease: a slow preflight that leaves less than timeout + margin never starts generation (565.459216ms)
+✔ M2.1 lease: lock wait inside the fence is counted by the fresh-clock check → no generation (1671.238914ms)
+✔ M2.1 lease control: the same lock wait with enough lease proceeds to exactly one generation (1698.841157ms)
+✔ M2.1 egress approval: a latched approval is not renewed after 10 minutes — the same invocation is denied, zero provider calls (152.829703ms)
+ℹ resolver calls=1 later=denied/agent_runtime_denied,state_store_failed invocation={"status":"running","outcome":null,"finish_reason":null,"input_tokens":null,"output_tokens":null,"total_tokens":null,"cost":null,"latency_ms":null,"error_code":null,"provider_id":"provider-openai","deployment_id":"deployment-openai-m2","provider_model_id":"gpt-m2-alias","provider_request_model_id":"gpt-m2-pinned","provider_model_version":"gpt-m2-pinned-2026-01-01"}
+✔ M2.1 recovery (succeeded + lost persistence): Owner authorization, then exactly one authorized paid retry (448.290472ms)
+✔ M2.1 recovery (paid content_filter + lost persistence): Owner authorization, then exactly one authorized paid retry (353.478251ms)
+✔ M2.1 identity: a Run whose registry pins another model version is denied before any SDK call (210.317017ms)
+✔ M2 runner --simulate: one composed generation through the real adapter, sanitized JSON evidence, exit 0 (2301.181435ms)
+✔ M2 runner refuses before any provider call without the Owner acknowledgements or with a non-loopback database (4295.923881ms)
+✔ M2 runner stdout/stderr never contain the API key, the database password or the prompt (0.333031ms)
+✔ M2.1 evidence and every captured artifact are free of the fake API key, the prompt and connection strings (0.406791ms)
+✔ M2.1 matrices (diagnostic record) (0.147345ms)
+ℹ definitive=[{"case":"400 bad request","adapterOutcome":"failed","errorCode":"openai_request_rejected","tokens":0,"cost":0,"budget":"released","execution":"failed","retry":"completed","dispatches":2,"recoveryRequiredSignals":0},{"case":"401 authentication","adapterOutcome":"failed","errorCode":"openai_request_rejected","tokens":0,"cost":0,"budget":"released","execution":"failed","retry":"completed","dispatches":2,"recoveryRequiredSignals":0},{"case":"403 permission","adapterOutcome":"failed","errorCode":"openai_request_rejected","tokens":0,"cost":0,"budget":"released","execution":"failed","retry":"completed","dispatches":2,"recoveryRequiredSignals":0},{"case":"404 not found","adapterOutcome":"failed","errorCode":"openai_request_rejected","tokens":0,"cost":0,"budget":"released","execution":"failed","retry":"completed","dispatches":2,"recoveryRequiredSignals":0},{"case":"422 unprocessable","adapterOutcome":"failed","errorCode":"openai_request_rejected","tokens":0,"cost":0,"budget":"released","execution":"failed","retry":"completed","dispatches":2,"recoveryRequiredSignals":0},{"case":"429 rate limit","adapterOutcome":"failed","errorCode":"openai_rate_limited","tokens":0,"cost":0,"budget":"released","execution":"failed","retry":"completed","dispatches":2,"recoveryRequiredSignals":0}]
+ℹ ambiguous=[{"case":"timeout","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"connection failure","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"500 internal error","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"503 service unavailable","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"unknown / unmapped error","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"unsupported response status","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"response error state","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"missing usage","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"token arithmetic mismatch","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"output tokens above the authorized ceiling","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"response model identity mismatch","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"malformed output","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"incompatible incomplete_details","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1},{"case":"non-object response","invocation":"outcome_unknown","budget":"outcome_unknown","execution":"outcome_unknown","retry":"recovery_required","dispatches":1}]
+(node:71415) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ in-flight COMMIT of the invocation reservation reconciles fail-closed: recovery_required, no dispatch, no settlement (1353.833514ms)
+✔ in-flight COMMIT of the post-dispatch CAS fails closed (state_store_failed) with no duplicate dispatch or settlement (1266.649427ms)
+(node:71493) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ineligible: recovery beside an in-flight releaseClaim is denied by the read-only preflight and takes no locks (1535.487964ms)
+ℹ recovery={"status":"denied","reasons":["execution_not_outcome_unknown","claim_active","invocation_missing"]} in 29 ms while the writer held its lock
+ℹ deadlocks before=0 after=0
+✔ ineligible: recovery beside in-flight outcome recording is denied without a locking transaction; the outcome commits once (RED on the pre-corrective code: 40P01) (1551.954704ms)
+ℹ recovery={"status":"denied","reasons":["execution_not_outcome_unknown","claim_active","invocation_result_not_recorded","budget_not_settled"]} in 31 ms while the writer held its lock
+ℹ deadlocks before=0 after=0
+✔ potentially eligible: a live writer holding the claim row lock makes recovery fail fast with 55P03 (denied, retryable); the writer commits (1499.286584ms)
+ℹ recovery={"status":"denied","reasons":["recovery_lock_unavailable"]} in 30 ms while the writer held its lock
+ℹ deadlocks before=0 after=0 writer=committed:void
+✔ potentially eligible: a live writer holding the invocation row lock makes recovery fail fast with 55P03 (denied, retryable); the writer commits (1480.300141ms)
+ℹ recovery={"status":"denied","reasons":["recovery_lock_unavailable"]} in 27 ms while the writer held its lock
+ℹ deadlocks before=0 after=0 writer=committed:idempotent
+✔ potentially eligible: a live writer holding the invocation (paid failed result) row lock makes recovery fail fast with 55P03 (denied, retryable); the writer commits (1495.293687ms)
+ℹ recovery={"status":"denied","reasons":["recovery_lock_unavailable"]} in 28 ms while the writer held its lock
+ℹ deadlocks before=0 after=0 writer=committed:idempotent
+✔ recovery beside live writers left no non-idle pooled session and no uncaught exception (0.324351ms)
+(node:71882) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Owner recovery: inspect, refuse without acknowledgement, authorize once, idempotent replay, then a normal paid retry (3310.563765ms)
+✔ Owner recovery is denied outside the narrow lost-paid-result states and never mutates (2172.113809ms)
+✔ AI-037.1.2 Owner recovery: a lost PAID definitive failure is recoverable only with the explicit acknowledgement (3723.847725ms)
+(node:72314) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ getRunOverview returns one REPEATABLE READ snapshot while S2 commits concurrently (134.170299ms)
+(node:72364) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-037.7 live: each tenant facade reads only its own Run for the same runtime id (56.701326ms)
+✔ AI-037.7 live: a request claiming the other workspace is stopped at the facade — zero connections, opaque (1.27479ms)
+✔ AI-037.7 live: a Run that exists only in the other workspace is indistinguishable from a missing Run (6.966708ms)
+✔ AI-037.7 live: invalid, Proxy and unauthorized requests never reach PostgreSQL (1.063316ms)
+✔ AI-037.7 live (corrective #1): the real production database object works as a receiver-free dependency (8.267713ms)
+✔ AI-037.7 live (corrective #1): mutating the original dependency objects after construction cannot retarget facade A (20.298657ms)
+✔ AI-037.7 live teardown (0.583367ms)
+(node:72551) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cross-workspace runtime relations fail on their tenant constraints; same-workspace controls succeed (226.481811ms)
+✔ runtime audit events cannot reference another workspace's Run or omit the workspace (70.953325ms)
+✔ canonical Workspace mapping stays intact and resolves exactly (61.20082ms)
+ℹ tests 857
+ℹ suites 0
+ℹ pass 844
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318491.910267
+
+✖ failing tests:
+
+test at tests/pg/executor-authority-rebinding-mutations.test.mts:24:35
+✖ R3 advance ignores changed stable scope: original GREEN, executing behavioral mutant killed (1267.697667ms)
+  Error: Command failed: /private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R changed stable /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-TaTUL9/4.mts
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:514:28)
+      at maybeClose (node:internal/child_process:1172:16)
+      at Socket.<anonymous> (node:internal/child_process:527:11)
+      at Socket.emit (node:events:514:28)
+      at Pipe.<anonymous> (node:net:362:12) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: '/private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R changed stable /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-TaTUL9/4.mts',
+    stdout: 'TAP version 13\n# (node:60833) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn\'t parse as CommonJS.\n# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.\n# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# fatal: not a git repository (or any of the parent directories): .git\n# node:internal/test_runner/harness:124\n#       throw err;\n#       ^\n# Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts\n# fatal: not a git repository (or any of the parent directories): .git\n#     at genericNodeError (node:internal/errors:986:15)\n#     at wrappedFn (node:internal/errors:540:14)\n#     at checkExecSyncError (node:child_process:943:11)\n#     at execFileSync (node:child_process:979:15)\n#     at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {\n#   status: 128,\n#   signal: null,\n#   output: [\n#     null,\n#     \'\',\n#     \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n#   ],\n#   pid: 60907,\n#   stdout: \'\',\n#   stderr: \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n# }\n# Node.js v24.22.2\n# Subtest: /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-TaTUL9/4.mts\nnot ok 1 - /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-TaTUL9/4.mts\n  ---\n  duration_ms: 1018.484038\n  type: \'test\'\n  location: \'/private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-TaTUL9/4.mts:1:1\'\n  failureType: \'testCodeFailure\'\n  exitCode: 7\n  signal: ~\n  error: \'test failed\'\n  code: \'ERR_TEST_FAILURE\'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1112.614401\n',
+    stderr: ''
+  }
+
+test at tests/pg/executor-authority-rebinding-mutations.test.mts:24:35
+✖ R4 same-attempt full rewrite allowed: original GREEN, executing behavioral mutant killed (992.250738ms)
+  Error: Command failed: /private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R direct SQL /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-T3tqcZ/4.mts
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:514:28)
+      at maybeClose (node:internal/child_process:1172:16)
+      at Socket.<anonymous> (node:internal/child_process:527:11)
+      at Socket.emit (node:events:514:28)
+      at Pipe.<anonymous> (node:net:362:12) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: '/private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R direct SQL /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-T3tqcZ/4.mts',
+    stdout: 'TAP version 13\n# (node:60917) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn\'t parse as CommonJS.\n# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.\n# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# fatal: not a git repository (or any of the parent directories): .git\n# node:internal/test_runner/harness:124\n#       throw err;\n#       ^\n# Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts\n# fatal: not a git repository (or any of the parent directories): .git\n#     at genericNodeError (node:internal/errors:986:15)\n#     at wrappedFn (node:internal/errors:540:14)\n#     at checkExecSyncError (node:child_process:943:11)\n#     at execFileSync (node:child_process:979:15)\n#     at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {\n#   status: 128,\n#   signal: null,\n#   output: [\n#     null,\n#     \'\',\n#     \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n#   ],\n#   pid: 60949,\n#   stdout: \'\',\n#   stderr: \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n# }\n# Node.js v24.22.2\n# Subtest: /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-T3tqcZ/4.mts\nnot ok 1 - /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-T3tqcZ/4.mts\n  ---\n  duration_ms: 756.241932\n  type: \'test\'\n  location: \'/private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-T3tqcZ/4.mts:1:1\'\n  failureType: \'testCodeFailure\'\n  exitCode: 7\n  signal: ~\n  error: \'test failed\'\n  code: \'ERR_TEST_FAILURE\'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 774.493924\n',
+    stderr: ''
+  }
+
+test at tests/pg/executor-authority-rebinding-mutations.test.mts:24:35
+✖ R5 legacy NULL executor switch allowed: original GREEN, executing behavioral mutant killed (1762.559464ms)
+  Error: Command failed: /private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R migration 0018 /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-8KSrHc/4.mts
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:514:28)
+      at maybeClose (node:internal/child_process:1172:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:335:5) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: '/private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R migration 0018 /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-8KSrHc/4.mts',
+    stdout: 'TAP version 13\n# (node:60967) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn\'t parse as CommonJS.\n# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.\n# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# fatal: not a git repository (or any of the parent directories): .git\n# node:internal/test_runner/harness:124\n#       throw err;\n#       ^\n# Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts\n# fatal: not a git repository (or any of the parent directories): .git\n#     at genericNodeError (node:internal/errors:986:15)\n#     at wrappedFn (node:internal/errors:540:14)\n#     at checkExecSyncError (node:child_process:943:11)\n#     at execFileSync (node:child_process:979:15)\n#     at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {\n#   status: 128,\n#   signal: null,\n#   output: [\n#     null,\n#     \'\',\n#     \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n#   ],\n#   pid: 61028,\n#   stdout: \'\',\n#   stderr: \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n# }\n# Node.js v24.22.2\n# Subtest: /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-8KSrHc/4.mts\nnot ok 1 - /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-8KSrHc/4.mts\n  ---\n  duration_ms: 1533.247313\n  type: \'test\'\n  location: \'/private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-8KSrHc/4.mts:1:1\'\n  failureType: \'testCodeFailure\'\n  exitCode: 7\n  signal: ~\n  error: \'test failed\'\n  code: \'ERR_TEST_FAILURE\'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1570.40945\n',
+    stderr: ''
+  }
+
+test at tests/pg/executor-authority-rebinding-mutations.test.mts:24:35
+✖ R6 revoke rewrites full fingerprint: original GREEN, executing behavioral mutant killed (1414.85284ms)
+  Error: Command failed: /private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R direct SQL /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-bNf9vH/4.mts
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:514:28)
+      at maybeClose (node:internal/child_process:1172:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:335:5) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: '/private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R direct SQL /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-bNf9vH/4.mts',
+    stdout: 'TAP version 13\n# (node:61040) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn\'t parse as CommonJS.\n# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.\n# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# fatal: not a git repository (or any of the parent directories): .git\n# node:internal/test_runner/harness:124\n#       throw err;\n#       ^\n# Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts\n# fatal: not a git repository (or any of the parent directories): .git\n#     at genericNodeError (node:internal/errors:986:15)\n#     at wrappedFn (node:internal/errors:540:14)\n#     at checkExecSyncError (node:child_process:943:11)\n#     at execFileSync (node:child_process:979:15)\n#     at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {\n#   status: 128,\n#   signal: null,\n#   output: [\n#     null,\n#     \'\',\n#     \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n#   ],\n#   pid: 61113,\n#   stdout: \'\',\n#   stderr: \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n# }\n# Node.js v24.22.2\n# Subtest: /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-bNf9vH/4.mts\nnot ok 1 - /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-bNf9vH/4.mts\n  ---\n  duration_ms: 1156.515615\n  type: \'test\'\n  location: \'/private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-bNf9vH/4.mts:1:1\'\n  failureType: \'testCodeFailure\'\n  exitCode: 7\n  signal: ~\n  error: \'test failed\'\n  code: \'ERR_TEST_FAILURE\'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1209.959427\n',
+    stderr: ''
+  }
+
+test at tests/pg/executor-authority-rebinding-mutations.test.mts:24:35
+✖ R7 stale exposure starts after rebind: original GREEN, executing behavioral mutant killed (832.847857ms)
+  Error: Command failed: /private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R race .* rebind wins /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-m4hisP/4.mts
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:514:28)
+      at maybeClose (node:internal/child_process:1172:16)
+      at Socket.<anonymous> (node:internal/child_process:527:11)
+      at Socket.emit (node:events:514:28)
+      at Pipe.<anonymous> (node:net:362:12) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: '/private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R race .* rebind wins /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-m4hisP/4.mts',
+    stdout: 'TAP version 13\n# (node:61129) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn\'t parse as CommonJS.\n# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.\n# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# fatal: not a git repository (or any of the parent directories): .git\n# node:internal/test_runner/harness:124\n#       throw err;\n#       ^\n# Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts\n# fatal: not a git repository (or any of the parent directories): .git\n#     at genericNodeError (node:internal/errors:986:15)\n#     at wrappedFn (node:internal/errors:540:14)\n#     at checkExecSyncError (node:child_process:943:11)\n#     at execFileSync (node:child_process:979:15)\n#     at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {\n#   status: 128,\n#   signal: null,\n#   output: [\n#     null,\n#     \'\',\n#     \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n#   ],\n#   pid: 61170,\n#   stdout: \'\',\n#   stderr: \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n# }\n# Node.js v24.22.2\n# Subtest: /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-m4hisP/4.mts\nnot ok 1 - /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-m4hisP/4.mts\n  ---\n  duration_ms: 699.199993\n  type: \'test\'\n  location: \'/private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-m4hisP/4.mts:1:1\'\n  failureType: \'testCodeFailure\'\n  exitCode: 7\n  signal: ~\n  error: \'test failed\'\n  code: \'ERR_TEST_FAILURE\'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 713.293025\n',
+    stderr: ''
+  }
+
+test at tests/pg/executor-authority-rebinding-mutations.test.mts:24:35
+✖ R8 provider switch bypasses predecessor: original GREEN, executing behavioral mutant killed (904.941853ms)
+  Error: Command failed: /private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R switch predecessor /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-vwfc7x/4.mts
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:514:28)
+      at maybeClose (node:internal/child_process:1172:16)
+      at Socket.<anonymous> (node:internal/child_process:527:11)
+      at Socket.emit (node:events:514:28)
+      at Pipe.<anonymous> (node:net:362:12) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: '/private/tmp/node-v24.22.2-darwin-x64/bin/node --test --test-reporter=tap --test-name-pattern ^R switch predecessor /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-vwfc7x/4.mts',
+    stdout: 'TAP version 13\n# (node:61187) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn\'t parse as CommonJS.\n# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.\n# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# fatal: not a git repository (or any of the parent directories): .git\n# node:internal/test_runner/harness:124\n#       throw err;\n#       ^\n# Error: Command failed: git show 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts\n# fatal: not a git repository (or any of the parent directories): .git\n#     at genericNodeError (node:internal/errors:986:15)\n#     at wrappedFn (node:internal/errors:540:14)\n#     at checkExecSyncError (node:child_process:943:11)\n#     at execFileSync (node:child_process:979:15)\n#     at file:///private/tmp/pac-02c-supported-20261202/candidate/tests/fixtures/legacy-executor-authority.mts:26:19 {\n#   status: 128,\n#   signal: null,\n#   output: [\n#     null,\n#     \'\',\n#     \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n#   ],\n#   pid: 61229,\n#   stdout: \'\',\n#   stderr: \'fatal: not a git repository (or any of the parent directories): .git\\\\n\'\n# }\n# Node.js v24.22.2\n# Subtest: /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-vwfc7x/4.mts\nnot ok 1 - /private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-vwfc7x/4.mts\n  ---\n  duration_ms: 696.701374\n  type: \'test\'\n  location: \'/private/tmp/pac-02c-supported-20261202/tmp/pac-authority-rebind-mutant-vwfc7x/4.mts:1:1\'\n  failureType: \'testCodeFailure\'\n  exitCode: 7\n  signal: ~\n  error: \'test failed\'\n  code: \'ERR_TEST_FAILURE\'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 762.90644\n',
+    stderr: ''
+  }
+
+test at tests/pg/executor-authority-rebinding.test.mts:1:1
+✖ tests/pg/executor-authority-rebinding.test.mts (1478.173668ms)
+  'test failed'
+
+test at tests/pg/executor-provider-constraint-mutations.test.mts:1:1
+✖ tests/pg/executor-provider-constraint-mutations.test.mts (433.156912ms)
+  'test failed'
+
+test at tests/pg/executor-provider-constraint.test.mts:1:1
+✖ tests/pg/executor-provider-constraint.test.mts (1204.455614ms)
+  'test failed'
+
+test at tests/pg/executor-provider-identity.test.mts:1:1
+✖ tests/pg/executor-provider-identity.test.mts (966.766391ms)
+  'test failed'
+
+test at tests/pg/project-planning-generated-approval.test.mts:289:1
+✖ historical unsupported Unicode verifies original evidence before projecting and never saves (54.100931ms)
+  Error: Command failed: git show 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/planning/project-planning-contract.ts
+  fatal: not a git repository (or any of the parent directories): .git
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:943:11)
+      at execFileSync (node:child_process:979:15)
+      at historicalService (file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/project-planning-generated-approval.test.mts:263:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/project-planning-generated-approval.test.mts:291:123)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 71378,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }
+
+test at tests/pg/project-planning-generated-approval.test.mts:307:1
+✖ historical multilingual and supplementary proposals remain saveable and approvable (51.267362ms)
+  Error: Command failed: git show 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/planning/project-planning-contract.ts
+  fatal: not a git repository (or any of the parent directories): .git
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:943:11)
+      at execFileSync (node:child_process:979:15)
+      at historicalService (file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/project-planning-generated-approval.test.mts:263:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/project-planning-generated-approval.test.mts:309:113)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 71389,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }
+
+test at tests/pg/project-planning-generated-approval.test.mts:316:1
+✖ Unicode-invalid fake OpenAI output retains incurred cost, raw evidence and one invocation (1154.549765ms)
+  Error: Command failed: git show 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/planning/project-planning-contract.ts
+  fatal: not a git repository (or any of the parent directories): .git
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:943:11)
+      at execFileSync (node:child_process:979:15)
+      at historicalService (file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/project-planning-generated-approval.test.mts:263:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/project-planning-generated-approval.test.mts:333:19)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 71444,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }

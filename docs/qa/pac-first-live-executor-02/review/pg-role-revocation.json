@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    ": owner-revoked$",
+    "/private/tmp/pac-first-live-executor-02-evidence/review/role-revocation.mts"
+  ],
+  "exit_code": 0,
+  "seconds": 7.96,
+  "tests": 1,
+  "pass": 1,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "log_sha256": "57f4e9dd7f35b61e633ae98d7b40c6ea7aebcd42f38296c7adbe2b07f4ebf1b5"
+}

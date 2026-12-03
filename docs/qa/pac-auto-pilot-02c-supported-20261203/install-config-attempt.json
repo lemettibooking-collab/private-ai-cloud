@@ -1,0 +1,8 @@
+{
+  "command": [
+    "npm",
+    "ci"
+  ],
+  "exit_code": 1,
+  "seconds": 0.14
+}

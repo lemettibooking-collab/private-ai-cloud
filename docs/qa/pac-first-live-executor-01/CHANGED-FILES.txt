@@ -1,0 +1,17 @@
+A	docs/qa/pac-first-live-executor-01/API-COMPATIBILITY.md
+A	docs/qa/pac-first-live-executor-01/CHANGED-FILES.txt
+A	docs/qa/pac-first-live-executor-01/FIRST-REAL-SMOKE.md
+A	docs/qa/pac-first-live-executor-01/PILOT-CONTEXT.json
+A	docs/qa/pac-first-live-executor-01/PILOT-FEATUREPLAN.json
+A	docs/qa/pac-first-live-executor-01/REPORT.md
+A	docs/qa/pac-first-live-executor-01/TEST-RESULTS.json
+A	lib/composition/controller-executor-pilot.server.ts
+A	lib/composition/controller-executor-pilot.ts
+M	lib/composition/controller-executor.ts
+M	lib/executors/openai-agents-executor.ts
+A	lib/executors/openai-agents-protocol.ts
+M	lib/executors/openai-agents-retrieval.ts
+A	tests/controller-executor-pilot.test.mts
+A	tests/openai-agents-current-protocol.test.mts
+A	tests/openai-agents-current-recovery.test.mts
+A	tests/pg/controller-executor-pilot.test.mts

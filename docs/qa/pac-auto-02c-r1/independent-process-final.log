@@ -1,0 +1,26 @@
+TAP version 13
+# (node:47265) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent Node process reconstructs historical recovery with no JS frame or start capability
+ok 1 - independent Node process reconstructs historical recovery with no JS frame or start capability
+  ---
+  duration_ms: 8533.455233
+  type: 'test'
+  ...
+# Subtest: two independent recovery processes cannot replace worker or duplicate financial reservation
+ok 2 - two independent recovery processes cannot replace worker or duplicate financial reservation
+  ---
+  duration_ms: 9500.936066
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19514.317909

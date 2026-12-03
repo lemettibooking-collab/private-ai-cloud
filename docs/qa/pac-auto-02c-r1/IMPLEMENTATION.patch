@@ -1,0 +1,608 @@
+--- /dev/null
++++ b/lib/composition/controller-executor-recovery.ts
+@@ -0,0 +1,254 @@
++import type { WorkflowRuntimeSqlClient, WorkflowRuntimeDatabase } from "../db/workflow-runtime-store";
++import type { ResolvedWorkflowRuntimeTenant } from "../db/workflow-runtime-tenant";
++import type { ExecutorAdapterConfiguration } from "../contracts/executor-adapter";
++import type { ControllerPreparationGrant } from "./controller-preparation-grant";
++import type { TrustedRuntimeProfile } from "./trusted-runtime-profile";
++import type { ExecutorRetrievalGet } from "../executors/openai-agents-retrieval";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { captureControllerPreparationGrant, createPreparationAuthorizedDatabase, requirePreparation as fact } from "./controller-preparation-grant.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { exactOwnData, inTransaction } from "../db/executor-start-transaction.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { snapshotProjectSession } from "../projects/project-owner-access.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createPostgresWorkflowRuntimeTenantResolver } from "../db/workflow-runtime-tenant.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { readDevelopmentControllerStateInTransaction } from "../db/development-controller-store.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { readRoadmapPlanApproval } from "../db/roadmap-approvals.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { readWorkerJournal } from "../db/worker-lifetime-journal.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { roadmapFingerprint } from "../roadmap/roadmap-contract.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { recordRoadmapOwnerCommand } from "../roadmap/roadmap-owner-commands.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createPostgresExecutorStartStore } from "../db/executor-start-store.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { lockExecutorAuthority, executorAuthorityMatches } from "../db/executor-current-authority-store.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { deriveExecutorAuthorityFacts } from "../executors/executor-current-authority.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { executorControllerExecutionPolicy } from "../db/executor-controller-binding.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createExecutorAdapterContract } from "../contracts/executor-adapter.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createOpenAIAgentsRequestPolicy } from "../executors/openai-agents-request.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { prepareExecutorProviderRequest } from "../executors/executor-provider-request.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { validExecutorProviderId } from "../executors/executor-provider-identity.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createOpenAIAgentsRetrievalClient } from "../executors/openai-agents-retrieval.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createOpenAIAgentsReconciler } from "../executors/openai-agents-reconciliation.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { verifyTrustedRuntimeProfilePhysical } from "./trusted-runtime-profile.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createSingleWorkerLifecycle } from "./single-worker-lifecycle.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { freezeDeep } from "../local-handoff/local-handoff-policy.ts";
++
++type Settings = Parameters<typeof import("./controller-preparation").createControllerPreparationRuntime>[0];
++type Selection = { projectId: string; taskId: string; developmentRunId: string; attemptNumber: number };
++const key = (stage: string, value: unknown) => `cr-${stage}-${roadmapFingerprint(value).slice(0, 28)}`;
++const oldKey = (stage: string, value: unknown) => `ce-${stage}-${roadmapFingerprint(value).slice(0, 28)}`;
++const command = (v: unknown): v is string => typeof v === "string" && /^[a-z0-9][a-z0-9._-]{0,39}$/u.test(v);
++const purpose = "get_observe_settle_cleanup";
++const denied = () => Object.freeze({ status: "blocked" as const, runtimeDispatchAllowed: false as const });
++const policy = createOpenAIAgentsRequestPolicy();
++async function paired(c: WorkflowRuntimeSqlClient, t: ResolvedWorkflowRuntimeTenant, event: string, field: string, id: unknown, value: unknown) {
++  const q = await c.query("select metadata from audit_events where workspace_id=$1 and event_type=$2 and metadata->>$3=$4 limit 2", [t.workspaceDatabaseId, event, field, id]);
++  fact(q.rowCount === 1 && roadmapFingerprint(q.rows[0].metadata) === roadmapFingerprint(value));
++}
++async function journal(c: WorkflowRuntimeSqlClient, t: ResolvedWorkflowRuntimeTenant, id: unknown) {
++  const q = await c.query("select intent_fingerprint,result,extract(epoch from created_at)*1000 as created_ms from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [t.workspaceDatabaseId, id]);
++  fact(q.rowCount === 1); return q.rows[0];
++}
++async function now(c: WorkflowRuntimeSqlClient) {
++  const q = await c.query("select floor(extract(epoch from clock_timestamp())*1000)::text as now_ms");
++  const n = Number(q.rows[0]?.now_ms); fact(Number.isSafeInteger(n)); return n;
++}
++/** Current Owner and project guard must already be locked by existing authorized access.
++ * Reconstruct facts only; never register authority, claim a worker or mint capabilities. */
++async function historical(c: WorkflowRuntimeSqlClient, t: ResolvedWorkflowRuntimeTenant, g: ControllerPreparationGrant, r: Selection) {
++  const approved = await readRoadmapPlanApproval(c, t, g.projectId, g.projectTaskId, g.approvalRequestId, g.approvalTaskVersion);
++  fact(approved && approved.planId === g.planId && approved.revision === g.planRevision && approved.executionFingerprint === g.planFingerprint);
++  const project = await c.query("select repository_url,repository_revision from projects where workspace_id=$1 and project_key=$2", [t.workspaceDatabaseId, g.projectId]);
++  fact(project.rowCount === 1 && project.rows[0].repository_url === g.repositoryUrl && Number(project.rows[0].repository_revision) === g.repositoryRevision);
++  const s = await readDevelopmentControllerStateInTransaction(c, t, g.projectId, g.projectTaskId);
++  const plan = s.approvedPlan, run = s.runs.find(a => a.run.id === r.developmentRunId), intent = s.attempts.find(a => a.developmentRunId === r.developmentRunId && a.attemptNumber === r.attemptNumber);
++  fact(plan && run && intent && plan.planId === g.planId && plan.revision === g.planRevision && plan.executionFingerprint === g.planFingerprint
++    && plan.approvalRequestId === g.approvalRequestId && run.run.taskId === g.developmentTaskId && run.run.currentAttemptNumber === r.attemptNumber);
++  const configuration = intent.configuration as ExecutorAdapterConfiguration;
++  const invocation = createExecutorAdapterContract(configuration).adapter?.validateInvocation(intent.invocation).normalizedInvocation; fact(invocation);
++  fact(configuration.repository.id === g.repository.repositoryId && configuration.repository.baseline === g.baseline);
++  const executionPolicy = executorControllerExecutionPolicy(configuration, intent.invocation, intent.context, policy, g.target, g.financialPolicy, t.workspaceDatabaseId);
++  fact(executionPolicy && roadmapFingerprint(executionPolicy) === intent.executionPolicyFingerprint);
++  const request = prepareExecutorProviderRequest(policy, invocation, intent.context, g.target, g.financialPolicy.maximumExposureUsdMicros, t.workspaceDatabaseId); fact(request);
++  const l = (await readWorkerJournal(c, t.workspaceDatabaseId, g.projectId)).at(-1)?.lifetime;
++  fact(l && l.ownerId === g.ownerId && l.projectTaskId === g.projectTaskId && l.developmentRunId === r.developmentRunId && l.attemptNumber === r.attemptNumber
++    && l.intentFingerprint === intent.intentFingerprint && ["start_committed", "terminal", "cleanup", "released"].includes(l.phase));
++  const profile: TrustedRuntimeProfile = freezeDeep({ schemaVersion: 1, status: "active", workspaceId: g.workspaceId, ownerId: g.ownerId, projectId: g.projectId,
++    repositoryUrl: g.repositoryUrl, repositoryRevision: g.repositoryRevision, repository: g.repository, baseline: g.baseline, readPaths: g.readPaths,
++    writePaths: [...configuration.developmentRun.admittedAllowedPaths], projectTaskId: g.projectTaskId, planId: plan.planId, planRevision: plan.revision,
++    planFingerprint: plan.executionFingerprint, approvalRequestId: plan.approvalRequestId, developmentRunId: r.developmentRunId, attemptNumber: r.attemptNumber,
++    authorityGeneration: l.authorityGeneration, intentFingerprint: intent.intentFingerprint });
++  fact(roadmapFingerprint(profile) === l.profileFingerprint);
++  const authority = await lockExecutorAuthority(c, t.workspaceDatabaseId, r.developmentRunId);
++  fact(authority?.status === "active" && authority.generation === l.authorityGeneration && executorAuthorityMatches(authority, g.projectId, deriveExecutorAuthorityFacts(configuration)));
++  const receipts = await c.query(`select metadata from audit_events where workspace_id=$1 and event_type='development.pre_transmission_prepared'
++    and entity_id=(select id from projects where workspace_id=$1 and project_key=$2) and metadata->>'developmentRunId'=$3 and metadata->>'attemptNumber'=$4 limit 2`,
++  [t.workspaceDatabaseId, g.projectId, r.developmentRunId, String(r.attemptNumber)]); fact(receipts.rowCount === 1);
++  const receipt = receipts.rows[0].metadata as Record<string, unknown>;
++  fact(receipt.projectId === r.projectId && receipt.taskId === r.taskId && receipt.lifetimeId === l.lifetimeId && receipt.intentFingerprint === intent.intentFingerprint
++    && receipt.requestFingerprint === request.requestFingerprint && receipt.authorityGeneration === l.authorityGeneration && receipt.baseline === g.baseline
++    && receipt.planId === plan.planId && receipt.planRevision === plan.revision && receipt.planFingerprint === plan.executionFingerprint
++    && receipt.budgetPolicyFingerprint === roadmapFingerprint(g.financialPolicy));
++  const receiptCommand = await journal(c, t, `np-receipt-${roadmapFingerprint([receipt.commandId]).slice(0, 28)}`);
++  fact(roadmapFingerprint(receiptCommand.result) === roadmapFingerprint(receipt)
++    && receiptCommand.intent_fingerprint === roadmapFingerprint(["controller-preparation.v1", { projectId: r.projectId, taskId: r.taskId, developmentRunId: r.developmentRunId, commandId: receipt.commandId }, l.profileFingerprint]));
++  const consumed = await journal(c, t, oldKey("consume", [r.developmentRunId, r.attemptNumber]));
++  const use = exactOwnData(consumed.result, ["authorizationId", "receiptFingerprint"]); fact(use && use.receiptFingerprint === roadmapFingerprint(receipt) && consumed.intent_fingerprint === roadmapFingerprint(use));
++  await paired(c, t, "development.transmission_authorization_consumed", "authorizationId", use.authorizationId, use);
++  const consentRow = await journal(c, t, use.authorizationId), consent = consentRow.result as Record<string, unknown>;
++  fact(consentRow.intent_fingerprint === roadmapFingerprint(consent) && consent.status === "transmission_authorized" && consent.ownerId === g.ownerId
++    && consent.authorizationId === use.authorizationId && consent.receiptFingerprint === roadmapFingerprint(receipt) && consent.requestFingerprint === request.requestFingerprint
++    && consent.maximumExposureUsdMicros === g.financialPolicy.maximumExposureUsdMicros && consent.transmission === true && consent.egress === true
++    && Number.isSafeInteger(consent.expiresAt) && Number(consumed.created_ms) <= Number(consent.expiresAt));
++  await paired(c, t, "development.transmission_authorized", "authorizationId", use.authorizationId, consent);
++  const revoked = await c.query("select 1 from roadmap_owner_commands where workspace_id=$1 and command_id=$2 union all select 1 from audit_events where workspace_id=$1 and event_type='development.transmission_revoked' and metadata->>'authorizationId'=$3 limit 1", [t.workspaceDatabaseId, oldKey("revoke", use.authorizationId), use.authorizationId]); fact(revoked.rowCount === 0);
++  const q = await c.query(`select e.project_key,e.state,e.authority_generation,e.request_fingerprint,e.maximum_exposure_usd_micros::text,e.started_at,
++    p.session_id,p.turn_id,p.base_request_fingerprint,p.correlation_fingerprint,p.provider_id,p.provider_model_id,p.account_id,p.executor_id,p.executor_version
++    from executor_attempt_exposures e join executor_provider_executions p using(workspace_id,development_run_id,attempt_number)
++    join executor_attempt_events ae on ae.workspace_id=e.workspace_id and ae.development_run_id=e.development_run_id and ae.attempt_number=e.attempt_number and ae.event_version=e.event_version and ae.state=e.state
++    join executor_provider_identity_events pe on pe.workspace_id=p.workspace_id and pe.development_run_id=p.development_run_id and pe.attempt_number=p.attempt_number and pe.event_version=p.event_version
++      and pe.identity_state=p.identity_state and pe.recovery_required=p.recovery_required and pe.session_id is not distinct from p.session_id and pe.turn_id is not distinct from p.turn_id
++    where e.workspace_id=$1 and e.development_run_id=$2 and e.attempt_number=$3`, [t.workspaceDatabaseId, r.developmentRunId, r.attemptNumber]);
++  fact(q.rowCount === 1); const e = q.rows[0];
++  fact(e.project_key === g.projectId && e.authority_generation === l.authorityGeneration && e.request_fingerprint === request.requestFingerprint
++    && Number(e.maximum_exposure_usd_micros) === g.financialPolicy.maximumExposureUsdMicros && e.started_at !== null && ["start_committed", "reconciliation_required", "settled"].includes(e.state as string)
++    && validExecutorProviderId(e.session_id) && validExecutorProviderId(e.turn_id) && e.base_request_fingerprint === request.baseRequestFingerprint
++    && e.correlation_fingerprint === request.correlationFingerprint && e.provider_id === g.target.providerId && e.provider_model_id === g.target.modelId && e.account_id === g.target.accountId
++    && e.executor_id === invocation.identity.id && e.executor_version === invocation.identity.version);
++  const identity = freezeDeep({ sessionId: e.session_id, turnId: e.turn_id, requestFingerprint: request.requestFingerprint, correlationFingerprint: request.correlationFingerprint,
++    baseRequestFingerprint: request.baseRequestFingerprint, target: g.target, executorIdentity: invocation.identity });
++  const binding = freezeDeep({ ...r, ownerId: g.ownerId, originalAuthorizationId: use.authorizationId, originalConsentFingerprint: consentRow.intent_fingerprint,
++    consumptionFingerprint: consumed.intent_fingerprint, receiptFingerprint: roadmapFingerprint(receipt), intentFingerprint: intent.intentFingerprint,
++    profileFingerprint: l.profileFingerprint, lifetimeId: l.lifetimeId, workerId: l.workerId, specFingerprint: l.sandbox.specFingerprint,
++    identity, financialPolicyFingerprint: roadmapFingerprint(g.financialPolicy), authorityGeneration: l.authorityGeneration });
++  return { binding, fingerprint: roadmapFingerprint(binding), profile, intent, configuration, invocation, request, lifetimeId: l.lifetimeId };
++}
++
++/** No POST dependency, no dispatch method, no issuer. The existing store is constructed
++ * with authorizeStart=false and only its historical observation methods are used. */
++export function createControllerExecutorRecovery(settings: Settings, io: { get: ExecutorRetrievalGet; credential(): Promise<string> | string }) {
++  async function scope(selection: unknown, session: unknown) {
++    fact(snapshotProjectSession(session)); const g = captureControllerPreparationGrant(settings.grantSource);
++    const r = exactOwnData(selection, ["projectId", "taskId", "developmentRunId", "attemptNumber"]);
++    fact(r && r.projectId === g.projectId && r.taskId === g.projectTaskId && typeof r.developmentRunId === "string" && /^[a-z0-9][a-z0-9._-]{0,63}$/u.test(r.developmentRunId)
++      && [1, 2, 3].includes(r.attemptNumber as number) && g.workspaceId === settings.domainWorkspaceId);
++    const tenant = await createPostgresWorkflowRuntimeTenantResolver(settings.database).resolve(settings.domainWorkspaceId); fact(tenant);
++    const database = createPreparationAuthorizedDatabase(settings.database, tenant, g, settings.grantSource, session);
++    const current = () => fact(roadmapFingerprint(captureControllerPreparationGrant(settings.grantSource)) === roadmapFingerprint(g));
++    const read = (c: WorkflowRuntimeSqlClient) => { current(); return historical(c, tenant, g, r as Selection); };
++    const ctx = await inTransaction(database, read);
++    // Physical facts only after authenticated historical admission. Live run status is
++    // deliberately not re-created: a settled run may already be awaiting quality.
++    await verifyTrustedRuntimeProfilePhysical(ctx.profile);
++    fact((await inTransaction(database, read)).fingerprint === ctx.fingerprint);
++    const storeFor = (db: WorkflowRuntimeDatabase) => createPostgresExecutorStartStore({ database: db, tenant, projectId: g.projectId, configuration: ctx.configuration,
++      target: g.target, financialPolicy: g.financialPolicy, requestPolicy: policy, authorizeStart: () => false });
++    const identified = await storeFor(database).inspectProviderIdentity(ctx.intent.invocation);
++    fact(identified.verdict === "allow" && identified.providerIdentity?.sessionId === ctx.binding.identity.sessionId && identified.providerIdentity.turnId === ctx.binding.identity.turnId);
++    return { g, r: r as Selection, tenant, database, current, read, ctx, storeFor };
++  }
++  type Scope = Awaited<ReturnType<typeof scope>>;
++  async function audit(c: WorkflowRuntimeSqlClient, f: Scope, event: string, data: Readonly<Record<string, unknown>>) {
++    const q = await c.query(`insert into audit_events(workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata)
++      select $1,$2,$3,'project',id,$5::jsonb from projects where workspace_id=$1 and project_key=$4 returning id`, [f.tenant.workspaceDatabaseId, f.g.ownerId, event, f.g.projectId, JSON.stringify(data)]); fact(q.rowCount === 1);
++  }
++  async function authorize(c: WorkflowRuntimeSqlClient, f: Scope, id: string) {
++    const latest = await f.read(c); fact(latest.fingerprint === f.ctx.fingerprint);
++    const row = await journal(c, f.tenant, id), a = row.result as Record<string, unknown>;
++    fact(row.intent_fingerprint === roadmapFingerprint(a) && a.status === "recovery_authorized" && a.authorizationId === id && a.purpose === purpose
++      && a.ownerId === f.g.ownerId && a.recoveryFingerprint === f.ctx.fingerprint && roadmapFingerprint(a.binding) === f.ctx.fingerprint && a.grantFingerprint === roadmapFingerprint(f.g)
++      && Number.isSafeInteger(a.expiresAt) && Number(a.expiresAt) > await now(c));
++    await paired(c, f.tenant, "development.recovery_authorized", "authorizationId", id, a);
++    const rev = await c.query("select 1 from roadmap_owner_commands where workspace_id=$1 and command_id=$2 union all select 1 from audit_events where workspace_id=$1 and event_type='development.recovery_revoked' and metadata->>'authorizationId'=$3 limit 1", [f.tenant.workspaceDatabaseId, key("revoke", id), id]); fact(rev.rowCount === 0); f.current();
++  }
++  function guarded(f: Scope, id: string): WorkflowRuntimeDatabase {
++    return { async connect() { const c = await f.database.connect(); return {
++      async query<Row extends Record<string, unknown> = Record<string, unknown>>(sql: string, values?: readonly unknown[]) {
++        const statement = sql.replace(/\/\*[\s\S]*?\*\//gu, "").trim().toLowerCase();
++        if (statement === "commit") await authorize(c, f, id);
++        const result = await c.query<Row>(sql, values); if (statement === "begin") await authorize(c, f, id); return result;
++      }, release: (destroy?: boolean) => c.release(destroy),
++    }; } };
++  }
++  return Object.freeze({ runtimeDispatchAllowed: false as const,
++    async inspectRecovery(selection: unknown, session: unknown) {
++      try { const f = await scope(selection, session); return Object.freeze({ status: "observed" as const, recoveryFingerprint: f.ctx.fingerprint,
++        originalAuthorizationId: f.ctx.binding.originalAuthorizationId, purpose, runtimeDispatchAllowed: false as const }); } catch { return denied(); }
++    },
++    async authorizeRecovery(input: unknown, session: unknown) {
++      try {
++        const r = exactOwnData(input, ["selection", "commandId", "recoveryFingerprint", "purpose", "expiresAt"]); fact(r && command(r.commandId) && r.purpose === purpose && Number.isSafeInteger(r.expiresAt));
++        const f = await scope(r.selection, session); fact(r.recoveryFingerprint === f.ctx.fingerprint);
++        const a = freezeDeep({ status: "recovery_authorized", authorizationId: key("approve", r.commandId), commandId: r.commandId, purpose,
++          recoveryFingerprint: f.ctx.fingerprint, binding: f.ctx.binding, grantFingerprint: roadmapFingerprint(f.g), ownerId: f.g.ownerId, expiresAt: r.expiresAt });
++        return await inTransaction(f.database, async c => {
++          fact((await f.read(c)).fingerprint === f.ctx.fingerprint); const clock = await now(c); fact(Number(r.expiresAt) > clock && Number(r.expiresAt) <= clock + 60000);
++          const old = await c.query("select intent_fingerprint,result from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [f.tenant.workspaceDatabaseId, a.authorizationId]);
++          if (old.rowCount) { fact(old.rows[0].intent_fingerprint === roadmapFingerprint(a) && roadmapFingerprint(old.rows[0].result) === roadmapFingerprint(a)); await paired(c, f.tenant, "development.recovery_authorized", "authorizationId", a.authorizationId, a); }
++          else { await recordRoadmapOwnerCommand(c, f.tenant, a.authorizationId, roadmapFingerprint(a), a); await audit(c, f, "development.recovery_authorized", a); }
++          await authorize(c, f, a.authorizationId);
++          return Object.freeze({ status: "authorized" as const, authorizationId: a.authorizationId, runtimeDispatchAllowed: false as const });
++        });
++      } catch { return denied(); }
++    },
++    async revokeRecovery(input: unknown, session: unknown) {
++      try { const r = exactOwnData(input, ["selection", "authorizationId"]); fact(r && typeof r.authorizationId === "string" && /^cr-approve-[a-f0-9]{28}$/u.test(r.authorizationId));
++        const f = await scope(r.selection, session);
++        await inTransaction(f.database, async c => {
++          const original = await journal(c, f.tenant, r.authorizationId), consent = original.result as Record<string, unknown>;
++          fact(original.intent_fingerprint === roadmapFingerprint(consent) && consent.status === "recovery_authorized" && consent.authorizationId === r.authorizationId
++            && consent.ownerId === f.g.ownerId && consent.purpose === purpose && consent.recoveryFingerprint === f.ctx.fingerprint && roadmapFingerprint(consent.binding) === f.ctx.fingerprint);
++          await paired(c, f.tenant, "development.recovery_authorized", "authorizationId", r.authorizationId, consent);
++          const commandId = key("revoke", r.authorizationId), result = { authorizationId: r.authorizationId, recoveryFingerprint: f.ctx.fingerprint };
++          const old = await c.query("select intent_fingerprint from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [f.tenant.workspaceDatabaseId, commandId]);
++          if (old.rowCount) { fact(old.rows[0].intent_fingerprint === roadmapFingerprint(result)); await paired(c, f.tenant, "development.recovery_revoked", "authorizationId", r.authorizationId, result); }
++          else { await recordRoadmapOwnerCommand(c, f.tenant, commandId, roadmapFingerprint(result), result); await audit(c, f, "development.recovery_revoked", result); }
++        }); return Object.freeze({ status: "revoked" as const, runtimeDispatchAllowed: false as const });
++      } catch { return denied(); }
++    },
++    async recover(input: unknown, session: unknown) {
++      try {
++        const r = exactOwnData(input, ["selection", "authorizationId", "commandId"]); fact(r && typeof r.authorizationId === "string" && /^cr-approve-[a-f0-9]{28}$/u.test(r.authorizationId) && command(r.commandId));
++        const f = await scope(r.selection, session), id = r.authorizationId, db = guarded(f, id), store = f.storeFor(db);
++        await inTransaction(db, async c => {
++          const commandId = key("observe", r.commandId), admission = { authorizationId: id, recoveryFingerprint: f.ctx.fingerprint, commandId: r.commandId };
++          const old = await c.query("select intent_fingerprint,result from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [f.tenant.workspaceDatabaseId, commandId]);
++          if (old.rowCount) { fact(old.rows[0].intent_fingerprint === roadmapFingerprint(admission) && roadmapFingerprint(old.rows[0].result) === roadmapFingerprint(admission)); await paired(c, f.tenant, "development.recovery_admitted", "commandId", r.commandId, admission); }
++          else { await recordRoadmapOwnerCommand(c, f.tenant, commandId, roadmapFingerprint(admission), admission); await audit(c, f, "development.recovery_admitted", admission); }
++        });
++        let outcome = await store.inspectOutcome(f.ctx.intent.invocation);
++        if (outcome.snapshot?.state !== "settled") {
++          const client = createOpenAIAgentsRetrievalClient({ target: f.g.target, get: io.get, credential: io.credential,
++            authorize: async () => { try { await inTransaction(db, async () => {}); return true; } catch { return false; } } });
++          await createOpenAIAgentsReconciler({ configuration: f.ctx.configuration, target: f.g.target, store, retrievalClient: client }).reconcile(f.ctx.intent.invocation);
++          outcome = await store.inspectOutcome(f.ctx.intent.invocation);
++        }
++        if (outcome.snapshot?.state !== "settled" || !outcome.normalizedResult || !outcome.resultFingerprint) return Object.freeze({ status: "recovery_required" as const, runtimeDispatchAllowed: false as const });
++        const facade = await createSingleWorkerLifecycle({ database: settings.database, domainWorkspaceId: settings.domainWorkspaceId,
++          storageDirectory: settings.storageDirectory, sandboxRoot: settings.sandboxRoot, profileSource: { read: () => { f.current(); return f.ctx.profile; } },
++          authorizeTerminal: async (c, tenant, owner) => { fact(tenant.workspaceDatabaseId === f.tenant.workspaceDatabaseId && owner === f.g.ownerId); await authorize(c, f, id); } });
++        const worker = { projectId: f.g.projectId, lifetimeId: f.ctx.lifetimeId, commandId: key("terminal", f.ctx.fingerprint) };
++        const terminal = await facade.observeTerminal(worker, session); fact(terminal.phase === "terminal" || terminal.phase === "cleanup" || terminal.phase === "released");
++        const cleanup = await facade.cleanup({ ...worker, commandId: key("cleanup", f.ctx.fingerprint) }, session);
++        return Object.freeze({ status: cleanup.phase === "released" ? "released" as const : "settled_cleanup_blocked" as const,
++          resultFingerprint: outcome.resultFingerprint, runtimeDispatchAllowed: false as const });
++      } catch { return denied(); }
++    },
++  });
++}
+--- /dev/null
++++ b/lib/composition/controller-executor-recovery.server.ts
+@@ -0,0 +1,16 @@
++import "server-only";
++import { auth } from "../auth/next-auth.server";
++import { createControllerExecutorRecovery } from "./controller-executor-recovery";
++/** Protected deployment construction only; GET dependency cannot create or start sessions.
++ * No public endpoint, default grant or browser credential input. */
++export function createAuthenticatedControllerExecutorRecovery(settings: Parameters<typeof createControllerExecutorRecovery>[0],
++  credentials: { credential(): Promise<string> | string }) {
++  const runtime = createControllerExecutorRecovery(settings, { credential: credentials.credential, get: (url, init) => fetch(url, init) });
++  const call = async (method: Exclude<keyof typeof runtime, "runtimeDispatchAllowed">, input: unknown) => {
++    try { return await runtime[method](input, await auth()); }
++    catch { return Object.freeze({ status: "blocked" as const, runtimeDispatchAllowed: false as const }); }
++  };
++  return Object.freeze({ runtimeDispatchAllowed: false as const, inspectRecovery: (input: unknown) => call("inspectRecovery", input),
++    authorizeRecovery: (input: unknown) => call("authorizeRecovery", input), revokeRecovery: (input: unknown) => call("revokeRecovery", input),
++    recover: (input: unknown) => call("recover", input) });
++}
+--- a/lib/composition/single-worker-lifecycle.ts
++++ b/lib/composition/single-worker-lifecycle.ts
+@@ -44,7 +44,11 @@
+ import { absent, inspectWorktrees, validateRepository } from "../sandbox/git-worktree-driver.ts";
+ 
+ type Settings = { database: WorkflowRuntimeDatabase; domainWorkspaceId: string; profileSource?: TrustedRuntimeProfileSource;
+-  storageDirectory: string; sandboxRoot: string };
++  storageDirectory: string; sandboxRoot: string;
++  /** Optional protected deny-only recovery fence; borrowed client, no IO/connections.
++   * It cannot grant ownership or start authority. Existing callers remain unchanged. */
++  authorizeTerminal?(client: WorkflowRuntimeSqlClient, tenant: ResolvedWorkflowRuntimeTenant, owner: string): Promise<void>;
++};
+ const id = (v: unknown): v is string => typeof v === "string" && /^[a-z0-9][a-z0-9._-]{0,63}$/u.test(v);
+ const deny = () => Object.freeze({ status: "blocked" as const, lifetimeId: null, phase: null, revision: null, runtimeDispatchAllowed: false as const });
+ function fact(v: unknown): asserts v { if (!v) throw Error("worker_lifetime_blocked"); }
+@@ -82,7 +86,10 @@
+       const h = await readWorkerJournal(client, tenant.workspaceDatabaseId, projectId);
+       const clock = await client.query("select floor(extract(epoch from clock_timestamp())*1000)::text as now_ms");
+       const now = Number(clock.rows[0]?.now_ms); fact(Number.isSafeInteger(now));
+-      return work(client, tenant, owner.userId, h, now);
++      await config.authorizeTerminal?.(client, tenant, owner.userId);
++      const result = await work(client, tenant, owner.userId, h, now);
++      await config.authorizeTerminal?.(client, tenant, owner.userId);
++      return result;
+     });
+     fact(d.status === "ok"); return d.value;
+   }
+--- a/lib/composition/trusted-runtime-profile.ts
++++ b/lib/composition/trusted-runtime-profile.ts
+@@ -68,7 +68,7 @@
+  * Conservative first profile: private, clean-of-secret-names, symlink-free standalone checkout.
+  * This validates a protected source, not an OS sandbox or permission to expose root to a process.
+  */
+-async function physical(profile: TrustedRuntimeProfile) {
++export async function verifyTrustedRuntimeProfilePhysical(profile: TrustedRuntimeProfile) {
+   const r = profile.repository;
+   for (const path of [r.root, r.commonDirectory]) {
+     const s = await lstat(path);
+@@ -140,7 +140,7 @@
+         });
+       }
+       const before = await current(); if (before.status !== "ok") return deny();
+-      await physical(profile); // No open transaction or held pooled session here.
++      await verifyTrustedRuntimeProfilePhysical(profile); // No open transaction or held pooled session here.
+       const latest = parse(await Reflect.apply(read, undefined, []));
+       if (JSON.stringify(latest) !== JSON.stringify(profile)) return deny();
+       const after = await current();
+--- /dev/null
++++ b/tests/controller-executor-recovery.test.mts
+@@ -0,0 +1,17 @@
++import assert from "node:assert/strict";
++import { test } from "node:test";
++const recoveryCore = await import(new URL("../lib/composition/controller-executor-recovery.ts", import.meta.url).href) as typeof import("../lib/composition/controller-executor-recovery");
++function root() {
++  let reads = 0, gets = 0, credentials = 0;
++  const runtime = recoveryCore.createControllerExecutorRecovery({ database: { async connect() { reads++; throw Error("must not connect"); } }, domainWorkspaceId: "synthetic",
++    storageDirectory: "/tmp/unconfigured-recovery-records", sandboxRoot: "/tmp/unconfigured-recovery-worktree" },
++  { get: async () => { gets++; throw Error("must not get"); }, credential: () => { credentials++; throw Error("must not read credential"); } });
++  return { runtime, counts: () => [reads, gets, credentials] };
++}
++test("recovery factory exposes only limited observation authority; no execution/admission surface", () => {
++  const f = root(); assert.deepEqual(Object.keys(f.runtime).sort(), ["authorizeRecovery", "inspectRecovery", "recover", "revokeRecovery", "runtimeDispatchAllowed"]);
++  assert.equal(f.runtime.runtimeDispatchAllowed, false);
++});
++for (const method of ["inspectRecovery", "authorizeRecovery", "recover", "revokeRecovery"] as const) test(`unauthenticated ${method} denies before raw reads/credential/provider access`, async () => {
++  const f = root(); assert.equal((await f.runtime[method]({}, {})).status, "blocked"); assert.deepEqual(f.counts(), [0, 0, 0]);
++});
+--- /dev/null
++++ b/tests/pg/controller-executor-recovery.test.mts
+@@ -0,0 +1,173 @@
++import assert from "node:assert/strict";
++import { test } from "node:test";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { controllerRecoveryFixture, syntheticRecoveryCredential } from "../fixtures/controller-recovery.mts";
++const live = await import(new URL("./helpers/live-pg.ts", import.meta.url).href) as typeof import("./helpers/live-pg");
++const db = await live.useLiveDatabase("controller_recovery");
++test("fresh recovery root reconstructs known historical IDs, settles with GET only and physically cleans original worker", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-positive"); try {
++    const before = await f.lifetime(); assert.equal((await f.exposure()).held, "10000"); const a = await f.approveRecovery();
++    const root = f.createRecovery(); assert.equal((await root.recover(a.request, f.session)).status, "released");
++    const after = await f.lifetime(); assert.equal(after.workerId, before.workerId); assert.equal(after.lifetimeId, before.lifetimeId); assert.equal(after.phase, "released");
++    assert.equal((await f.exposure()).state, "settled"); assert.equal((await f.exposure()).held, "0"); assert.equal(f.posts(), 1); assert.ok(f.gets() > 0);
++    const gets = f.gets(); assert.equal((await root.recover(a.request, f.session)).status, "released"); assert.equal(f.gets(), gets); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("expired transmission consent cannot authorize GET; fresh separate limited recovery consent can", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-expired", { shortConsent: true }); try {
++    await new Promise(r => setTimeout(r, Math.max(0, f.expiresAt - Date.now() + 30)));
++    const root = f.createRecovery(); assert.equal((await root.recover({ selection: f.selection, authorizationId: f.originalAuthorizationId, commandId: "expired-is-not-recovery" }, f.session)).status, "blocked"); assert.equal(f.gets(), 0);
++    const a = await f.approveRecovery(root); assert.equal((await f.createRecovery().recover(a.request, f.session)).status, "released"); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++for (const options of [{ unknownIdentity: true }, { startLoss: true }]) test(`unknown identity / lost start ACK remains blocked after restart ${JSON.stringify(options)}`, async () => {
++  const f = await controllerRecoveryFixture(db, `r1-${Object.keys(options)[0].toLowerCase()}`, options); try {
++    const before = await f.lifetime(); const root = f.createRecovery(); assert.equal((await root.inspectRecovery(f.selection, f.session)).status, "blocked");
++    assert.equal((await root.recover({ selection: f.selection, authorizationId: "cr-approve-" + "f".repeat(28), commandId: "no-restart-post" }, f.session)).status, "blocked");
++    assert.equal((await f.exposure()).held, "10000"); assert.equal((await f.lifetime()).workerId, before.workerId); assert.equal(f.gets(), 0); assert.equal(f.posts(), options.startLoss ? 0 : 1);
++  } finally { await f.dispose(); }
++});
++
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { savedSession, savedTurn, savedPage, savedAnswer } from "../fixtures/executor-provider-reconciliation.mts";
++import { execFile } from "node:child_process";
++import { promisify } from "node:util";
++import { fileURLToPath } from "node:url";
++import { writeFile, rename, readdir } from "node:fs/promises";
++import { join } from "node:path";
++import type { WorkflowRuntimeDatabase } from "../../lib/db/workflow-runtime-store";
++async function childPayload(f: Awaited<ReturnType<typeof controllerRecoveryFixture>>, request: unknown) {
++  const body = JSON.parse(f.body()), s = savedSession(body.metadata.pac_execution, f.sessionId); s.agent.model = f.grant.target.modelId;
++  const t = savedTurn(f.turnId, f.sessionId), initial = { id: "initial", type: "message", role: "user", status: "completed", phase: null, turn_id: f.turnId, content: [{ type: "input_text", text: body.input }] };
++  const prefix = `/v1/agents/sessions/${f.sessionId}`;
++  const responses = { [prefix]: s, [`${prefix}/turns/${f.turnId}`]: t, [`${prefix}/turns/${f.turnId}/items`]: savedPage([initial, savedAnswer("answer", f.turnId)]) };
++  const path = join(f.scratch, "recovery-only-child.json");
++  const testUrl = new URL(db.url); testUrl.username = String((await db.admin.query("select current_user as name")).rows[0].name);
++  await writeFile(path, JSON.stringify({ url: testUrl.toString(), domain: f.domain, grant: f.grant, session: f.session, storageDirectory: f.settings.storageDirectory, sandboxRoot: f.settings.sandboxRoot, request, responses }), { mode: 0o600 }); return path;
++}
++async function runChild(path: string) {
++  const result = await promisify(execFile)(process.execPath, ["--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", fileURLToPath(new URL("../fixtures/controller-recovery-child.mts", import.meta.url)), path],
++    { timeout: 30000, env: { PATH: "/usr/bin:/bin", NODE_ENV: "test", LC_ALL: "C" } });
++  assert.equal(result.stderr, ""); return JSON.parse(result.stdout);
++}
++test("independent Node process reconstructs historical recovery with no JS frame or start capability", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-process"); try {
++    const before = await f.lifetime(), a = await f.approveRecovery(), path = await childPayload(f, a.request), child = await runChild(path);
++    assert.equal(child.result.status, "released", JSON.stringify(child)); assert.ok(child.gets > 0); assert.equal((await f.lifetime()).workerId, before.workerId); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("two independent recovery processes cannot replace worker or duplicate financial reservation", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-concurrent"); try {
++    const before = await f.lifetime(), a = await f.approveRecovery(), path = await childPayload(f, a.request);
++    const results = await Promise.all([runChild(path), runChild(path)]); assert.ok(results.some(r => r.result.status === "released"), JSON.stringify(results));
++    assert.equal((await f.lifetime()).workerId, before.workerId); assert.equal((await f.lifetime()).phase, "released"); assert.equal(f.posts(), 1);
++    assert.equal((await db.admin.query("select count(*)::int n from executor_attempt_exposures where workspace_id=$1", [f.workspaceId])).rows[0].n, 1);
++  } finally { await f.dispose(); }
++});
++for (const kind of ["failure", "running", "forged", "echo"] as const) test(`GET ${kind} remains unresolved with full hold and no new POST`, async () => {
++  const f = await controllerRecoveryFixture(db, `r1-${kind}`); try {
++    const before = await f.lifetime(), a = await f.approveRecovery(); f.provider[kind] = true;
++    assert.equal((await f.createRecovery().recover(a.request, f.session)).status, "recovery_required");
++    assert.equal((await f.exposure()).held, "10000"); assert.equal((await f.lifetime()).workerId, before.workerId); assert.equal((await f.lifetime()).phase, "start_committed"); assert.equal(f.posts(), 1);
++    const audit = await db.admin.query("select metadata::text from audit_events where workspace_id=$1", [f.workspaceId]); assert.ok(!JSON.stringify(audit.rows).includes(syntheticRecoveryCredential));
++    assert.equal((await db.admin.query("select count(*)::int n from executor_attempt_results where workspace_id=$1", [f.workspaceId])).rows[0].n, 0);
++  } finally { await f.dispose(); }
++});
++for (const kind of ["owner", "profile", "grant", "expired-recovery", "other-project", "other-attempt", "changed-request"] as const) test(`deny revoked/changed ${kind} before GET`, async () => {
++  const f = await controllerRecoveryFixture(db, `r1-deny-${kind}`); try {
++    const root = f.createRecovery(), a = await f.approveRecovery(root);
++    if (kind === "owner") await db.admin.query("update auth_identities set status='disabled' where user_id=$1", [f.ownerId]);
++    if (kind === "profile") f.install(null);
++    if (kind === "grant") f.install({ ...f.grant, target: { ...f.grant.target, accountId: "different" } });
++    if (kind === "expired-recovery") {
++      const observed = await root.inspectRecovery(f.selection, f.session); assert.ok("recoveryFingerprint" in observed);
++      const expired = await root.authorizeRecovery({ ...a.input, commandId: "expired-recovery", expiresAt: Date.now() - 1 }, f.session); assert.equal(expired.status, "blocked"); return;
++    }
++    const request = { ...a.request, ...(kind === "changed-request" ? { authorizationId: f.originalAuthorizationId } : {}), selection: { ...f.selection,
++      ...(kind === "other-project" ? { projectId: "project-b" } : kind === "other-attempt" ? { attemptNumber: 2 } : {}) } };
++    assert.equal((await root.recover(request, f.session)).status, "blocked"); assert.equal(f.gets(), 0); assert.equal(f.posts(), 1); assert.equal((await f.exposure()).held, "10000");
++  } finally { await f.dispose(); }
++});
++test("recovery revocation and changed idempotent approval payload deny without GET", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-revoke"); try {
++    const root = f.createRecovery(), a = await f.approveRecovery(root);
++    assert.equal((await root.authorizeRecovery({ ...a.input, expiresAt: a.input.expiresAt + 1 }, f.session)).status, "blocked");
++    assert.equal((await root.revokeRecovery({ selection: f.selection, authorizationId: "cr-approve-" + "f".repeat(28) }, f.session)).status, "blocked");
++    assert.equal((await root.revokeRecovery({ selection: f.selection, authorizationId: a.authorizationId }, f.session)).status, "revoked");
++    assert.equal((await root.authorizeRecovery(a.input, f.session)).status, "blocked");
++    assert.equal((await root.recover(a.request, f.session)).status, "blocked"); assert.equal(f.gets(), 0); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("source revoked during successful GET cannot settle at the durable boundary", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-mid-get"); try {
++    const a = await f.approveRecovery(); f.provider.onGet = async () => { f.install(null); };
++    const result = await f.createRecovery().recover(a.request, f.session); assert.ok(["blocked", "recovery_required"].includes(result.status));
++    assert.equal((await f.exposure()).held, "10000"); assert.equal((await f.lifetime()).phase, "start_committed"); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-cleanup"); try {
++    const a = await f.approveRecovery(), before = await f.lifetime(); let failed = false;
++    const database: WorkflowRuntimeDatabase = { async connect() { const c = await f.database.connect(); return {
++      async query<Row extends Record<string, unknown> = Record<string, unknown>>(sql: string, values?: readonly unknown[]) {
++        if (!failed && sql.includes("worker:append") && JSON.parse(String(values?.[3])).lifetime.phase === "cleanup") { failed = true; throw Error("synthetic transient cleanup failure"); } return c.query<Row>(sql, values);
++      }, release: destroy => c.release(destroy),
++    }; } };
++    assert.equal((await f.createRecovery(database).recover(a.request, f.session)).status, "settled_cleanup_blocked"); assert.ok(failed);
++    assert.equal((await f.lifetime()).phase, "terminal"); assert.equal((await f.lifetime()).workerId, before.workerId);
++    assert.equal((await f.exposure()).state, "settled"); const gets = f.gets(); assert.equal((await f.createRecovery().recover(a.request, f.session)).status, "released"); assert.equal(f.gets(), gets); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("physical worktree drift prevents cleanup release even after factual settlement", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-physical"); try {
++    const a = await f.approveRecovery(), dirs = await readdir(f.settings.sandboxRoot); assert.equal(dirs.length, 1);
++    await rename(join(f.settings.sandboxRoot, dirs[0], "checkout"), join(f.scratch, "moved-checkout"));
++    assert.equal((await f.createRecovery().recover(a.request, f.session)).status, "settled_cleanup_blocked"); assert.notEqual((await f.lifetime()).phase, "released"); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-settle-ack", { settleLoss: true }); try {
++    assert.equal((await f.exposure()).state, "settled"); const a = await f.approveRecovery(); assert.equal((await f.createRecovery().recover(a.request, f.session)).status, "released"); assert.equal(f.gets(), 0); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++
++test("settled result already observed by original Controller remains eligible for historical cleanup after restart", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-advanced", { settleLoss: true }); try {
++    const controller = await import(new URL("../../lib/roadmap/development-controller.ts", import.meta.url).href) as typeof import("../../lib/roadmap/development-controller");
++    const outcome = await import(new URL("../../lib/db/executor-start-store.ts", import.meta.url).href) as typeof import("../../lib/db/executor-start-store");
++    const requestPolicy = await import(new URL("../../lib/executors/openai-agents-request.ts", import.meta.url).href) as typeof import("../../lib/executors/openai-agents-request");
++    const store = await import(new URL("../../lib/db/development-controller-store.ts", import.meta.url).href) as typeof import("../../lib/db/development-controller-store");
++    const state = await store.createDevelopmentControllerStore({ database: f.database, tenant: f.tenant }).read(f.base.projectId, f.base.taskId); assert.ok(state);
++    const intent = state.attempts[0], persisted = outcome.createPostgresExecutorStartStore({ database: f.database, tenant: f.tenant, projectId: f.base.projectId, configuration: intent.configuration,
++      target: f.grant.target, financialPolicy: f.grant.financialPolicy, requestPolicy: requestPolicy.createOpenAIAgentsRequestPolicy(), authorizeStart: () => false });
++    const never = async () => { throw Error("no additional operation"); };
++    const original = controller.createDevelopmentController({ database: f.database, tenant: f.tenant, repository: { repository: { id: "repo-a", baseline: f.baseline }, allowedPaths: ["src/a.ts"] },
++      routingSource: { read: () => f.grant.routing }, contextSource: { prepare: never }, executorPort: { mode: "durable_scoped", prepare: never, start: never,
++        observe: async () => { const d = await persisted.inspectOutcome(intent.invocation); assert.equal(d.snapshot?.state, "settled"); return { status: "settled", normalizedResult: d.normalizedResult }; }, reconcile: never }, qualityPort: { run: never }, securityPort: { run: never } });
++    const observed = await original.advanceController({ ...f.base, commandId: "observe-before-crash", expectedVersion: state.task.version, expectedControllerRevision: state.revision }); assert.equal(observed.status, "applied");
++    assert.ok(observed.state && observed.state.runs[0].run.status !== "implementing");
++    const a = await f.approveRecovery(); assert.equal((await f.createRecovery().recover(a.request, f.session)).status, "released"); assert.equal(f.gets(), 0); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("expired fresh recovery consent blocks retrieval until a separately approved replacement", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-expire-new"); try {
++    const root = f.createRecovery(), a = await f.approveRecovery(root), expiresAt = Date.now() + 2500;
++    const b = await root.authorizeRecovery({ ...a.input, commandId: "short-recovery", expiresAt }, f.session); assert.equal(b.status, "authorized"); assert.ok("authorizationId" in b);
++    await new Promise(r => setTimeout(r, Math.max(0, expiresAt - Date.now() + 30)));
++    assert.equal((await root.recover({ ...a.request, authorizationId: b.authorizationId }, f.session)).status, "blocked"); assert.equal(f.gets(), 0); assert.equal((await f.exposure()).held, "10000");
++    assert.equal((await root.recover(a.request, f.session)).status, "released"); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
++test("lost recovery-admission ACK is replayable after restart without repeated provider start", async () => {
++  const f = await controllerRecoveryFixture(db, "r1-admit-ack"); try {
++    const a = await f.approveRecovery(); let lost = false, injected = false;
++    const database: WorkflowRuntimeDatabase = { async connect() { const c = await f.database.connect(); return {
++      async query<Row extends Record<string, unknown> = Record<string, unknown>>(sql: string, values?: readonly unknown[]) {
++        const d = await c.query<Row>(sql, values); if (!injected && values?.includes("development.recovery_admitted")) lost = true;
++        if (lost && sql.replace(/\/\*[\s\S]*?\*\//gu, "").trim().toLowerCase() === "commit") { lost = false; injected = true; throw Error("synthetic lost recovery acknowledgement"); } return d;
++      }, release: destroy => c.release(destroy),
++    }; } };
++    assert.equal((await f.createRecovery(database).recover(a.request, f.session)).status, "blocked"); assert.ok(injected); assert.equal(f.gets(), 0);
++    assert.equal((await f.createRecovery().recover(a.request, f.session)).status, "released"); assert.equal(f.posts(), 1);
++  } finally { await f.dispose(); }
++});
+--- /dev/null
++++ b/tests/fixtures/controller-recovery.mts
+@@ -0,0 +1,69 @@
++import assert from "node:assert/strict";
++import type { LiveDatabase } from "../pg/helpers/live-pg";
++import type { WorkflowRuntimeDatabase } from "../../lib/db/workflow-runtime-store";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { controllerPreparationFixture } from "./controller-preparation.mts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { fakeEvents } from "./executor-provider-identity.mts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { savedSession, savedTurn, savedPage, savedAnswer } from "./executor-provider-reconciliation.mts";
++const liveCore = await import(new URL("../../lib/composition/controller-executor.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor");
++const recovery = await import(new URL("../../lib/composition/controller-executor-recovery.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor-recovery");
++const hash = await import(new URL("../../lib/roadmap/roadmap-contract.ts", import.meta.url).href) as typeof import("../../lib/roadmap/roadmap-contract");
++export const syntheticRecoveryCredential = "synthetic-only-recovery-credential";
++/** Production Controller + start/identity pipeline, followed by GET-only recovery. */
++export async function controllerRecoveryFixture(db: LiveDatabase, label: string, options: { unknownIdentity?: boolean; startLoss?: boolean; settleLoss?: boolean; shortConsent?: boolean } = {}) {
++  const f = await controllerPreparationFixture(db, label);
++  let posts = 0, gets = 0, body = "", lost = false, injected = false;
++  const database: WorkflowRuntimeDatabase = { async connect() { const c = await f.database.connect(); return {
++    async query<Row extends Record<string, unknown> = Record<string, unknown>>(sql: string, values?: readonly unknown[]) {
++      const result = await c.query<Row>(sql, values);
++      if (!injected && ((options.startLoss && sql.includes("executor:start */")) || (options.settleLoss && sql.includes("executor:outcome-insert")))) lost = true;
++      if (lost && sql.replace(/\/\*[\s\S]*?\*\//gu, "").trim().toLowerCase() === "commit") { lost = false; injected = true; throw Error("synthetic lost COMMIT acknowledgement"); }
++      return result;
++    }, release: destroy => c.release(destroy),
++  }; } };
++  const runtime = liveCore.createControllerExecutorRuntime({ ...f.settings, database }, { timeoutMs: 5000, credential: () => syntheticRecoveryCredential,
++    async post(_url, init) { posts++; body = init.body; if (options.unknownIdentity) throw Error("synthetic unknown identity");
++      const events = fakeEvents(`recovery-${f.workspaceId}`); events[0].session!.agent.model = f.grant.target.modelId;
++      Object.assign(events[0].session!, { metadata: JSON.parse(body).metadata });
++      const emitted = options.settleLoss ? events : events.slice(0, 2); // Factual IDs; no terminal if not testing settlement ACK loss.
++      return new Response(emitted.map(e => `data: ${JSON.stringify(e)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
++    } });
++  const request = await f.toIntent(runtime), receipt = await runtime.prepareExecution(request, f.session); assert.equal(receipt.status, "pre_transmission_locked"); assert.ok("requestFingerprint" in receipt);
++  const expiresAt = Date.now() + (options.shortConsent ? 10000 : 50000);
++  const approved = await runtime.authorizeTransmission({ commandId: "original-transmission", receiptFingerprint: hash.roadmapFingerprint(receipt), requestFingerprint: receipt.requestFingerprint,
++    maximumExposureUsdMicros: 10000, transmission: true, egress: true, expiresAt }, f.session); assert.equal(approved.status, "authorized"); assert.ok("authorizationId" in approved);
++  const state = await runtime.inspect(f.base, f.session); assert.ok("state" in state && state.state);
++  await runtime.advanceExecution({ authorizationId: approved.authorizationId, command: { ...f.base, commandId: "original-start", expectedVersion: state.state.taskVersion, expectedControllerRevision: state.state.controllerRevision } }, f.session);
++  if (!options.unknownIdentity && !options.startLoss) {
++    const known = await db.admin.query("select session_id,turn_id from executor_provider_executions where workspace_id=$1", [f.workspaceId]);
++    assert.equal(known.rowCount, 1, "fixture must start before its consent expires");
++    assert.ok(known.rows[0].session_id && known.rows[0].turn_id, "fixture must persist both factual identities before recovery");
++  }
++  const selection = { ...f.base, developmentRunId: request.developmentRunId, attemptNumber: 1 };
++  const sessionId = `session_recovery-${f.workspaceId}`, turnId = `turn_recovery-${f.workspaceId}`;
++  const provider = { failure: false, running: false, forged: false, echo: false, onGet: null as null | (() => Promise<void>) };
++  const get: import("../../lib/executors/openai-agents-retrieval").ExecutorRetrievalGet = async (url, init) => {
++    gets++; assert.equal(init.method, "GET"); assert.equal(init.headers.Authorization, `Bearer ${syntheticRecoveryCredential}`); assert.ok(!("body" in init));
++    await provider.onGet?.(); if (provider.failure) throw Error("synthetic upstream failure");
++    const data = JSON.parse(body), session = savedSession(data.metadata.pac_execution, sessionId); session.agent.model = f.grant.target.modelId;
++    const turn = savedTurn(turnId, sessionId, provider.running ? "in_progress" : "completed"), answer = savedAnswer("answer_saved", turnId);
++    if (provider.forged) session.metadata.pac_execution = "f".repeat(64);
++    if (provider.echo) answer.content[0].text = JSON.stringify({ changes: [], report: syntheticRecoveryCredential }).replaceAll(syntheticRecoveryCredential, [...syntheticRecoveryCredential].map(c => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`).join(""));
++    const initial = { id: "initial_saved", type: "message", role: "user", status: "completed", phase: null, turn_id: turnId, content: [{ type: "input_text", text: data.input }] };
++    const path = new URL(url).pathname;
++    return Response.json(path.endsWith("/items") ? savedPage([initial, answer]) : path.endsWith("/turns") ? savedPage([turn]) : path.endsWith(`/${turnId}`) ? turn : session);
++  };
++  const createRecovery = (dbOverride: WorkflowRuntimeDatabase = f.database) => recovery.createControllerExecutorRecovery({ ...f.settings, database: dbOverride }, { get, credential: () => syntheticRecoveryCredential });
++  const approveRecovery = async (root = createRecovery(), commandId = "explicit-recovery") => {
++    const observed = await root.inspectRecovery(selection, f.session); assert.equal(observed.status, "observed"); assert.ok("recoveryFingerprint" in observed);
++    const input = { selection, commandId, purpose: observed.purpose, recoveryFingerprint: observed.recoveryFingerprint, expiresAt: Date.now() + 50000 };
++    const a = await root.authorizeRecovery(input, f.session); assert.equal(a.status, "authorized"); assert.ok("authorizationId" in a);
++    return { input, authorizationId: a.authorizationId, request: { selection, authorizationId: a.authorizationId, commandId: "recover-historical" } };
++  };
++  const exposure = async () => (await db.admin.query("select e.state,b.held_exposure_usd_micros::text held from executor_attempt_exposures e join executor_exposure_budgets b using(workspace_id) where e.workspace_id=$1", [f.workspaceId])).rows[0];
++  const lifetime = async () => (await db.admin.query("select metadata->'lifetime' as l from audit_events where workspace_id=$1 and event_type='development.worker_lifetime.v1' order by (metadata->>'revision')::int desc limit 1", [f.workspaceId])).rows[0].l;
++  return { ...f, selection, receipt, originalAuthorizationId: approved.authorizationId, expiresAt, createRecovery, approveRecovery, provider, get, exposure, lifetime,
++    posts: () => posts, gets: () => gets, body: () => body, sessionId, turnId };
++}
+--- /dev/null
++++ b/tests/fixtures/controller-recovery-child.mts
+@@ -0,0 +1,14 @@
++import { readFile } from "node:fs/promises";
++const postgres = await import(new URL("../../lib/db/postgres.ts", import.meta.url).href) as typeof import("../../lib/db/postgres");
++const recovery = await import(new URL("../../lib/composition/controller-executor-recovery.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor-recovery");
++const d = JSON.parse(await readFile(process.argv[2], "utf8")); // Protected synthetic fixture outside all execution roots.
++const database = postgres.createWorkflowRuntimePostgresDatabase({ connectionString: d.url, maxConnections: 2 }); let gets = 0;
++try {
++  const root = recovery.createControllerExecutorRecovery({ database, domainWorkspaceId: d.domain, grantSource: { read: () => d.grant }, storageDirectory: d.storageDirectory, sandboxRoot: d.sandboxRoot },
++    { credential: () => "synthetic-only-recovery-credential", get: async (url, init) => {
++      gets++; if (init.method !== "GET" || "body" in init) throw Error("read_only_boundary");
++      const value = d.responses[new URL(url).pathname]; if (!value) throw Error("unexpected_retrieval"); return Response.json(value);
++    } });
++  const result = await root.recover(d.request, d.session); process.stdout.write(JSON.stringify({ result, gets }));
++} catch { process.exitCode = 1; process.stdout.write(JSON.stringify({ status: "child_error" })); }
++finally { await database.close(); }

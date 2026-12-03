@@ -1,0 +1,360 @@
+---
+name: PAC AUTO Candidate Verification
+'on':
+  push:
+    branches:
+    - ci/pac-auto-candidate-01
+permissions:
+  contents: read
+env:
+  CI: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  unit_build:
+    name: Unit and Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+    - name: Checkout exact candidate commit
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: "${{ github.sha }}"
+        persist-credentials: false
+        fetch-depth: 1
+    - name: Verify exact candidate manifest before execution
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
+    - name: Set up exact Node
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      with:
+        node-version: 24.22.2
+    - name: Pin npm
+      run: |-
+        npm install --global npm@11.8.0 --ignore-scripts --no-audit --no-fund
+        node --version
+        npm --version
+        test "$(node --version)" = v24.22.2
+        test "$(npm --version)" = 11.8.0
+    - name: Provision unprivileged user and restricted outbound access
+      run: |
+        set -euo pipefail
+        node --version
+        npm --version
+        test "$(node --version)" = v24.22.2
+        test "$(npm --version)" = 11.8.0
+        df -h /tmp
+        available=$(df -Pk /tmp | awk 'NR==2 {print $4}')
+        if [ "$available" -lt 8388608 ]; then echo "RUNNER_DISK_INSUFFICIENT_KIB=$available"; exit 78; fi
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends squid iptables
+        sudo useradd --create-home --user-group --shell /bin/bash pacverify
+        sudo install -d -m 700 -o pacverify -g pacverify /tmp/pac-auto-verify
+        sudo cp -a "$GITHUB_WORKSPACE/." /tmp/pac-auto-verify/source/
+        sudo chown -R pacverify:pacverify /tmp/pac-auto-verify
+        sudo tee /etc/squid/squid.conf >/dev/null <<'PROXY'
+        http_port 127.0.0.1:3128
+        visible_hostname pac-auto-verification
+        acl Safe_ports port 80 443
+        acl SSL_ports port 443
+        acl CONNECT method CONNECT
+        acl approved dstdomain registry.npmjs.org nodejs.org fonts.googleapis.com fonts.gstatic.com
+        http_access deny !Safe_ports
+        http_access deny CONNECT !SSL_ports
+        http_access allow approved
+        http_access deny all
+        cache deny all
+        access_log none
+        PROXY
+        sudo squid -k parse
+        sudo systemctl restart squid
+        sudo systemctl is-active --quiet squid
+        verify_uid=$(id -u pacverify)
+        sudo iptables -A OUTPUT -m owner --uid-owner "$verify_uid" -o lo -j ACCEPT
+        sudo iptables -A OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo ip6tables -A OUTPUT -m owner --uid-owner "$verify_uid" -o lo -j ACCEPT
+        sudo ip6tables -A OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo iptables -C OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo ip6tables -C OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo -u pacverify id
+    - name: Unit lint typecheck and build
+      run: |
+        sudo -u pacverify env -i PATH="$(dirname "$(command -v node)"):/usr/lib/postgresql/16/bin:/usr/bin:/bin" HOME=/home/pacverify USER=pacverify LOGNAME=pacverify CI=true NEXT_TELEMETRY_DISABLED=1 npm_config_cache=/tmp/pac-auto-verify/npm-cache HTTP_PROXY=http://127.0.0.1:3128 HTTPS_PROXY=http://127.0.0.1:3128 http_proxy=http://127.0.0.1:3128 https_proxy=http://127.0.0.1:3128 NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 NODE_USE_ENV_PROXY=1 bash --noprofile --norc <<'VERIFY'
+        set -euo pipefail
+        umask 077
+        cd /tmp/pac-auto-verify/source
+        test "$(id -u)" -ne 0
+        test "$(node --version)" = v24.22.2
+        test "$(npm --version)" = 11.8.0
+        test ! -e .env.local
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
+        failed=0
+        run_stage() {
+          name="$1"; shift
+          echo "PAC_STAGE_BEGIN=$name"
+          if "$@" 2>&1 | tee "/tmp/pac-auto-verify/$name.log"; then rc=0; else rc=$?; failed=1; fi
+          echo "PAC_STAGE_RESULT=$name exit=$rc"
+          return "$rc"
+        }
+        run_stage npm-ci npm ci || exit 1
+        run_stage lint npm run lint || true
+        run_stage typecheck npm run typecheck || true
+        run_stage full-unit npm test || true
+        run_stage build npm run build || true
+        exit "$failed"
+        VERIFY
+    - name: Verify source integrity after execution
+      if: "${{ always() }}"
+      run: |
+        set -euo pipefail
+        sudo -u pacverify env -i PATH=/usr/bin:/bin HOME=/home/pacverify USER=pacverify bash --noprofile --norc <<'INTEGRITY'
+        set -euo pipefail
+        if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
+        cd /tmp/pac-auto-verify/source
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
+        git -c core.hooksPath=/dev/null diff --check
+        echo PAC_DIFF_CHECK_PASS
+        echo PAC_FINAL_INTEGRITY_PASS
+        INTEGRITY
+    - name: Remove disposable verification resources
+      if: "${{ always() }}"
+      run: |
+        set -euo pipefail
+        pgdata=/tmp/pac-auto-verify/postgres/data
+        if sudo test -d "$pgdata"; then
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            status=0
+          else
+            status=$?
+          fi
+          if [ "$status" -eq 0 ] || sudo test -f "$pgdata/postmaster.pid"; then
+            if ! sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" -m fast -w stop; then
+              echo PG_FALLBACK_STOP_FAILED
+              exit 1
+            fi
+          elif [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; then
+            echo PG_FALLBACK_STATUS_UNKNOWN
+            exit 1
+          fi
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            echo PG_FALLBACK_STILL_RUNNING
+            exit 1
+          else
+            status=$?
+          fi
+          if sudo test -f "$pgdata/postmaster.pid" || { [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; }; then
+            echo PG_FALLBACK_TERMINATION_UNVERIFIED
+            exit 1
+          fi
+          echo PG_FALLBACK_STOP_VERIFIED
+        fi
+        sudo rm -rf /tmp/pac-auto-verify
+        echo PAC_VERIFICATION_RESOURCES_REMOVED
+  postgresql:
+    name: PostgreSQL16
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+    - name: Checkout exact candidate commit
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: "${{ github.sha }}"
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Verify exact candidate manifest before execution
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
+    - name: Verify required historical baselines
+      run: |
+        set -euo pipefail
+        require_object() {
+          if ! git cat-file -e "$1"; then
+            echo "HISTORICAL_BASELINE_UNAVAILABLE=$1"
+            exit 1
+          fi
+        }
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a^{commit}
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46^{commit}
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/executors/executor-current-authority.ts
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/db/executor-current-authority-store.ts
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/db/executor-start-store.ts
+        require_object 45c55e56ed98df2e40822cee1e3c89ca90a54d1a:lib/db/executor-predecessor-barrier.ts
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/planning/project-planning-contract.ts
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/planning/project-planning-generation.ts
+        require_object 2e1812685ba8c5fb616225db81fcddf9cc53cc46:lib/composition/owner-project-planning-generation.ts
+        echo PAC_HISTORICAL_BASELINES_PASS
+    - name: Set up exact Node
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      with:
+        node-version: 24.22.2
+    - name: Pin npm
+      run: |-
+        npm install --global npm@11.8.0 --ignore-scripts --no-audit --no-fund
+        node --version
+        npm --version
+        test "$(node --version)" = v24.22.2
+        test "$(npm --version)" = 11.8.0
+    - name: Provision unprivileged user and restricted outbound access
+      run: |
+        set -euo pipefail
+        node --version
+        npm --version
+        test "$(node --version)" = v24.22.2
+        test "$(npm --version)" = 11.8.0
+        df -h /tmp
+        available=$(df -Pk /tmp | awk 'NR==2 {print $4}')
+        if [ "$available" -lt 8388608 ]; then echo "RUNNER_DISK_INSUFFICIENT_KIB=$available"; exit 78; fi
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends squid iptables
+        sudo useradd --create-home --user-group --shell /bin/bash pacverify
+        sudo install -d -m 700 -o pacverify -g pacverify /tmp/pac-auto-verify
+        sudo cp -a "$GITHUB_WORKSPACE/." /tmp/pac-auto-verify/source/
+        sudo chown -R pacverify:pacverify /tmp/pac-auto-verify
+        sudo tee /etc/squid/squid.conf >/dev/null <<'PROXY'
+        http_port 127.0.0.1:3128
+        visible_hostname pac-auto-verification
+        acl Safe_ports port 80 443
+        acl SSL_ports port 443
+        acl CONNECT method CONNECT
+        acl approved dstdomain registry.npmjs.org nodejs.org fonts.googleapis.com fonts.gstatic.com
+        http_access deny !Safe_ports
+        http_access deny CONNECT !SSL_ports
+        http_access allow approved
+        http_access deny all
+        cache deny all
+        access_log none
+        PROXY
+        sudo squid -k parse
+        sudo systemctl restart squid
+        sudo systemctl is-active --quiet squid
+        verify_uid=$(id -u pacverify)
+        sudo iptables -A OUTPUT -m owner --uid-owner "$verify_uid" -o lo -j ACCEPT
+        sudo iptables -A OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo ip6tables -A OUTPUT -m owner --uid-owner "$verify_uid" -o lo -j ACCEPT
+        sudo ip6tables -A OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo iptables -C OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo ip6tables -C OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
+        sudo -u pacverify id
+    - name: Provision PostgreSQL16
+      run: |-
+        sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-client-16
+        sudo systemctl stop postgresql
+        /usr/lib/postgresql/16/bin/postgres --version
+    - name: Full PostgreSQL verification
+      run: |
+        sudo -u pacverify env -i PATH="$(dirname "$(command -v node)"):/usr/lib/postgresql/16/bin:/usr/bin:/bin" HOME=/home/pacverify USER=pacverify LOGNAME=pacverify CI=true NEXT_TELEMETRY_DISABLED=1 npm_config_cache=/tmp/pac-auto-verify/npm-cache HTTP_PROXY=http://127.0.0.1:3128 HTTPS_PROXY=http://127.0.0.1:3128 http_proxy=http://127.0.0.1:3128 https_proxy=http://127.0.0.1:3128 NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 NODE_USE_ENV_PROXY=1 bash --noprofile --norc <<'VERIFY'
+        set -euo pipefail
+        umask 077
+        cd /tmp/pac-auto-verify/source
+        test "$(id -u)" -ne 0
+        test "$(node --version)" = v24.22.2
+        test "$(npm --version)" = 11.8.0
+        test ! -e .env.local
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
+        failed=0
+        run_stage() {
+          name="$1"; shift
+          echo "PAC_STAGE_BEGIN=$name"
+          if "$@" 2>&1 | tee "/tmp/pac-auto-verify/$name.log"; then rc=0; else rc=$?; failed=1; fi
+          echo "PAC_STAGE_RESULT=$name exit=$rc"
+          return "$rc"
+        }
+        run_stage npm-ci npm ci || exit 1
+        postgres --version
+        initdb --version
+        postgres --version | grep -Eq 'PostgreSQL\) 16\.'
+        pgroot=/tmp/pac-auto-verify/postgres
+        mkdir -m 700 "$pgroot" "$pgroot/socket"
+        cleanup() {
+          original=$?
+          trap - EXIT INT TERM
+          if [ -f "$pgroot/data/postmaster.pid" ]; then
+            if ! pg_ctl -D "$pgroot/data" -m fast -w stop; then echo PG_CLEANUP_STOP_FAILED; exit 1; fi
+          fi
+          if pg_ctl -D "$pgroot/data" status >/dev/null 2>&1; then
+            echo PG_CLEANUP_FAILED; exit 1
+          else
+            status=$?
+          fi
+          if [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || [ -f "$pgroot/data/PG_VERSION" ]; }; then
+            echo PG_CLEANUP_STATUS_UNKNOWN; exit 1
+          fi
+          rm -rf "$pgroot"
+          echo PG_STOPPED_AND_REMOVED
+          exit "$original"
+        }
+        trap cleanup EXIT INT TERM
+        initdb -D "$pgroot/data" -U pac_ci -A trust --no-locale -E UTF8 > /tmp/pac-auto-verify/pg-init.log
+        pg_ctl -D "$pgroot/data" -l "$pgroot/private-server.log" -o "-h 127.0.0.1 -p 55496 -k $pgroot/socket" -w start
+        export LIVE_PG_TESTS=1
+        export TEST_DATABASE_URL=postgresql://pac_ci@127.0.0.1:55496/postgres
+        psql "$TEST_DATABASE_URL" -Atc 'select version()'
+        version=$(psql "$TEST_DATABASE_URL" -Atc 'show server_version_num')
+        test "$version" -ge 160000 && test "$version" -lt 170000
+        run_stage focused-pg node --test --test-reporter=tap --test-concurrency=1 tests/pg/trusted-runtime-profile.test.mts tests/pg/trusted-development-preparation.test.mts tests/pg/worker-lifecycle.test.mts tests/pg/controller-preparation-e2e.test.mts tests/pg/controller-executor-e2e.test.mts tests/pg/controller-executor-recovery.test.mts || true
+        run_stage full-pg npm run test:pg -- --test-concurrency=1 || true
+        remaining=$(psql "$TEST_DATABASE_URL" -Atc "select count(*) from pg_database where datname like 'aipc_pgtest_%'")
+        echo "PAC_TEST_DATABASES_REMAINING=$remaining"
+        if [ "$remaining" != 0 ]; then failed=1; fi
+        exit "$failed"
+        VERIFY
+    - name: Verify source integrity after execution
+      if: "${{ always() }}"
+      run: |
+        set -euo pipefail
+        sudo -u pacverify env -i PATH=/usr/bin:/bin HOME=/home/pacverify USER=pacverify bash --noprofile --norc <<'INTEGRITY'
+        set -euo pipefail
+        if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
+        cd /tmp/pac-auto-verify/source
+        printf '%s  %s\n' 81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8 docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256 | sha256sum -c -
+        test "$(wc -l < docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256)" -eq 766
+        sha256sum -c docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256
+        git -c core.hooksPath=/dev/null diff --check
+        echo PAC_DIFF_CHECK_PASS
+        echo PAC_FINAL_INTEGRITY_PASS
+        INTEGRITY
+    - name: Remove disposable verification resources
+      if: "${{ always() }}"
+      run: |
+        set -euo pipefail
+        pgdata=/tmp/pac-auto-verify/postgres/data
+        if sudo test -d "$pgdata"; then
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            status=0
+          else
+            status=$?
+          fi
+          if [ "$status" -eq 0 ] || sudo test -f "$pgdata/postmaster.pid"; then
+            if ! sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" -m fast -w stop; then
+              echo PG_FALLBACK_STOP_FAILED
+              exit 1
+            fi
+          elif [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; then
+            echo PG_FALLBACK_STATUS_UNKNOWN
+            exit 1
+          fi
+          if sudo -u pacverify /usr/lib/postgresql/16/bin/pg_ctl -D "$pgdata" status; then
+            echo PG_FALLBACK_STILL_RUNNING
+            exit 1
+          else
+            status=$?
+          fi
+          if sudo test -f "$pgdata/postmaster.pid" || { [ "$status" -ne 3 ] && { [ "$status" -ne 4 ] || sudo test -f "$pgdata/PG_VERSION"; }; }; then
+            echo PG_FALLBACK_TERMINATION_UNVERIFIED
+            exit 1
+          fi
+          echo PG_FALLBACK_STOP_VERIFIED
+        fi
+        sudo rm -rf /tmp/pac-auto-verify
+        echo PAC_VERIFICATION_RESOURCES_REMOVED

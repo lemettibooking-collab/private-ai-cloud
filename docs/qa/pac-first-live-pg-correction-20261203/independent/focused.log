@@ -1,0 +1,28 @@
+TAP version 13
+# (node:81700) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-first-live-candidate-01/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-first-live-candidate-01/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals
+ok 1 - enrollment and FeaturePlan save coexist; readiness audit failure and lost commit reconcile without extra planning approvals
+  ---
+  duration_ms: 408.574912
+  type: 'test'
+  ...
+# coexist_feature_first SQLSTATE=55P03 (not 40P01); no partial facts; explicit post-commit retry and replays OK
+# Subtest: enrollment-first task lock serializes FeaturePlan save without an enrollment retry
+ok 2 - enrollment-first task lock serializes FeaturePlan save without an enrollment retry
+  ---
+  duration_ms: 173.31092
+  type: 'test'
+  ...
+# coexist_enrollment_first real lock waiter observed; SQLSTATE errors=0; commit and replays OK
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2357.272158

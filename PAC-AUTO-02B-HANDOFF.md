@@ -1,0 +1,15 @@
+# PAC-AUTO-02B — blocked handoff
+
+**Do not start live execution. PAC-AUTO-02A is NOT READY.**
+
+Before the separate real-executor connection task:
+
+1. Owner must install a protected single-project profile selecting actual workspace/project/repository, isolated canonical checkout/common-directory identities, immutable existing commit and independent allowed read/write paths. Do not infer this grant from GitHub login, this checkout or the FeaturePlan. The new independently reviewed profile resolver verifies supplied logical/physical facts and current persisted authority but installs no source/grant. See OWNER-RUNTIME-PROFILE-CANDIDATE.md; unresolved real values block activation only.
+2. Complete the PAC-AUTO-02A physical authority bridge: verify repository identity and exact Git object; derive/persist the admitted SandboxExecution snapshot from the exact consumed approval; re-read revocation/current generation in storage `readContext`. Bind resource generation and fingerprint; cleanup uses separate ownership authority after execution revocation.
+3. Implement durable project-wide lifecycle ownership that survives process restart and spans preparation through verified cleanup. Atomic exact retry must not create a second worker. Uncertain child death, lost acknowledgement or cleanup failure retains ownership/recovery state; no TTL/PID takeover. Keep ownership metadata inaccessible to executor. No DB transaction spans Git/network work.
+4. Add a production preparation-only Controller port distinct from `internal_fake`. Persist the exact immutable intent under existing CAS/idempotency, then bind current authority, budget reservation and canonical request through existing durable stores. Keep all start issuers absent/denied. A read-only preflight result is not a start capability. Preserve provider-start fencing and no redispatch on uncertainty.
+5. Reproduce new integrated adversarial cases (concurrent claims, restart, lost acknowledgements, stale/revoked approval, path/symlink escape, failed cleanup, credential isolation), not merely existing fake-port regression tests. Independently review final exact diff. Re-run all required checks under Node 24.22.2/npm 11.8.0 and obtain a successful build in a supported network/process environment.
+
+Only after an independent PAC-AUTO-02A gate passes should PAC-AUTO-02B connect one actual managed executor using a separately bounded Owner-approved integration smoke. Specify exact task/plan/fingerprint, immutable baseline, allowed egress/context, model/provider identity, maximum financial exposure, credentials outside git, permitted external action and factual operation/result identities. Preserve generic `runtimeDispatchAllowed=false`; any narrower live capability needs its own explicit authorization and independently reviewed issuer. No automatic acceptance, merge, deploy or ambiguous retry.
+
+No real task, plan approval, provider capability, credentials or live authorization is issued by this handoff. Remaining preparation code belongs to PAC-AUTO-02A continuation; it is not silently deferred as complete to PAC-AUTO-02B.

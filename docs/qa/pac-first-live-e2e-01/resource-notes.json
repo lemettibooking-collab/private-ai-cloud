@@ -1,0 +1,7 @@
+{
+  "initial_npm_ci": "ENOSPC exit1; no source changes",
+  "initial_initdb": "ENOSPC PANIC; failed initdb removed its incomplete pgdata",
+  "recovery": "Removed own generated prior .next/npm _cacache; moved already-verified physical dependency directory; removed current .next after successful build to bound verification disk usage",
+  "local_pg": "PostgreSQL16 UTF8; max_connections200; max_wal_size64MB min_wal_size32MB for host disk capacity",
+  "ci_runner": "Ubuntu24.04; inherited 8GiB free disk preflight; fresh npm ci; max_connections200; standard WAL defaults"
+}

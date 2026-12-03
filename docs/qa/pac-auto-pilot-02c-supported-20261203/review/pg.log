@@ -1,0 +1,926 @@
+TAP version 13
+# (node:99303) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup
+ok 1 - original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup
+  ---
+  duration_ms: 6898.666318
+  type: 'test'
+  ...
+# Subtest: Owner consent missing prevents transmission
+ok 2 - Owner consent missing prevents transmission
+  ---
+  duration_ms: 3522.767562
+  type: 'test'
+  ...
+# Subtest: Owner consent revoked prevents transmission
+ok 3 - Owner consent revoked prevents transmission
+  ---
+  duration_ms: 3778.091956
+  type: 'test'
+  ...
+# Subtest: Owner consent wrong-fingerprint prevents transmission
+ok 4 - Owner consent wrong-fingerprint prevents transmission
+  ---
+  duration_ms: 3473.703162
+  type: 'test'
+  ...
+# Subtest: Owner consent wrong-exposure prevents transmission
+ok 5 - Owner consent wrong-exposure prevents transmission
+  ---
+  duration_ms: 3679.739238
+  type: 'test'
+  ...
+# Subtest: Owner consent unauthenticated prevents transmission
+ok 6 - Owner consent unauthenticated prevents transmission
+  ---
+  duration_ms: 3462.721256
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"unknown":true}
+ok 7 - ambiguous/revoked/lost start retains hold: {"unknown":true}
+  ---
+  duration_ms: 5861.916868
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"timeout":true}
+ok 8 - ambiguous/revoked/lost start retains hold: {"timeout":true}
+  ---
+  duration_ms: 5743.71951
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"revokeAtCredential":true}
+ok 9 - ambiguous/revoked/lost start retains hold: {"revokeAtCredential":true}
+  ---
+  duration_ms: 4769.928057
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"loss":true}
+ok 10 - ambiguous/revoked/lost start retains hold: {"loss":true}
+  ---
+  duration_ms: 5022.128737
+  type: 'test'
+  ...
+# Subtest: two concurrent Controller ticks and a restarted worker cannot duplicate a transmission
+ok 11 - two concurrent Controller ticks and a restarted worker cannot duplicate a transmission
+  ---
+  duration_ms: 6846.965964
+  type: 'test'
+  ...
+# Subtest: missing/revoked protected profile prevents activation before any finance or credential access
+ok 12 - missing/revoked protected profile prevents activation before any finance or credential access
+  ---
+  duration_ms: 3883.838906
+  type: 'test'
+  ...
+# Subtest: unknown POST outcome is recovered by authenticated GET-only factual reconciliation without another start
+ok 13 - unknown POST outcome is recovered by authenticated GET-only factual reconciliation without another start
+  ---
+  duration_ms: 8445.927797
+  type: 'test'
+  ...
+# Subtest: deny exact expired boundary
+ok 14 - deny exact expired boundary
+  ---
+  duration_ms: 3861.575455
+  type: 'test'
+  ...
+# Subtest: deny exact budget-conflict boundary
+ok 15 - deny exact budget-conflict boundary
+  ---
+  duration_ms: 4047.550031
+  type: 'test'
+  ...
+# Subtest: deny exact audit-deleted boundary
+ok 16 - deny exact audit-deleted boundary
+  ---
+  duration_ms: 3756.824914
+  type: 'test'
+  ...
+# Subtest: escaped credential in nested SSE proposal cannot settle or appear in audit/results
+ok 17 - escaped credential in nested SSE proposal cannot settle or appear in audit/results
+  ---
+  duration_ms: 5604.366981
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies missing independently of transmission
+ok 18 - financial risk consent denies missing independently of transmission
+  ---
+  duration_ms: 3775.088111
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies revoked independently of transmission
+ok 19 - financial risk consent denies revoked independently of transmission
+  ---
+  duration_ms: 4271.722563
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies request independently of transmission
+ok 20 - financial risk consent denies request independently of transmission
+  ---
+  duration_ms: 4560.141888
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies owner independently of transmission
+ok 21 - financial risk consent denies owner independently of transmission
+  ---
+  duration_ms: 3730.871482
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies policy independently of transmission
+ok 22 - financial risk consent denies policy independently of transmission
+  ---
+  duration_ms: 3691.065268
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies audit independently of transmission
+ok 23 - financial risk consent denies audit independently of transmission
+  ---
+  duration_ms: 4077.163837
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies extra-audit independently of transmission
+ok 24 - financial risk consent denies extra-audit independently of transmission
+  ---
+  duration_ms: 4129.794756
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies request-row independently of transmission
+ok 25 - financial risk consent denies request-row independently of transmission
+  ---
+  duration_ms: 4190.564304
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies decision independently of transmission
+ok 26 - financial risk consent denies decision independently of transmission
+  ---
+  duration_ms: 4068.28022
+  type: 'test'
+  ...
+# Subtest: financial risk consent denies journal independently of transmission
+ok 27 - financial risk consent denies journal independently of transmission
+  ---
+  duration_ms: 5836.041585
+  type: 'test'
+  ...
+# Subtest: financial exact concurrent approval and duplicate ticks yield one decision and one simulated POST
+ok 28 - financial exact concurrent approval and duplicate ticks yield one decision and one simulated POST
+  ---
+  duration_ms: 6339.446347
+  type: 'test'
+  ...
+# Subtest: financial separate Owner decision rejects expired
+ok 29 - financial separate Owner decision rejects expired
+  ---
+  duration_ms: 3722.690381
+  type: 'test'
+  ...
+# Subtest: financial separate Owner decision rejects too-long
+ok 30 - financial separate Owner decision rejects too-long
+  ---
+  duration_ms: 3691.662472
+  type: 'test'
+  ...
+# Subtest: financial separate Owner decision rejects missing-ack
+ok 31 - financial separate Owner decision rejects missing-ack
+  ---
+  duration_ms: 3698.065216
+  type: 'test'
+  ...
+# Subtest: financial separate Owner decision rejects false-ack
+ok 32 - financial separate Owner decision rejects false-ack
+  ---
+  duration_ms: 3583.962804
+  type: 'test'
+  ...
+# Subtest: financial separate Owner decision rejects foreign-session
+ok 33 - financial separate Owner decision rejects foreign-session
+  ---
+  duration_ms: 3341.588406
+  type: 'test'
+  ...
+# Subtest: financial approval cannot transfer to changed account
+ok 34 - financial approval cannot transfer to changed account
+  ---
+  duration_ms: 3641.262879
+  type: 'test'
+  ...
+# Subtest: financial approval cannot transfer to changed model
+ok 35 - financial approval cannot transfer to changed model
+  ---
+  duration_ms: 3723.973371
+  type: 'test'
+  ...
+# Subtest: financial approval cannot transfer to changed project
+ok 36 - financial approval cannot transfer to changed project
+  ---
+  duration_ms: 3668.741596
+  type: 'test'
+  ...
+# Subtest: financial expired recorded consent denies without reservation
+ok 37 - financial expired recorded consent denies without reservation
+  ---
+  duration_ms: 5091.581317
+  type: 'test'
+  ...
+# Subtest: financial lost approval ACK survives restart without another decision or POST
+ok 38 - financial lost approval ACK survives restart without another decision or POST
+  ---
+  duration_ms: 5982.589349
+  type: 'test'
+  ...
+# Subtest: financial lost start ACK survives restart without another decision or POST
+ok 39 - financial lost start ACK survives restart without another decision or POST
+  ---
+  duration_ms: 4783.144839
+  type: 'test'
+  ...
+# Subtest: financial lost post ACK survives restart without another decision or POST
+ok 40 - financial lost post ACK survives restart without another decision or POST
+  ---
+  duration_ms: 5682.084503
+  type: 'test'
+  ...
+# Subtest: financial and transmission consume roll back atomically with failed durable START
+ok 41 - financial and transmission consume roll back atomically with failed durable START
+  ---
+  duration_ms: 4699.8344
+  type: 'test'
+  ...
+# Subtest: financial revoke queued ahead of START on existing durable project guard wins
+ok 42 - financial revoke queued ahead of START on existing durable project guard wins
+  ---
+  duration_ms: 4308.593289
+  type: 'test'
+  ...
+# Subtest: financial consent never substitutes for missing transmission approval
+ok 43 - financial consent never substitutes for missing transmission approval
+  ---
+  duration_ms: 3685.499016
+  type: 'test'
+  ...
+# Subtest: risk-approved fake overrun remains durable and cannot be erased by revocation or cleanup
+ok 44 - risk-approved fake overrun remains durable and cannot be erased by revocation or cleanup
+  ---
+  duration_ms: 5951.868088
+  type: 'test'
+  ...
+# Subtest: financial revocation after durable start but before POST retains exposure and denies transmission
+ok 45 - financial revocation after durable start but before POST retains exposure and denies transmission
+  ---
+  duration_ms: 5917.295749
+  type: 'test'
+  ...
+# Subtest: concurrent differing financial decisions cannot create a second consent for one attempt
+ok 46 - concurrent differing financial decisions cannot create a second consent for one attempt
+  ---
+  duration_ms: 3626.078373
+  type: 'test'
+  ...
+# Subtest: registered repository revision changed before IO denies transmission
+ok 47 - registered repository revision changed before IO denies transmission
+  ---
+  duration_ms: 4691.34182
+  type: 'test'
+  ...
+# Subtest: orphan final POST audit is rejected before transmission and preserves unresolved hold
+ok 48 - orphan final POST audit is rejected before transmission and preserves unresolved hold
+  ---
+  duration_ms: 5586.785099
+  type: 'test'
+  ...
+# (node:7655) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PG outcome success: durable result + settled exposure + exactly one release + immutable journal
+ok 49 - PG outcome success: durable result + settled exposure + exactly one release + immutable journal
+  ---
+  duration_ms: 125.84767
+  type: 'test'
+  ...
+# Subtest: PG outcome restart returns complete byte-identical patch/report, independently validated and fresh/frozen
+ok 50 - PG outcome restart returns complete byte-identical patch/report, independently validated and fresh/frozen
+  ---
+  duration_ms: 118.879833
+  type: 'test'
+  ...
+# Subtest: PG exact replay idempotent, no second release/result/event; inputs unchanged
+ok 51 - PG exact replay idempotent, no second release/result/event; inputs unchanged
+  ---
+  duration_ms: 94.154417
+  type: 'test'
+  ...
+# Subtest: PG bounded large proposal survives JSON escaping and restart byte-for-byte without truncation
+ok 52 - PG bounded large proposal survives JSON escaping and restart byte-for-byte without truncation
+  ---
+  duration_ms: 156.71833
+  type: 'test'
+  ...
+# Subtest: PG independent OS-process restart recovers result, never reconstructs provider start
+ok 53 - PG independent OS-process restart recovers result, never reconstructs provider start
+  ---
+  duration_ms: 476.101556
+  type: 'test'
+  ...
+# Subtest: PG conflicting terminal replay never overwrites first result
+ok 54 - PG conflicting terminal replay never overwrites first result
+  ---
+  duration_ms: 90.15428
+  type: 'test'
+  ...
+# Subtest: PG concurrent exact settlements x10: independent connections release once
+ok 55 - PG concurrent exact settlements x10: independent connections release once
+  ---
+  duration_ms: 923.501517
+  type: 'test'
+  ...
+# Subtest: PG concurrent conflicting settlements x10: independent connections release once
+ok 56 - PG concurrent conflicting settlements x10: independent connections release once
+  ---
+  duration_ms: 895.199089
+  type: 'test'
+  ...
+# Subtest: PG definitive rejected settles only with trusted terminal evidence
+ok 57 - PG definitive rejected settles only with trusted terminal evidence
+  ---
+  duration_ms: 77.782126
+  type: 'test'
+  ...
+# Subtest: PG definitive failed settles only with trusted terminal evidence
+ok 58 - PG definitive failed settles only with trusted terminal evidence
+  ---
+  duration_ms: 65.807934
+  type: 'test'
+  ...
+# Subtest: PG failed-shaped result without terminal evidence is not sufficient
+ok 59 - PG failed-shaped result without terminal evidence is not sufficient
+  ---
+  duration_ms: 58.30768
+  type: 'test'
+  ...
+# Subtest: PG outcome_unknown keeps FULL exposure, no result, no start replay
+ok 60 - PG outcome_unknown keeps FULL exposure, no result, no start replay
+  ---
+  duration_ms: 65.701456
+  type: 'test'
+  ...
+# Subtest: PG real injected transport timeout: ambiguity remains held, never terminal storage
+ok 61 - PG real injected transport timeout: ambiguity remains held, never terminal storage
+  ---
+  duration_ms: 83.073306
+  type: 'test'
+  ...
+# Subtest: PG real injected transport 5xx: ambiguity remains held, never terminal storage
+ok 62 - PG real injected transport 5xx: ambiguity remains held, never terminal storage
+  ---
+  duration_ms: 94.724696
+  type: 'test'
+  ...
+# Subtest: PG real injected transport invalid: ambiguity remains held, never terminal storage
+ok 63 - PG real injected transport invalid: ambiguity remains held, never terminal storage
+  ---
+  duration_ms: 67.947863
+  type: 'test'
+  ...
+# Subtest: PG real injected transport budget: ambiguity remains held, never terminal storage
+ok 64 - PG real injected transport budget: ambiguity remains held, never terminal storage
+  ---
+  duration_ms: 66.197188
+  type: 'test'
+  ...
+# Subtest: PG later trusted reconciliation settles exact previously ambiguous start
+ok 65 - PG later trusted reconciliation settles exact previously ambiguous start
+  ---
+  duration_ms: 76.5223
+  type: 'test'
+  ...
+# Subtest: PG settled result cannot reopen through reconciliation, cancel or late evidence
+ok 66 - PG settled result cannot reopen through reconciliation, cancel or late evidence
+  ---
+  duration_ms: 93.766306
+  type: 'test'
+  ...
+# Subtest: PG concurrent reconcile-first/reconciliation race x10 cannot reopen or lose result
+ok 67 - PG concurrent reconcile-first/reconciliation race x10 cannot reopen or lose result
+  ---
+  duration_ms: 969.655999
+  type: 'test'
+  ...
+# Subtest: PG concurrent settle-first/reconciliation race x10 cannot reopen or lose result
+ok 68 - PG concurrent settle-first/reconciliation race x10 cannot reopen or lose result
+  ---
+  duration_ms: 974.72867
+  type: 'test'
+  ...
+# Subtest: PG authority revoked after start does not block historical result
+ok 69 - PG authority revoked after start does not block historical result
+  ---
+  duration_ms: 83.796901
+  type: 'test'
+  ...
+# Subtest: PG authority advanced after start does not block historical result
+ok 70 - PG authority advanced after start does not block historical result
+  ---
+  duration_ms: 90.933683
+  type: 'test'
+  ...
+# Subtest: PG Project paused after start preserves historical result
+ok 71 - PG Project paused after start preserves historical result
+  ---
+  duration_ms: 73.717433
+  type: 'test'
+  ...
+# Subtest: PG Project archived after start preserves historical result
+ok 72 - PG Project archived after start preserves historical result
+  ---
+  duration_ms: 76.792345
+  type: 'test'
+  ...
+# Subtest: PG foreign workspace has neither result read nor settlement authority
+ok 73 - PG foreign workspace has neither result read nor settlement authority
+  ---
+  duration_ms: 86.730148
+  type: 'test'
+  ...
+# Subtest: PG changed request/invocation/attempt/repository cannot settle or read factual result
+ok 74 - PG changed request/invocation/attempt/repository cannot settle or read factual result
+  ---
+  duration_ms: 74.940912
+  type: 'test'
+  ...
+# Subtest: PG reserved attempt cannot acquire terminal result
+ok 75 - PG reserved attempt cannot acquire terminal result
+  ---
+  duration_ms: 40.789905
+  type: 'test'
+  ...
+# Subtest: PG prepared attempt cannot acquire terminal result
+ok 76 - PG prepared attempt cannot acquire terminal result
+  ---
+  duration_ms: 51.036789
+  type: 'test'
+  ...
+# Subtest: PG cancelled attempt cannot acquire terminal result
+ok 77 - PG cancelled attempt cannot acquire terminal result
+  ---
+  duration_ms: 56.100908
+  type: 'test'
+  ...
+# Subtest: PG settlement COMMIT ack loss: null success, latched closed, restart observes ONE result/release
+ok 78 - PG settlement COMMIT ack loss: null success, latched closed, restart observes ONE result/release
+  ---
+  duration_ms: 93.457238
+  type: 'test'
+  ...
+# Subtest: PG rollback at executor:outcome-insert preserves prior held exposure with no result
+ok 79 - PG rollback at executor:outcome-insert preserves prior held exposure with no result
+  ---
+  duration_ms: 67.16025
+  type: 'test'
+  ...
+# Subtest: PG rollback at executor:settlement-release preserves prior held exposure with no result
+ok 80 - PG rollback at executor:settlement-release preserves prior held exposure with no result
+  ---
+  duration_ms: 66.218996
+  type: 'test'
+  ...
+# Subtest: PG rollback at executor:audit preserves prior held exposure with no result
+ok 81 - PG rollback at executor:audit preserves prior held exposure with no result
+  ---
+  duration_ms: 67.051222
+  type: 'test'
+  ...
+# Subtest: PG usage missing/zero is allowed evidence, never fictional exact USD cost
+ok 82 - PG usage missing/zero is allowed evidence, never fictional exact USD cost
+  ---
+  duration_ms: 65.860918
+  type: 'test'
+  ...
+# Subtest: PG latest monotonic usage survives missing terminal evidence fields, consumed cents never becomes billing
+ok 83 - PG latest monotonic usage survives missing terminal evidence fields, consumed cents never becomes billing
+  ---
+  duration_ms: 77.807006
+  type: 'test'
+  ...
+# Subtest: PG contradictory cap evidence cannot settle and retains full held exposure
+ok 84 - PG contradictory cap evidence cannot settle and retains full held exposure
+  ---
+  duration_ms: 72.600051
+  type: 'test'
+  ...
+# Subtest: PG contradictory usage evidence cannot settle and retains full held exposure
+ok 85 - PG contradictory usage evidence cannot settle and retains full held exposure
+  ---
+  duration_ms: 68.898094
+  type: 'test'
+  ...
+# Subtest: PG contradictory consumed evidence cannot settle and retains full held exposure
+ok 86 - PG contradictory consumed evidence cannot settle and retains full held exposure
+  ---
+  duration_ms: 68.105322
+  type: 'test'
+  ...
+# Subtest: PG corrupted fingerprint read fails closed even after restart
+ok 87 - PG corrupted fingerprint read fails closed even after restart
+  ---
+  duration_ms: 82.048538
+  type: 'test'
+  ...
+# Subtest: PG corrupted payload read fails closed even after restart
+ok 88 - PG corrupted payload read fails closed even after restart
+  ---
+  duration_ms: 82.057585
+  type: 'test'
+  ...
+# Subtest: PG corrupted journal read fails closed even after restart
+ok 89 - PG corrupted journal read fails closed even after restart
+  ---
+  duration_ms: 81.014315
+  type: 'test'
+  ...
+# Subtest: PG corrupted exposure read fails closed even after restart
+ok 90 - PG corrupted exposure read fails closed even after restart
+  ---
+  duration_ms: 86.958052
+  type: 'test'
+  ...
+# Subtest: PG corrupted budget read fails closed even after restart
+ok 91 - PG corrupted budget read fails closed even after restart
+  ---
+  duration_ms: 77.456519
+  type: 'test'
+  ...
+# Subtest: PG direct constraints reject result absence/overwrite/rebinding/delete/backwards state and journal changes
+ok 92 - PG direct constraints reject result absence/overwrite/rebinding/delete/backwards state and journal changes
+  ---
+  duration_ms: 151.945433
+  type: 'test'
+  ...
+# Subtest: PG production composition remains blocked: zero credential reads/network, no result fabrication
+ok 93 - PG production composition remains blocked: zero credential reads/network, no result fabrication
+  ---
+  duration_ms: 60.46983
+  type: 'test'
+  ...
+# Subtest: PG populated 0013 → 0014 → 0015 → 0016 preserves all legacy evidence without fabricated authority/results/provider IDs
+ok 94 - PG populated 0013 → 0014 → 0015 → 0016 preserves all legacy evidence without fabricated authority/results/provider IDs
+  ---
+  duration_ms: 824.577098
+  type: 'test'
+  ...
+# Subtest: PG complete outcome suite has no deadlocks and aggregate equals active held exposures
+ok 95 - PG complete outcome suite has no deadlocks and aggregate equals active held exposures
+  ---
+  duration_ms: 2.173155
+  type: 'test'
+  ...
+# Subtest: PG terminal overrun is durably observed without result settlement or increasing authorization
+ok 96 - PG terminal overrun is durably observed without result settlement or increasing authorization
+  ---
+  duration_ms: 89.800973
+  type: 'test'
+  ...
+# (node:7813) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PG W5 exact saved IDs -> completed proposal -> atomic settlement; replay no double release
+ok 97 - PG W5 exact saved IDs -> completed proposal -> atomic settlement; replay no double release
+  ---
+  duration_ms: 298.250428
+  type: 'test'
+  ...
+# Subtest: PG OS-process restart none -> retrieval -> durable result, no capability resurrection
+ok 98 - PG OS-process restart none -> retrieval -> durable result, no capability resurrection
+  ---
+  duration_ms: 635.491257
+  type: 'test'
+  ...
+# Subtest: PG OS-process restart session -> retrieval -> durable result, no capability resurrection
+ok 99 - PG OS-process restart session -> retrieval -> durable result, no capability resurrection
+  ---
+  duration_ms: 624.406367
+  type: 'test'
+  ...
+# Subtest: PG OS-process restart turn -> retrieval -> durable result, no capability resurrection
+ok 100 - PG OS-process restart turn -> retrieval -> durable result, no capability resurrection
+  ---
+  duration_ms: 652.43817
+  type: 'test'
+  ...
+# Subtest: PG session-only discovers exactly one root; persists through fresh store
+ok 101 - PG session-only discovers exactly one root; persists through fresh store
+  ---
+  duration_ms: 129.704586
+  type: 'test'
+  ...
+# Subtest: PG correlation-only exactly one exhaustive session match persists session and turn
+ok 102 - PG correlation-only exactly one exhaustive session match persists session and turn
+  ---
+  duration_ms: 128.061187
+  type: 'test'
+  ...
+# Subtest: PG correlation zero: full hold, no absence proof
+ok 103 - PG correlation zero: full hold, no absence proof
+  ---
+  duration_ms: 91.856769
+  type: 'test'
+  ...
+# Subtest: PG correlation multiple: full hold, no absence proof
+ok 104 - PG correlation multiple: full hold, no absence proof
+  ---
+  duration_ms: 93.392784
+  type: 'test'
+  ...
+# Subtest: PG correlation incomplete: full hold, no absence proof
+ok 105 - PG correlation incomplete: full hold, no absence proof
+  ---
+  duration_ms: 92.685787
+  type: 'test'
+  ...
+# Subtest: PG nonterminal queued stays held
+ok 106 - PG nonterminal queued stays held
+  ---
+  duration_ms: 105.395763
+  type: 'test'
+  ...
+# Subtest: PG nonterminal in_progress stays held
+ok 107 - PG nonterminal in_progress stays held
+  ---
+  duration_ms: 105.294169
+  type: 'test'
+  ...
+# Subtest: PG nonterminal waiting stays held
+ok 108 - PG nonterminal waiting stays held
+  ---
+  duration_ms: 111.815793
+  type: 'test'
+  ...
+# Subtest: PG completed final answer across pages, reasoning discarded
+ok 109 - PG completed final answer across pages, reasoning discarded
+  ---
+  duration_ms: 114.501713
+  type: 'test'
+  ...
+# Subtest: PG completed missing final answer stays recovery_required
+ok 110 - PG completed missing final answer stays recovery_required
+  ---
+  duration_ms: 108.452512
+  type: 'test'
+  ...
+# Subtest: PG terminal failed settles static failed result
+ok 111 - PG terminal failed settles static failed result
+  ---
+  duration_ms: 133.285875
+  type: 'test'
+  ...
+# Subtest: PG terminal cancelled settles static failed result
+ok 112 - PG terminal cancelled settles static failed result
+  ---
+  duration_ms: 133.44075
+  type: 'test'
+  ...
+# Subtest: PG final corrective: failed with null error settles factual provider failure
+ok 113 - PG final corrective: failed with null error settles factual provider failure
+  ---
+  duration_ms: 109.7012
+  type: 'test'
+  ...
+# Subtest: PG final corrective: cancelled structured error keeps full hold and no terminal result
+ok 114 - PG final corrective: cancelled structured error keeps full hold and no terminal result
+  ---
+  duration_ms: 104.496052
+  type: 'test'
+  ...
+# Subtest: PG missing usage permits factual terminality, never invents cost
+ok 115 - PG missing usage permits factual terminality, never invents cost
+  ---
+  duration_ms: 108.563002
+  type: 'test'
+  ...
+# Subtest: PG usage-arithmetic contradiction holds exposure
+ok 116 - PG usage-arithmetic contradiction holds exposure
+  ---
+  duration_ms: 103.325227
+  type: 'test'
+  ...
+# Subtest: PG usage-regression contradiction holds exposure
+ok 117 - PG usage-regression contradiction holds exposure
+  ---
+  duration_ms: 121.460871
+  type: 'test'
+  ...
+# Subtest: PG consumed-overcap contradiction holds exposure
+ok 118 - PG consumed-overcap contradiction holds exposure
+  ---
+  duration_ms: 107.153708
+  type: 'test'
+  ...
+# Subtest: PG consumed-regression contradiction holds exposure
+ok 119 - PG consumed-regression contradiction holds exposure
+  ---
+  duration_ms: 106.258737
+  type: 'test'
+  ...
+# Subtest: PG historical recovery after revoked
+ok 120 - PG historical recovery after revoked
+  ---
+  duration_ms: 124.457609
+  type: 'test'
+  ...
+# Subtest: PG historical recovery after advanced
+ok 121 - PG historical recovery after advanced
+  ---
+  duration_ms: 126.127369
+  type: 'test'
+  ...
+# Subtest: PG historical recovery after paused
+ok 122 - PG historical recovery after paused
+  ---
+  duration_ms: 116.136823
+  type: 'test'
+  ...
+# Subtest: PG historical recovery after archived
+ok 123 - PG historical recovery after archived
+  ---
+  duration_ms: 114.972411
+  type: 'test'
+  ...
+# Subtest: PG independent-store concurrent turn reconciliation x10: single result/release and idempotent discovery
+ok 124 - PG independent-store concurrent turn reconciliation x10: single result/release and idempotent discovery
+  ---
+  duration_ms: 1505.013191
+  type: 'test'
+  ...
+# Subtest: PG independent-store concurrent none reconciliation x10: single result/release and idempotent discovery
+ok 125 - PG independent-store concurrent none reconciliation x10: single result/release and idempotent discovery
+  ---
+  duration_ms: 1554.752299
+  type: 'test'
+  ...
+# Subtest: PG conflicting terminal result cannot overwrite result or release twice
+ok 126 - PG conflicting terminal result cannot overwrite result or release twice
+  ---
+  duration_ms: 143.032821
+  type: 'test'
+  ...
+# Subtest: PG foreign tenant opaque: zero retrieval, no partial output
+ok 127 - PG foreign tenant opaque: zero retrieval, no partial output
+  ---
+  duration_ms: 97.70363
+  type: 'test'
+  ...
+# Subtest: PG foreign accountId: zero provider GET
+ok 128 - PG foreign accountId: zero provider GET
+  ---
+  duration_ms: 91.90454
+  type: 'test'
+  ...
+# Subtest: PG foreign modelId: zero provider GET
+ok 129 - PG foreign modelId: zero provider GET
+  ---
+  duration_ms: 96.470004
+  type: 'test'
+  ...
+# Subtest: PG production composition cannot read credentials, retrieve or create provider execution
+ok 130 - PG production composition cannot read credentials, retrieve or create provider execution
+  ---
+  duration_ms: 91.599548
+  type: 'test'
+  ...
+# Subtest: PG GET unavailable never retries, redispatches or settles
+ok 131 - PG GET unavailable never retries, redispatches or settles
+  ---
+  duration_ms: 96.774864
+  type: 'test'
+  ...
+# Subtest: PG independent conflicting identity recovery x10: first fact never overwritten
+ok 132 - PG independent conflicting identity recovery x10: first fact never overwritten
+  ---
+  duration_ms: 1463.941865
+  type: 'test'
+  ...
+# Subtest: PG independent conflicting result recovery x10: first fact never overwritten
+ok 133 - PG independent conflicting result recovery x10: first fact never overwritten
+  ---
+  duration_ms: 1487.254255
+  type: 'test'
+  ...
+# Subtest: PG lost settlement COMMIT ACK: no partial output; fresh recovery replay reads committed result
+ok 134 - PG lost settlement COMMIT ACK: no partial output; fresh recovery replay reads committed result
+  ---
+  duration_ms: 146.207681
+  type: 'test'
+  ...
+# Subtest: PG final uniqueness/deadlock audit
+ok 135 - PG final uniqueness/deadlock audit
+  ---
+  duration_ms: 2.014484
+  type: 'test'
+  ...
+# Subtest: PG corrective: official opaque item cursor + failed-session string + bound initial user -> durable terminal recovery
+ok 136 - PG corrective: official opaque item cursor + failed-session string + bound initial user -> durable terminal recovery
+  ---
+  duration_ms: 127.736931
+  type: 'test'
+  ...
+# Subtest: PG corrective cursor-loop: no terminal result, full hold
+ok 137 - PG corrective cursor-loop: no terminal result, full hold
+  ---
+  duration_ms: 103.977297
+  type: 'test'
+  ...
+# Subtest: PG corrective missing-cursor: no terminal result, full hold
+ok 138 - PG corrective missing-cursor: no terminal result, full hold
+  ---
+  duration_ms: 123.901512
+  type: 'test'
+  ...
+# Subtest: PG corrective oversized-cursor: no terminal result, full hold
+ok 139 - PG corrective oversized-cursor: no terminal result, full hold
+  ---
+  duration_ms: 102.993568
+  type: 'test'
+  ...
+# Subtest: PG corrective duplicate-item: no terminal result, full hold
+ok 140 - PG corrective duplicate-item: no terminal result, full hold
+  ---
+  duration_ms: 103.901905
+  type: 'test'
+  ...
+# Subtest: PG corrective extra-user: no terminal result, full hold
+ok 141 - PG corrective extra-user: no terminal result, full hold
+  ---
+  duration_ms: 103.039092
+  type: 'test'
+  ...
+# Subtest: PG corrective changed-user: no terminal result, full hold
+ok 142 - PG corrective changed-user: no terminal result, full hold
+  ---
+  duration_ms: 105.580374
+  type: 'test'
+  ...
+# Subtest: PG corrective user-only: no terminal result, full hold
+ok 143 - PG corrective user-only: no terminal result, full hold
+  ---
+  duration_ms: 105.624938
+  type: 'test'
+  ...
+# Subtest: PG corrective nonfailed-error: no terminal result, full hold
+ok 144 - PG corrective nonfailed-error: no terminal result, full hold
+  ---
+  duration_ms: 100.85568
+  type: 'test'
+  ...
+# Subtest: financial G3: above-limit observation survives restart without increasing allocation or another POST
+ok 145 - financial G3: above-limit observation survives restart without increasing allocation or another POST
+  ---
+  duration_ms: 138.84458
+  type: 'test'
+  ...
+# Subtest: financial G3: valid spend observation persists even when subsequent turn evidence is malformed
+ok 146 - financial G3: valid spend observation persists even when subsequent turn evidence is malformed
+  ---
+  duration_ms: 113.91696
+  type: 'test'
+  ...
+# Subtest: financial G3: rounded zero and missing usage never become known zero billing
+ok 147 - financial G3: rounded zero and missing usage never become known zero billing
+  ---
+  duration_ms: 134.13488
+  type: 'test'
+  ...
+# (node:7969) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: original Controller prepares eight baseline files with five writes; durable replay/fences never broaden writes
+ok 148 - original Controller prepares eight baseline files with five writes; durable replay/fences never broaden writes
+  ---
+  duration_ms: 34963.675469
+  type: 'test'
+  ...
+# Subtest: revoked/changed scope and actual filesystem symlink deny without transmission or reservation
+ok 149 - revoked/changed scope and actual filesystem symlink deny without transmission or reservation
+  ---
+  duration_ms: 3374.779022
+  type: 'test'
+  ...
+# Subtest: missing real profile still denies without touching a DB
+ok 150 - missing real profile still denies without touching a DB
+  ---
+  duration_ms: 0.375707
+  type: 'test'
+  ...
+1..150
+# tests 150
+# suites 0
+# pass 150
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 285234.216159

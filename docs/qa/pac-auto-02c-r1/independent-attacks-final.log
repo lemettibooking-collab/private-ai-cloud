@@ -1,0 +1,56 @@
+TAP version 13
+# (node:44920) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent: fresh factory after original consent expiry settles and cleans with GET-only API
+ok 1 - independent: fresh factory after original consent expiry settles and cleans with GET-only API
+  ---
+  duration_ms: 18293.206767
+  type: 'test'
+  ...
+# Subtest: independent: source revoked after final factual GET prevents settlement
+ok 2 - independent: source revoked after final factual GET prevents settlement
+  ---
+  duration_ms: 6248.422597
+  type: 'test'
+  ...
+# Subtest: independent: owner revoked after final factual GET prevents settlement
+ok 3 - independent: owner revoked after final factual GET prevents settlement
+  ---
+  duration_ms: 6133.095068
+  type: 'test'
+  ...
+# Subtest: independent: recovery-consent revoked after final factual GET prevents settlement
+ok 4 - independent: recovery-consent revoked after final factual GET prevents settlement
+  ---
+  duration_ms: 6509.621546
+  type: 'test'
+  ...
+# Subtest: independent: expired original consent without new recovery approval cannot GET
+ok 5 - independent: expired original consent without new recovery approval cannot GET
+  ---
+  duration_ms: 13292.424094
+  type: 'test'
+  ...
+# Subtest: independent: revoked durable authority denies fresh GET despite stored valid recovery consent
+ok 6 - independent: revoked durable authority denies fresh GET despite stored valid recovery consent
+  ---
+  duration_ms: 5529.349592
+  type: 'test'
+  ...
+# Subtest: independent: unknown revoke writes nothing and revoked recovery approval cannot replay as authorized
+ok 7 - independent: unknown revoke writes nothing and revoked recovery approval cannot replay as authorized
+  ---
+  duration_ms: 7164.334354
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64975.144567

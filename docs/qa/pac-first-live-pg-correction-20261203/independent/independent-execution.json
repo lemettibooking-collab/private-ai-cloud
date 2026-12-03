@@ -1,0 +1,29 @@
+{
+  "focused": {
+    "exit_code": 0,
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "log_sha256": "2fffa8f648403b24b2b3c9ce2d1261390c012022e1245b255ca62dc29afbac52"
+  },
+  "40P01": {
+    "exit_code": 1,
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "log_sha256": "e367a9782702dcc05b649f00f80f1d4a02b38bc1fe25705c1bf602d098700619"
+  },
+  "XX000": {
+    "exit_code": 1,
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "log_sha256": "671255aa9b70592b45089e140ba9a818cbf9579ab609666e8a473bdcc8edf11d"
+  }
+}

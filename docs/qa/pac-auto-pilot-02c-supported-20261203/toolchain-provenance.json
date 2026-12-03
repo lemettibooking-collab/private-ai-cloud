@@ -1,0 +1,9 @@
+{
+  "node": "24.22.2",
+  "npm": "11.8.0",
+  "node_archive_sha256": "d5e336d588c45be0c37dbd52cc29895593009ca4997a77a1fd02815131ed0e52",
+  "node_binary_sha256": "bdcd4500054d48c9ec6058706795d91cac83e3e3eaced218434294d8f2fbf7fa",
+  "node_binary_matched_archive": true,
+  "npm_source": "local installed npm 11.8.0 copied to isolated tools; bundled npm 11.19.1 unused",
+  "package_lock_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988"
+}

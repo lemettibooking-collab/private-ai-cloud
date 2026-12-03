@@ -1,0 +1,87 @@
+(node:32818) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/controller-preparation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing/forged preparation grant or session denies without database, filesystem or external access (7.381309ms)
+(node:32819) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/roadmap/development-controller-policy.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ task draft never chooses execution (12.434856ms)
+✔ task completed never chooses execution (0.568101ms)
+✔ task failed never chooses execution (0.464998ms)
+✔ task cancelled never chooses execution (0.446212ms)
+✔ task ready selects one claim_ready_task (0.843015ms)
+✔ task blocked selects one hard_stop (0.636829ms)
+✔ task recovery_required selects one recovery_required (0.553717ms)
+✔ task approved selects one start_plan_execution (0.584083ms)
+✔ missing plan never invented or auto-approved (1.230558ms)
+✔ initial missing wave node selected deterministically with no side effect (9.734401ms)
+✔ persisted ready node activates before another overlapping node can stall on admission (2.735165ms)
+✔ independent disjoint node admitted while another wave node is active (7.821033ms)
+✔ independent overlapping paths serialize through existing Admission (3.773438ms)
+✔ dependent task cannot start until entire preceding wave completed (4.588277ms)
+✔ completed independent node never reruns after controller restart (30.032619ms)
+✔ completed wave unlocks only factual admitted dependent node (8.272179ms)
+✔ all completed nodes require final Owner acceptance, not automatic completion (13.137623ms)
+✔ run ready selects start_development_attempt (2.302916ms)
+✔ run implementing selects select_route (1.62914ms)
+✔ run awaiting_correction selects start_corrective_attempt (13.821962ms)
+✔ run awaiting_owner_decision selects require_owner_decision (2.017057ms)
+✔ run blocked selects hard_stop (1.257587ms)
+✔ route result is only selection intent, never returned dispatch authority (7.083112ms)
+✔ persisted executor operation awaits factual outcome, never redispatches (1.499862ms)
+✔ verifying gate must run before it can be reported (20.955146ms)
+✔ reviewing gate must run before it can be reported (5.419966ms)
+✔ stale operation/route from an earlier attempt cannot advance current corrective attempt (2.763ms)
+✔ task class is trusted persisted type and correction always repair (0.580893ms)
+✔ stable run/invocation IDs bind exact project/task/approved fingerprint, deterministic and no clocks (4.116726ms)
+✔ current attempt intent resolved exactly, no fallback to different run/attempt (0.97848ms)
+✔ admission excludes terminal/ready nodes from active scopes and records only factual completions (3.09658ms)
+✔ unknown task state cannot select execution (0.568355ms)
+✔ wave frontier routes every disjoint sibling before awaiting the first started executor (2.087266ms)
+✔ wave frontier phase order is stable across caller run/intent order and repeated restart (6.364516ms)
+✔ wave frontier activates a sibling ready attempt before waiting on an in-flight executor (1.319813ms)
+✔ overlapping admission still waits for the only started executor, never creates its conflicting sibling (29.069364ms)
+✔ factual blocking state remains stronger than disjoint wave-frontier progress (16.083564ms)
+(node:32820) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/sandbox/single-worker-worktree-storage.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ durable absent/CAS/read/reopen; conflicting version cannot overwrite (312.331049ms)
+✔ two independent stores exclude competing callbacks; saved lease cannot escape (101.343529ms)
+✔ callback/authority error leaves durable exclusion; fresh process configuration cannot clear it (53.651638ms)
+✔ wrong root, traversal keys, corrupt records and symlinks fail closed (116.586833ms)
+✔ storage cannot share the execution root or accept a symlink root (4.86186ms)
+✔ actual killed child retains root exclusion; no PID/expiry takeover (661.53861ms)
+✔ existing real Git adapter consumes storage without a new Controller or runtime grant (1496.662677ms)
+✔ concurrent CAS within one lease never acknowledges two absent-row winners (113.187141ms)
+(node:32821) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/trusted-development-preparation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preflight rejects forged authority, foreign project and getters before any database access (11.205641ms)
+✔ protected profile refuses refs, secret paths, traversal and empty grants (12.524818ms)
+(node:32822) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/trusted-runtime-profile.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing, malformed, revoked and request-supplied profiles deny without database/filesystem access (4.368671ms)
+(node:32823) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/db/worker-lifetime-journal.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ journal rejects rehashed semantic contradictions, changed identity, duplicate key and deleted complete history (155.927502ms)
+(node:32825) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/contracts/sandbox-execution.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preparation-only exact-file sandbox can prepare and cancel, and cannot start any local command (117.019476ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4004.635475

@@ -1,0 +1,119 @@
+{
+  "toolchain": {
+    "node": "24.22.2",
+    "npm": "11.8.0",
+    "postgresql": "16.15 UTF8"
+  },
+  "results": {
+    "unit": {
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--test-concurrency=2"
+      ],
+      "exit_code": 0,
+      "seconds": 119.79,
+      "source_integrity_before_after": true,
+      "log_sha256": "a9e0e8fcb57e6c34c0a4ac6526b726045e9446e3a5ef8bcbf10430052a2a11a2",
+      "raw_log": "/private/tmp/pac-first-live-executor-01-evidence/results/unit.log",
+      "counts": {
+        "tests": 3619,
+        "pass": 3619,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "pg": {
+      "command": [
+        "npm",
+        "run",
+        "test:pg",
+        "--",
+        "--test-concurrency=2"
+      ],
+      "exit_code": 0,
+      "seconds": 425.62,
+      "source_integrity_before_after": true,
+      "log_sha256": "0cae41f0f67392dca97c209e1d0ffa92da051cf901698a02ffd08dc292cad19f",
+      "raw_log": "/private/tmp/pac-first-live-executor-01-evidence/results/pg.log",
+      "counts": {
+        "tests": 939,
+        "pass": 939,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "lint": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "seconds": 38.19,
+      "source_integrity_before_after": true,
+      "log_sha256": "e6885f002d29ed18aede085249e5768302151f696e89716fdd63da4a0058e691",
+      "raw_log": "/private/tmp/pac-first-live-executor-01-evidence/results/lint.log"
+    },
+    "typecheck": {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 29.95,
+      "source_integrity_before_after": true,
+      "log_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "raw_log": "/private/tmp/pac-first-live-executor-01-evidence/results/typecheck.log"
+    },
+    "build": {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 42.19,
+      "source_integrity_before_after": true,
+      "build_worker_resource_setting": "2",
+      "log_sha256": "c7f7aba4b1782eb0d686fb75485623da91da79914b04fc63fd11fd2b6b2f6497",
+      "raw_log": "/private/tmp/pac-first-live-executor-01-evidence/results/build.log"
+    }
+  },
+  "focused": {
+    "unit_initial": 32,
+    "current_recovery_unit": 2,
+    "actual_server_pg": 8
+  },
+  "red_probe": {
+    "reason": "Documented metadata/SSE obfuscation rejected before compatibility projection",
+    "log_sha256": "a40fc1910062d6d44bcb710bdb16c4c7ac0a3940ab0029b5e2722fbecee83f25",
+    "expected_failed_tests": 1
+  },
+  "cleanup": {
+    "postgresql": "16.15",
+    "encoding": "UTF8",
+    "remaining_test_databases": 0,
+    "cluster_stopped": true,
+    "cluster_removed": true,
+    "enospc_events": 0
+  },
+  "environment_notes": [
+    "All suites complete; test-file concurrency2 retained in-test concurrency and all assertions.",
+    "Full build used CIRCLE_NODE_TOTAL=2 for one worker, without source configuration changes.",
+    "Initial Turbopack build failed on external node_modules symlink; APFS COW physical clone of same locked dependencies fixed only environment; initial failed log retained.",
+    "Initial new helper typecheck errors fixed before final full verification; initial log retained.",
+    "Raw logs contain terminal formatting and are retained verbatim outside the Git candidate."
+  ],
+  "real_provider_calls": 0,
+  "live_key_provisioned": false,
+  "live_pilot_manifest_installed": false,
+  "security_gate": "READY FOR RE-GATE; not independently gated",
+  "pilot_featureplan_validation": "existing validateAndNormalizeFeaturePlan returned ok=true; draft only"
+}

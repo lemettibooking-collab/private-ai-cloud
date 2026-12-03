@@ -1,0 +1,31 @@
+(node:77260) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/sandbox/single-worker-worktree-storage.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ durable absent/CAS/read/reopen; conflicting version cannot overwrite (139.946311ms)
+✔ two independent stores exclude competing callbacks; saved lease cannot escape (54.604268ms)
+✔ callback/authority error leaves durable exclusion; fresh process configuration cannot clear it (18.297438ms)
+✔ wrong root, traversal keys, corrupt records and symlinks fail closed (54.944096ms)
+✔ storage cannot share the execution root or accept a symlink root (2.690574ms)
+✔ actual killed child retains root exclusion; no PID/expiry takeover (261.674135ms)
+✔ existing real Git adapter consumes storage without a new Controller or runtime grant (918.171368ms)
+✔ concurrent CAS within one lease never acknowledges two absent-row winners (63.162904ms)
+(node:77261) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/trusted-development-preparation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preflight rejects forged authority, foreign project and getters before any database access (5.742185ms)
+✔ protected profile refuses refs, secret paths, traversal and empty grants (2.901496ms)
+(node:77262) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/trusted-runtime-profile.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing, malformed, revoked and request-supplied profiles deny without database/filesystem access (3.704274ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1814.521843

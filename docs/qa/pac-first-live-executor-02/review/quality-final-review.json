@@ -1,0 +1,51 @@
+{
+  "unit": {
+    "exit_code": 0,
+    "tests": 3631,
+    "pass": 3631,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "source_integrity_before_after": true,
+    "seconds": 152.39,
+    "log_sha256": "08b47877326a3de8db63fc15ed8aed95140d1f72fd8ba2685d26880cde4a9cf4"
+  },
+  "pg": {
+    "exit_code": 0,
+    "tests": 952,
+    "pass": 952,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "source_integrity_before_after": true,
+    "seconds": 841.86,
+    "log_sha256": "d80be4214a342430f5eae0632ec34fa9d1ddc962704a7180069b246e083869d3"
+  },
+  "pg_files": 71,
+  "lint": {
+    "exit_code": 0,
+    "source_integrity_before_after": true
+  },
+  "typecheck": {
+    "exit_code": 0,
+    "source_integrity_before_after": true
+  },
+  "build": {
+    "exit_code": 0,
+    "source_integrity_before_after": true
+  },
+  "after_full_suite_ci_only_changes": [
+    ".github/workflows/pac-owner-pilot.yml",
+    "scripts/verification/pilot-integrity.mjs"
+  ],
+  "ci_freeze_steps": 3,
+  "ci_protected_calls": 8,
+  "checker_sha256": "35a611620d5d5385a63f42c1f448ba4c3870d9af1969ed41f9cf7c2cc9732d96",
+  "workflow_sha256": "d0e7e4d6dd0c1112b6177fe6f1da1fc537adc5a3739d79d6878b3eba6a786d32",
+  "tracked_modified": [
+    "Dockerfile",
+    "tests/owner-console-i18n.test.mts",
+    "tests/owner-console-visual.test.mts",
+    "tests/owner-task-create.test.mts"
+  ]
+}

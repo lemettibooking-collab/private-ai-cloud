@@ -1,0 +1,14 @@
+{
+  "same_signature": true,
+  "affected_dev_records": 10,
+  "severity_counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 8,
+    "high": 1,
+    "critical": 1,
+    "total": 10
+  },
+  "production_affected_records": 0,
+  "lock_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988"
+}

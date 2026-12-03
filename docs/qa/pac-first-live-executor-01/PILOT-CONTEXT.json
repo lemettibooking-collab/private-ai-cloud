@@ -1,0 +1,37 @@
+{
+  "baseline": "1eff63b641ea3ca6da08baadd21eb95526e63670",
+  "readPaths": [
+    "components/ui/status-badge.tsx",
+    "components/domain/owner-console/task-status.tsx"
+  ],
+  "writePaths": [
+    "components/domain/development-agent-status-panel.tsx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/status-badge.tsx",
+      "sha256": "f74355d02e3645682a382cbf885a61e1aacd0c4be2b95f8a607070c66bc36779",
+      "bytes": 777
+    },
+    {
+      "path": "components/domain/owner-console/task-status.tsx",
+      "sha256": "3c0bfcce67339617bd76ead0631ab312288c6364d6ce88e0c4086d657f0c0474",
+      "bytes": 1775
+    }
+  ],
+  "maxFiles": 8,
+  "aggregateContextByteLimit": 32768,
+  "fileByteLimit": 8192,
+  "providerEnvironment": {
+    "type": "none"
+  },
+  "multiAgentEnabled": false,
+  "tools": [
+    {
+      "type": "programmatic_tool_calling",
+      "enabled": false
+    }
+  ],
+  "outputContract": "exact changes/report JSON; existing openAIAgentsProposal + adapter.evaluateResult",
+  "persisted_or_approved_in_real_db": false
+}

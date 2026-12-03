@@ -1,0 +1,96 @@
+{
+  "versions": {
+    "command": [
+      "sh",
+      "-c",
+      "node --version && npm --version"
+    ],
+    "exit_code": 0,
+    "seconds": 0.2
+  },
+  "install": {
+    "command": [
+      "npm",
+      "ci"
+    ],
+    "exit_code": 0,
+    "seconds": 52.38
+  },
+  "unit": {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit_code": 0,
+    "seconds": 120.37,
+    "counts": {
+      "tests": 3598,
+      "pass": 3598,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "pg": {
+    "command": [
+      "npm",
+      "run",
+      "test:pg"
+    ],
+    "exit_code": 0,
+    "seconds": 390.17,
+    "counts": {
+      "tests": 930,
+      "pass": 930,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "pg-no-history": {
+    "command": [
+      "npm",
+      "run",
+      "test:pg"
+    ],
+    "exit_code": 1,
+    "seconds": 318.89,
+    "counts": {
+      "tests": 857,
+      "pass": 844,
+      "fail": 13,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "lint": {
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exit_code": 0,
+    "seconds": 121.86
+  },
+  "typecheck": {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0,
+    "seconds": 112.8
+  },
+  "build": {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit_code": 0,
+    "seconds": 108.46
+  }
+}

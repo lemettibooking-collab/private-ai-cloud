@@ -1,0 +1,43 @@
+
+> private-ai-cloud@0.1.0 test:pg
+> node --test tests/pg/*.test.mts
+
+(node:80959) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-first-live-candidate-01/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-first-live-candidate-01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ PG subscription queue request is not approval and grants no capability (879.616076ms)
+✔ PG approval binds exact read set independently of admitted write scope (702.088546ms)
+✔ PG subscription generic FeaturePlan repository and new baseline need no cancelled target SHA (741.736997ms)
+✔ PG subscription exact Owner approval commits one use, fresh private fence and canonical result (1119.109571ms)
+✔ PG consumed approval replay and recreated factory never issue another right (731.78744ms)
+✔ PG concurrent exact approval consumers yield exactly one committed capability (996.275549ms)
+✔ PG current authority revoked after consumption blocks pre-provider fence (1003.80174ms)
+✔ PG wrong client/model/context/plan binding deny without consuming approval (793.368987ms)
+✔ PG stale one-shot approval fails closed using factual DB clock (1892.936179ms)
+✔ PG ambiguous subscription evidence blocks redispatch and successor predecessor barrier (564.696622ms)
+✔ PG definitive failure stores exact canonical result and clears predecessor only after terminal capture (669.689189ms)
+✔ PG raw queue approval without typed binding or immutable decision is rejected (752.377261ms)
+✔ PG approval bindings/Owner decisions/captured results cannot be rewritten or deleted (426.739ms)
+✔ PG malformed result, wrong invocation or self-QA cannot become durable terminal evidence (420.208554ms)
+✔ PG subscription consumption forbids a second paid right for the exact attempt (361.009887ms)
+✔ PG an existing paid right forbids subscription consumption for the exact attempt (405.410218ms)
+✔ PG consume lost COMMIT acknowledgement never issues a capability after restart (538.880199ms)
+✔ PG fence lost COMMIT acknowledgement never issues a capability after restart (464.173874ms)
+✖ /private/tmp/pac-first-live-candidate-01/tests/pg/helpers/live-pg.ts (1348.092452ms)
+(node:80960) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-first-live-candidate-01/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/pac-first-live-candidate-01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ subscription B3: stores exact manifest and subscription policy without a fictional paid budget (903.340831ms)
+✔ subscription B3: mismatched contextFingerprint cannot save a coherent attempt (784.708568ms)
+✔ subscription B3: mismatched invocation cannot save a coherent attempt (1149.040375ms)
+✔ subscription B3: mismatched profile cannot save a coherent attempt (833.675093ms)
+✔ subscription B3: mismatched accessMode cannot save a coherent attempt (813.339558ms)
+✔ subscription B3: mismatched manifest cannot save a coherent attempt (647.73073ms)
+✔ subscription B3: independently reads durable result, then reuses QA and corrective attempt lifecycle (1996.680505ms)
+✔ subscription B3: ambiguous ledger is not a definitive failure or a retry-ready step (675.963045ms)
+✔ subscription B3 mapped ROOT: actual controller intent, exact Owner queue, one fake Responses call, durable result and unchanged QA flow (1680.679465ms)
+✖ PG AI044 Phase S behavioral M15 killed in isolated copy (8411.699488ms)
+✖ PG AI044 Phase S behavioral M6 killed in isolated copy (1141.635966ms)
+✖ PG AI044 Phase S behavioral M7 killed in isolated copy (1135.967714ms)

@@ -1,0 +1,345 @@
+TAP version 13
+# (node:14403) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup
+ok 1 - original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup
+  ---
+  duration_ms: 6161.452882
+  type: 'test'
+  ...
+# Subtest: Owner consent missing prevents transmission
+ok 2 - Owner consent missing prevents transmission
+  ---
+  duration_ms: 3532.890227
+  type: 'test'
+  ...
+# Subtest: Owner consent revoked prevents transmission
+ok 3 - Owner consent revoked prevents transmission
+  ---
+  duration_ms: 3569.735156
+  type: 'test'
+  ...
+# Subtest: Owner consent wrong-fingerprint prevents transmission
+ok 4 - Owner consent wrong-fingerprint prevents transmission
+  ---
+  duration_ms: 4220.594666
+  type: 'test'
+  ...
+# Subtest: Owner consent wrong-exposure prevents transmission
+ok 5 - Owner consent wrong-exposure prevents transmission
+  ---
+  duration_ms: 3871.101301
+  type: 'test'
+  ...
+# Subtest: Owner consent unauthenticated prevents transmission
+ok 6 - Owner consent unauthenticated prevents transmission
+  ---
+  duration_ms: 3636.717346
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"unknown":true}
+ok 7 - ambiguous/revoked/lost start retains hold: {"unknown":true}
+  ---
+  duration_ms: 4978.117764
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"timeout":true}
+ok 8 - ambiguous/revoked/lost start retains hold: {"timeout":true}
+  ---
+  duration_ms: 5136.43396
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"revokeAtCredential":true}
+ok 9 - ambiguous/revoked/lost start retains hold: {"revokeAtCredential":true}
+  ---
+  duration_ms: 4330.535193
+  type: 'test'
+  ...
+# Subtest: ambiguous/revoked/lost start retains hold: {"loss":true}
+ok 10 - ambiguous/revoked/lost start retains hold: {"loss":true}
+  ---
+  duration_ms: 4737.186658
+  type: 'test'
+  ...
+# Subtest: two concurrent Controller ticks and a restarted worker cannot duplicate a transmission
+ok 11 - two concurrent Controller ticks and a restarted worker cannot duplicate a transmission
+  ---
+  duration_ms: 5719.308818
+  type: 'test'
+  ...
+# Subtest: missing/revoked protected profile prevents activation before any finance or credential access
+ok 12 - missing/revoked protected profile prevents activation before any finance or credential access
+  ---
+  duration_ms: 3521.85472
+  type: 'test'
+  ...
+# Subtest: unknown POST outcome is recovered by authenticated GET-only factual reconciliation without another start
+ok 13 - unknown POST outcome is recovered by authenticated GET-only factual reconciliation without another start
+  ---
+  duration_ms: 7448.143296
+  type: 'test'
+  ...
+# Subtest: deny exact expired boundary
+ok 14 - deny exact expired boundary
+  ---
+  duration_ms: 3511.648703
+  type: 'test'
+  ...
+# Subtest: deny exact budget-conflict boundary
+ok 15 - deny exact budget-conflict boundary
+  ---
+  duration_ms: 3576.490865
+  type: 'test'
+  ...
+# Subtest: deny exact audit-deleted boundary
+ok 16 - deny exact audit-deleted boundary
+  ---
+  duration_ms: 3549.373541
+  type: 'test'
+  ...
+# Subtest: escaped credential in nested SSE proposal cannot settle or appear in audit/results
+ok 17 - escaped credential in nested SSE proposal cannot settle or appear in audit/results
+  ---
+  duration_ms: 4742.309421
+  type: 'test'
+  ...
+# (node:18351) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh recovery root reconstructs known historical IDs, settles with GET only and physically cleans original worker
+ok 18 - fresh recovery root reconstructs known historical IDs, settles with GET only and physically cleans original worker
+  ---
+  duration_ms: 9298.643228
+  type: 'test'
+  ...
+# Subtest: expired transmission consent cannot authorize GET; fresh separate limited recovery consent can
+ok 19 - expired transmission consent cannot authorize GET; fresh separate limited recovery consent can
+  ---
+  duration_ms: 9537.691213
+  type: 'test'
+  ...
+# Subtest: unknown identity / lost start ACK remains blocked after restart {"unknownIdentity":true}
+ok 20 - unknown identity / lost start ACK remains blocked after restart {"unknownIdentity":true}
+  ---
+  duration_ms: 5118.229844
+  type: 'test'
+  ...
+# Subtest: unknown identity / lost start ACK remains blocked after restart {"startLoss":true}
+ok 21 - unknown identity / lost start ACK remains blocked after restart {"startLoss":true}
+  ---
+  duration_ms: 4311.902352
+  type: 'test'
+  ...
+# Subtest: independent Node process reconstructs historical recovery with no JS frame or start capability
+ok 22 - independent Node process reconstructs historical recovery with no JS frame or start capability
+  ---
+  duration_ms: 8212.231817
+  type: 'test'
+  ...
+# Subtest: two independent recovery processes cannot replace worker or duplicate financial reservation
+ok 23 - two independent recovery processes cannot replace worker or duplicate financial reservation
+  ---
+  duration_ms: 8960.14104
+  type: 'test'
+  ...
+# Subtest: GET failure remains unresolved with full hold and no new POST
+ok 24 - GET failure remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6264.238171
+  type: 'test'
+  ...
+# Subtest: GET running remains unresolved with full hold and no new POST
+ok 25 - GET running remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6295.928838
+  type: 'test'
+  ...
+# Subtest: GET forged remains unresolved with full hold and no new POST
+ok 26 - GET forged remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6338.885734
+  type: 'test'
+  ...
+# Subtest: GET echo remains unresolved with full hold and no new POST
+ok 27 - GET echo remains unresolved with full hold and no new POST
+  ---
+  duration_ms: 6385.433948
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed owner before GET
+ok 28 - deny revoked/changed owner before GET
+  ---
+  duration_ms: 5450.532078
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed profile before GET
+ok 29 - deny revoked/changed profile before GET
+  ---
+  duration_ms: 5517.099291
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed grant before GET
+ok 30 - deny revoked/changed grant before GET
+  ---
+  duration_ms: 5554.534795
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed expired-recovery before GET
+ok 31 - deny revoked/changed expired-recovery before GET
+  ---
+  duration_ms: 6206.382375
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed other-project before GET
+ok 32 - deny revoked/changed other-project before GET
+  ---
+  duration_ms: 5584.230424
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed other-attempt before GET
+ok 33 - deny revoked/changed other-attempt before GET
+  ---
+  duration_ms: 5452.870006
+  type: 'test'
+  ...
+# Subtest: deny revoked/changed changed-request before GET
+ok 34 - deny revoked/changed changed-request before GET
+  ---
+  duration_ms: 5465.080481
+  type: 'test'
+  ...
+# Subtest: recovery revocation and changed idempotent approval payload deny without GET
+ok 35 - recovery revocation and changed idempotent approval payload deny without GET
+  ---
+  duration_ms: 6767.104621
+  type: 'test'
+  ...
+# Subtest: source revoked during successful GET cannot settle at the durable boundary
+ok 36 - source revoked during successful GET cannot settle at the durable boundary
+  ---
+  duration_ms: 7148.530611
+  type: 'test'
+  ...
+# Subtest: transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure
+ok 37 - transient cleanup failure keeps original claim; retry uses settled history without GET or new exposure
+  ---
+  duration_ms: 9732.475259
+  type: 'test'
+  ...
+# Subtest: physical worktree drift prevents cleanup release even after factual settlement
+ok 38 - physical worktree drift prevents cleanup release even after factual settlement
+  ---
+  duration_ms: 15054.892722
+  type: 'test'
+  ...
+# Subtest: lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry
+ok 39 - lost settlement COMMIT acknowledgement is historical truth after restart; no GET or POST retry
+  ---
+  duration_ms: 17788.458847
+  type: 'test'
+  ...
+# Subtest: settled result already observed by original Controller remains eligible for historical cleanup after restart
+ok 40 - settled result already observed by original Controller remains eligible for historical cleanup after restart
+  ---
+  duration_ms: 16489.800387
+  type: 'test'
+  ...
+# Subtest: expired fresh recovery consent blocks retrieval until a separately approved replacement
+ok 41 - expired fresh recovery consent blocks retrieval until a separately approved replacement
+  ---
+  duration_ms: 22764.921375
+  type: 'test'
+  ...
+# Subtest: lost recovery-admission ACK is replayable after restart without repeated provider start
+ok 42 - lost recovery-admission ACK is replayable after restart without repeated provider start
+  ---
+  duration_ms: 23548.161221
+  type: 'test'
+  ...
+# (node:30645) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real preparation-only Controller → exact approved intent → authority → profile → lifetime → Git → locked canonical request, with no reservation/transmission
+ok 43 - real preparation-only Controller → exact approved intent → authority → profile → lifetime → Git → locked canonical request, with no reservation/transmission
+  ---
+  duration_ms: 12706.613248
+  type: 'test'
+  ...
+# Subtest: fresh Owner checks and source revocation before COMMIT preserve Controller CAS and prevent stale intent
+ok 44 - fresh Owner checks and source revocation before COMMIT preserve Controller CAS and prevent stale intent
+  ---
+  duration_ms: 2295.61917
+  type: 'test'
+  ...
+# Subtest: Controller CAS replay/concurrency and protected-source/input revocation cannot create alternative intent or worker
+ok 45 - Controller CAS replay/concurrency and protected-source/input revocation cannot create alternative intent or worker
+  ---
+  duration_ms: 6148.588938
+  type: 'test'
+  ...
+# Subtest: unknown budget read and authority revoked after request inspection deny final boundary
+ok 46 - unknown budget read and authority revoked after request inspection deny final boundary
+  ---
+  duration_ms: 10636.108962
+  type: 'test'
+  ...
+# Subtest: physical prepared-worktree drift is denied on retry instead of trusting idempotent journal state
+ok 47 - physical prepared-worktree drift is denied on retry instead of trusting idempotent journal state
+  ---
+  duration_ms: 7479.834555
+  type: 'test'
+  ...
+# Subtest: preparation_only cannot observe/reconcile a pending execution or fabricate any gate evidence
+ok 48 - preparation_only cannot observe/reconcile a pending execution or fabricate any gate evidence
+  ---
+  duration_ms: 1637.124952
+  type: 'test'
+  ...
+# (node:41529) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# lifetime counterexample prevented: activeWorkers never exceeded 1
+# Subtest: lifetime prevents activeWorkers=2 after actual storage lock release; terminal cleanup admits a different run
+ok 49 - lifetime prevents activeWorkers=2 after actual storage lock release; terminal cleanup admits a different run
+  ---
+  duration_ms: 7592.31662
+  type: 'test'
+  ...
+# Subtest: two separate Node processes race one durable claim; crash before preparation has no PID/lease takeover
+ok 50 - two separate Node processes race one durable claim; crash before preparation has no PID/lease takeover
+  ---
+  duration_ms: 3324.558727
+  type: 'test'
+  ...
+# Subtest: crash after start intent, unknown outcome, old authority and revoked profile remain blocked
+ok 51 - crash after start intent, unknown outcome, old authority and revoked profile remain blocked
+  ---
+  duration_ms: 3966.263702
+  type: 'test'
+  ...
+# Subtest: actual durable provider-start fence wins once; lost acknowledgement holds lifetime until accepted terminal and cleanup
+ok 52 - actual durable provider-start fence wins once; lost acknowledgement holds lifetime until accepted terminal and cleanup
+  ---
+  duration_ms: 4424.72464
+  type: 'test'
+  ...
+# Subtest: deleting active audit suffix cannot downgrade enrolled project to previously released worker
+ok 53 - deleting active audit suffix cannot downgrade enrolled project to previously released worker
+  ---
+  duration_ms: 1609.330476
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 385251.893513
