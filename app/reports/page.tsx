@@ -15,7 +15,7 @@ export default async function ReportsPage() {
   const { reports, weeklyOwnerReportSummary, labels } = prototypeMock[locale];
   const roadmapItems = prototypeContent[locale].roadmap.items;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={c.eyebrow}

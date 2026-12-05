@@ -1,0 +1,108 @@
+{
+  "baseCommit": "3808cbaebb2a71d7a984eff55de7628185b36ee9",
+  "node": "24.22.2",
+  "npm": "11.8.0",
+  "postgresql": "16.15 UTF8 disposable loopback TCP",
+  "credentials": "clean environment; no production/provider credentials",
+  "stages": {
+    "unit": {
+      "exitCode": 0,
+      "rawLog": "unit-accepted.log",
+      "sha256": "ae2ba95671081222117ea9befa4b23021655d96619f02a6f74f12904cb03b53b",
+      "tests": 3632,
+      "pass": 3632,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "postgresql": {
+      "exitCode": 0,
+      "rawLog": "pg-release.log",
+      "sha256": "c83913b6c101c2c19fcd861b6b6553ef64866a3e23e81b2c4302f2cc53be2ab4",
+      "tests": 974,
+      "pass": 974,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "focused": {
+      "exitCode": 0,
+      "rawLog": "focused-reconciliation.log",
+      "sha256": "a2d6803fb50300488d56d3968bf8a9b194038bb41031e90b64e28d14f14d9ab8",
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "loopbackContract": {
+      "exitCode": 0,
+      "rawLog": "loopback-contract-recheck.log",
+      "sha256": "5fb7310ed2ae042b3e9f6c46f4d78f058ff51ca039c757343fba21906118efa7",
+      "tests": 62,
+      "pass": 62,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "lint": {
+      "exitCode": 0,
+      "rawLog": "lint-accepted.log",
+      "sha256": "543a7658a0626914a2fa279095c0b9c41498350cafce7538314498731af0ce0c"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "rawLog": "typecheck-accepted.log",
+      "sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073"
+    },
+    "build": {
+      "exitCode": 0,
+      "rawLog": "build-accepted.log",
+      "sha256": "50655fab221000bfb380bc3036389619b6b45a24c50f64bd4415b83981cc20a1"
+    },
+    "npmCi": {
+      "exitCode": 0,
+      "rawLog": "npm-ci-final.log",
+      "sha256": "5b63e70846c26d341a2e91879fc40ae7e87ed63b86752cc4b746bb788c6a4a62"
+    }
+  },
+  "sourceSnapshotFiles": 599,
+  "sourceSnapshotUnchanged": true,
+  "cleanup": {
+    "postgresql": "16.15 (Homebrew)|UTF8",
+    "remainingTestDatabases": 0,
+    "stopExit": 0,
+    "stoppedStatusExit": 3,
+    "dataAndSocketRemoved": true,
+    "httpSmokePortClosed": true,
+    "productionResourcesTouched": false
+  },
+  "independentScope": "PASS; three independent behavioral RED/GREEN regressions",
+  "localVerification": "PASS",
+  "realTaskOwnerE2E": "NOT_EXECUTED",
+  "productAcceptanceVerdict": "BLOCKED pending separately authorized deployment and real Owner task/UI acceptance; hosted branch CI pending",
+  "unchanged": [
+    "dependencies",
+    "package-lock.json",
+    "migrations",
+    "accepted Controller/Executor/financial/receipt contracts"
+  ],
+  "warnings": [
+    "Existing unused _sequence warning in feature-plan-revisions PG test",
+    "Existing build dynamic filesystem tracing warnings in git-worktree-adapter"
+  ],
+  "preliminaryAttempts": {
+    "unitSandbox": "Diagnostic failure: local listen denied and obsolete UI inventories; corrected and full rerun",
+    "pgInterrupted": "Invalidated by dependency reinstall while running, not final evidence",
+    "pgUnixSocket": {
+      "tests": 973,
+      "pass": 924,
+      "fail": 49,
+      "cause": "Existing loopback-TCP-only contracts; no runtime-contract relaxation. Correct TCP run974/974 PASS."
+    }
+  }
+}

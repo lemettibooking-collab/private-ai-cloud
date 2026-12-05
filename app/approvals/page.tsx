@@ -1,3 +1,4 @@
+import { RoadmapApprovalQueue } from '@/components/domain/owner-console/roadmap-approval-queue';
 import Link from "next/link";
 import { ApprovalQueue } from "@/components/domain/owner-console/approval-queue";
 import { OwnerDataUnavailable, ProjectUnavailable, ScopeBadge, SignInRequired } from "@/components/domain/owner-console/owner-state";
@@ -18,7 +19,7 @@ type ApprovalsPageProps = {
 // FACTUALLY belongs to it. Decisions (approve / reject) are intentionally absent: no write boundary.
 export default async function ApprovalsPage({ searchParams }: ApprovalsPageProps) {
   const view = await loadOwnerApprovals((await searchParams).project);
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const k = t.approvals;
   const selected = view.state === "available" && view.scope.mode === "project" ? view.scope.project : null;
 
@@ -35,6 +36,7 @@ export default async function ApprovalsPage({ searchParams }: ApprovalsPageProps
       {view.state === "unavailable" && <OwnerDataUnavailable />}
       {view.state === "project_unavailable" && <ProjectUnavailable allHref="/approvals" />}
 
+      <RoadmapApprovalQueue project={(await searchParams).project} locale={locale}/>
       {view.state === "available" && (
         <div className="grid gap-4 xl:grid-cols-12">
           {view.mode === "all" ? (

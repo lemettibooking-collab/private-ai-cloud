@@ -21,7 +21,7 @@ export default async function DepartmentsPage() {
   const { departments, labels } = prototypeMock[locale];
   const assistantProfiles = prototypeContent[locale].assistants.profiles;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={c.eyebrow}

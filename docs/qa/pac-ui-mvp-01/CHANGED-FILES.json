@@ -1,0 +1,267 @@
+{
+  "base": "3808cbaebb2a71d7a984eff55de7628185b36ee9",
+  "branch": "feature/pac-ui-mvp-01",
+  "changedFiles": 65,
+  "files": [
+    {
+      "status": "A",
+      "path": ".github/workflows/pac-owner-ui.yml"
+    },
+    {
+      "status": "A",
+      "path": "PAC-UI-MVP-01-CAPABILITY-MATRIX.md"
+    },
+    {
+      "status": "A",
+      "path": "PAC-UI-MVP-01-IMPLEMENTATION-REPORT.md"
+    },
+    {
+      "status": "A",
+      "path": "PAC-UI-MVP-01-INDEPENDENT-REVIEW.md"
+    },
+    {
+      "status": "M",
+      "path": "app/approvals/[approvalId]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/approvals/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/chat/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/departments/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/operations/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/reports/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "app/security/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/settings/assistants/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/settings/integrations/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/settings/operator-console/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/settings/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/settings/roles/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/settings/security/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/tasks/[taskId]/development/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "app/tasks/[taskId]/development/workflow-actions.ts"
+    },
+    {
+      "status": "A",
+      "path": "app/usage/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/codex-task/run/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/development-execution/run/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/development-plan/run/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/qa-review/run/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/runs/[runId]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/support-reply/run/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/workflows/telegram-content/run/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "components/domain/owner-console/development-workflow-panel.tsx"
+    },
+    {
+      "status": "A",
+      "path": "components/domain/owner-console/development-workflow.tsx"
+    },
+    {
+      "status": "A",
+      "path": "components/domain/owner-console/roadmap-approval-queue.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/shell/app-shell.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/shell/sidebar.tsx"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/CANDIDATE-MANIFEST.sha256"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/CHANGED-FILES.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/CLEANUP.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/HTTP-SMOKE.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/NEW-I18N-PARITY.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/OWNER-WORKFLOW-AND-RELEASE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/PROTECTED-BASELINE.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/SOURCE-SNAPSHOT.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/VERIFICATION.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/independent/COMMIT-RECONCILIATION-GREEN.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/independent/COMMIT-RECONCILIATION-RED.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/independent/DENIAL-PROBES.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/independent/FINAL-CHECKPOINT.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/independent/RESULT.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/qa/pac-ui-mvp-01/independent/TEST-IDENTIFIER-RENAME.json"
+    },
+    {
+      "status": "A",
+      "path": "lib/composition/owner-development-workflow.server.ts"
+    },
+    {
+      "status": "A",
+      "path": "lib/composition/owner-platform-console.server.ts"
+    },
+    {
+      "status": "A",
+      "path": "lib/composition/owner-platform-console.ts"
+    },
+    {
+      "status": "M",
+      "path": "lib/i18n/messages.ts"
+    },
+    {
+      "status": "A",
+      "path": "lib/i18n/owner-workflow.ts"
+    },
+    {
+      "status": "A",
+      "path": "lib/i18n/platform-console.ts"
+    },
+    {
+      "status": "M",
+      "path": "lib/navigation.ts"
+    },
+    {
+      "status": "M",
+      "path": "lib/projects/project-context.ts"
+    },
+    {
+      "status": "A",
+      "path": "lib/roadmap/owner-development-workflow.ts"
+    },
+    {
+      "status": "A",
+      "path": "scripts/verification/owner-ui-integrity.mjs"
+    },
+    {
+      "status": "M",
+      "path": "tests/owner-console-i18n.test.mts"
+    },
+    {
+      "status": "M",
+      "path": "tests/owner-console-read.test.mts"
+    },
+    {
+      "status": "M",
+      "path": "tests/owner-console-visual.test.mts"
+    },
+    {
+      "status": "A",
+      "path": "tests/owner-development-workflow.test.mts"
+    },
+    {
+      "status": "M",
+      "path": "tests/owner-task-create.test.mts"
+    },
+    {
+      "status": "A",
+      "path": "tests/pg/owner-development-workflow.test.mts"
+    },
+    {
+      "status": "A",
+      "path": "tests/pg/owner-platform-console.test.mts"
+    }
+  ]
+}

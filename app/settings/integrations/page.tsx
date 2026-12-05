@@ -49,6 +49,7 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
           labels={openAIApiCopy[locale]} notice={typeof apiNotice === "string" ? apiNotice : null} view={openai} />
         {c.items.map((integration) => (
           <SectionCard key={integration.id}>
+            <p className="text-xs text-warn">PLANNED</p>
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-slate-500">

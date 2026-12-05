@@ -11,7 +11,7 @@ export default async function CodexTaskRunPage() {
   const c = prototypePages[locale].codexForm;
 
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         action={
           <div className="min-w-0 max-w-full [&_a]:h-auto [&_a]:min-h-9 [&_a]:whitespace-normal [&_a]:py-2 [&_a]:text-center">

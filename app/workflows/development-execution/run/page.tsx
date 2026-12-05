@@ -11,7 +11,7 @@ export default async function DevelopmentExecutionRunPage() {
   const c = prototypePages[locale].devExec;
 
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         action={
           <ActionButton

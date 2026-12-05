@@ -1,0 +1,27 @@
+{
+  "scope": "independent source-only mutation tests in disposable Mac PG16 UTF8 Unix-socket cluster; no production target",
+  "production_contacts": 0,
+  "external_provider_calls": 0,
+  "cases": [
+    {
+      "finding": "before_send_commit_reconciliation",
+      "mode": "RED",
+      "exit": 1,
+      "expected_result_observed": true,
+      "log_sha256": "a816194e370eeb634a4f33a9f9e3323b3f3bcba3bb49c4e66c006035917c1981"
+    }
+  ],
+  "reviewed_module_sha256": "c16679cc9e8379812b8b4539986e0db54dc9f9a0fab63e0f0f78249ea51955bd",
+  "reviewed_test_sha256": "ec0a7fc67169b0d6e89d4f827b969957d9edc3e22c833a5d09e2bd9079447f40",
+  "remaining_test_databases": 0,
+  "candidate_source_edited_by_reviewer": false,
+  "verdict": "INDEPENDENT_RED_GREEN_PASS",
+  "cleanup": {
+    "cluster_started": true,
+    "cluster_stopped": true,
+    "cluster_removed": true,
+    "stop_exit": 0,
+    "status_after_stop": 3,
+    "throwaway_source_removed": true
+  }
+}

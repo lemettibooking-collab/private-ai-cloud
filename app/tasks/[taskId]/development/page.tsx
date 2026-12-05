@@ -1,10 +1,11 @@
+import { DevelopmentWorkflowPanel } from '@/components/domain/owner-console/development-workflow-panel';
 import { ProjectRoadmapTaskControls } from '@/components/domain/owner-console/project-roadmap-controls';
 import { projectRoadmapCopy } from '@/lib/i18n/project-roadmap-copy';
 import { loadTaskProjectRoadmap } from '@/lib/composition/owner-project-roadmap.server';
 import { readyProjectRoadmapTaskAction } from './actions';
 import Link from "next/link";
 import type { FeaturePlanStepDraft } from "@/components/domain/owner-console/feature-plan-builder";
-import { DependencyWaves, ExecutionStatePanels, PlanStepPanel, PlanSummary, RevisionHistory, VerificationPlan } from "@/components/domain/owner-console/feature-plan-browser";
+import { DependencyWaves, PlanStepPanel, PlanSummary, RevisionHistory, VerificationPlan } from "@/components/domain/owner-console/feature-plan-browser";
 import { FeaturePlanPlanning } from "@/components/domain/owner-console/feature-plan-planning";
 import { formatTimestamp } from "@/components/domain/owner-console/format";
 import { OwnerDataUnavailable, ProjectUnavailable, ScopeBadge, SignInRequired } from "@/components/domain/owner-console/owner-state";
@@ -112,6 +113,7 @@ export default async function TaskDevelopmentPage({ params, searchParams }: Task
 
       {dev && task && (
         <div className="grid gap-4 xl:grid-cols-12">
+          <div className="xl:col-span-12"><DevelopmentWorkflowPanel projectId={task.projectId} taskId={task.taskId} locale={locale}/></div>
           {roadmap&&<SectionCard className="xl:col-span-12" title={projectRoadmapCopy(locale).title}><ProjectRoadmapTaskControls key={`${task.taskId}:${roadmap.previewFingerprint}:${roadmap.tasks.find(t=>t.taskId===task.taskId)?.version}:${latest?.fingerprint}`} preview={roadmap} reviewedPlan={latest?{planId:latest.planId,revision:latest.revision,fingerprint:latest.fingerprint}:null} taskId={task.taskId} action={readyProjectRoadmapTaskAction} c={projectRoadmapCopy(locale)}/></SectionCard>}
           <SectionCard className="xl:col-span-7" description={k.requestDescription} title={k.request}>
             <dl className="-my-2 divide-y divide-line">
@@ -141,7 +143,7 @@ export default async function TaskDevelopmentPage({ params, searchParams }: Task
                   <Meta label={k.revision}><span className="font-mono text-[11.5px]">{latest.revision}</span></Meta>
                   <Meta label={k.planStatus}><StatusBadge tone="muted">{k.draft}</StatusBadge></Meta>
                   <Meta label={k.created}><span className="font-mono text-[11.5px]">{formatTimestamp(latest.createdAt)}</span></Meta>
-                  <Meta label={k.fingerprint}><span className="font-mono text-[10.5px] text-ink-2" title={latest.fingerprint}>{latest.fingerprint.slice(0, 16)}</span></Meta>
+                  <Meta label={k.fingerprint}><span className="font-mono text-[10.5px] text-ink-2" title={latest.fingerprint}>{latest.fingerprint}</span></Meta>
                 </dl>
                 <div className="mt-3 border-t border-line pt-3">
                   <p className="text-[13.5px] font-semibold leading-5 text-ink">{latest.plan.title}</p>
@@ -162,7 +164,6 @@ export default async function TaskDevelopmentPage({ params, searchParams }: Task
               <div className="xl:col-span-8"><VerificationPlan latest={latest} /></div>
             </>
           )}
-          <div className={latest ? "xl:col-span-4" : "xl:col-span-12"}><ExecutionStatePanels /></div>
           {plans && plans.revisionCount > 0 && <div className="xl:col-span-4"><RevisionHistory data={plans} /></div>}
 
           <SectionCard className={plans && plans.revisionCount > 0 ? "xl:col-span-8" : "xl:col-span-12"}

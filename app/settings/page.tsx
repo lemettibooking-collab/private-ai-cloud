@@ -1,75 +1,23 @@
-import { AppShell } from "@/components/shell/app-shell";
-import { ActionButton } from "@/components/ui/action-button";
-import { PageHeader } from "@/components/ui/page-header";
-import { SectionCard } from "@/components/ui/section-card";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { getI18n } from "@/lib/i18n/locale.server";
-import { prototypeContent } from "@/lib/i18n/prototype-content";
-import type { StatusTone } from "@/types/app";
-
-const statusTone: Record<string, StatusTone> = {
-  "MVP active": "success",
-  "v0.2 planned": "warning",
-  "planned / partial": "warning",
-  future: "neutral",
-  locked: "locked",
-  "manual only": "warning",
-};
-
-export default async function SettingsPage() {
-  const { locale } = await getI18n();
-  const c = prototypeContent[locale].settings;
-  return (
-    <AppShell>
-      <PageHeader
-        description={c.description}
-        eyebrow={c.eyebrow}
-        title={c.title}
-      />
-
-      <SectionCard
-        description={c.workspaceDescription}
-        title={c.workspaceTitle}
-      >
-        <div className="grid gap-3 md:grid-cols-3">
-          {c.fields.map(([label, value]) => (
-            <div
-              className="rounded-lg border border-slate-800 bg-slate-900/50 p-4"
-              key={label}
-            >
-              <p className="text-xs font-medium uppercase text-slate-500">
-                {label}
-              </p>
-              <p className="mt-2 text-sm font-semibold text-slate-100">
-                {value}
-              </p>
-            </div>
-          ))}
-        </div>
-      </SectionCard>
-
-      <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {c.modules.map((item) => (
-          <SectionCard key={item.title}>
-            <div className="flex items-start justify-between gap-3">
-              <h2 className="text-lg font-semibold text-slate-50">
-                {item.title}
-              </h2>
-              <StatusBadge tone={statusTone[item.status]}>
-                {c.status[item.status] ?? item.status}
-              </StatusBadge>
-            </div>
-            <p className="mt-3 min-h-16 text-sm leading-6 text-slate-400">
-              {item.description}
-            </p>
-            <div className="mt-4">
-              <ActionButton href={item.href} variant="secondary">
-                {c.open}
-              </ActionButton>
-            </div>
-          </SectionCard>
-        ))}
-      </div>
-    </AppShell>
-  );
+import Link from 'next/link';
+import { AppShell } from '@/components/shell/app-shell';
+import { SectionCard } from '@/components/ui/section-card';
+import { PageHeader } from '@/components/ui/page-header';
+import { loadOwnerPlatformConsole } from '@/lib/composition/owner-platform-console.server';
+import { loadChatGPTIntegration } from '@/lib/composition/chatgpt-integration.server';
+import { loadOpenAIApiAccess } from '@/lib/composition/openai-api-access.server';
+import { getI18n } from '@/lib/i18n/locale.server';
+import { platformCopy } from '@/lib/i18n/platform-console';
+export default async function SettingsPage(){
+ const {locale}=await getI18n(),c=platformCopy(locale),v=await loadOwnerPlatformConsole();
+ const [chatgpt,openai]=v.state==='available'?await Promise.all([loadChatGPTIntegration(),loadOpenAIApiAccess()]):[null,null];
+ return <AppShell><PageHeader title={c.settings} description={c.description}/>
+  {v.state!=='available'?<p>{c.unavailable}</p>:<div className="space-y-4">
+   <SectionCard title={`${c.workspace} · READ_ONLY`}><p>{v.workspaceName}</p><p>{c.github}</p><ul>{v.projects.map(p=><li key={p.projectId}><Link className="text-accent underline" href={`/projects/${encodeURIComponent(p.projectId)}`}>{p.displayName}</Link> · {p.repository?.url??c.unknown} · {p.repository?.defaultBranch??c.unknown}</li>)}</ul></SectionCard>
+   <SectionCard title={c.integrationStatus}><p>ChatGPT: {chatgpt?.state==='available'?chatgpt.status.state:chatgpt?.state??c.unknown}</p><p>OpenAI API: {openai?.state??c.unknown}</p><Link className="text-accent underline" href="/settings/integrations">{c.integrations}</Link></SectionCard>
+   <SectionCard title={`${c.plans} · READ_ONLY`}><p>OpenAI: {openai?.limits?.model??c.unknown}</p>
+    {openai?.limits&&<dl>{Object.entries(openai.limits).filter(([k])=>k!=='model').map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>}
+    <p>ChatGPT: {chatgpt?.state==='available'?chatgpt.status.selectedModel??c.unknown:c.unknown}</p><p>{c.pilot}</p>
+   </SectionCard><p>{c.planned}</p>
+  </div>}
+ </AppShell>;
 }

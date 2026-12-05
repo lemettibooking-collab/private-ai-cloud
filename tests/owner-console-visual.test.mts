@@ -31,11 +31,11 @@ const ambientComponent = "components/shell/ambient-shader-background.tsx";
 const ambientRenderer = "components/shell/ambient-renderer.ts";
 const ambientFiles = [ambientComponent, ambientRenderer];
 
-test("primary Owner navigation is unchanged (labels, order, availability, project scope)", () => {
+test("primary Owner navigation includes authorized factual Platform Console (labels, order, availability, project scope)", () => {
   assert.deepEqual(navigation.ownerNavigation.map((section) => [section.id, section.items.map((item) => [item.label, item.href, item.available, Boolean(item.projectScoped)])]), [
     ["overview", [["Dashboard", "/dashboard", true, true], ["My Attention", "/attention", true, true]]],
     ["work", [["Projects", "/projects", true, false], ["Tasks", "/tasks", true, true], ["Runs", "/runs", true, true], ["Roadmap", "/roadmap", true, false], ["Approvals", "/approvals", true, true]]],
-    ["platform", [["Usage", "/usage", false, false], ["Security", "/security", false, false], ["Settings", "/settings", true, false]]],
+    ["platform", [["Usage", "/usage", true, true], ["Security", "/security", true, true], ["Settings", "/settings", true, false]]],
   ]);
 });
 
@@ -50,11 +50,11 @@ test("Owner Console client components and write paths match the exact approved i
   // AI-044.2: one scoped Owner form; no browser transport, raw reads or auto-invoke.
   // PAC-ONB-01 adds only the Owner project identity form.
   // PAC-DEV-01 adds the explicitly scoped backlog enrollment/readiness controls.
-  assert.deepEqual(clientFiles, ["components/domain/owner-console/ai044-production-proof.tsx", "components/domain/owner-console/feature-plan-builder.tsx", "components/domain/owner-console/feature-plan-planning.tsx", "components/domain/owner-console/project-create-form.tsx", "components/domain/owner-console/project-planning-forms.tsx", "components/domain/owner-console/project-resource-forms.tsx", "components/domain/owner-console/project-roadmap-controls.tsx", "components/domain/owner-console/quick-create-form.tsx", ambientComponent, "components/shell/locale-switcher.tsx", "components/shell/project-switcher.tsx", "components/shell/sidebar.tsx"]);
+  assert.deepEqual(clientFiles, ["components/domain/owner-console/ai044-production-proof.tsx", "components/domain/owner-console/development-workflow.tsx", "components/domain/owner-console/feature-plan-builder.tsx", "components/domain/owner-console/feature-plan-planning.tsx", "components/domain/owner-console/project-create-form.tsx", "components/domain/owner-console/project-planning-forms.tsx", "components/domain/owner-console/project-resource-forms.tsx", "components/domain/owner-console/project-roadmap-controls.tsx", "components/domain/owner-console/quick-create-form.tsx", ambientComponent, "components/shell/locale-switcher.tsx", "components/shell/project-switcher.tsx", "components/shell/sidebar.tsx"]);
   assert.ok(!/^\s*["']use client["']/mu.test(source(ambientRenderer)), "the renderer is a plain module");
   const serverActions = [...walk("app"), ...walk("components"), ...walk("lib")].filter((path) => /\.(tsx?|mts)$/u.test(path) && /["']use server["']/u.test(code(path)));
   // AI-039.2 adds the ChatGPT plan integration actions (local integration credential store only).
-  assert.deepEqual(serverActions, ["app/knowledge/actions.ts", "app/projects/[projectId]/actions.ts", "app/projects/[projectId]/planning/actions.ts", "app/projects/actions.ts", "app/settings/integrations/actions.ts", "app/settings/integrations/openai-api-actions.ts", "app/tasks/[taskId]/development/actions.ts", "app/tasks/[taskId]/development/draft-actions.ts", "app/tasks/new/actions.ts", "app/workflows/development-execution/pilot/actions.ts", "app/workflows/development-execution/proof/actions.ts", "app/workflows/development-execution/proof/api-actions.ts"]);
+  assert.deepEqual(serverActions, ["app/knowledge/actions.ts", "app/projects/[projectId]/actions.ts", "app/projects/[projectId]/planning/actions.ts", "app/projects/actions.ts", "app/settings/integrations/actions.ts", "app/settings/integrations/openai-api-actions.ts", "app/tasks/[taskId]/development/actions.ts", "app/tasks/[taskId]/development/draft-actions.ts", "app/tasks/[taskId]/development/workflow-actions.ts", "app/tasks/new/actions.ts", "app/workflows/development-execution/pilot/actions.ts", "app/workflows/development-execution/proof/actions.ts", "app/workflows/development-execution/proof/api-actions.ts"]);
   for (const path of consoleUi) {
     assert.ok(!/\bfetch\(|lib\/db\/|lib\/tasks\/owner-task-mutations|lib\/providers|lib\/workflows/u.test(code(path)), `${path} reaches data or write layers`);
   }

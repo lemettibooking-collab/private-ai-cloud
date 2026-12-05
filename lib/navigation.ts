@@ -36,8 +36,8 @@ export const ownerNavigation: readonly OwnerNavSection[] = [
   {
     id: "platform",
     items: [
-      { label: "Usage", href: "/usage", available: false },
-      { label: "Security", href: "/security", available: false },
+      { label: "Usage", href: "/usage", available: true, projectScoped: true },
+      { label: "Security", href: "/security", available: true, projectScoped: true },
       { label: "Settings", href: "/settings", available: true },
     ],
   },

@@ -11,7 +11,7 @@ export default async function WorkflowsPage() {
   const c = prototypePages[locale].workflows;
   const { workflowGroups, labels } = prototypeMock[locale];
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={c.eyebrow}

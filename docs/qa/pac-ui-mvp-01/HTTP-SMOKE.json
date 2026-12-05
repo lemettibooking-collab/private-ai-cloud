@@ -1,0 +1,61 @@
+{
+  "scope": "unauthenticated local production build; no DB/provider credentials; not real-task E2E",
+  "results": [
+    {
+      "path": "/usage",
+      "status": 200,
+      "redirect": null,
+      "declaredUnavailable": true,
+      "demoBanner": false,
+      "secretMarkersAbsent": true
+    },
+    {
+      "path": "/security",
+      "status": 200,
+      "redirect": null,
+      "declaredUnavailable": true,
+      "demoBanner": false,
+      "secretMarkersAbsent": true
+    },
+    {
+      "path": "/settings",
+      "status": 200,
+      "redirect": null,
+      "declaredUnavailable": true,
+      "demoBanner": false,
+      "secretMarkersAbsent": true
+    },
+    {
+      "path": "/approvals",
+      "status": 200,
+      "redirect": null,
+      "declaredUnavailable": true,
+      "demoBanner": false,
+      "secretMarkersAbsent": true
+    },
+    {
+      "path": "/tasks/task-nonexistent/development?project=private-ai-cloud",
+      "status": 200,
+      "redirect": null,
+      "declaredUnavailable": true,
+      "demoBanner": false,
+      "secretMarkersAbsent": true
+    },
+    {
+      "path": "/workflows",
+      "status": 200,
+      "redirect": null,
+      "declaredUnavailable": true,
+      "demoBanner": true,
+      "secretMarkersAbsent": true
+    },
+    {
+      "path": "/settings/security",
+      "status": 307,
+      "redirect": "/security",
+      "declaredUnavailable": false,
+      "demoBanner": false,
+      "secretMarkersAbsent": true
+    }
+  ]
+}

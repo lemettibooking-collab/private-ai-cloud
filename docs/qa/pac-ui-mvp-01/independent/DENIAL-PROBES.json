@@ -1,0 +1,13 @@
+{
+  "probe": "denial before raw reads and hostile session isolation",
+  "node": "v24.22.2",
+  "cases_passed": 10,
+  "db_connections": 0,
+  "external_calls": 0,
+  "hostile_getters_invoked": 0,
+  "fake_database": true,
+  "source_sha256": {
+    "lib/roadmap/owner-development-workflow.ts": "c16679cc9e8379812b8b4539986e0db54dc9f9a0fab63e0f0f78249ea51955bd",
+    "lib/composition/owner-platform-console.ts": "f4847c272de9a1be595186153d73a99966278537b7d696e5da87fc2a33182e73"
+  }
+}

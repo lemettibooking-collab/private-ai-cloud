@@ -1,0 +1,48 @@
+{
+  "scope": "independent source-only mutation tests in disposable Mac PG16 UTF8 Unix-socket cluster; no production target",
+  "production_contacts": 0,
+  "external_provider_calls": 0,
+  "cases": [
+    {
+      "finding": "metadata",
+      "mode": "RED",
+      "exit": 1,
+      "expected_result_observed": true,
+      "log_sha256": "f2f2e07711e46bc38507da56f6083fc36490bc6dc7911166e38768988e4c6bae"
+    },
+    {
+      "finding": "metadata",
+      "mode": "GREEN",
+      "exit": 0,
+      "expected_result_observed": true,
+      "log_sha256": "aec7ea9516355186cfe5edda6c256546d68e6aa95e707c94390aaf8db02419d7"
+    },
+    {
+      "finding": "legacy_collision",
+      "mode": "RED",
+      "exit": 1,
+      "expected_result_observed": true,
+      "log_sha256": "cae62bddb1b580329bb6e710fa74ca3ebc867a2dd3ee97dd0ed5a6bf16d4f43f"
+    },
+    {
+      "finding": "legacy_collision",
+      "mode": "GREEN",
+      "exit": 0,
+      "expected_result_observed": true,
+      "log_sha256": "09e83590ffb40b45224c77c2403ed11fa467c998fcb6c203daee91d5141c27d0"
+    }
+  ],
+  "reviewed_module_sha256": "c16679cc9e8379812b8b4539986e0db54dc9f9a0fab63e0f0f78249ea51955bd",
+  "reviewed_test_sha256": "2a8a3051d7c284da8ae464d62c20966c75ed0ea9e1e2e0675f0081c5e476ba4e",
+  "remaining_test_databases": 0,
+  "candidate_module_unchanged": true,
+  "verdict": "INDEPENDENT_RED_GREEN_PASS",
+  "cleanup": {
+    "cluster_started": true,
+    "cluster_stopped": true,
+    "cluster_removed": true,
+    "stop_exit": 0,
+    "status_after_stop": 3,
+    "throwaway_source_removed": true
+  }
+}

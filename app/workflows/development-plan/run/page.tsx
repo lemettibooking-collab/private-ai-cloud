@@ -10,7 +10,7 @@ export default async function DevelopmentPlanRunPage() {
   const { locale } = await getI18n();
   const c = prototypePages[locale].devPlan;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         action={
           <ActionButton href="/workflows/development-execution/run">

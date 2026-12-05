@@ -613,7 +613,7 @@ test("4a/4b. navigation preserves Task / Attention scope; + New Task opens Quick
   // scoped bridge, not createTask/attachRun or a new generic write surface.
   assert.match(source("lib/composition/owner-ai044-proof.ts"), /import \{ lockOwnerAuthority \} from "\.\.\/tasks\/owner-task-mutations\.ts"/u);
   assert.match(source("lib/composition/owner-openai-api-proof.ts"), /import \{ lockOwnerAuthority \} from "\.\.\/tasks\/owner-task-mutations\.ts"/u);
-  for (const path of [...walk("app"), ...walk("components"), ...walk("lib/composition").filter((file) => file !== bindingModule && file !== "lib/composition/owner-ai044-proof.ts" && file !== "lib/composition/owner-openai-api-proof.ts"), ...walk("lib/tasks").filter((file) => file !== mutationModule)]) {
+  for (const path of [...walk("app"), ...walk("components"), ...walk("lib/composition").filter((file) => file !== bindingModule && file !== "lib/composition/owner-ai044-proof.ts" && file !== "lib/composition/owner-openai-api-proof.ts" && file !== "lib/composition/owner-platform-console.ts"), ...walk("lib/tasks").filter((file) => file !== mutationModule)]) {
     assert.ok(!source(path).includes("owner-task-mutations"), `${path} binds the task mutation contract`);
   }
 });

@@ -19,7 +19,7 @@ export default async function ChatPage() {
   const assistantProfiles = prototypeContent[locale].assistants.profiles;
   const selectedCollections = c.collections;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         action={<ActionButton disabled>{c.sendToWorkflow}</ActionButton>}
         description={c.description}

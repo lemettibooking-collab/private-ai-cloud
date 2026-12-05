@@ -1,0 +1,18 @@
+{
+  "reviewDate": "2026-12-05",
+  "sourceEntriesChecked": 599,
+  "sourceMismatches": [],
+  "workflowCoreSha256": "c4bb08b59626ba69a9d019c31ac600a4e7beda0486e1bdd04a74e6aca62dacc1",
+  "evidenceSha256": {
+    "pg-release.log": "c83913b6c101c2c19fcd861b6b6553ef64866a3e23e81b2c4302f2cc53be2ab4",
+    "unit-accepted.log": "ae2ba95671081222117ea9befa4b23021655d96619f02a6f74f12904cb03b53b",
+    "focused-reconciliation.log": "a2d6803fb50300488d56d3968bf8a9b194038bb41031e90b64e28d14f14d9ab8",
+    "loopback-contract-recheck.log": "5fb7310ed2ae042b3e9f6c46f4d78f058ff51ca039c757343fba21906118efa7",
+    "build-accepted.log": "50655fab221000bfb380bc3036389619b6b45a24c50f64bd4415b83981cc20a1",
+    "lint-accepted.log": "543a7658a0626914a2fa279095c0b9c41498350cafce7538314498731af0ce0c",
+    "typecheck-accepted.log": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+    "CLEANUP.json": "8896f2e4a3901b8cc45ef75b63ee412d64f38c238be4adb3ea767a5c93b52183",
+    "FINAL-SOURCE-SNAPSHOT.json": "015bd8fe0977d227328667cbf93010b8bed0e1e86d3afc8500066f7e3b6461a3"
+  },
+  "scope": "independent final evidence read; no test rerun/source edits or production action"
+}

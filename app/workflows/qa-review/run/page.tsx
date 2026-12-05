@@ -14,7 +14,7 @@ export default async function QaReviewRunPage() {
   const pages = prototypePages[locale].runPages;
   const c = pages.qa;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={pages.eyebrow}

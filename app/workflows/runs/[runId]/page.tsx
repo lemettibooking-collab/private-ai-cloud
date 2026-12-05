@@ -25,7 +25,7 @@ export default async function WorkflowRunDetailPage({
   const run = workflowRuns.find((item) => item.id === runId) ?? workflowRuns[0];
 
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={c.eyebrow}
