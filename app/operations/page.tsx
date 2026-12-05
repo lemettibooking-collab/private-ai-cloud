@@ -9,7 +9,7 @@ export default async function OperationsPage() {
   const { locale } = await getI18n();
   const c = prototypePages[locale].operations;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={c.eyebrow}

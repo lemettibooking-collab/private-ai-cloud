@@ -1,13 +1,16 @@
 "use client";
+import { platformCopy } from '@/lib/i18n/platform-console';
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LockIcon, navIcons } from "@/components/shell/icons";
+import { navIcons } from "@/components/shell/icons";
 import type { Messages } from "@/lib/i18n/messages";
 import { ownerNavigation } from "@/lib/navigation";
 import { projectScopedHref, type ProjectScopedPath } from "@/lib/projects/project-context";
 
 type SidebarProps = {
+  controlPlane: {recovery:number;pending:number;truncated:boolean}|null;
+  locale:string;
   // Real, WORKSPACE-GLOBAL pending-approval count from the authenticated read path; null when unavailable.
   pendingApprovals: number | null;
   // The page's validated selected project (never parsed from the URL here); null = All Projects.
@@ -18,7 +21,8 @@ type SidebarProps = {
 
 // Project context is preserved on Dashboard / My Attention / Tasks / Runs / Approvals. Projects,
 // Roadmap and Settings are not project-scoped and navigate without a selector.
-export function Sidebar({ pendingApprovals, selectedProjectId, labels }: SidebarProps) {
+export function Sidebar({ pendingApprovals, selectedProjectId, labels, controlPlane,locale }: SidebarProps) {
+  const c=platformCopy(locale);
   const sectionLabels = labels.sections as Readonly<Record<string, string>>;
   const itemLabels = labels.items as Readonly<Record<string, string>>;
   const pathname = usePathname();
@@ -81,16 +85,10 @@ export function Sidebar({ pendingApprovals, selectedProjectId, labels }: Sidebar
 
       <div className="pac-inset mx-3 mb-3 px-3 py-2.5">
         <p className="pac-label truncate !text-[9.5px]">{labels.controlPlane}</p>
-        <dl className="mt-2 space-y-1.5 text-[11.5px]">
-          <div className="flex items-center justify-between gap-2">
-            <dt className="text-ink-3">{labels.externalActions}</dt>
-            <dd className="flex items-center gap-1 text-[11.5px] text-ink-2"><LockIcon className="h-3 w-3" />{labels.locked}</dd>
-          </div>
-          <div className="flex items-center justify-between gap-2">
-            <dt className="text-ink-3">{labels.ownerWrites}</dt>
-            <dd className="text-[11.5px] text-ink-2">{labels.draftIntent}</dd>
-          </div>
-        </dl>
+        <div className="mt-2 space-y-2 text-[10px] leading-4 text-ink-3">
+          {controlPlane?<><p>{c.generic}</p><p>{c.pendingApprovals}: {controlPlane.pending}{controlPlane.truncated?'+':''}; recovery_required: {controlPlane.recovery}</p><p>{c.action}</p></>:<p>{c.unavailable}</p>}
+          <Link className="text-accent underline" href={selectedProjectId?`/security?project=${encodeURIComponent(selectedProjectId)}`:'/security'}>{c.control}</Link>
+        </div>
       </div>
     </aside>
   );

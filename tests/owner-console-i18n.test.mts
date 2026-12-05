@@ -218,11 +218,11 @@ test("V-1 survives localization: only the state WORD is localized; the bounded-c
 // "contains Russian" is never evidence of localization.
 // The retired legacy document page renders only Next's not-found boundary.
 // app/api/auth/[...nextauth]/route.ts is a route handler, not a page.
-const coverage: Readonly<Record<string, "owner" | "prototype" | "retired">> = {
+const coverage: Readonly<Record<string, "owner" | "prototype" | "retired" | "redirect">> = {
   "/": "owner", "/dashboard": "owner", "/attention": "owner", "/projects": "owner", "/projects/[projectId]": "owner", "/projects/[projectId]/planning": "owner", "/tasks": "owner", "/tasks/[taskId]": "owner",
   "/tasks/new": "owner", "/tasks/[taskId]/development": "owner", "/runs": "owner", "/runs/[runId]": "owner", "/approvals": "owner",
-  "/approvals/[approvalId]": "prototype", "/roadmap": "owner", "/settings": "prototype", "/settings/assistants": "prototype",
-  "/settings/integrations": "prototype", "/settings/operator-console": "prototype", "/settings/roles": "prototype", "/settings/security": "prototype",
+  "/approvals/[approvalId]": "owner", "/roadmap": "owner", "/settings": "owner", "/settings/assistants": "prototype",
+  "/settings/integrations": "prototype", "/settings/operator-console": "prototype", "/settings/roles": "prototype", "/settings/security": "redirect", "/usage": "owner", "/security": "owner",
   "/knowledge": "owner", "/knowledge/[documentId]": "retired", "/chat": "prototype", "/departments": "prototype", "/reports": "prototype",
   "/workflows": "prototype", "/workflows/runs/[runId]": "prototype", "/workflows/support-reply/run": "prototype",
   "/workflows/qa-review/run": "prototype", "/workflows/telegram-content/run": "prototype",
@@ -316,6 +316,11 @@ test("L10N-1 coverage: every app page is inventoried and renders no English-only
       assert.match(text, /import \{ notFound \} from "next\/navigation"/u);
       assert.match(text, /notFound\(\)/u);
       assert.ok(!/prototype|return\s*\(?\s*</u.test(text), "retired route renders no prototype UI");
+    }
+    if (kind === "redirect") {
+      assert.equal(route,"/settings/security");
+      assert.match(text,/redirect\('\/security'\)/u);
+      assert.ok(!/return\s*\(?\s*</u.test(text));
     }
     if (kind === "owner") assert.match(text, /await getI18n\(\)/u, `${route} resolves the locale`);
     if (kind === "prototype") {

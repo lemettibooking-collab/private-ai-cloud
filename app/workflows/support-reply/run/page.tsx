@@ -14,7 +14,7 @@ export default async function SupportReplyRunPage() {
   const pages = prototypePages[locale].runPages;
   const c = pages.support;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={pages.eyebrow}

@@ -9,7 +9,7 @@ export default async function AssistantSettingsPage() {
   const { locale } = await getI18n();
   const c = prototypeContent[locale].assistants;
   return (
-    <AppShell>
+    <AppShell capability="PLANNED">
       <PageHeader
         description={c.description}
         eyebrow={c.eyebrow}

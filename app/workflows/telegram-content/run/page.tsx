@@ -14,7 +14,7 @@ export default async function TelegramContentRunPage() {
   const pages = prototypePages[locale].runPages;
   const c = pages.telegram;
   return (
-    <AppShell>
+    <AppShell capability="DEMO">
       <PageHeader
         description={c.description}
         eyebrow={pages.eyebrow}
