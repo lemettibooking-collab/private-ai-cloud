@@ -1,0 +1,22 @@
+import pathlib,subprocess,json,hashlib
+r=pathlib.Path.cwd();o=pathlib.Path('/tmp/pac-rm-01-accept-01-source-review');res=[]
+def probe(n,f):
+ try:f();res.append(dict(name=n,status='PASS'))
+ except Exception as e:res.append(dict(name=n,status='FAIL',message=str(e)))
+def old(p):return subprocess.check_output(['git','show','97014df160bd9d387408c8e11f68bcce9328e08e:'+p]).decode()
+def eq(a,b):assert a==b
+newroot='docs/qa/pac-rm-01-accept-01/';oldroot='docs/qa/pac-rm-00-ci-01/'
+def workflow():
+ p='.github/workflows/pac-owner-ui.yml';s=(r/p).read_text()
+ s=s.replace('scripts/verification/epic-foundation-source-v1.mjs','scripts/verification/roadmap-documentation-source-v1.mjs').replace(newroot+'CANDIDATE-MANIFEST.sha256',oldroot+'CANDIDATE-MANIFEST.sha256').replace('node /opt/pac-pilot-guard/epic-foundation-dependency-v1.mjs','node /opt/pac-pilot-guard/roadmap-documentation-dependency-v1.mjs')
+ s=s.replace('        sudo install -o root -g root -m 0444 scripts/verification/epic-foundation-dependency-v1.mjs /opt/pac-pilot-guard/epic-foundation-dependency-v1.mjs\n','')
+ s=s.replace('        sudo install -o root -g root -m 0444 '+newroot+'source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json\n','')
+ s=s.replace(oldroot+'source-disposition-v1.json /opt/pac-pilot-guard/documentation-descriptor.json',oldroot+'source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json')
+ assert s==old(p),'workflow change beyond exact source wiring'
+probe('workflow all stages/Linux sandbox/network/PostCSS protections byte-identical after allocation rewiring normalization',workflow)
+probe('full-source helper byte-identical to approved parent except manifest path',lambda:eq((r/'scripts/verification/epic-foundation-source-v1.mjs').read_text().replace(newroot+'CANDIDATE-MANIFEST.sha256',oldroot+'CANDIDATE-MANIFEST.sha256'),old('scripts/verification/roadmap-documentation-source-v1.mjs')))
+def historicaltest():
+ p='tests/roadmap-documentation-source.test.mts';s=(r/p).read_text();a=s.index('// Preserve the historical allocation test');b=s.index('\nconst hash=',a);s=s[:a]+"const read=(p:string)=>readFileSync(new URL('../'+p,import.meta.url));"+s[b:];assert s==old(p)
+ for source,name in [('.github/workflows/pac-owner-ui.yml','historical-pac-owner-ui.yml.txt'),(p,'historical-roadmap-documentation-source.test.mts.txt')]:assert (r/newroot/name).read_bytes()==old(source).encode()
+probe('historical tests retain every assertion and exact original workflow/self fixtures',historicaltest)
+(o/'STRUCTURE-PROBES-v1.json').write_text(json.dumps(dict(reviewer='/root/rm01_source_security',results=res),indent=2)+'\n');print(json.dumps(res,indent=2))

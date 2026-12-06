@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {verifyAuditDisposition} from '/Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/scripts/verification/epic-foundation-dependency-v1.mjs';
+const repo='/Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud';
+const originalFull=readFileSync(repo+'/docs/qa/pac-dependency-security-review-01/audit-full.json');
+const originalProduction=readFileSync(repo+'/docs/qa/pac-dependency-security-review-01/audit-production.json');
+const full=readFileSync('/tmp/pac-rm-01-accept-01/audit-full.json');const production=readFileSync('/tmp/pac-rm-01-accept-01/audit-production.json');
+const h=b=>createHash('sha256').update(b).digest('hex');
+const verdict=verifyAuditDisposition(JSON.parse(full),JSON.parse(production),JSON.parse(originalFull),JSON.parse(originalProduction),{full:1,production:0});
+const result={reviewer:'/root/rm01_source_security',independentlyCompared:true,independentlyCollected:false,collection:'parent CI engineer performed fresh official-registry audit; reviewer independently executes original comparator against exact raw reports',fullSha256:h(full),productionSha256:h(production),originalFullSha256:h(originalFull),originalProductionSha256:h(originalProduction),verdict};
+writeFileSync('/tmp/pac-rm-01-accept-01-source-review/AUDIT-COMPARISON-v1.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

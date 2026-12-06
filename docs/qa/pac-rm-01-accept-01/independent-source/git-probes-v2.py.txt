@@ -1,0 +1,72 @@
+import pathlib,subprocess,hashlib,json,os,shutil,time
+P=pathlib.Path
+repo=P.cwd();out=P('/tmp/pac-rm-01-accept-01-source-review').resolve();clone=out/'detached-candidate-v2';node='/private/tmp/PAC-BASELINE-INTEGRATION-02/toolchain/bin/node'
+manifest='docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256';checker='scripts/verification/epic-foundation-source-v1.mjs'
+results=[]
+def run(args,cwd=clone,env=None):
+ return subprocess.run(args,cwd=cwd,env=env,capture_output=True,text=True)
+def git(*args):
+ p=run(['git','-c','core.hooksPath=/dev/null',*args]);assert p.returncode==0,p.stderr;return p.stdout.strip()
+def probe(name,fn):
+ try:fn();results.append(dict(name=name,status='PASS'))
+ except Exception as e:results.append(dict(name=name,status='FAIL',message=str(e)[:800]))
+if clone.exists():raise RuntimeError('preserve existing run; do not overwrite')
+clone.mkdir();subprocess.run(['git','init','-q',str(clone)],check=True)
+git('fetch','--quiet',str(repo),'97014df160bd9d387408c8e11f68bcce9328e08e');git('checkout','--quiet','--detach','FETCH_HEAD')
+# Full exact candidate snapshot, no node_modules/env/output files copied.
+mb=(repo/manifest).read_bytes();entries={line[66:]:line[:64] for line in mb.decode().splitlines()}
+for path,digest in entries.items():
+ b=(repo/path).read_bytes();assert hashlib.sha256(b).hexdigest()==digest,'snapshot changed: '+path
+ p=clone/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);os.chmod(p,(repo/path).stat().st_mode&0o777)
+(clone/manifest).parent.mkdir(parents=True,exist_ok=True);(clone/manifest).write_bytes(mb)
+git('add','--all');tree=git('write-tree');env={**os.environ,'GIT_AUTHOR_NAME':'Independent Gate','GIT_AUTHOR_EMAIL':'reviewer@invalid','GIT_COMMITTER_NAME':'Independent Gate','GIT_COMMITTER_EMAIL':'reviewer@invalid'}
+p=run(['git','-c','core.hooksPath=/dev/null','commit-tree',tree,'-p','97014df160bd9d387408c8e11f68bcce9328e08e','-m','Independent disposable source fixture'],env=env);assert p.returncode==0,p.stderr
+head=p.stdout.strip();git('checkout','--quiet','--detach',head)
+trusted=out/'frozen-manifest.sha256';trusted.write_bytes(mb)
+# Checker executed outside checkout to simulate separately frozen helper.
+frozenChecker=out/'frozen-source-checker.mjs';frozenChecker.write_bytes((repo/checker).read_bytes())
+def check(ok=True):
+ p=run([node,str(frozenChecker),'--trusted-manifest',str(trusted)],env={**os.environ,'PAC_EXPECTED_COMMIT':head})
+ if ok and p.returncode==0:assert 'PAC_DEVELOPMENT_COMPLETE_INTEGRITY_PASS' in p.stdout and 'PAC_HISTORICAL_WHITESPACE_OBSERVATIONS=6' in p.stdout,'checker main did not execute'
+ if (p.returncode==0)!=ok:raise AssertionError('unexpected checker status '+str(p.returncode)+' '+p.stdout[-800:]+' '+p.stderr[-800:])
+ return p
+probe('exact detached candidate complete inventory/HEAD/source/6whitespace',lambda:check())
+def mutate(path,do,undo):
+ p=clone/path;original=p.read_bytes() if p.exists() and not p.is_symlink() else None
+ do(p)
+ try:check(False)
+ finally:undo(p,original)
+for path in ['app/layout.tsx','db/migrations/0030_roadmap_epics.sql','scripts/verification/epic-foundation-dependency-v1.mjs','docs/qa/pac-rm-01-accept-01/source-disposition-v1.json','docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256']:
+ probe('full checker rejects mutable '+path,lambda path=path:mutate(path,lambda p:p.write_bytes(p.read_bytes()+b'\nchanged\n'),lambda p,b:p.write_bytes(b)))
+probe('full checker rejects unauthorized untracked file',lambda:mutate('unreviewed.md',lambda p:p.write_bytes(b'unreviewed\n'),lambda p,b:p.unlink()))
+probe('full checker rejects executable mode change',lambda:mutate('lib/roadmap/epic-contract.ts',lambda p:os.chmod(p,0o755),lambda p,b:os.chmod(p,0o644)))
+probe('full checker rejects source symlink',lambda:mutate('lib/roadmap/epic-contract.ts',lambda p:(p.unlink(),p.symlink_to('/dev/null')),lambda p,b:(p.unlink(),p.write_bytes(b))))
+# Hardening: private Git attributes cannot suppress diagnostics, including dangling links.
+def info(kind):
+ p=clone/'.git/info/attributes';p.parent.mkdir(exist_ok=True)
+ if kind=='symlink':p.symlink_to('/does/not/exist')
+ else:p.write_text('* -whitespace\n')
+ try:check(False)
+ finally:p.unlink()
+probe('full checker rejects info/attributes whitespace suppression',lambda:info('file'))
+probe('full checker rejects dangling info/attributes symlink',lambda:info('symlink'))
+def config():
+ git('config','core.whitespace','-blank-at-eol,-blank-at-eof,-space-before-tab')
+ try:check()
+ finally:git('config','--unset','core.whitespace')
+probe('repository whitespace suppression config cannot suppress six observations',config)
+def wrongHead():
+ p=run([node,str(frozenChecker),'--trusted-manifest',str(trusted)],env={**os.environ,'PAC_EXPECTED_COMMIT':'0'*40});assert p.returncode!=0
+probe('full checker rejects wrong expected HEAD',wrongHead)
+# Rehashing a changed leaf and mutable Git does not replace externally frozen manifest.
+def forged():
+ p=clone/'lib/roadmap/epic-contract.ts';original=p.read_bytes();p.write_bytes(original+b'\n// forged\n');changed=p.read_bytes()
+ m=(clone/manifest).read_text().replace(hashlib.sha256(original).hexdigest()+'  lib/roadmap/epic-contract.ts',hashlib.sha256(changed).hexdigest()+'  lib/roadmap/epic-contract.ts');(clone/manifest).write_text(m)
+ try:check(False)
+ finally:p.write_bytes(original);(clone/manifest).write_bytes(mb)
+probe('frozen manifest rejects coordinated source/manifest rehash',forged)
+probe('positive candidate remains clean after all mutations',lambda:(check(),assert_clean())) if False else None
+p=check();assert git('status','--porcelain')==''
+result=dict(reviewer='/root/rm01_source_security',fixtureOnly=True,repositoryModified=False,fixtureDetachedCommit=head,fixtureTree=tree,manifestSha256=hashlib.sha256(mb).hexdigest(),checkerSha256=hashlib.sha256(frozenChecker.read_bytes()).hexdigest(),results=results,positiveOutput=p.stdout)
+(out/'GIT-SOURCE-PROBES-v2.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(dict(total=len(results),passed=sum(x['status']=='PASS' for x in results),failed=[x for x in results if x['status']!='PASS']),indent=2))

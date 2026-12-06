@@ -7,7 +7,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 const gate=await import(new URL('../scripts/verification/roadmap-documentation-dependency-v1.mjs',import.meta.url).href);
 const source=await import(new URL('../scripts/verification/roadmap-documentation-source-v1.mjs',import.meta.url).href);
-const read=(p:string)=>readFileSync(new URL('../'+p,import.meta.url));
+// Preserve the historical allocation test against its original two reviewed inputs.
+const historical:Record<string,[string,string]>={".github/workflows/pac-owner-ui.yml": ["docs/qa/pac-rm-01-accept-01/historical-pac-owner-ui.yml.txt", "f72138b8dc009e69ced10335102f5f93150c0e9c6e221e168516c1f9409607c3"], "tests/roadmap-documentation-source.test.mts": ["docs/qa/pac-rm-01-accept-01/historical-roadmap-documentation-source.test.mts.txt", "b64a09108fdb13cf601092a2b920e90bcc1052c3733d4c00a0d191293aa27698"]};
+const read=(p:string)=>{const entry=historical[p];const bytes=readFileSync(new URL('../'+(entry?.[0]??p),import.meta.url));if(entry)assert.equal(createHash('sha256').update(bytes).digest('hex'),entry[1]);return bytes;};
 const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
 const d=JSON.parse(read('docs/qa/pac-rm-00-ci-01/source-disposition-v1.json').toString());
 const context=()=>({platform:'linux',scope:'owner_reviewed_source_only',now:Date.parse('2026-12-06T12:00:00Z'),packageSha256:hash(read('package.json')),lockSha256:hash(read('package-lock.json')),fullBytes:read('docs/qa/pac-dependency-security-review-01/audit-full.json'),productionBytes:read('docs/qa/pac-dependency-security-review-01/audit-production.json'),parentDescriptorBytes:read('docs/qa/pac-baseline-integration-03/dependency-descriptor.json'),reconciliationDescriptorBytes:read('docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json')});

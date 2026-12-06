@@ -1,0 +1,52 @@
+{
+  "node": "24.22.2",
+  "npm": "11.8.0",
+  "statuses": {
+    "security-boundaries": 0,
+    "audit-full": 1,
+    "audit-production": 0,
+    "lint-green": 0,
+    "lint": 0,
+    "typecheck-green": 0,
+    "build-final": 1,
+    "unit-supported": 0,
+    "build": 1,
+    "unit": 1,
+    "source-tests-final": 0,
+    "typecheck": 2
+  },
+  "standardBuildPassed": false,
+  "substituteBundlerUsed": false,
+  "sourceTests": {
+    "passed": 90,
+    "failed": 0
+  },
+  "buildLimitation": "Turbopack PostCSS process/port binding EPERM; required build remains failed",
+  "linuxProductionGateExecuted": false,
+  "fullUnit": {
+    "passed": 3840,
+    "failed": 0,
+    "exit": 0,
+    "localFakeServersAuthorized": true
+  },
+  "securityBoundaries": {
+    "passed": 57,
+    "failed": 0,
+    "exit": 0
+  },
+  "typecheckFinalExit": 0,
+  "lintFinalExit": 0,
+  "lintExistingWarnings": 1,
+  "fullIndependentPg": {
+    "passed": 1019,
+    "failed": 0
+  },
+  "independentPgProbes": {
+    "passed": 10,
+    "failed": 0
+  },
+  "independentSourceAuthoredProbes": 143,
+  "standardBuildFinalExit": 1,
+  "restrictedUnitAttempt": "preserved failed EPERM; superseded by full authorized localhost rerun",
+  "typecheckRed": "preserved TS7006 in newly authored CI test; explicit callback type fixed; final full typecheck passed"
+}

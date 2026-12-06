@@ -1,0 +1,17 @@
+{
+  "reviewer": "/root/rm01_source_security",
+  "results": [
+    {
+      "name": "workflow all stages/Linux sandbox/network/PostCSS protections byte-identical after allocation rewiring normalization",
+      "status": "PASS"
+    },
+    {
+      "name": "full-source helper byte-identical to approved parent except manifest path",
+      "status": "PASS"
+    },
+    {
+      "name": "historical tests retain every assertion and exact original workflow/self fixtures",
+      "status": "PASS"
+    }
+  ]
+}

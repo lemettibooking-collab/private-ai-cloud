@@ -1,0 +1,17 @@
+# PAC-RM-01-ACCEPT-01 independent source/CI security review v1
+
+Reviewer: `/root/rm01_source_security`, independent from the CI allocation author. Repository was read-only. Baseline `97014df160bd9d387408c8e11f68bcce9328e08e`.
+
+Verdict: **PASS review, pending final exact-source attestation**. No security findings in the reviewed helpers/wiring. The descriptor and complete manifest are still receiving finite evidence additions; their final hashes require a separate external receipt before the source allocation is accepted.
+
+Independently authored and executed:125 API/context/delta/advisory/whitespace probes,14 detached Git/full-manifest probes,3 byte-preservation structural checks. All142 pass. Every57 implementation candidate leaf hash matches the frozen input. All29 historical SQL migrations and1268 unmodified baseline files match their Git bytes. The workflow retains all stages, permissions, Linux sandbox/network restrictions and PostCSS/generated-code boundaries byte-for-byte after normalizing the necessary allocation wiring. The source checker differs from its accepted parent only in the manifest path. Every historical documentation test assertion remains present, using two exact baseline byte fixtures pinned by literal SHA-256.
+
+Unrelated application/migration0031/dependency/workflow/security-helper changes and unauthorized evidence additions are denied. Exact candidate and CI byte mutations, source modes/symlinks, missing/duplicate/deleted/renamed changes, traversal, descriptor/context/advisory drift, expiry expansion and execution-authority expansion are denied. Full source checker rejects source/manifest rehash against independently frozen external manifest bytes, mutable Git attributes, wrong HEAD and unauthorized files. Exactly six preserved historical Markdown whitespace diagnostics remain observations; other diagnostics are rejected.
+
+Fresh official-registry audit reports were collected by the parent CI engineer and independently compared here with the unchanged comparator and historical bytes: exact MATCH,10 dev records,0 production findings. This is independently executed comparison, not independently collected network evidence. The original expiry remains `2026-12-13T23:59:59+03:00`, Linux only, `owner_reviewed_source_only`, generated-code QA unauthorized. No waiver renewal or scope expansion.
+
+Host limitation: Darwin. The actual dependency helper entrypoint was independently executed and failed closed on Darwin before npm/trusted-root access. Injected Linux pure-context tests are not successful hosted Linux execution. Detached fixture commits and external frozen files are harness artifacts; no repository commit/push or root-owned Linux bootstrap is claimed. Local build EPERM remains a separate publication blocker.
+
+Harness correction preserved: initial `GIT-SOURCE-PROBES-v1.json` is invalid harness evidence. A `/tmp` argv on macOS did not match Node’s canonical `/private/tmp` module URL, so main did not run. Version2 uses the canonical helper path, explicitly requires both positive execution markers, and passes14/14. This does not indicate a production source defect. Preserve both versions and this explanation.
+
+Exact inspected helper/workflow/test hashes and evidence file names are in the adjacent JSON. Final source attestation follows after the final descriptor/manifest freeze and is stored externally to avoid a recursive hash cycle.
