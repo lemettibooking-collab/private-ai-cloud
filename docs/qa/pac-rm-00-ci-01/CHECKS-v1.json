@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "node": "24.22.2",
+  "npm": "11.8.0",
+  "lint": {
+    "exit": 0,
+    "existingWarnings": 1
+  },
+  "typecheck": {
+    "exit": 0
+  },
+  "initialFocused": {
+    "pass": 80,
+    "exit": 0
+  },
+  "focusedAfterCorrection": {
+    "pass": 82,
+    "exit": 0
+  },
+  "initialFull": {
+    "exit": 1,
+    "pass": 3779,
+    "fail": 1,
+    "note": "Correctly rejected stale helper hash while correction was being applied; not counted as GREEN"
+  },
+  "finalFull": {
+    "exit": 0,
+    "pass": 3780,
+    "fail": 0,
+    "skipped": 0
+  },
+  "build": {
+    "exit": 1,
+    "classification": "ENVIRONMENT_LIMITATION",
+    "reason": "Turbopack/PostCSS worker binding EPERM",
+    "notPass": true,
+    "hostedBuildStillRequired": true
+  },
+  "audit": {
+    "fullExit": 1,
+    "productionExit": 0,
+    "matchesPreservedSignature": true,
+    "devRecords": 10,
+    "productionFindings": 0
+  },
+  "gitDiffCheck": {
+    "exit": 0,
+    "scope": "this CI commit, no new historical whitespace"
+  },
+  "historicalWhitespace": {
+    "lines": [
+      3,
+      4,
+      5,
+      6,
+      231,
+      232
+    ],
+    "file": "docs/qa/pac-rm-00-gate-01/PROPOSAL-v1.md",
+    "sha256": "cf7860b20b0c217d2aa57f1d650ec41f7507f5d5ed20160e13f8cd27b5d741fe",
+    "observations": 6,
+    "allOtherDiagnosticsMustFail": true
+  },
+  "noProviderOrProductionDbCalls": true,
+  "hostedStatus": "REQUIRED_NOT_YET_RUN",
+  "externalFinalReceipts": "/tmp/pac-rm-00-ci-01/"
+}

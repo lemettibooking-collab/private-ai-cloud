@@ -1,0 +1,197 @@
+{
+  "baseline": "bcb75cf28e95a73a0b21343cbfcb5531dfc40bab",
+  "publishedBaseline": "cfae4b60c15128fbf654362220eb993f7d0be4fa",
+  "files": [
+    {
+      "path": ".github/workflows/pac-owner-ui.yml",
+      "status": "M",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/ALLOCATION-v1.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/CANDIDATE-MANIFEST.sha256",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/CHANGED-FILES-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/CHECKS-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/REPORT-v1.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/AUDIT-REVALIDATION.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/AUDIT-STATUS.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/audit-full.json.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/audit-full.stderr.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/audit-production.json.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/audit-production.stderr.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/build.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/focused-green.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/focused.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/lint-green.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/lint.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/typecheck.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/unit-green.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/evidence/unit.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/historical-pac-owner-ui.yml.txt",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/historical-reconciliation-source-disposition.test.mts.txt",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/independent/INITIAL-REVIEW.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/independent/WHITESPACE-CORRECTION-REVIEW.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/independent/WHITESPACE-PROBE.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/independent/WHITESPACE-REGATE-PROBES.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/independent/whitespace-after.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/independent/whitespace-before.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/independent/whitespace-regression-tests.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/prior-acceptance/COMMIT-RECEIPT.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/prior-acceptance/FINAL-COMMIT-GITHUB-CI.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/prior-acceptance/FINAL-EXACT-SOURCE-REVIEW-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/prior-acceptance/FINAL-EXACT-SOURCE-REVIEW-v1.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-ci-01/source-disposition-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/verification/roadmap-documentation-dependency-v1.mjs",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/verification/roadmap-documentation-source-v1.mjs",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/reconciliation-source-disposition.test.mts",
+      "status": "M",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/roadmap-documentation-source.test.mts",
+      "status": "A",
+      "mode": "100644"
+    }
+  ],
+  "note": "Only CI/source-allocation delta from approved documentation commit. Full cfae delta is separately fixed by source-disposition-v1.json."
+}

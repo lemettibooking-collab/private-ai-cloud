@@ -3,7 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const gate=await import(new URL('../scripts/verification/reconciliation-dependency-disposition-v1.mjs',import.meta.url).href);
-const read=(p:string)=>readFileSync(new URL('../'+p,import.meta.url));
+const historical:Record<string,readonly [string,string]>={
+ '.github/workflows/pac-owner-ui.yml':['docs/qa/pac-rm-00-ci-01/historical-pac-owner-ui.yml.txt','b17dca6bcd49940a04f710015d4ff1684461688befdbf91cbc7df707a2127f6d'],
+ 'tests/reconciliation-source-disposition.test.mts':['docs/qa/pac-rm-00-ci-01/historical-reconciliation-source-disposition.test.mts.txt','fbeb40dd0c7dd7fa4a0c917b6375914626243dd173b245b2e37188f41f091e8f'],
+};
+const read=(p:string)=>{
+ const fixture=historical[p],bytes=readFileSync(new URL('../'+(fixture?fixture[0]:p),import.meta.url));
+ if(fixture)assert.equal(createHash('sha256').update(bytes).digest('hex'),fixture[1]);
+ return bytes;
+};
 const d=JSON.parse(read('docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json').toString());
 const context=()=>({platform:'linux',scope:'owner_reviewed_source_only',now:Date.parse('2026-12-06T12:00:00Z'),packageSha256:createHash('sha256').update(read('package.json')).digest('hex'),lockSha256:createHash('sha256').update(read('package-lock.json')).digest('hex'),fullBytes:read('docs/qa/pac-dependency-security-review-01/audit-full.json'),productionBytes:read('docs/qa/pac-dependency-security-review-01/audit-production.json'),parentDescriptorBytes:read('docs/qa/pac-baseline-integration-03/dependency-descriptor.json')});
 const delta=()=>[...Object.keys(gate.patchSha256),gate.verificationPaths[0]].map(path=>({path,status:'M',oldMode:'100644',newMode:'100644'})).concat(d.addedPaths.map((path:string)=>({path,status:'A',oldMode:'000000',newMode:'100644'})));
