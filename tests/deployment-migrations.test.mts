@@ -34,7 +34,7 @@ test("migration loader rejects gaps, unknown files, symlinks, oversized SQL befo
 });
 test("real migration inventory parses, is contiguous and never loads seeds", async () => {
   const files = await m.readDeploymentMigrations(fileURLToPath(new URL("../db/migrations/", import.meta.url)));
-  assert.equal(files.length, 30); assert.equal(files[21]?.name, "0022_openai_api_cost_reservations.sql"); assert.equal(files[22]?.name, "0023_project_repository_knowledge_versions.sql"); assert.equal(files[23]?.name, "0024_project_planning_drafts.sql"); assert.equal(files[24]?.name, "0025_project_planning_generation.sql"); assert.equal(files[25]?.name, "0026_project_planning_api_reservations.sql"); assert.equal(files[26]?.name, "0027_project_planning_api_cost_evidence.sql"); assert.equal(files[27]?.name, "0028_project_planning_generated_drafts.sql"); assert.equal(files[28]?.name, "0029_project_planning_numeric_normalization.sql"); assert.equal(files.at(-1)?.name, "0030_roadmap_epics.sql");
+  assert.equal(files.length, 31); assert.equal(files[21]?.name, "0022_openai_api_cost_reservations.sql"); assert.equal(files[22]?.name, "0023_project_repository_knowledge_versions.sql"); assert.equal(files[23]?.name, "0024_project_planning_drafts.sql"); assert.equal(files[24]?.name, "0025_project_planning_generation.sql"); assert.equal(files[25]?.name, "0026_project_planning_api_reservations.sql"); assert.equal(files[26]?.name, "0027_project_planning_api_cost_evidence.sql"); assert.equal(files[27]?.name, "0028_project_planning_generated_drafts.sql"); assert.equal(files[28]?.name, "0029_project_planning_numeric_normalization.sql"); assert.equal(files.at(-1)?.name, "0030a_run_attachment_history_integrity.sql");
 });
 test("migration failure/unknown ACK is sanitized and destroys the connection, no automatic retry", async t => {
   const dir = await mkdtemp(join(tmpdir(), "pac-migrations-ack-")); t.after(() => rm(dir, { recursive: true, force: true }));
@@ -44,6 +44,7 @@ test("migration failure/unknown ACK is sanitized and destroys the connection, no
     const db = { async connect() { connects++; return { async query(sql: string) {
       queries.push(sql);
       if (sql.includes(at)) throw Error("credential-and-raw-SQL");
+      if (sql.includes("pg_get_constraintdef")) return { rows: [{ definition: "CHECK ((name ~ '^[0-9]{4}_[a-z0-9_]+[.]sql$'::text))" }], rowCount: 1 };
       if (sql.includes("server_version_num")) return { rows: [{ version: 160015, strings: "on" }], rowCount: 1 };
       return { rows: [], rowCount: 0 };
     }, release(d: boolean) { destroyed = d; } }; } } as unknown as WorkflowRuntimeDatabase;
@@ -51,4 +52,15 @@ test("migration failure/unknown ACK is sanitized and destroys the connection, no
     assert.equal(connects, 1); assert.equal(destroyed, true);
     if (at === "select 7") assert.ok(queries.some(q => q.includes("rollback")));
   }
+});
+
+test('exact0030a allocation rejects unauthorized suffixes, missing correction and numeric gaps',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'pac-correction-order-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ for(let n=1;n<=30;n++)await writeFile(join(dir,String(n).padStart(4,'0')+'_base.sql'),'select 1;');
+ await assert.rejects(m.readDeploymentMigrations(dir),/migration_gate_denied/);
+ for(const bad of ['0030b_extra.sql','0030a_wrong.sql']){await writeFile(join(dir,bad),'select 1;');await assert.rejects(m.readDeploymentMigrations(dir),/migration_gate_denied/);await rm(join(dir,bad));}
+ await writeFile(join(dir,'0030a_run_attachment_history_integrity.sql'),'select 1;');assert.equal((await m.readDeploymentMigrations(dir)).length,31);
+ await writeFile(join(dir,'0032_gap.sql'),'select 1;');await assert.rejects(m.readDeploymentMigrations(dir),/migration_gate_denied/);await rm(join(dir,'0032_gap.sql'));
+ await writeFile(join(dir,'0031_next.sql'),'select 1;');assert.equal((await m.readDeploymentMigrations(dir)).length,32);
+ await rm(join(dir,'0030a_run_attachment_history_integrity.sql'));await assert.rejects(m.readDeploymentMigrations(dir),/migration_gate_denied/);
 });

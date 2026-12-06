@@ -11,6 +11,7 @@ import { receipt } from "../fixtures/executor-outcome.mts";
 import { identityTransport, frozen } from "../fixtures/executor-provider-identity.mts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { legacyAuthority, legacyCore } from "../fixtures/legacy-executor-authority.mts";
+const migrationInventory = await import(new URL("../../lib/deployment/migration-inventory.ts",import.meta.url).href) as typeof import("../../lib/deployment/migration-inventory");
 const live = await import(new URL("./helpers/live-pg.ts", import.meta.url).href) as typeof import("./helpers/live-pg");
 const postgres = await import(new URL("../../lib/db/postgres.ts", import.meta.url).href) as typeof import("../../lib/db/postgres");
 const tenants = await import(new URL("../../lib/db/workflow-runtime-tenant.ts", import.meta.url).href) as typeof import("../../lib/db/workflow-runtime-tenant");
@@ -284,7 +285,7 @@ test("PG populated 0015 → 0016 preserves terminal results, journals, exposures
   await db.admin.query(`create database "${name}"`);
   const admin = live.adminClient(live.databaseUrl(name)); await admin.connect();
   try {
-    const migrations = readdirSync(new URL("../../db/migrations/", import.meta.url)).filter(p => /^\d{4}_.*\.sql$/u.test(p)).sort();
+    const migrations = migrationInventory.orderedMigrationNames(readdirSync(new URL("../../db/migrations/", import.meta.url)));
     assert.equal(migrations[15], "0016_executor_provider_execution_identity.sql");
     assert.equal(migrations[16], "0017_executor_provider_constraint.sql");
     assert.equal(migrations[17], "0018_executor_authority_rebinding.sql");
@@ -295,11 +296,11 @@ test("PG populated 0015 → 0016 preserves terminal results, journals, exposures
     assert.equal(migrations[22], "0023_project_repository_knowledge_versions.sql");
   assert.equal(migrations[23], "0024_project_planning_drafts.sql");
   assert.equal(migrations[24], "0025_project_planning_generation.sql");
-  assert.equal(migrations.length, 30);
+  assert.equal(migrations.length, 31);
   assert.equal(migrations[25], "0026_project_planning_api_reservations.sql");
   assert.equal(migrations[26], "0027_project_planning_api_cost_evidence.sql");
   assert.equal(migrations[27], "0028_project_planning_generated_drafts.sql");
-  assert.equal(migrations[28], "0029_project_planning_numeric_normalization.sql"); assert.equal(migrations.at(-1), "0030_roadmap_epics.sql");
+  assert.equal(migrations[28], "0029_project_planning_numeric_normalization.sql"); assert.equal(migrations.at(-1), "0030a_run_attachment_history_integrity.sql");
     for (const path of migrations.slice(0, 15)) await admin.query(readFileSync(new URL(`../../db/migrations/${path}`, import.meta.url), "utf8"));
     await live.insertWorkspace(admin, live.primaryWorkspace);
     await admin.query("insert into projects(workspace_id,project_key,display_name) values($1,'project-a','Legacy terminal')", [live.primaryWorkspace.id]);

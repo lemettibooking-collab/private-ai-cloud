@@ -33,7 +33,7 @@ const registerProject = (workspace: string, key: string, status = "active") =>
 await registerProject(A.id, "project-a");
 await registerProject(A.id, "project-b");
 await registerProject(A.id, "project-paused", "paused");
-await registerProject(A.id, "project-arch", "archived");
+await registerProject(A.id, "project-arch", "active");
 await registerProject(B.id, "project-a");
 
 // Real runtime runs through persistence.
@@ -71,14 +71,21 @@ await insertTask(A.id, "project-b", "task-b-blocked", "blocked", "2026-10-01T10:
 await insertTask(A.id, "project-paused", "task-paused-draft", "draft", "2026-10-01T07:00:00Z");
 await insertTask(A.id, "project-arch", "task-arch", "running", "2026-10-01T10:40:00Z");
 await insertTask(B.id, "project-a", "task-foreign", "running", "2026-10-01T10:50:00Z");
-const link = (workspace: string, project: string, task: string, run: string) =>
-  db.admin.query("insert into project_task_runs (workspace_id, project_key, task_key, run_id) values ($1, $2, $3, $4)", [workspace, project, task, run]);
+const link = async (workspace: string, project: string, task: string, run: string) => {
+  await db.admin.query("begin");
+  try {
+    const result = await db.admin.query("insert into project_task_runs (workspace_id, project_key, task_key, run_id) values ($1,$2,$3,$4) returning id", [workspace,project,task,run]);
+    await db.admin.query("insert into audit_events(workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata) values($1,$2,'task.run_attached','project_task_run',$3,$4)", [workspace,workspace===A.id?OWNER:OWNER_B,result.rows[0].id,{projectId:project,taskId:task,runId:run}]);
+    await db.admin.query("commit");return result;
+  } catch(error) { await db.admin.query("rollback");throw error; }
+};
 await link(A.id, "project-a", "task-a-running", "run-a1");
 await link(A.id, "project-a", "task-a-running", "run-a2");
 await link(A.id, "project-a", "task-a-completed", "run-a3");
 await link(A.id, "project-b", "task-b-blocked", "run-b1");
 await link(A.id, "project-arch", "task-arch", "run-arch1");
 await link(B.id, "project-a", "task-foreign", "run-ba1");
+await db.admin.query("update projects set status='archived' where workspace_id=$1 and project_key='project-arch'",[A.id]);
 
 const session = (providerSubject: string | null) => providerSubject === null ? null : { expires: "2099-01-01T00:00:00.000Z", pacIdentity: { provider: "github", providerSubject } };
 const backendFor = async (domain: string, subject: string) => {

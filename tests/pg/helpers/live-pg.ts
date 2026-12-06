@@ -1,3 +1,5 @@
+// @ts-expect-error Node direct TypeScript requires the runtime extension.
+import { orderedMigrationNames } from "../../../lib/deployment/migration-inventory.ts";
 /* eslint-disable @typescript-eslint/no-explicit-any -- live PostgreSQL helpers instrument the untyped pg driver boundary */
 // Opt-in live PostgreSQL harness for tests/pg. Never used by `npm test`.
 //
@@ -83,13 +85,15 @@ async function maintenance<T>(operation: (client: any) => Promise<T>): Promise<T
 }
 
 function orderedSqlFiles(directory: string): string[] {
-  const files = readdirSync(new URL(directory, repositoryRoot)).filter((file) => /^\d{4}_[a-z0-9_]+\.sql$/u.test(file)).sort();
-  files.forEach((file, index) => {
-    if (!file.startsWith(String(index + 1).padStart(4, "0"))) {
-      throw configurationError(`${directory} numbering is not contiguous at ${file}.`);
+  const files = readdirSync(new URL(directory, repositoryRoot));
+  if (directory === "db/migrations/") return [...orderedMigrationNames(files)];
+  const names = files.filter(n => n !== ".gitkeep").sort();
+  names.forEach((file, index) => {
+    if (!/^\d{4}_[a-z0-9_]+\.sql$/u.test(file) || !file.startsWith(String(index + 1).padStart(4, "0") + "_")) {
+      throw configurationError("SQL seed inventory unavailable.");
     }
   });
-  return files;
+  return names;
 }
 
 export type LiveDatabase = Readonly<{

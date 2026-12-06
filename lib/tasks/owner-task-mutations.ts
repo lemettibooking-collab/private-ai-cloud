@@ -163,7 +163,8 @@ export async function inTransaction<T>(database: WorkflowRuntimeDatabase, work: 
     try {
       result = await work(client);
     } catch (error) {
-      if (!isSqlState(error) && !(error instanceof Conflict) && !(error instanceof Unavailable)) destroy = true;
+      const state = isSqlState(error) ? (error as { code: string }).code : null;
+      if (state?.startsWith("08") || (!state && !(error instanceof Conflict) && !(error instanceof Unavailable))) destroy = true;
       try {
         await client.query("/* task-mutation:rollback */ rollback");
       } catch {
@@ -318,14 +319,26 @@ export function createOwnerTaskMutations(input: unknown): OwnerTaskMutations {
     try {
       return await inTransaction(database, async (client) => {
         await lockOwnerAuthority(client, auth.tenant, auth.userId);
-        const task = await client.query<{ project_key: string }>(
-          `/* task-mutation:task-lock */
-           select project_key from project_tasks where workspace_id = $1 and task_key = $2 for update`,
+        const capability = await client.query<{ available: boolean }>(
+          "/* task-mutation:attachment-capability */ select public.attachment_correction_available() as available",
+        );
+        if (capability.rows[0]?.available !== true) throw new Unavailable();
+        const discovery = await client.query<{ project_key: string }>(
+          "/* task-mutation:attachment-project */ select project_key from project_tasks where workspace_id=$1 and task_key=$2",
           [auth.tenant.workspaceDatabaseId, taskId],
         );
-        if (task.rowCount !== 1) throw new Unavailable();
-        const projectId = task.rows[0].project_key;
+        if (discovery.rowCount !== 1) throw new Unavailable();
+        const projectId = discovery.rows[0].project_key;
         await lockProject(client, auth.tenant, projectId, ["active", "paused"]);
+        await client.query("insert into roadmap_project_guards(workspace_id,project_key) values($1,$2) on conflict do nothing", [auth.tenant.workspaceDatabaseId, projectId]);
+        const guard = await client.query("/* task-mutation:attachment-guard */ select project_key from roadmap_project_guards where workspace_id=$1 and project_key=$2 for update", [auth.tenant.workspaceDatabaseId, projectId]);
+        if (guard.rowCount !== 1) throw new Unavailable();
+        const task = await client.query<{ project_key: string }>(
+          `/* task-mutation:task-lock */
+           select project_key from project_tasks where workspace_id=$1 and project_key=$2 and task_key=$3 for update`,
+          [auth.tenant.workspaceDatabaseId, projectId, taskId],
+        );
+        if (task.rowCount !== 1 || task.rows[0].project_key !== projectId) throw new Unavailable();
         // The run row is locked and its FACTUAL snapshot validated before anything is linked: a
         // corrupted denormalized column (project/workflow/status/revision) fails closed.
         const runRow = await client.query<Record<string, unknown>>(
@@ -345,6 +358,13 @@ export function createOwnerTaskMutations(input: unknown): OwnerTaskMutations {
           || String(snapshot.revision) !== run.revision) {
           throw new Unavailable();
         }
+        const historicalOwner = await client.query(
+          `/* task-mutation:attachment-history-owner */ select 1 from audit_events where workspace_id=$1
+           and event_type='task.run_attached' and entity_type='project_task_run' and metadata->>'runId'=$2
+           and (metadata->>'projectId',metadata->>'taskId') is distinct from ($3::text,$4::text) limit 1`,
+          [auth.tenant.workspaceDatabaseId, runId, projectId, taskId],
+        );
+        if (historicalOwner.rowCount) throw new Conflict();
         const linked = await client.query<{ id: string }>(
           `/* task-mutation:attach */
            insert into project_task_runs (workspace_id, project_key, task_key, run_id)

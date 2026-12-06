@@ -9,6 +9,7 @@ import { executorConfiguration, executorRequest, executorTarget, executorRequest
 import { receipt } from "../fixtures/executor-outcome.mts";
 // @ts-expect-error Node direct TypeScript requires the runtime extension.
 import { legacyAuthority as authority, legacyCore } from "../fixtures/legacy-executor-authority.mts";
+const migrationInventory = await import(new URL("../../lib/deployment/migration-inventory.ts",import.meta.url).href) as typeof import("../../lib/deployment/migration-inventory");
 const live = await import(new URL("./helpers/live-pg.ts", import.meta.url).href) as typeof import("./helpers/live-pg");
 const postgres = await import(new URL("../../lib/db/postgres.ts", import.meta.url).href) as typeof import("../../lib/db/postgres");
 const tenants = await import(new URL("../../lib/db/workflow-runtime-tenant.ts", import.meta.url).href) as typeof import("../../lib/db/workflow-runtime-tenant");
@@ -37,7 +38,7 @@ async function baseline(t: import("node:test").TestContext) {
   const pools: ReturnType<typeof postgres.createWorkflowRuntimePostgresDatabase>[] = [];
   t.after(async () => { await Promise.all(pools.map(p => p.close())); await admin.end(); await db.admin.query(`drop database "${name}" with (force)`); });
   await admin.connect();
-  const files = readdirSync(new URL("../../db/migrations/", import.meta.url)).filter(f => /^\d{4}_.*\.sql$/u.test(f)).sort();
+  const files = migrationInventory.orderedMigrationNames(readdirSync(new URL("../../db/migrations/", import.meta.url)));
   for (const file of files.slice(0, 16)) await admin.query(readFileSync(new URL(`../../db/migrations/${file}`, import.meta.url), "utf8"));
   for (const w of [live.primaryWorkspace, live.secondaryWorkspace]) {
     await live.insertWorkspace(admin, w);
@@ -139,11 +140,11 @@ test("B2 provider constraint remains exact in the current full chain with unchan
   assert.equal(db.migrations[22], "0023_project_repository_knowledge_versions.sql");
   assert.equal(db.migrations[23], "0024_project_planning_drafts.sql");
   assert.equal(db.migrations[24], "0025_project_planning_generation.sql");
-  assert.equal(db.migrations.length, 30);
+  assert.equal(db.migrations.length, 31);
   assert.equal(db.migrations[25], "0026_project_planning_api_reservations.sql");
   assert.equal(db.migrations[26], "0027_project_planning_api_cost_evidence.sql");
   assert.equal(db.migrations[27], "0028_project_planning_generated_drafts.sql");
-  assert.equal(db.migrations[28], "0029_project_planning_numeric_normalization.sql"); assert.equal(db.migrations.at(-1), "0030_roadmap_epics.sql");
+  assert.equal(db.migrations[28], "0029_project_planning_numeric_normalization.sql"); assert.equal(db.migrations.at(-1), "0030a_run_attachment_history_integrity.sql");
   assert.deepEqual(await providerChecks(db.admin), [{ name: "executor_exposure_provider_check", expression: "(provider_id = ANY (ARRAY['openai'::text, 'anthropic'::text]))", valid: true }]);
   const column = (await db.admin.query("select attnotnull from pg_attribute where attrelid='executor_attempt_exposures'::regclass and attname='provider_id'")).rows[0]; assert.equal(column.attnotnull, true);
   const version = (await db.admin.query("select current_setting('server_version_num')::int as version,current_setting('server_encoding') as encoding")).rows[0];

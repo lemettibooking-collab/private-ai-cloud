@@ -34,15 +34,15 @@ const tableCount = async (admin: ReturnType<typeof live.adminClient>, name: stri
 
 test("migration PG: full real 0001–0030 applied once, no seed, checksummed replay and readiness", async t => {
   const { db, admin } = await fixture(t);
-  assert.deepEqual(await m.applyDeploymentMigrations(db, inventory), { applied: 30, total: 30 });
+  assert.deepEqual(await m.applyDeploymentMigrations(db, inventory), { applied: 31, total: 31 });
   const rows = (await admin.query("select name,checksum from pac_schema_migrations order by name")).rows;
-  assert.equal(rows.length, 30);
+  assert.equal(rows.length, 31);
   assert.equal(rows[24].name, "0025_project_planning_generation.sql");
   assert.equal(rows[25].name, "0026_project_planning_api_reservations.sql");
   assert.equal(rows[26].name, "0027_project_planning_api_cost_evidence.sql");
   assert.deepEqual(rows, (await m.readDeploymentMigrations(inventory)).map(({ name, checksum }) => ({ name, checksum })));
   assert.equal((await admin.query("select count(*)::int as n from workspaces")).rows[0].n, 0);
-  assert.deepEqual(await m.applyDeploymentMigrations(db, inventory), { applied: 0, total: 30 });
+  assert.deepEqual(await m.applyDeploymentMigrations(db, inventory), { applied: 0, total: 31 });
   assert.equal(await health.databaseIsReady(db), true);
 });
 test("migration PG: checksum drift blocks before later SQL, original history retained", async t => {
@@ -127,7 +127,43 @@ test("migration PG: CLI runs only explicit apply, returns fixed safe output and 
     let out = "", error = ""; child.stdout.on("data", b => { out += b; }); child.stderr.on("data", b => { error += b; });
     const code = await new Promise(resolve => child.on("close", resolve)); return { code, out, error };
   }
-  assert.deepEqual(await run(["apply"]), { code: 0, out: "migration_gate_ok applied=30 total=30\n", error: "" });
-  assert.deepEqual(await run(["apply"]), { code: 0, out: "migration_gate_ok applied=0 total=30\n", error: "" });
+  assert.deepEqual(await run(["apply"]), { code: 0, out: "migration_gate_ok applied=31 total=31\n", error: "" });
+  assert.deepEqual(await run(["apply"]), { code: 0, out: "migration_gate_ok applied=0 total=31\n", error: "" });
   const denied = await run([]); assert.equal(denied.code, 1); assert.equal(denied.out, ""); assert.ok(!denied.error.includes(url));
+});
+
+async function trackedThirty(t:TestContext){
+ const value=await fixture(t),files=(await m.readDeploymentMigrations(inventory)).filter(row=>row.name!=='0030a_run_attachment_history_integrity.sql');assert.equal(files.length,30);
+ await value.admin.query('begin');
+ try{
+  await value.admin.query("create table public.pac_schema_migrations(name text primary key check(name ~ '^[0-9]{4}_[a-z0-9_]+[.]sql$'),checksum text not null check(checksum ~ '^[a-f0-9]{64}$'),applied_at timestamptz not null default clock_timestamp())");
+  for(const file of files){await value.admin.query(m.migrationBody(file.sql));await value.admin.query('insert into public.pac_schema_migrations(name,checksum) values($1,$2)',[file.name,file.checksum]);}
+  await value.admin.query('commit');
+ }catch(error){await value.admin.query('rollback');throw error;}
+ return value;
+}
+test('0030a tracked populated upgrade retains all30 exact receipts and legacy audit values',async t=>{
+ const {db,admin}=await trackedThirty(t);await live.insertWorkspace(admin,live.primaryWorkspace);
+ await admin.query("insert into projects(workspace_id,project_key,display_name) values($1,'project-a','Tracked legacy')",[live.primaryWorkspace.id]);
+ await admin.query("insert into project_tasks(workspace_id,project_key,task_key,title,task_type,status) values($1,'project-a','tracked-legacy-task','Historical task','feature','draft')",[live.primaryWorkspace.id]);
+ await admin.query("insert into audit_events(workspace_id,event_type,entity_type,entity_id,metadata) values($1,'task.run_attached','project_task_run',gen_random_uuid(),$2)",[live.primaryWorkspace.id,{taskId:'tracked-legacy-task',projectId:'project-a',runId:'retained-missing-run'}]);
+ const before=(await admin.query('select * from public.pac_schema_migrations order by name')).rows;
+ const audits=(await admin.query("select id,workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata,created_at from audit_events where event_type='task.run_attached'")).rows;
+ assert.deepEqual(await m.applyDeploymentMigrations(db,inventory),{applied:1,total:31});
+ const after=(await admin.query('select * from public.pac_schema_migrations order by name')).rows;assert.deepEqual(after.slice(0,30),before);
+ assert.equal(after[30].name,'0030a_run_attachment_history_integrity.sql');
+ assert.deepEqual((await admin.query("select id,workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata,created_at from audit_events where event_type='task.run_attached'")).rows,audits);
+ assert.equal((await admin.query("select epic_prework($1,'project-a','tracked-legacy-task') safe",[live.primaryWorkspace.id])).rows[0].safe,false);
+ assert.deepEqual(await m.applyDeploymentMigrations(db,inventory),{applied:0,total:31});
+});
+test('0030a reader denies an already-receipted0031 before any correction SQL or metadata change',async t=>{
+ const {db,admin}=await trackedThirty(t);
+ // Synthetic unexpected receipt only: no0031 migration SQL, schema or frozen WIP is applied.
+ await admin.query("insert into public.pac_schema_migrations(name,checksum) values('0031_unexpected_receipt.sql',$1)",['a'.repeat(64)]);
+ const before=(await admin.query('select * from public.pac_schema_migrations order by name')).rows;
+ const check=(await admin.query("select pg_get_constraintdef(oid) value from pg_constraint where conrelid='public.pac_schema_migrations'::regclass and conname='pac_schema_migrations_name_check'")).rows;
+ await assert.rejects(m.applyDeploymentMigrations(db,inventory),/^Error: migration_gate_denied$/u);
+ assert.deepEqual((await admin.query('select * from public.pac_schema_migrations order by name')).rows,before);
+ assert.deepEqual((await admin.query("select pg_get_constraintdef(oid) value from pg_constraint where conrelid='public.pac_schema_migrations'::regclass and conname='pac_schema_migrations_name_check'")).rows,check);
+ assert.equal((await admin.query("select to_regprocedure('public.attachment_correction_available()') value")).rows[0].value,null);
 });

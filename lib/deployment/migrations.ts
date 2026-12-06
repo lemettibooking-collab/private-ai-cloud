@@ -8,7 +8,8 @@ import { inTransaction } from "../db/executor-start-transaction.ts";
 
 export type DeploymentMigration = Readonly<{ name: string; checksum: string; sql: string }>;
 const fail = () => new Error("migration_gate_denied");
-const filePattern = /^[0-9]{4}_[a-z0-9_]+\.sql$/u;
+// @ts-expect-error Node direct TypeScript requires the runtime extension.
+import { orderedMigrationNames } from "./migration-inventory.ts";
 const maxFileBytes = 4 * 1024 * 1024;
 
 /** Split only at SQL statement boundaries, preserving quoted bodies and nested comments.
@@ -69,12 +70,10 @@ export function migrationBody(sql: string): string {
 }
 
 export async function readDeploymentMigrations(directory: string): Promise<readonly DeploymentMigration[]> {
-  const names = (await readdir(directory)).filter(name => name !== ".gitkeep").sort();
-  if (!names.length || names.length > 128 || names.some(n => !filePattern.test(n))) throw fail();
+  const names = orderedMigrationNames(await readdir(directory));
   const migrations: DeploymentMigration[] = [];
   let total = 0;
-  for (const [index, name] of names.entries()) {
-    if (!name.startsWith(String(index + 1).padStart(4, "0") + "_")) throw fail();
+  for (const name of names) {
     const file = await open(join(directory, name), constants.O_RDONLY | constants.O_NOFOLLOW);
     try {
       const stat = await file.stat();
@@ -106,12 +105,22 @@ export async function applyDeploymentMigrations(database: WorkflowRuntimeDatabas
         applied_at timestamptz not null default clock_timestamp()
       )`);
       await client.query("lock table public.pac_schema_migrations in access exclusive mode nowait");
+      const nameCheck = await client.query<{ definition: string }>(
+        "select pg_get_constraintdef(oid) as definition from pg_constraint where conrelid='public.pac_schema_migrations'::regclass and conname='pac_schema_migrations_name_check' and contype='c' and convalidated",
+      );
+      const oldNameCheck = "CHECK ((name ~ '^[0-9]{4}_[a-z0-9_]+[.]sql$'::text))";
+      const newNameCheck = "CHECK (((name ~ '^[0-9]{4}_[a-z0-9_]+[.]sql$'::text) OR (name = '0030a_run_attachment_history_integrity.sql'::text)))";
+      if (nameCheck.rowCount !== 1 || ![oldNameCheck, newNameCheck].includes(nameCheck.rows[0].definition)) throw fail();
       const history = await client.query<{ name: string; checksum: string }>("select name, checksum from public.pac_schema_migrations order by name");
       if (history.rows.length > migrations.length || history.rows.some((row, index) => row.name !== migrations[index].name || row.checksum !== migrations[index].checksum)) throw fail();
       // Never auto-adopt a database initialized outside this gate (including an old deployment).
       if (!history.rows.length) {
         const existing = await client.query("select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','p','v','m','S','f') and c.relname<>'pac_schema_migrations' limit 1");
         if (existing.rowCount) throw fail();
+      }
+      if (nameCheck.rows[0].definition === oldNameCheck) {
+        await client.query("alter table public.pac_schema_migrations drop constraint pac_schema_migrations_name_check");
+        await client.query("alter table public.pac_schema_migrations add constraint pac_schema_migrations_name_check check (name ~ '^[0-9]{4}_[a-z0-9_]+[.]sql$' or name = '0030a_run_attachment_history_integrity.sql')");
       }
       for (const migration of migrations.slice(history.rows.length)) {
         await client.query(migrationBody(migration.sql));
