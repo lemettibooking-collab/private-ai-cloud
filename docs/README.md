@@ -8,13 +8,14 @@ Private AI Cloud is a **vendor-neutral AI Engineering Control Plane**: PAC owns 
 
 | Document | Role |
 |---|---|
-| [`ROADMAP.md`](ROADMAP.md) | Canonical roadmap (v1.4) and execution status |
+| [`ROADMAP.md`](ROADMAP.md) | Canonical roadmap (v1.8; mandatory Epic Roadmap before first autonomous run) and execution status |
 | [`../AGENTS.md`](../AGENTS.md) | Rules for coding agents: scope, security invariants, DB rules, verification, gate process |
 
 ## CURRENT / SUPPORTING
 
 | Document | Role |
 |---|---|
+| [`architecture/roadmap-mvp-prerequisites-v1.md`](architecture/roadmap-mvp-prerequisites-v1.md) | Owner-approved mandatory first-run Roadmap scope and 0030–0033 allocation; implementation/design gates remain separate |
 | [`ROADMAP_REBASE_V1.4.md`](ROADMAP_REBASE_V1.4.md) | Decision record for the v1.4 rebase (why and how the roadmap changed) |
 | [`architecture/control-plane-architecture-v1.0.md`](architecture/control-plane-architecture-v1.0.md) | Target architecture and the PAC-owned vs provider-owned matrix |
 | [`architecture/executor-adapter-strategy-v0.1.md`](architecture/executor-adapter-strategy-v0.1.md) | Design input for AI-041.0; not a finalized contract |

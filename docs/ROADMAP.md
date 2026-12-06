@@ -1,5 +1,32 @@
 # Private AI Cloud — Development Roadmap
 
+## Mandatory first-run prerequisite — Owner decision, 2026-12-06 (v1.8)
+
+Before the first real autonomous development run, PAC must have the mandatory
+Epic-based Roadmap MVP: first-class Epics, existing Milestones and ProjectTasks,
+FeaturePlan development steps, factual dependencies/gates/evidence and durable,
+version-bound Orchestrator context. PAC-RM-01 through PAC-RM-05 must be implemented
+and independently accepted first. Epic is mandatory for managed autonomous work;
+legacy/manual tasks are preserved without automatic assignment or enrollment.
+
+The Owner approved source consolidation on `feature/development-agent-module`
+from exact application source `c778790777db18bf97d397ee97fca8cdd5e7cb28`.
+The VPS checkout `8e89e034` is not that application's source baseline. This source
+consolidation does not deploy, migrate a database, activate a provider or approve
+a live run. Decision 03's MVP → accepted MVP → security self-development → scale
+sequence remains, with Roadmap acceptance added before the first autonomous run.
+
+Migration allocation: **0030 Roadmap Epics; 0031 Roadmap Revision Integrity;
+0032 Roadmap Execution Evidence; 0033 Roadmap Context Snapshots**. Security Policy
+Generation follows Roadmap at the next available contiguous number (0034 only if
+nothing else is allocated first). Its previous unimplemented 0030 reservation is
+superseded; historical decisions/review outcomes are preserved as history.
+No migration is created or executed by this documentation change.
+
+See [mandatory scope and allocation](architecture/roadmap-mvp-prerequisites-v1.md).
+The full PAC-RM-00 design still requires its separate independent design gate;
+this decision accepts prerequisites/allocation, not unimplemented runtime claims.
+
 ## Current Owner-approved sequencing — PAC-ROADMAP-UPDATE-03 (2026-11-26)
 
 **PAC-AUTO-MVP (P0, IN PROGRESS) → ACCEPTED PAC-AUTO-MVP →
@@ -7,7 +34,7 @@ PAC-SEC-SELF-01 (P1, first major PAC self-development task) → PAC Scale.**
 The current decision is §1.6; the critical path is §18. Complete the bounded
 Single-Owner / Single-Worker managed Development Workflow before the expanded
 Durable Security Layer. Full Durable Policy Generation & Admission Fence and
-migration 0030 are not prerequisites for this first MVP. Trusted repository/path
+the deferred Security Policy Generation migration are not prerequisites for this first MVP. Trusted repository/path
 authority, production isolation, minimal credentials, idempotency, safe recovery,
 independent QA/Security and manual merge remain mandatory for its protected work.
 Decisions 01/02 are preserved in §1.4/§1.5. The v1.4 control-plane architecture,
@@ -75,10 +102,10 @@ PAC-PLAN-01-02 [project planning v1](architecture/project-planning-v1.md) record
 the strict source schema, additive 0024 draft/approval provenance migration and
 manual/AI capability split. No model/executor/queue invocation is introduced.
 
-**Version:** v1.7\
-**Date:** 2026-11-26\
+**Version:** v1.8\
+**Date:** 2026-12-06\
 **Status:** AUTHORITATIVE / CURRENT\
-**Revision:** PAC-ROADMAP-UPDATE-03 — autonomous MVP first, durable security self-development second (not an architecture rebase)\
+**Revision:** PAC-BASELINE-INTEGRATION-02 — mandatory Epic Roadmap before first autonomous run; decision 03 sequence retained\
 **Historical execution-status checkpoint:** 2026-10-27 (B3/Phase L integrated; Phase S candidate; paid financial gate blocked)\
 **Preserved B3 integrated checkpoint:** `4f64f5b5b519da855498d5d56131b94ee8601a26`\
 **Documentation baseline:** `ade8741ddc8121d107b6b0e62a452a09ce8dcb84`\
@@ -137,7 +164,7 @@ Development is milestone-driven. We do not close technical debt merely because i
 - A code/task commit should update roadmap status when the task changes the actual execution state of a roadmap item.
 - Later, when the executable-roadmap subsystem exists, machine-readable roadmap state may be added alongside this document, but this Markdown remains the human-readable strategic source until the Owner approves a replacement governance model.
 - `docs/README.md` classifies every document as current, supporting, historical or QA evidence. Older strategic documents (v0.3 / v0.4 / v0.5, ADR-001 copy) are historical; where they conflict with this roadmap, this roadmap wins.
-- The preserved v1.4 architecture decision record is `docs/ROADMAP_REBASE_V1.4.md`. The latest Owner-approved sequencing is PAC-ROADMAP-UPDATE-03 in v1.7 (§1.6 / §18). Decisions 01/02 remain in §1.4/§1.5 with their historical facts and applicable gates. The bounded MVP precedes durable security self-development; v1.5 private execution (§1.3 / AI-052) and all applicable safety/readiness requirements remain in force. Roadmap priority never activates runtime authority. Approved revisions remain versioned and auditable; machine-generated proposals never activate themselves.
+- The preserved v1.4 architecture decision record is `docs/ROADMAP_REBASE_V1.4.md`. The current v1.8 Owner decision adds mandatory Epic Roadmap acceptance before the first autonomous run; PAC-ROADMAP-UPDATE-03 delivery sequencing is retained (§1.6 / §18). Decisions 01/02 remain in §1.4/§1.5 with their historical facts and applicable gates. The bounded MVP precedes durable security self-development; v1.5 private execution (§1.3 / AI-052) and all applicable safety/readiness requirements remain in force. Roadmap priority never activates runtime authority. Approved revisions remain versioned and auditable; machine-generated proposals never activate themselves.
 
 ### 1.2 PAC-owned vs provider-owned (v1.4)
 
@@ -496,8 +523,9 @@ PAC-DEV-03B.1-R1 design and independent-review findings as inputs, not as an
 accepted implementation. The target includes:
 
 - Durable Policy Generation & Admission Fence and Parent/Child Admissions.
-- Migration `0030_project_development_policy_generation.sql`, only after separate
-  explicit Owner Approval; no migration is implemented by this decision.
+- Security Policy Generation migration at the next available contiguous number
+  after Roadmap 0030–0033 (0034 if still available), only after separate explicit
+  Owner Approval; no migration is implemented by this decision.
 - Transactional Write Fences and namespace-aware journal receipts preserving
   original CAS, idempotency and replay semantics.
 - Crash/restart/lost-ack recovery, race-condition and stale-worker protection.
@@ -515,7 +543,7 @@ spending, Git publication and other external-operation approvals still apply.
 **DONE:** independently verified Security Layer with demonstrated guarantees for
 an explicitly included scope, resolved or fail-closed excluded findings, and
 separate Owner Acceptance. MVP acceptance neither passes this security gate nor
-approves 0030. The expanded security layer must not become an implementation
+approves the deferred Security Policy Generation migration. The expanded security layer must not become an implementation
 prerequisite for PAC-AUTO-MVP merely because it was designed first.
 
 #### Stage 3 — PAC Scale — PLANNED after both preceding stages
@@ -536,7 +564,7 @@ keep their existing dependencies and require separate activation approvals.
 | PAC-DEV-03B / 03B.1 / 03B.1-R1 | BLOCKED / NOT READY; no full durable fence acceptance |
 | R0 | Only previously accepted safe profile: retain frozen 03A, no positive policy/root binding or new fence deployment |
 | PAC-DEV-03C | NOT STARTED; this sequencing decision does not authorize advance implementation |
-| Migration 0030 | NOT IMPLEMENTED; separate Owner Approval required |
+| Historical security migration 0030 proposal | NOT IMPLEMENTED; reservation superseded by Roadmap 0030–0033; security migration deferred to next available contiguous number |
 | Runtime / production | `runtimeDispatchAllowed=false`; no newly authorized live dispatch, migration, merge or deployment |
 
 PAC-DEV-02 E-01 remains CONDITIONAL and separately tracked. Historical findings,
@@ -680,15 +708,15 @@ M1 Real Money Safety is DONE. The M1 Roadmap Review Gate first found one blocker
 
 Milestone IDs and historical acceptance statuses are retained. Current priority
 is §1.6 / §18: PAC-AUTO-MVP first, PAC-SEC-SELF-01 as the first major PAC
-self-development task only after ACCEPTED MVP, then PAC Scale. Full durable fence
-and 0030 do not block the bounded MVP; its actual authority/isolation/recovery
+self-development task only after ACCEPTED MVP, then PAC Scale. The expanded durable security fence
+and its deferred policy migration do not block the bounded MVP; its actual authority/isolation/recovery
 requirements still do. M7 release gates, M8 and AI-052 dependencies are preserved.
 The following new delivery tracks do not mark existing milestones DONE.
 
 | Delivery track | Priority / status | Dependency and exit criterion |
 |---|---|---|
 | PAC-AUTO-MVP | P0 / IN PROGRESS | Enforced Single-Owner / Single-Worker managed flow; at least one real approved FeaturePlan → verified PR; independent acceptance, manual Owner merge decision |
-| PAC-SEC-SELF-01 | P1 / PLANNED | Requires ACCEPTED PAC-AUTO-MVP; independently verified explicit-scope Durable Security Layer and separate Owner Acceptance; 0030 separately approved |
+| PAC-SEC-SELF-01 | P1 / PLANNED | Requires ACCEPTED PAC-AUTO-MVP; independently verified explicit-scope Durable Security Layer and separate Owner Acceptance; security-policy migration separately approved after Roadmap |
 | PAC Scale | Later / PLANNED | After accepted MVP and accepted PAC-SEC-SELF-01; multi-worker/access expansion remains separately gated |
 
 | Milestone | Recorded status / v1.7 delivery placement | Goal | Exit criterion |
@@ -1661,27 +1689,32 @@ dispatch remains BLOCKED and `runtimeDispatchAllowed=false`. Historical implemen
 
 Target behavior: the Owner does not send “go next” after each ordinary task. The roadmap becomes an executable state machine. The system proceeds until an Owner gate, hard stop, or budget/risk limit.
 
-### 13.1 Roadmap hierarchy — progressive, not mandatory complexity
+### 13.1 Mandatory Epic Roadmap before first autonomous run
 
-The long-term model remains capable of representing:
+The Owner-facing management hierarchy is:
 
-`Project → Roadmap → Release → Milestone → Epic → Feature → FeaturePlan → Task`
+`Project → Epic → ProjectTask → FeaturePlan revision → DevelopmentTask`
 
-But only the following are mandatory for the first usable roadmap/autonomy UX:
+Milestone remains an existing project delivery dimension: each enrolled task's
+persisted `milestone_key` and approved-plan bindings stay intact. An Epic may span
+Milestones; a Milestone may include tasks from several Epics. Do not invent a
+second Feature entity, rewrite task IDs/approved plans or fabricate memberships.
+Release remains optional. No empty placeholder Epics are automatically created.
 
-`Project → Milestone → ProjectTask → FeaturePlan → DevelopmentTask`
+Managed autonomous work requires explicit Epic membership, visible prerequisite
+and reverse-dependency relationships, all development steps, exact attempt/gate
+and PR evidence, and durable PostgreSQL context snapshots. Unknown facts remain
+unknown. Snapshots bind exact project/task/Epic/plan revisions and approved evidence;
+changes require revalidation before new work. They grant no dispatch, financial,
+repository or merge authority and do not replace existing Controller/Executor fences.
+Task and Knowledge content remain untrusted data; there is no second mutable
+source of truth in agent memory or a vector store.
 
-ProjectTask is the existing Owner-level feature/fix/investigation/roadmap intent;
-FeaturePlan revisions remain immutable; DevelopmentTask is the executable node.
-No second Feature table or task-status vocabulary is introduced. Legacy tasks may
-remain outside milestones and are never silently enrolled into autonomy.
-
-Rules:
-
-- `Release` is optional and introduced only when release planning needs it.
-- `Epic` is optional and introduced only when Features need grouping at scale.
-- `FeaturePlan` remains an internal execution-planning entity and does not have to be shown as a permanent Owner navigation level.
-- The system must not require empty placeholder Release/Epic objects just to satisfy a theoretical hierarchy.
+Legacy/manual tasks remain visible; absence of Epic assignment blocks new
+autonomous admission rather than backfilling synthetic acceptance. PAC-RM-01–05
+and their independent gates are mandatory before the first real autonomous run.
+Existing B3 DONE labels below describe their historical bounded scope and do not
+claim this expanded Roadmap MVP is implemented or accepted.
 
 ### AI-043.0 — Executable Product Roadmap Contract — DONE (B3 scope)
 
@@ -2064,7 +2097,7 @@ now DONE, with production/live dispatch still BLOCKED.
 
 AI-038.2, AI-038.3, AI-038.3.1 and AI-038.3.2 are DONE: the Owner Console reads real runtime data with All Projects and real project switching, read-only. AI-038.4a (DONE) adds persistent Owner Tasks as read surfaces; AI-038.4b (DONE) adds Quick Create, the only UI write (draft task intent through the audited `createTask`). AI-039 (DONE) adds the second UI write: saving immutable draft FeaturePlan revisions of a ProjectTask, with no execution. AI-039.1 (DONE; direct API-key live smoke deferred by Owner) adds the Owner-approved planning request, which runs one budget-bounded planning Run and never saves a plan or changes the task. Other UI write actions need separate tasks.
 
-### Current development critical path — v1.7, decision 03
+### Current development critical path — v1.8 first-run gate, decision 03 delivery order
 
 Reuse accepted AI-041/042/043 and onboarding/planning foundations; no duplicate
 Controller, Approval Store, Executor or generic agent runtime. Their bounded
@@ -2072,6 +2105,8 @@ historical acceptance does not prove live engineering readiness. AI-042 overall,
 M4 and AI-044 retain their recorded incomplete/live-blocked statuses.
 
 ```text
+PAC-RM-01 → PAC-RM-02 → PAC-RM-03 → PAC-RM-04 → PAC-RM-05
+  → independent Roadmap MVP acceptance before first autonomous run
 PAC-AUTO-MVP — P0 / IN PROGRESS — Single-Owner / Single-Worker
   Owner task → PAC FeaturePlan → explicit Owner plan approval
   → trusted repository / exact commit / allowed paths / isolated managed route
@@ -2087,7 +2122,7 @@ ACCEPTED PAC-AUTO-MVP
 ```
 
 The minimum MVP proof is one real task from approved FeaturePlan to verified PR;
-no full durable fence or 0030 prerequisite. Before any real operation, separately
+no full durable security fence or security-policy-migration prerequisite; mandatory Roadmap acceptance still precedes the first autonomous run. Before any real operation, separately
 verify its bounded trusted authority, physical isolation, credentials, budgets,
 CAS/idempotency, journal and recovery guarantees. Missing applicable guarantees
 still mean STOP; priority does not accept the failed 03B designs or start 03C.
@@ -2103,7 +2138,7 @@ Owner approval of exact SHA/artifact and any authorized migrations.
 
 Decision 03 supersedes previous sequencing only. `runtimeDispatchAllowed=false`;
 production/live dispatch remains BLOCKED. PAC self-development cannot alter its
-own active protection or grant itself powers; migration 0030 requires separate
+own active protection or grant itself powers; the deferred Security Policy Generation migration requires separate
 Owner Approval, and production migration/merge/deploy are not authorized.
 
 v1.5 private-execution rules remain: managed provider execution first; AI-052
@@ -2185,14 +2220,22 @@ still belongs to the separate `ModelProvider` abstraction.
 | Field | Value |
 |---|---|
 | Document | Private AI Cloud Development Roadmap |
-| Version | v1.7 — decision 03, autonomous MVP first / durable security self-development second |
+| Version | v1.8 — mandatory Epic Roadmap before first autonomous run; decision 03 delivery order retained |
 | Status | Current / Authoritative |
 | Canonical source | `docs/ROADMAP.md` |
 | PDF | Generated snapshot only |
 | Change control | New strategic version requires Owner approval |
-| Priority | PAC-AUTO-MVP P0 → ACCEPTED MVP → PAC-SEC-SELF-01 P1 → PAC Scale; full durable fence/0030 are not MVP build prerequisites; applicable gates, v1.5 private restrictions and v1.4 architecture retained |
+| Priority | PAC-AUTO-MVP P0 → ACCEPTED MVP → PAC-SEC-SELF-01 P1 → PAC Scale; the expanded durable security fence/policy migration are not MVP build prerequisites; applicable gates, v1.5 private restrictions and v1.4 architecture retained |
 | Decision record | PAC-ROADMAP-UPDATE-03 (Owner-approved 2026-11-26), §1.6 / §18; decisions 01/02 preserved in §1.4/§1.5; v1.5 private sequencing in §1.3 / AI-052; architecture: `docs/ROADMAP_REBASE_V1.4.md` |
 | Document index | `docs/README.md` |
+
+### v1.8 change summary — mandatory first-run Roadmap and allocation
+
+- Record Owner decision dated 2026-12-06: Epic-based Roadmap acceptance is required before the first real autonomous run.
+- Preserve existing task/Milestone/FeaturePlan identities and all runtime, financial and approval controls.
+- Allocate 0030–0033 to Roadmap; defer Security Policy Generation to the next available contiguous number.
+- Consolidate source work on the existing development branch from c778790; no SQL, deployment or provider activation.
+- Earlier security-0030 references below are historical reservation records, superseded by this allocation.
 
 ### v1.7 change summary — autonomous MVP, then durable security self-development
 
