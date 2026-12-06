@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "reviewId": "PAC-RM-01-INDEPENDENT-STATIC-ARCHITECTURE-SECURITY-V2",
+  "baseline": "97014df160bd9d387408c8e11f68bcce9328e08e",
+  "date": "2026-12-06",
+  "timezone": "Europe/Moscow",
+  "verdict": "PASS",
+  "scope": "Ordinary independent architecture/security review of exact current production/domain/DB contracts and associated regression changes; separate from final local quality/publication closure",
+  "reviewedSha256": {
+    "db/migrations/0030_roadmap_epics.sql": "7985dc3e9baa79d93708db7e3aab0515ee5cf48da2dd24d1f71fae591796c818",
+    "lib/db/roadmap-store.ts": "adbaf77935fa0e542bcff4a4e4992380c1dab6cc4caeb511d094801cc2ee5b7c",
+    "lib/roadmap/epic-contract.ts": "7d1cde185c7eb7c7cac4282fb7250b14f6f84a3ce43549835b4291967e54ec2e",
+    "lib/roadmap/epic-owner-commands.ts": "f46cf648e451d2e054261907c5bb7adab6022a2540c1f21c47ae26e8c8202d56",
+    "tests/deployment-foundation.test.mts": "16425f5089ddd12ab7dccf0f3756cbbaabc64ba855fa57ccb5599bcea47ac686",
+    "tests/deployment-migrations.test.mts": "ff8a4e8e327a8c5c2db28d9ef72b5a5206c5e0ab8971b4ee12fc95d93b924334",
+    "tests/epic-contract.test.mts": "8a6fce8516bb7f80291ff4e8bcc2b8ca857bfb0b00126c2233a3052507936241",
+    "tests/owner-task-create.test.mts": "a2963df7402ea7767b5cd5f877a0567be5269687a062ecb9c4303a48864913c6",
+    "tests/pg/deployment-migrations.test.mts": "0ce0efb04e182767a527da8eb1b3ac4047fce801a08b66d69994aa2544be9d5a",
+    "tests/pg/epic-foundation.test.mts": "19d00c50caa4057dd559cc31f9325cc8dd134c4ec683dcb32f7914824ffef0c6",
+    "tests/pg/executor-provider-constraint.test.mts": "f83d3645d4bcbaa97cbb5d3ecaa0288d39fde8fa1c95602fdfed5853e1b50c6d",
+    "tests/pg/executor-provider-identity.test.mts": "59659f9ade70f291cee0925323d5fa7c2187e82c7eb154f42b0c65706dcdbe0b"
+  },
+  "reviewedFileCount": 12,
+  "all29HistoricalMigrationsUnchanged": true,
+  "historicalMigrationSha256": {
+    "db/migrations/0001_initial_p0_schema.sql": "507e66aa93e6af2e7797f6a0658ed606927e9bb3cf45247a1c38f248d5f8bb47",
+    "db/migrations/0002_workflow_runtime_durability.sql": "c1f956637cc6abee2def461b20526c3e3fb89b199e878ea9b0a9f26c4c52145e",
+    "db/migrations/0003_workflow_runtime_approvals.sql": "59180e0fb0b647798352b8849e4205354888865fb63992110b83e16b5f88e9e6",
+    "db/migrations/0004_workflow_runtime_observability.sql": "49121d113233a1b66c8c66d903bd9d95158be71615979a83ece8342256dde082",
+    "db/migrations/0005_pinned_provider_request_model.sql": "25670a50386a45b08dfc2d7a2f7cdf4715f77b762380524c67c678aab94974e7",
+    "db/migrations/0006_model_invocation_budgets.sql": "20a2cf330a2b3d9fd0f15afe568cdfcae1f060a0f7260353cdc4dc46d98d0990",
+    "db/migrations/0007_workspace_tenant_integrity.sql": "0dc0bd1b1f38f6e4bc143cf1b91f9c5ecd3498d283d1a89333604a2a7912fe7f",
+    "db/migrations/0008_auth_identities.sql": "ebcf44d141f712bcb36d346ac97fc1b638a2a522304b9711f47c9d12420e4e3c",
+    "db/migrations/0009_project_registry.sql": "3669b97095398dc963d0cc498aa3dd2c6b6ce9f73238fe3a636c72785742d530",
+    "db/migrations/0010_project_tasks.sql": "72a83675303f89840d3eda48cdfdd444ebf128555198f45070177fa62a740443",
+    "db/migrations/0011_project_task_feature_plans.sql": "0a5ba1dff7ccf75830261bdfb17682de8acd9f983a12396cfc5065c0aeb0ef7e",
+    "db/migrations/0012_durable_invocation_results_and_planning_requests.sql": "1c1827d505909f4e75043f4179d0a298c06503cb816d77a8b8f82b38ddc5ce24",
+    "db/migrations/0013_executor_start_exposure.sql": "f86eeea849aaa2b738d418bcd78ceac869c628a94db758b13668bf06fb79edf4",
+    "db/migrations/0014_executor_current_authority.sql": "f4e82dccf69e2b60797d6f7bfc0af4986ac89a70c2ead30ec401c58592a666f2",
+    "db/migrations/0015_executor_outcome_settlement.sql": "46cfbafe63264ef2871037b7a01e06a647120132c78cb7ec78a74b8952885348",
+    "db/migrations/0016_executor_provider_execution_identity.sql": "b41672ef2f3c75cbb377645da352db687b250d3883e3df53fe8263931ef3e7a2",
+    "db/migrations/0017_executor_provider_constraint.sql": "80047c5a58965567a3c93eb6415df48fb249701f4701f997c31bda40a0cfa1c9",
+    "db/migrations/0018_executor_authority_rebinding.sql": "5eb8b8cfcf83ec240ea8a4e5cc1a13e90fb69730cbcc622d3133591f9407f37a",
+    "db/migrations/0019_roadmap_foundation.sql": "037bde00f15001da93b140faf6d5652f13d0a609d08d6473b2ddfbe2fffed2f7",
+    "db/migrations/0020_development_controller.sql": "2b8731c2e76288ee9566c58bbcb3c9c9cfefe62d152628a2750070927ee44790",
+    "db/migrations/0021_ai044_subscription_approval.sql": "f78043b70d10481734787c12f04f577479c0b275a50cfb246ef2b9f2100f7d13",
+    "db/migrations/0022_openai_api_cost_reservations.sql": "c72ec5e17fadd24882d3d621def785280d06ec6391b362259c46c2f231f64b58",
+    "db/migrations/0023_project_repository_knowledge_versions.sql": "275ef92213b6d7206cb4682421182216769ca2107fad1703584690e1de459fb6",
+    "db/migrations/0024_project_planning_drafts.sql": "58b5b22617eb0ba5419652ce6b0098521d700152781cbcb58b6098f2b6b40b1e",
+    "db/migrations/0025_project_planning_generation.sql": "be5caea11e6ee55ed2b78df96fd7bb2efbf6238e0e0dd097f428a39a8deaeb17",
+    "db/migrations/0026_project_planning_api_reservations.sql": "7591414b624c390b0e21c45bac50f5e02706e1b1412222ac02b24b47b626287c",
+    "db/migrations/0027_project_planning_api_cost_evidence.sql": "b4585672dd1c027946bda2d6db17e59dcefe92761171ba7702c072f5c583bbb8",
+    "db/migrations/0028_project_planning_generated_drafts.sql": "46fe2f20adc687627ce0ab27c2f4dc235ac39f248863c17bb3fafcc559ef1094",
+    "db/migrations/0029_project_planning_numeric_normalization.sql": "c30a10046a733e9f3901280df45fd51f67bd1c067d3f06c1df9978a6fd5cdc1d"
+  },
+  "approvedDesignAndPriorSecurityControlsUnchanged": true,
+  "findings": [
+    {
+      "id": "RM01-01",
+      "status": "RESOLVED",
+      "description": "Integral numeric scale now serializes canonically across SQL/TS; direct corrected probe replays1.0 through API1",
+      "evidence": [
+        "INITIAL-PROBES.json",
+        "INTENT-PROBES.json"
+      ]
+    },
+    {
+      "id": "RM01-02",
+      "status": "RESOLVED",
+      "description": "Non-string reason rejected; canonical trimmed string required",
+      "evidence": [
+        "INTENT-PROBES.json",
+        "/tmp/pac-rm-01/corrections-green.log"
+      ]
+    },
+    {
+      "id": "RM01-03",
+      "status": "RESOLVED",
+      "description": "Same-state blocker mutation rejected; complete semantic delta constrained per operation",
+      "evidence": [
+        "INTENT-PROBES.json",
+        "/tmp/pac-rm-01/corrections-green.log"
+      ]
+    },
+    {
+      "id": "RM01-04",
+      "status": "RESOLVED",
+      "description": "Planning-request binding including missing/unknown Run denies membership; saved draft/candidate alone remains allowed",
+      "evidence": [
+        "/tmp/pac-rm-01/planning-red-confirmed.log",
+        "/tmp/pac-rm-01/corrections-green.log",
+        "/tmp/pac-rm-01/pg-final-epic-green.log"
+      ]
+    },
+    {
+      "id": "RM01-05",
+      "status": "RESOLVED",
+      "description": "Retained membership freezes technical task UUID used by immutable audit references",
+      "identifiedBy": "Author self-review; independently inspected correction",
+      "evidence": [
+        "/tmp/pac-rm-01/task-identity-red.log",
+        "/tmp/pac-rm-01/pg-final-epic-green.log"
+      ]
+    }
+  ],
+  "remainingCodeBlockers": [],
+  "observedFinalEpicPgEvidence": {
+    "source": "/tmp/pac-rm-01/pg-final-epic-green.log",
+    "tests": 31,
+    "pass": 31,
+    "fail": 0,
+    "skipped": 0,
+    "execution": "Executed by author; inspected by independent reviewer, not misattributed as independent rerun"
+  },
+  "testIsolationCorrection": "Capacity256/257 fixture moved to dedicated workspace, preserving assertions; initial shared-project createTask limit failures retained as non-green history",
+  "existingTestChanges": "Finite migration inventory updated29\u219230 with explicit0029preservation; exact dependency-importer inventory adds only Epic primitive importer and prohibition on createTask/attachRun calls; no old assertion removed",
+  "gitDiffCheck": "PASS",
+  "residualBoundaries": [
+    "Bootstrap pac administrative role documented in existing operations guidance; no deployed privilege split or guarantee against DDL/disabled-trigger owner tampering asserted; new durable tables have TRUNCATE guards",
+    "No real provider, production DB, VPS, auth/session surface, UI/HTTP endpoint, additional execution authority, financial authority or automatic repository action added",
+    "All RM-02\u201305 behavior remains separate; Epic membership itself does not authorize or fence baseline execution",
+    "Final full-unit/full-PG/toolchain gate status must be determined from exact-source completed receipts; previous failed runs cannot be counted green",
+    "Standard build EPERM remains a gate limitation, not PASS; existing source-bound conditional publication controls reject unallocated application delta and were not expanded"
+  ],
+  "overallTaskStatus": "BLOCKED_PENDING_REQUIRED_LOCAL_GATES_AND_EXACT_SOURCE_PUBLICATION_REVALIDATION",
+  "limits": [
+    "Read-only repository review; reviewer changed no production/test/migration/repository Git bytes",
+    "Earlier independent DB probes used disposable reviewer-prefixed databases on explicitly task-owned loopback cluster and dropped them afterward; no further mutation experiments in final static follow-up",
+    "Original numeric RED independently observed, reason/blocker former-guard issues identified statically and corrected GREEN independently observed; not claiming missing old-byte execution evidence",
+    "This exact-source code review PASS is not final hosted acceptance, source-waiver continuation, deployment or publication authority",
+    "Any change to reviewed hashes requires further review before relying on this verdict"
+  ]
+}

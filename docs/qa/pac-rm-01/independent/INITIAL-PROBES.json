@@ -1,0 +1,28 @@
+{
+  "c1": {
+    "sql": false,
+    "typescript": null
+  },
+  "numericCanonical": {
+    "sql": "{\"x\":1.0}",
+    "typescript": "{\"x\":1}"
+  },
+  "create": {
+    "kind": "pac.epic.command.v1",
+    "status": "applied",
+    "operation": "createEpic",
+    "projectId": "project-a",
+    "epics": [
+      {
+        "epicId": "independent-epic",
+        "revision": 1
+      }
+    ],
+    "membership": null,
+    "semanticEvidenceFingerprint": "31d3d0327b2ff6b9f6e12a69f56852dd5c0e194d34422d48b4f0890820ca9d00"
+  },
+  "nonCanonicalNumericCommit": "committed",
+  "numericReplay": {
+    "status": "conflict"
+  }
+}

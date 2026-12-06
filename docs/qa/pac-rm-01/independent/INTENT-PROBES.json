@@ -1,0 +1,81 @@
+{
+  "migrationSha256": "179e72aeab9913fcc9b71568a6213fd64f615d8ba6352828f99d103a8521d9b0",
+  "create": {
+    "kind": "pac.epic.command.v1",
+    "status": "applied",
+    "operation": "createEpic",
+    "projectId": "project-a",
+    "epics": [
+      {
+        "epicId": "independent-epic",
+        "revision": 1
+      }
+    ],
+    "membership": null,
+    "semanticEvidenceFingerprint": "e40af19da8d922971a70a862c42c7314421bd2b2f34b3e881fa89f5ac82cdf2e"
+  },
+  "numericScaleCommit": "committed",
+  "numericScaleReplay": {
+    "kind": "pac.epic.command.v1",
+    "status": "replayed",
+    "operation": "editEpicMetadata",
+    "projectId": "project-a",
+    "epics": [
+      {
+        "epicId": "independent-epic",
+        "revision": 2
+      }
+    ],
+    "membership": null,
+    "semanticEvidenceFingerprint": "3ea5bb638c4a11b3966101207be6a83c2d4e335671ee929688bf0bd2d9336397"
+  },
+  "numericReasonCommit": "denied SQLSTATE 23514",
+  "numericReasonApi": {
+    "status": "invalid_input"
+  },
+  "active": {
+    "kind": "pac.epic.command.v1",
+    "status": "applied",
+    "operation": "transitionEpic",
+    "projectId": "project-a",
+    "epics": [
+      {
+        "epicId": "independent-epic",
+        "revision": 3
+      }
+    ],
+    "membership": null,
+    "semanticEvidenceFingerprint": "39e2490802ddfbf1bfebf6048015e8f50c4244d06938132bd9396ddb0d14f78a"
+  },
+  "blocked": {
+    "kind": "pac.epic.command.v1",
+    "status": "applied",
+    "operation": "transitionEpic",
+    "projectId": "project-a",
+    "epics": [
+      {
+        "epicId": "independent-epic",
+        "revision": 4
+      }
+    ],
+    "membership": null,
+    "semanticEvidenceFingerprint": "5ac2060a4d6eebe92342e7068c1f3723767ece6baab89480ec16efa075fafb43"
+  },
+  "blockerBefore": "Original blocker",
+  "hiddenBlockerCommit": "denied SQLSTATE 23514",
+  "blockerAfter": "Original blocker",
+  "hiddenBlockerReplay": {
+    "kind": "pac.epic.command.v1",
+    "status": "applied",
+    "operation": "editEpicMetadata",
+    "projectId": "project-a",
+    "epics": [
+      {
+        "epicId": "independent-epic",
+        "revision": 5
+      }
+    ],
+    "membership": null,
+    "semanticEvidenceFingerprint": "0e45a18460887fa4ed3d943dc8c825f45f5b1bbdea8e6f7eb609c460470843d8"
+  }
+}

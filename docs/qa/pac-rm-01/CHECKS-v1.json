@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "task": "PAC-RM-01",
+  "baseline": "97014df160bd9d387408c8e11f68bcce9328e08e",
+  "node": "24.22.2",
+  "npm": "11.8.0",
+  "unitFinal": {
+    "exit": 0,
+    "tests": 3799,
+    "pass": 3799,
+    "fail": 0,
+    "skipped": 0,
+    "log": "evidence/unit-frozen-final.log.gz"
+  },
+  "postgresFullRegression": {
+    "exit": 0,
+    "tests": 1017,
+    "pass": 1017,
+    "fail": 0,
+    "skipped": 0,
+    "concurrency": 4,
+    "log": "evidence/pg-final-full.log.gz",
+    "scope": "Full regression run after harness/prework corrections; its Epic file contained31 cases. Subsequent narrow D1 fingerprint and D2 no-op corrections covered by final33-case suite."
+  },
+  "epicPostgresFinal": {
+    "exit": 0,
+    "tests": 33,
+    "pass": 33,
+    "fail": 0,
+    "skipped": 0,
+    "log": "evidence/pg-frozen-final.log.gz",
+    "scope": "Exact final reviewed source, including tenant fingerprint/no-op/C-collation changes"
+  },
+  "focusedUnit": {
+    "exit": 0,
+    "tests": 41,
+    "pass": 41,
+    "fail": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "exit": 0,
+    "existingWarnings": 1,
+    "log": "evidence/lint-frozen-final.log.gz"
+  },
+  "typecheck": {
+    "exit": 0,
+    "log": "evidence/typecheck-frozen-final.log.gz"
+  },
+  "standardBuild": {
+    "exit": 1,
+    "reason": "Turbopack/PostCSS worker binding EPERM",
+    "status": "ENVIRONMENT_LIMITATION_NOT_PASS",
+    "log": "evidence/build-frozen-final.log.gz"
+  },
+  "publishedSourceGate": {
+    "exit": 1,
+    "status": "BLOCKED_NEW_BACKEND_MIGRATION_TEST_DELTA_NOT_ALLOCATED",
+    "oldControlsUnchanged": true,
+    "log": "evidence/published-source-boundary.log.gz"
+  },
+  "independentReview": {
+    "status": "PASS_STATIC_ARCHITECTURE_SECURITY_ONLY",
+    "receipt": "independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v4.json",
+    "notFullGateAcceptance": true
+  },
+  "freshMigrationPath": "0001-0030 PASS",
+  "populatedUpgradePath": "0029-0030 PASS; prior tasks/plans/milestones/approvals/journals/audits byte-equivalent, new Epic tables empty",
+  "remainingTestDatabasesBeforeStop": 0,
+  "clusterCleanup": {
+    "stopExit": 0,
+    "statusAfterStop": 3,
+    "removed": true
+  },
+  "commitPerformed": false,
+  "pushPerformed": false,
+  "overallLocalVerdict": "BLOCKED",
+  "authorDisposition": "NOT READY"
+}

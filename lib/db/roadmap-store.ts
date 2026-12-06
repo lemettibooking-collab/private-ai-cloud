@@ -63,7 +63,7 @@ export async function roadmapReplay(client: WorkflowRuntimeSqlClient, tenant: Re
   return Object.freeze({ status: "replayed", task: Object.freeze({ ...task, metadata, dependencyIds: dependencies }) as RoadmapTask });
 }
 export async function journalRoadmapTask(client: WorkflowRuntimeSqlClient, tenant: ResolvedWorkflowRuntimeTenant, command: RoadmapCommand, fingerprint: string, before: Readonly<{ status: ProjectTaskStatus; version: number }>, next: ProjectTaskStatus,
-  kind: "enrolled" | "metadata_changed" | "claimed" | "state_changed" | "owner_replanning", actor: string | null = null): Promise<void> {
+  kind: "enrolled" | "metadata_changed" | "claimed" | "state_changed" | "owner_replanning" | "epic_membership_changed", actor: string | null = null): Promise<void> {
   const resultTask = await readRoadmapTaskInTransaction(client, tenant, command.projectId, command.taskId, false, false); if (!resultTask) throw new Unavailable();
   await client.query(`/* roadmap:journal */ insert into roadmap_task_events(workspace_id,project_key,task_key,command_id,intent_fingerprint,previous_version,next_version,previous_status,next_status,event_kind,actor_user_id,result_task)
     values($1,$2,$3,$4,$5,$6,$6+1,$7,$8,$9,$10,$11::jsonb)`, [tenant.workspaceDatabaseId, command.projectId, command.taskId, command.commandId, fingerprint, before.version, before.status, next, kind, actor, JSON.stringify(resultTask)]);
