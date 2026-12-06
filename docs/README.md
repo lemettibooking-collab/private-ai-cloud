@@ -57,3 +57,6 @@ These are point-in-time evidence and are never rewritten.
 2. Repository code is the evidence for implementation status. A planning document is not.
 3. Do not edit QA reports or applied migrations. Do not rewrite historical documents beyond their supersession notice.
 4. A strategic change requires a new roadmap version approved by the Owner.
+
+- [Run attachment correction Owner approval](qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md) — exact v2/C1–C4 approval; RM02 stays blocked.
+- [Run attachment correction SHA-256 bindings](qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json) — immutable registration evidence.

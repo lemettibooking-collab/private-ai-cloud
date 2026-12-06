@@ -1,0 +1,8 @@
+{
+  "port": 55681,
+  "fixtureDatabasesBeforeStop": 0,
+  "statusAfterStop": 3,
+  "taskOwnedDataDirectoryRemoved": true,
+  "independentV6Cluster": "Managed independently by reviewer; pending final cleanup receipt",
+  "productionAccess": false
+}

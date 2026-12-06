@@ -1,0 +1,68 @@
+{
+  "task": "PAC-RM-01-CORR-01-IMPLEMENT-01",
+  "date": "2026-12-07",
+  "verdict": "BLOCKED_NOT_READY",
+  "codeManifest": "CANDIDATE-CODE-MANIFEST-v2.json",
+  "registrationIndependent": "PASS",
+  "projectedRegistrationIndependent": "PASS_ONLY_FOR_PROJECTION_NOT_CI_ALLOCATION",
+  "baselineRedAuthorReexecution": {
+    "status": "CONFIRMED_3_CASES_DELETE_UPDATE_TRUNCATE",
+    "independent": false,
+    "exit": 0
+  },
+  "finalScopedPostgres16": {
+    "pass": 75,
+    "fail": 0,
+    "exit": 0,
+    "fullRegression": false,
+    "log": "evidence/pg-final-focused-after-cleanup.log.gz"
+  },
+  "fullPostgres16": {
+    "status": "ENVIRONMENT_FAILURE_ENOSPC_POSTGRES_CRASH_NOT_COMPLETED",
+    "candidate": "INTERMEDIATE_V1",
+    "exit": 1,
+    "finalV2FullRegression": "NOT_COMPLETED"
+  },
+  "unitStandard": {
+    "command": "npm test",
+    "pass": 3840,
+    "fail": 1,
+    "total": 3841,
+    "exit": 1,
+    "failure": "Historical Epic source allocation rejects changed tests/deployment-foundation bytes; no new allocation yet",
+    "log": "evidence/unit-standard-final.log.gz"
+  },
+  "securityBoundaries": {
+    "pass": 57,
+    "fail": 0,
+    "exit": 0
+  },
+  "typecheck": {
+    "status": "PASS",
+    "exit": 0
+  },
+  "lint": {
+    "status": "PASS_WITH_ONE_EXISTING_WARNING",
+    "exit": 0
+  },
+  "standardBuild": {
+    "status": "ENVIRONMENT_LIMITATION_ISOLATED_NODE_MODULES_SYMLINK_OUTSIDE_NEXT_ROOT",
+    "exit": 1,
+    "hostedLinuxBuild": "NOT_RUN"
+  },
+  "auditSignatures": {
+    "status": "MATCH_10_DEV_0_PRODUCTION",
+    "fullExit": 1,
+    "productionExit": 0,
+    "scope": "Pure signature comparison only; not Linux source/dependency disposition gate PASS"
+  },
+  "sourceIntegrity": "BYTES_MATCH_NOT_SECURITY_ALLOCATION_PASS",
+  "sourceAllocation": "NOT_PREPARED_PENDING_EXECUTABLE_GATE_AND_FINAL_FINITE_SOURCE_ALLOCATION",
+  "independentImplementation": "NOT_COMPLETED_TOOL_FLAGGED_AGENT_TURN",
+  "independentCiSecurity": "NOT_COMPLETED_NEW_ALLOCATION_NOT_AUTHORED",
+  "hostedWorkflows": "NOT_RUN_NOT_AUTHORIZED_TO_PUSH",
+  "rm02": "BLOCKED_FROZEN",
+  "commitCreated": false,
+  "pushPerformed": false,
+  "clusterCleanup": "FINAL-CLUSTER-CLEANUP-v1.json"
+}

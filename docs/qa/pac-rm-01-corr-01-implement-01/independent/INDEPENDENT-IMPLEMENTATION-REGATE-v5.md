@@ -1,0 +1,17 @@
+# PAC-RM-01-CORR-01-IMPLEMENT-01 independent exact-v5 implementation re-gate
+
+**PASS — implementation/PostgreSQL/security scope for exact v5.** Reviewer `/root/rm01_source_security` is independent from implementation author root and authored no production/test code or new SQL attack harness. Source/CI publication allocation is a separate pending gate.
+
+Author14-path manifest SHA-256 `94667a693c81845db6b6f2c121fbeb2e2b33def66c5b343b456b1a924d4aba21`; migration SHA-256 `028357f3b896ad5ecb4f577a03f6692505811e5a9fa9de9f29abc5a616d8e5a8`. Independent1385-file frozen-copy manifest SHA-256 `12bb4d71d7f7bc821c5250bb4575d27952e157c754f04c0b7beb099c9ef34ca9`.1371 other baseline files and all30 historical SQL migrations retain accepted d15 bytes/modes. Frozen RM02 excluded; all source hashes still match after execution.
+
+Independently executed existing76-file PostgreSQL suite: **1042/1042 PASS**,0 failures/skips/cancellations,705.889s. Transaction unit suite: **4/4 PASS** (three08-class destruction cases and one reusable SQLSTATE control). Existing migration/deployment unit suites: **13/13 PASS**, including exact0030a grammar and unauthorized suffix/gap rejection. Node24.22.2/npm11.8.0, own PostgreSQL16.15 cluster. These are independently executed author/baseline tests; authorship is attributed separately.
+
+**IMP-01 CLOSED on v5.** The future link trigger now rejects retained attachment entityUUID reuse globally before new insertion, matching the legacy invariant. No new caller mutation helper or authority. The added foreign-workspace audit-only UUID regression is GREEN in the independently executed full suite, and ordinary Owner attachment/replay remains GREEN. The existing entity_type/entity_id index supports this check. Author's v4 RED remains author evidence, not independently executed RED.
+
+**IMP-02 CLOSED on v5.** The independent full run explicitly passes all seven added proof cases: tracked populated30-row receipt upgrade with unchanged timestamps/checksums/audit values; synthetic already-receipted0031 denial before SQL/CHECK changes (no0031SQL); both non-RC membership and task identity UPDATE rejections; both actual direct-statement membership/identity lock waits observed through pg_stat_activity before attachment COMMIT, followed by exact retained-history errors. Existing immutability, atomic pair, tenant/Owner, rollback/uncertain COMMIT, legacy, fresh migration, replay, closure and recovery regressions also remain green.
+
+The prior v4 independent **FAIL** and its1035/1035 green regression remain immutable. The earlier blocked reviewer remains NOT_COMPLETED historical. Parent's author v4 full1034/1035 timing failure is separate preserved evidence, not waived or replaced. No full npm unit/security/lint/typecheck/build/audit or Linux hosted/source gate execution is claimed here.
+
+Own disposable server WAL bounds were set before start to128MB/32MB/60s, with fsync and synchronous_commit on; no application session SET or test weakening. Port55682 cluster was stopped, independently confirmed stopped and removed. Frozen source and small reports/logs remain. Private raw server SQL is not public evidence.
+
+No new runtime/financial/provider authority, dependency waiver renewal, branch, root repository edit, commit, push, production/VPS change or live provider action. Implementation PASS grants no publication authority or RM02 continuation. Final publication readiness requires the separately reviewed exact-source/CI allocation and remaining mandatory gates.

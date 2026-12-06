@@ -1,0 +1,9 @@
+{
+  "authorClusterPort": 55681,
+  "freshFinalClusterFixtureDatabasesBeforeStop": 0,
+  "authorStatusAfterStop": 3,
+  "authorDataDirectoryRemoved": true,
+  "independentClusterDataDirectoryRemoved": true,
+  "earlierEnvironmentCleanup": "ENVIRONMENT-CLEANUP-v1.json",
+  "productionAccess": false
+}

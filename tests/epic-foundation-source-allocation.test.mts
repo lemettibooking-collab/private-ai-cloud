@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const gate=await import(new URL('../scripts/verification/epic-foundation-dependency-v1.mjs',import.meta.url).href);
-const read=(p:string)=>readFileSync(new URL('../'+p,import.meta.url));
+// Preserve this historical allocation against only its exact accepted inputs.
+const historicalBytes=readFileSync(new URL('../docs/qa/pac-rm-01-corr-01-implement-01/HISTORICAL-ALLOCATION-INPUTS-v1.json',import.meta.url));
+assert.equal(createHash('sha256').update(historicalBytes).digest('hex'),'5ef48f841f0069f89c7d8137f8c277f97e727e9ad9879c861afeb1095056142c');
+const historicalRows:Record<string,{sha256:string;utf8:string}>=Object.fromEntries(JSON.parse(historicalBytes.toString()).files.map((r:{path:string;sha256:string;utf8:string})=>[r.path,r]));
+const historicalPaths=new Set(["tests/deployment-foundation.test.mts", "tests/deployment-migrations.test.mts", "tests/pg/deployment-migrations.test.mts", "tests/pg/executor-provider-constraint.test.mts", "tests/pg/executor-provider-identity.test.mts", ".github/workflows/pac-owner-ui.yml", "tests/epic-foundation-source-allocation.test.mts", "tests/roadmap-documentation-source.test.mts"]);
+const read=(p:string)=>{if(historicalPaths.has(p)){const row=historicalRows[p];assert.ok(row);const bytes=Buffer.from(row.utf8);assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);return bytes;}return readFileSync(new URL('../'+p,import.meta.url));};
 const hash=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
 const d=JSON.parse(read('docs/qa/pac-rm-01-accept-01/source-disposition-v1.json').toString());
 const frozen=JSON.parse(read('docs/qa/pac-rm-01-accept-01/FROZEN-IMPLEMENTATION-MANIFEST.json').toString());

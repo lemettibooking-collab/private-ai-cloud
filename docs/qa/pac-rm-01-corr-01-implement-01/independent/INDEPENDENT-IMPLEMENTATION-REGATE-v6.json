@@ -1,0 +1,133 @@
+{
+  "reviewId": "PAC-RM-01-CORR-01-IMPLEMENT-01-INDEPENDENT-STANDARD-REGATE-v6",
+  "reviewer": "/root/rm01_source_security",
+  "independentFromImplementationAuthor": true,
+  "date": "2026-12-07",
+  "timezone": "Europe/Moscow",
+  "verdict": "PASS",
+  "scope": "Independent exact-v6 implementation/PostgreSQL/security revalidation; existing standard suites only. This receipt is not a source/CI publication-allocation verdict.",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "candidateManifestSha256": "69445cc2f78ffa6a1d9e44c2f56342824ed8b0b0acc185b79188ee112efc648d",
+  "sqlSha256": "028357f3b896ad5ecb4f577a03f6692505811e5a9fa9de9f29abc5a616d8e5a8",
+  "independentFrozenManifestSha256": "4a72e0dc83830d36713989c4989f3250a54b7a595e499d57f0b6afd557e862d9",
+  "sourceFiles": 1385,
+  "correctiveFiles": 14,
+  "unchangedBaselineFiles": 1371,
+  "historicalSqlMigrations0001Through0030Unchanged": true,
+  "sourceHashesUnchangedAfterTesting": true,
+  "v5ToV6": {
+    "onlyChangedPath": "tests/pg/run-attachment-history.test.mts",
+    "singleTypeDeclarationRawByteReplacementVerified": true,
+    "productionAndSqlBytesUnchanged": true,
+    "nodeNormalizedTransformedJavaScriptIdentical": true,
+    "defaultStripPaddingDifference": "Initial raw stripped text comparison failed because default strip preserves type-width whitespace; failure retained separately, normalized transform proof passed. Not a product regression failure.",
+    "v5ExecutionNotRelabelled": true,
+    "reasonForFullRerun": "Explicit exact-final-source full PostgreSQL proof required after candidate bytes changed."
+  },
+  "executedV6": {
+    "fullPostgres": {
+      "command": "node --test --test-concurrency=2 tests/pg/*.test.mts",
+      "testFiles": 76,
+      "tests": 1042,
+      "pass": 1042,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exit": 0,
+      "seconds": 735.808,
+      "ownDisposablePostgres16": true
+    },
+    "transactionUnit": {
+      "command": "node --test tests/owner-task-transaction.test.mts",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "exit": 0,
+      "cases": "3 connection-class08 destruction plus1 reusable SQLSTATE23514 control"
+    }
+  },
+  "executionAuthorship": "Reviewer independently executed existing author/baseline suites on own frozen copy and own disposable cluster. Reviewer authored no new SQL attack/mutation harness or implementation/test code. Existing tests remain authored by root/prior authors.",
+  "findingClosure": [
+    {
+      "id": "IMP-01",
+      "status": "REVALIDATED_CLOSED_ON_EXACT_V6",
+      "static": "Production SQL unchanged from independently accepted v5. Future BEFORE link INSERT rejects every retained attachment entity UUID globally, consistent with legacy validation and immutable namespace; no caller mutation helper or new runtime authority.",
+      "executable": "Existing added foreign audit-only UUID alias case GREEN again within independent exact-v6 full suite; supported Owner attachment/replay remain GREEN."
+    },
+    {
+      "id": "IMP-02",
+      "status": "REVALIDATED_CLOSED_ON_EXACT_V6",
+      "executableCases": [
+        "\u2714 0030a tracked populated upgrade retains all30 exact receipts and legacy audit values (834.689565ms)",
+        "\u2714 0030a reader denies an already-receipted0031 before any correction SQL or metadata change (756.852274ms)",
+        "\u2714 new link UUID cannot alias a retained foreign-workspace audit-only identity (988.178075ms)",
+        "\u2714 repeatable read: membership and task identity UPDATE deny before state or evidence changes (64.700198ms)",
+        "\u2714 serializable: membership and task identity UPDATE deny before state or evidence changes (26.990958ms)",
+        "\u2714 READ COMMITTED membership statement started before attachment COMMIT observes retained history after real lock wait (91.456983ms)",
+        "\u2714 READ COMMITTED identity statement started before attachment COMMIT observes retained history after real lock wait (57.933433ms)"
+      ],
+      "static": "Tracked30 ledger/legacy audit preservation, pre-SQL synthetic0031 denial, non-RC membership/identity UPDATE and observed direct-statement RC lock-wait history checks remain present, unchanged in runtime behavior and independently executed again."
+    }
+  ],
+  "remainingImplementationFindings": [],
+  "priorEvidence": {
+    "v5ReviewPath": "/private/tmp/pac-rm-01-corr-01-implement-01-independent-standard-v5/INDEPENDENT-IMPLEMENTATION-REGATE-v5.json",
+    "v5ReviewSha256": "ea77171004635a9d285d5f249ca0892301a4cdef85aa54eb652f69e25977a8df",
+    "v5Verdict": "PASS",
+    "v5OwnExecutions": "PG1042/1042,transactionunit4/4,migrationunit13/13; not relabelled asv6 execution",
+    "v4ReviewPath": "/private/tmp/pac-rm-01-corr-01-implement-01-independent-standard/INDEPENDENT-IMPLEMENTATION-REVIEW-v1.json",
+    "v4ReviewSha256": "98db9427b7b5537a0cb10e93894ca8bafc79e027c0feb47a5dfdab3258af11ea",
+    "v4Verdict": "FAIL",
+    "v4OwnPg": "1035/1035 PASS",
+    "originalEarlierBlockedReviewer": "NOT_COMPLETED historical, not relabelled",
+    "authorV4FullFailure": "Parent author1034/1035 expired1000ms consent failure remains separate preserved evidence, not waived or represented as this reviewer result"
+  },
+  "notIndependentlyExecutedAsV6": [
+    "Author baseline RED and old-helper RED/GREEN evidence",
+    "Full npm unit/security/lint/typecheck/build/dependency audit gates",
+    "The13 migration/deployment unit cases independently executed asv5, not rerun or relabelled asv6",
+    "New source/CI allocation or Linux hosted bootstrap",
+    "Production migration, VPS or live provider action"
+  ],
+  "coverageBoundary": "Implementation/security acceptance for these exact14 overlays, grounded in existing full regression and static review. Does not claim exhaustive adversarial testing of every SQL schedule.",
+  "sourceAndCiAllocation": "SEPARATE_GATE_NOT_ASSESSED_BY_THIS_REVIEW; no source/CI PASS or publication readiness inferred.",
+  "environment": {
+    "node": "24.22.2",
+    "npm": "11.8.0",
+    "postgres": "16.15",
+    "loopbackPort": 55682,
+    "walBeforeStart": "128MB max/32MB min/60s checkpoint",
+    "fsync": "on",
+    "synchronousCommit": "on",
+    "clusterStoppedAndRemoved": true,
+    "rootNoConcurrentFullPgRequested": true,
+    "privateServerErrorLog": "Outside repo/private; raw server SQL is not published as public evidence"
+  },
+  "authority": {
+    "reviewGrantsCommitOrPushAuthority": false,
+    "rm02Unfrozen": false,
+    "newRuntimeProviderFinancialAuthority": false,
+    "vpsOrProductionTouched": false,
+    "dependencyDispositionRenewed": false,
+    "historicalSourceOrWaiverChanged": false
+  },
+  "evidenceSha256": {
+    "AUTHOR-CANDIDATE-CODE-MANIFEST-v6.json": "69445cc2f78ffa6a1d9e44c2f56342824ed8b0b0acc185b79188ee112efc648d",
+    "INDEPENDENT-FROZEN-SOURCE-v6.json": "4a72e0dc83830d36713989c4989f3250a54b7a595e499d57f0b6afd557e862d9",
+    "TYPE-ONLY-DIFF-v6.json": "082d966fc3fc96618b650079609299a7724aa157de974872400fedb203396c98",
+    "TYPE-ONLY-BYTE-PROOF-v6.json": "7e8f51b5c2f5ab228c7b51da58a4e4119cce56ad1ba4b921b399cd5855bf7c33",
+    "TYPE-ERASURE-PROOF-v6.json": "c70c15e573803dc00734cb39e48681546b2646f519f81d388aceb66a2f2fa2d0",
+    "type-erasure-command.log": "c89e95b2428cf36830f7703ac3a7bc0023ce4bbbc059640a7dada11f0912fa8a",
+    "type-erasure-normalized-command.log": "d71c6200d27ebd3cf9de4662740c77a753d046d33d0ad9c6f57dfdcaf04f6474",
+    "TOOLCHAIN-v6.json": "1634fd9fc01d3439b7932ab28ba2b132370e60104beaba23645b0fea90dc9d26",
+    "PG-EXECUTION-v6.json": "db293868d7252f5dc3661386fd6e18d8a14a3f0b7b4a012cc4495340260abe5e",
+    "pg-independent-final-v6.log": "e5667c76ccdf71643d333cef42f13e3e23d89f27f4fd0c36faf8ec72c7bca44a",
+    "owner-task-transaction-v6.log": "571b4b5dca438f4c0550cede557e4ddcbbd8a402e9b3792577890fd0b50cc238",
+    "DISPOSABLE-WAL-SETTINGS-v6.json": "af36354b7b13e11b21193ec84b452a062d7b2d5f23703642a44ef23b7fcc0997",
+    "EFFECTIVE-SERVER-SETTINGS-v6.json": "aa9307daea6d8dfaa6e3b0de1cead70f6aa56b46d13e7317bc8d40e9ba7fd260",
+    "CLUSTER-CLEANUP-v6.json": "fb8382d0e31c1e4b7df6c07fd71357e7c9c834e199a5a925ee97c3ea986f74e0",
+    "pg-init.log": "16e828587408bdf20118f5ad7ae58337dd4333a7a9c206ea53acb6e7cf2e95b1",
+    "pg-start.log": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "pg-stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+  }
+}

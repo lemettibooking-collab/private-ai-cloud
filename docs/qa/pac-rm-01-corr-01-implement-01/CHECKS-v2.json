@@ -1,0 +1,61 @@
+{
+  "task": "PAC-RM-01-CORR-01-IMPLEMENT-01",
+  "date": "2026-12-07",
+  "scope": "Frozen pre-publication gate inputs; external finalsourceattestation/readinessreceipt required before productcommits",
+  "backendManifestSha256": "69445cc2f78ffa6a1d9e44c2f56342824ed8b0b0acc185b79188ee112efc648d",
+  "ownerRegistrationIndependent": "PASS",
+  "projectedRegistrationIndependent": "PASS",
+  "independentImplementation": "PASS_EXACT_V6",
+  "independentReviewSha256": "e68d54f9fa99c393873515624b1faa30d41de7867f405494c0185c163419e16a",
+  "independentPostgres16": {
+    "tests": 1042,
+    "pass": 1042,
+    "fail": 0,
+    "skipped": 0,
+    "exit": 0
+  },
+  "independentTransactionUnit": {
+    "tests": 4,
+    "pass": 4,
+    "exit": 0
+  },
+  "fullUnitPublicationProjection": {
+    "command": "npm test",
+    "tests": 3926,
+    "pass": 3926,
+    "fail": 0,
+    "exit": 0
+  },
+  "securityBoundary": {
+    "tests": 57,
+    "pass": 57,
+    "fail": 0
+  },
+  "typecheck": {
+    "status": "PASS",
+    "exit": 0
+  },
+  "lint": {
+    "status": "PASS_ONE_EXISTING_WARNING",
+    "exit": 0
+  },
+  "build": {
+    "command": "npm run build",
+    "status": "ENVIRONMENT_LIMITATION_NETWORK_FONTS_UNAVAILABLE",
+    "exit": 1,
+    "dependencies": "Byte-identical APFS clone inside buildroot; no upgrade",
+    "authoritativeLinuxHosted": "NOT_RUN_SEPARATE_PUBLICATION_AUTH_REQUIRED"
+  },
+  "audits": {
+    "comparison": "MATCH_ORIGINAL_SIGNATURES",
+    "devRecords": 10,
+    "productionFindings": 0,
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "scope": "Pure signature comparison only; actualLinuxrootbootstrap not claimed"
+  },
+  "sourceAllocation": "VERSIONED_SCHEMA5_PREPARED_PENDING_EXTERNAL_FINAL_SECURITY_GATE",
+  "historicalWhitespaceObservations": 6,
+  "rm02": "BLOCKED_FROZEN",
+  "productionVpsProviderActions": false,
+  "rootProductCommitsAtInputFreeze": false
+}

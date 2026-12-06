@@ -28,6 +28,19 @@ The prerequisite/allocation decision above does not claim runtime implementation
 The later Owner-approved detailed design and its remaining acceptance gates are
 registered below; the original prerequisite and review evidence remain unchanged.
 
+### PAC-RM-01-CORR-01 — Owner-approved durability correction (2026-12-07)
+
+Owner approved exact independently DESIGN-PASS-reviewed corrective v2 and C1–C4.
+[Approval record](qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md) and
+[SHA-256 bindings](qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json)
+authorize separate correction implementation after registration integrity PASS.
+The explicit supplemental slot is `0030a_run_attachment_history_integrity.sql`;
+0001–0030 and reserved0031–0033 remain unchanged. Immutable retention, specified
+READ COMMITTED restrictions and conservative legacy history are approved.
+RM-02 WIP remains **BLOCKED/FROZEN** until corrective implementation independent
+acceptance. This registration is not implementation, CI or hosted acceptance;
+no push, merge, production/VPS operation or dependency waiver renewal is authorized.
+
 ### PAC-RM-00 — detailed architecture approval (2026-12-06)
 
 The Owner explicitly approved decisions D1–D6 of the exact

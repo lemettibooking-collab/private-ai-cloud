@@ -1,0 +1,14 @@
+{
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "prior70PathsExceptAuthorizedCanonicalRegistrationPreserved": true,
+  "registration4ExactHashesPreserved": true,
+  "backendV6ManifestSha256": "69445cc2f78ffa6a1d9e44c2f56342824ed8b0b0acc185b79188ee112efc648d",
+  "backendV6RootBytesMatch": true,
+  "protectedBaselinePathsUnchanged": 1366,
+  "allMigrations0001Through0030Unchanged": true,
+  "reserved0031RootWipUnchanged": true,
+  "dependencyFilesAndOldSecurityHelpersDescriptorsManifestsUnchanged": true,
+  "rootHeadUnchanged": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "rootBranchesUnchanged": true,
+  "scope": "Integrity preservation only; sourceCIgate separate"
+}

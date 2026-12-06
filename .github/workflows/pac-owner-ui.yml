@@ -25,16 +25,18 @@ jobs:
       run: |
         set -euo pipefail
         sudo install -d -o root -g root -m 0755 /opt/pac-pilot-guard
-        sudo install -o root -g root -m 0444 scripts/verification/epic-foundation-source-v1.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
-        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/run-attachment-source-v1.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-corr-01-implement-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
         sudo install -o root -g root -m 0444 scripts/verification/dependency-disposition.mjs /opt/pac-pilot-guard/dependency-disposition.mjs
         sudo install -o root -g root -m 0444 scripts/verification/reconciliation-dependency-disposition-v1.mjs /opt/pac-pilot-guard/reconciliation-dependency-disposition-v1.mjs
         sudo install -o root -g root -m 0444 scripts/verification/roadmap-documentation-dependency-v1.mjs /opt/pac-pilot-guard/roadmap-documentation-dependency-v1.mjs
         sudo install -o root -g root -m 0444 scripts/verification/epic-foundation-dependency-v1.mjs /opt/pac-pilot-guard/epic-foundation-dependency-v1.mjs
+        sudo install -o root -g root -m 0444 scripts/verification/run-attachment-dependency-v1.mjs /opt/pac-pilot-guard/run-attachment-dependency-v1.mjs
         sudo install -o root -g root -m 0444 docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json /opt/pac-pilot-guard/reconciliation-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/dependency-descriptor.json /opt/pac-pilot-guard/parent-dependency-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-rm-00-ci-01/source-disposition-v1.json /opt/pac-pilot-guard/documentation-descriptor.json
-        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/source-disposition-v1.json /opt/pac-pilot-guard/epic-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-corr-01-implement-01/source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-full.json /opt/pac-pilot-guard/dependency-full.json
         sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-production.json /opt/pac-pilot-guard/dependency-production.json
     - name: Verify exact candidate manifest before execution
@@ -117,7 +119,7 @@ jobs:
           return "$rc"
         }
         run_stage npm-ci npm ci || exit 1
-        run_stage dependency-security node /opt/pac-pilot-guard/epic-foundation-dependency-v1.mjs --trusted-root /opt/pac-pilot-guard --evidence-dir /tmp/pac-auto-verify/audit-evidence || exit 1
+        run_stage dependency-security node /opt/pac-pilot-guard/run-attachment-dependency-v1.mjs --trusted-root /opt/pac-pilot-guard --evidence-dir /tmp/pac-auto-verify/audit-evidence || exit 1
         run_stage lint npm run lint || true
         run_stage typecheck npm run typecheck || true
         run_stage security-boundaries node --test tests/controller-executor-pilot.test.mts tests/owner-controller-pilot.test.mts tests/controller-financial-risk-consent.test.mts tests/owner-development-workflow.test.mts tests/owner-overview-ux.test.mts tests/pilot-unavailable-ux.test.mts || true
@@ -235,16 +237,18 @@ jobs:
       run: |
         set -euo pipefail
         sudo install -d -o root -g root -m 0755 /opt/pac-pilot-guard
-        sudo install -o root -g root -m 0444 scripts/verification/epic-foundation-source-v1.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
-        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/run-attachment-source-v1.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-corr-01-implement-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
         sudo install -o root -g root -m 0444 scripts/verification/dependency-disposition.mjs /opt/pac-pilot-guard/dependency-disposition.mjs
         sudo install -o root -g root -m 0444 scripts/verification/reconciliation-dependency-disposition-v1.mjs /opt/pac-pilot-guard/reconciliation-dependency-disposition-v1.mjs
         sudo install -o root -g root -m 0444 scripts/verification/roadmap-documentation-dependency-v1.mjs /opt/pac-pilot-guard/roadmap-documentation-dependency-v1.mjs
         sudo install -o root -g root -m 0444 scripts/verification/epic-foundation-dependency-v1.mjs /opt/pac-pilot-guard/epic-foundation-dependency-v1.mjs
+        sudo install -o root -g root -m 0444 scripts/verification/run-attachment-dependency-v1.mjs /opt/pac-pilot-guard/run-attachment-dependency-v1.mjs
         sudo install -o root -g root -m 0444 docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json /opt/pac-pilot-guard/reconciliation-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/dependency-descriptor.json /opt/pac-pilot-guard/parent-dependency-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-rm-00-ci-01/source-disposition-v1.json /opt/pac-pilot-guard/documentation-descriptor.json
-        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/source-disposition-v1.json /opt/pac-pilot-guard/epic-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-corr-01-implement-01/source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-full.json /opt/pac-pilot-guard/dependency-full.json
         sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-production.json /opt/pac-pilot-guard/dependency-production.json
     - name: Verify exact candidate manifest before execution
@@ -351,7 +355,7 @@ jobs:
           return "$rc"
         }
         run_stage npm-ci npm ci || exit 1
-        run_stage dependency-security node /opt/pac-pilot-guard/epic-foundation-dependency-v1.mjs --trusted-root /opt/pac-pilot-guard --evidence-dir /tmp/pac-auto-verify/audit-evidence || exit 1
+        run_stage dependency-security node /opt/pac-pilot-guard/run-attachment-dependency-v1.mjs --trusted-root /opt/pac-pilot-guard --evidence-dir /tmp/pac-auto-verify/audit-evidence || exit 1
         postgres --version
         initdb --version
         postgres --version | grep -Eq 'PostgreSQL\) 16\.'
@@ -505,16 +509,18 @@ jobs:
       run: |
         set -euo pipefail
         sudo install -d -o root -g root -m 0755 /opt/pac-pilot-guard
-        sudo install -o root -g root -m 0444 scripts/verification/epic-foundation-source-v1.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
-        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/run-attachment-source-v1.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-corr-01-implement-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
         sudo install -o root -g root -m 0444 scripts/verification/dependency-disposition.mjs /opt/pac-pilot-guard/dependency-disposition.mjs
         sudo install -o root -g root -m 0444 scripts/verification/reconciliation-dependency-disposition-v1.mjs /opt/pac-pilot-guard/reconciliation-dependency-disposition-v1.mjs
         sudo install -o root -g root -m 0444 scripts/verification/roadmap-documentation-dependency-v1.mjs /opt/pac-pilot-guard/roadmap-documentation-dependency-v1.mjs
         sudo install -o root -g root -m 0444 scripts/verification/epic-foundation-dependency-v1.mjs /opt/pac-pilot-guard/epic-foundation-dependency-v1.mjs
+        sudo install -o root -g root -m 0444 scripts/verification/run-attachment-dependency-v1.mjs /opt/pac-pilot-guard/run-attachment-dependency-v1.mjs
         sudo install -o root -g root -m 0444 docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json /opt/pac-pilot-guard/reconciliation-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/dependency-descriptor.json /opt/pac-pilot-guard/parent-dependency-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-rm-00-ci-01/source-disposition-v1.json /opt/pac-pilot-guard/documentation-descriptor.json
-        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-accept-01/source-disposition-v1.json /opt/pac-pilot-guard/epic-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-rm-01-corr-01-implement-01/source-disposition-v1.json /opt/pac-pilot-guard/dependency-descriptor.json
         sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-full.json /opt/pac-pilot-guard/dependency-full.json
         sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-production.json /opt/pac-pilot-guard/dependency-production.json
     - name: Integrity before disposable Docker check

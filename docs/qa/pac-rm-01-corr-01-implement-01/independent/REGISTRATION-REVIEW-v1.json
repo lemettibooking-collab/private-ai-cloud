@@ -1,0 +1,101 @@
+{
+  "task": "PAC-RM-01-CORR-01-IMPLEMENT-01",
+  "date": "2026-12-07",
+  "timezone": "Europe/Moscow",
+  "reviewer": "/root/rm01_corr_design_review",
+  "independentFromRegistrationAuthor": true,
+  "mode": "READ_ONLY_REGISTRATION_SOURCE_INTEGRITY_REVIEW",
+  "verdict": "PASS",
+  "scope": "REGISTRATION_ONLY_BEFORE_PRODUCTION_CHANGES",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "branch": "feature/development-agent-module",
+  "registrationManifest": {
+    "path": "/private/tmp/pac-rm-01-corr-01-implement-01/REGISTRATION-MANIFEST-v1.json",
+    "sha256": "fc084205d12faaec204e14397855d9b3e9607cce43fdf3c765f4117657a408f1",
+    "files": [
+      {
+        "path": "docs/ROADMAP.md",
+        "sha256": "c716ae5501f62527a60359ed779fc73c4afcb14d82e51f7aa2f8a96fa9338abc"
+      },
+      {
+        "path": "docs/README.md",
+        "sha256": "c36cb53a6d212251fdb1b602bffa7cfd960286ea114fa341444f0f1fcf5fa27f"
+      },
+      {
+        "path": "docs/qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md",
+        "sha256": "3a791918f886234abba02a10774b1143864a8f8c1dc2d4f98f79c786379bff0c"
+      },
+      {
+        "path": "docs/qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json",
+        "sha256": "27c7326e6fa205509c4414c622200b2196837ff968806b72783595b1c71f248d"
+      }
+    ]
+  },
+  "ownerInstructionSha256": "67fb31f46e2b8ebe4d0920a4d8fa9ae27491893cf82a188fb6cc415aa85ab625",
+  "approvedBindings": [
+    {
+      "path": "docs/architecture/pac-rm-01-corr-01-durable-run-attachment-history-adr-v2-candidate.md",
+      "bytes": 13047,
+      "sha256": "140407c20c47970fea49c175875432c1c1dcee7ab8b112aac1df93bf31a67457"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/COMPATIBILITY-ALLOCATION-v2.md",
+      "bytes": 8350,
+      "sha256": "825a6d0150434aae09e8b2703e73f0a5a3b28414f5e4da388d0d8e643f7a120b"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/MIGRATION-SPEC-v2.md",
+      "bytes": 11249,
+      "sha256": "a7425f34d186ae3bcc96a135be579729ef53b8ea2cf5a19b3ef31492392418a7"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/OWNER-DECISIONS-v2.md",
+      "bytes": 2956,
+      "sha256": "adcff000d5c6a61c30f4dd05b59c25b3821a0d624eec3ba771454a6dcce118ec"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/INPUT-SOURCE-MANIFEST-v1.json",
+      "bytes": 2359,
+      "sha256": "cbb35f9112bfde0b851d60794f619591dcdddf55215a884c1d6742c17bb7034b"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/DESIGN-MANIFEST-v2.json",
+      "sha256": "f8cd5f0748712e3e25bfdf4432687356d7175698a50e0cc72ed11a4c492940cd"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/independent/INDEPENDENT-DESIGN-REVIEW-v2.json",
+      "sha256": "35f3b4556a6fc87594d9e301265b5bec09dd6f81e10474c19b9c9fad0f8f1de7"
+    }
+  ],
+  "independentDesignReviewSha256": "35f3b4556a6fc87594d9e301265b5bec09dd6f81e10474c19b9c9fad0f8f1de7",
+  "exactOwnerDecisions": "C1-C4_EXPLICITLY_APPROVED_EXACT_V2",
+  "preservation": {
+    "prior53ManifestSha256": "a07a1dbedf142dc1c4c31e14ba2e3ace022f92b99f63042678ff151a6903d122",
+    "prior17ManifestSha256": "6320f42cdf581f3534826cd4cc6731479fa4fa4298d1e9372cac56a9d738d58e",
+    "priorPaths": 70,
+    "unchangedPriorPathsExcept2AdditiveCanonicalDocs": true,
+    "reconstructedPriorCanonicalDocHashesMatch": true,
+    "unchangedBaselinePaths": 1378,
+    "historicalMigrations0001Through0030Unchanged": true,
+    "approvedADRsSpecsAndPriorFAILPASSUnchanged": true,
+    "frozenRM02SourceAndTestsUnchanged": true
+  },
+  "authority": {
+    "correctiveImplementationMayBegin": true,
+    "requiresExactApprovedScope": true,
+    "productionOrVPSAuthorized": false,
+    "publicationOrPushAuthorized": false,
+    "rm02RemainsBlocked": true,
+    "dependencyDispositionRenewed": false,
+    "commitsOnlyAfterPrepublicationGates": true
+  },
+  "testingBoundary": {
+    "required": "Isolated accepted-baseline+correction source inventory; exclude frozen0031/RM02 implementation and tests without editing them. Run all baseline regressions plus corrective suites.",
+    "reason": "Current workspace PG helper auto-applies0031 WIP; its result cannot serve as isolated corrective proof.",
+    "noArchitectureConflict": "Explicit source isolation preserves allocated0031 and frozen WIP; do not claim a dirty-workspace full-suite PASS."
+  },
+  "sqlExecuted": false,
+  "productionSourceEditedByReviewer": false,
+  "implementationOrHostedVerdict": "NOT_ASSESSED",
+  "findings": []
+}

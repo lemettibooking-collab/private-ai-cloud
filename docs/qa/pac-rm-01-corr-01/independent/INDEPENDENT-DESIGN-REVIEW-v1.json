@@ -1,0 +1,66 @@
+{
+  "task": "PAC-RM-01-CORR-01",
+  "reviewer": "/root/rm01_corr_design_review",
+  "independentFromCandidateAuthor": true,
+  "mode": "READ_ONLY_DESIGN_REVIEW",
+  "verdict": "FAIL",
+  "scope": "DESIGN_ONLY",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "manifest": {
+    "path": "docs/qa/pac-rm-01-corr-01/DESIGN-MANIFEST-v1.json",
+    "sha256": "7cb442a14207e4d50fbf6dc997f75a04421f4e8c8a9ed2ba5eda7d1163b4b1e0"
+  },
+  "reviewedFiles": [
+    {
+      "path": "docs/architecture/pac-rm-01-corr-01-durable-run-attachment-history-adr-v1-candidate.md",
+      "bytes": 11997,
+      "sha256": "b4f03b03072f1fd1322f2790ba4cbe35434f49d7a916d50b31bf529a012a3a0f"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/COMPATIBILITY-ALLOCATION-v1.md",
+      "bytes": 8070,
+      "sha256": "ecd69e318e6d53c7180ba170510657508a5541154a120d0fd6ec0fcacd9241e0"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/INPUT-SOURCE-MANIFEST-v1.json",
+      "bytes": 2359,
+      "sha256": "cbb35f9112bfde0b851d60794f619591dcdddf55215a884c1d6742c17bb7034b"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/MIGRATION-SPEC-v1.md",
+      "bytes": 10085,
+      "sha256": "261c24730a31174749285a7e896ce7d97235eaf6af522af029ecb6568caeedf8"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/OWNER-DECISIONS-v1.md",
+      "bytes": 2718,
+      "sha256": "fb983956a9402ad19e8d96c373588520cfc609baeadfb40f466f6e5290ac6f2f"
+    }
+  ],
+  "findings": [
+    {
+      "id": "CORR-DESIGN-01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "type": "STATIC_INVARIANT_CLOSURE_FINDING",
+      "sources": [
+        "MIGRATION-SPEC-v1.md:Integrity hooks future pair validation",
+        "MIGRATION-SPEC-v1.md:Atomic upgrade contradictory Run claims"
+      ],
+      "description": "Upgrade rejects one scoped Run claimed by different tasks, but future new pair validation checks only its own current link/audit and not retained audit-only Run ownership. A valid legacy audit-only Run-to-taskA claim with absent link can be followed by a new link/audit pair for taskB, creating contradictory history that the migration would reject. Old taskA remains excluded by audit predicate, so this is not claimed to reproduce false pre-work eligibility under the proposed correction.",
+      "recommendedCorrection": "Check all retained task.run_attached claims by workspace and runId before every future link/audit INSERT. Reject any different task or project claim; use project guard/Run lock ordering to serialize competing claims. Define same-task audit-only reattachment as a genuine new current link/new audit, not fabricated historical reconstruction, followed by ordinary current-link replay. Add scoped Run lookup index and future executable negative/concurrency tests. Record exact Owner decision."
+    }
+  ],
+  "ownerDecisions": "C1-C4_PENDING",
+  "implementationAuthorized": false,
+  "rm02Status": "BLOCKED",
+  "sqlExecutedInThisReview": false,
+  "newExecutableSecurityProbe": false,
+  "priorReproduction": "INSPECTED_NOT_REEXECUTED",
+  "repositoryFilesEditedByReviewer": false,
+  "otherNotes": [
+    "Accepted migrations0001-0030 and approved ADR bytes were inspected, not changed.",
+    "Existing link+a hardened audit source design is otherwise coherent with explicit RC-only history-sensitive writes and supplemental0030a Owner sequencing decision.",
+    "No independent implementation, CI or hosted PASS is implied."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "scope": "Author draft source checker tests, not independent review",
+  "results": [
+    {
+      "case": "original",
+      "exit": 0
+    },
+    {
+      "case": "changed app/page.tsx",
+      "exit": 1
+    },
+    {
+      "case": "changed db/migrations/0030_roadmap_epics.sql",
+      "exit": 1
+    },
+    {
+      "case": "changed db/migrations/0030a_run_attachment_history_integrity.sql",
+      "exit": 1
+    },
+    {
+      "case": "changed scripts/verification/run-attachment-dependency-v1.mjs",
+      "exit": 1
+    },
+    {
+      "case": "changed scripts/verification/run-attachment-source-v1.mjs",
+      "exit": 1
+    },
+    {
+      "case": "changed docs/qa/pac-rm-01-corr-01-implement-01/source-disposition-v1.json",
+      "exit": 1
+    },
+    {
+      "case": "changed docs/qa/pac-rm-01-corr-01-implement-01/CANDIDATE-MANIFEST.sha256",
+      "exit": 1
+    },
+    {
+      "case": "added app/unreviewed.ts",
+      "exit": 1
+    },
+    {
+      "case": "added db/migrations/0030b_extra.sql",
+      "exit": 1
+    },
+    {
+      "case": "added db/migrations/0031_unapproved.sql",
+      "exit": 1
+    },
+    {
+      "case": "file mode",
+      "exit": 1
+    },
+    {
+      "case": "symlink",
+      "exit": 1
+    },
+    {
+      "case": "untrusted git info attributes",
+      "exit": 1
+    },
+    {
+      "case": "restored",
+      "exit": 0
+    }
+  ]
+}

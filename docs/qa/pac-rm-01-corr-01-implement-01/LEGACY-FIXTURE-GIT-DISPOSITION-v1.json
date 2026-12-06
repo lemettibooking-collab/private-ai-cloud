@@ -1,0 +1,7 @@
+{
+  "purpose": "Read-only git show of pinned historical application needed by existing legacy Executor fixtures",
+  "candidateGit": "Independent detached metadata with copied object bytes, no remotes/hooks/alternates/branch refs",
+  "rootGitModified": false,
+  "candidateHead": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "publicationCommit": false
+}

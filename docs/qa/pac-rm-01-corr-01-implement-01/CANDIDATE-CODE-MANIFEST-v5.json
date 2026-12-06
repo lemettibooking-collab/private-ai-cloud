@@ -1,0 +1,77 @@
+{
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "candidateRoot": "/private/tmp/pac-rm-01-corr-01-implement-01/candidate-v5-draft",
+  "scope": "Corrective v5:14 overlays; closes IMP-01 historical UUID reuse and IMP-02 mandatory executable coverage gaps; frozen RM02 excluded",
+  "files": [
+    {
+      "path": "db/migrations/0030a_run_attachment_history_integrity.sql",
+      "sha256": "028357f3b896ad5ecb4f577a03f6692505811e5a9fa9de9f29abc5a616d8e5a8",
+      "bytes": 15710
+    },
+    {
+      "path": "lib/deployment/migration-inventory.ts",
+      "sha256": "8bec14eb386603aa794da68002740a945490b3a3936d6714ddcb5030d6f909d9",
+      "bytes": 980
+    },
+    {
+      "path": "lib/deployment/migrations.ts",
+      "sha256": "725a4c6eb749b7f8fc2e177fe04168fe08a3fe9f1f16936d6d25207921b6fd41",
+      "bytes": 8034
+    },
+    {
+      "path": "lib/tasks/owner-task-mutations.ts",
+      "sha256": "08c50fd15e423512cc4c24969929292a4645c834587b304019696f0b8c1a2b05",
+      "bytes": 22702
+    },
+    {
+      "path": "tests/deployment-foundation.test.mts",
+      "sha256": "1bddcca2b04f5db8e5356aa41dfb01ade8ebcbc3eb6972ecb7bf1e9491cdacd9",
+      "bytes": 7296
+    },
+    {
+      "path": "tests/deployment-migrations.test.mts",
+      "sha256": "e0b4cd7b93cc75e142483525d13ed18da46019c22f70d62a9600e28c7ae8a6b6",
+      "bytes": 6231
+    },
+    {
+      "path": "tests/owner-task-transaction.test.mts",
+      "sha256": "881aa9a059d504213bf9465c794dcdf6bfec5f0b14a952dcbae95b027a985777",
+      "bytes": 1065
+    },
+    {
+      "path": "tests/pg/deployment-migrations.test.mts",
+      "sha256": "3f1053dca457c0944f15e045e210d721be7f1f7806032b0abc65e8befa2e9e6e",
+      "bytes": 13946
+    },
+    {
+      "path": "tests/pg/executor-provider-constraint.test.mts",
+      "sha256": "9b5108234161160f12f307eaac1ce01c000074acb2f2d0d3dbaae82317bf40aa",
+      "bytes": 28199
+    },
+    {
+      "path": "tests/pg/executor-provider-identity.test.mts",
+      "sha256": "48eae51e0ecb9744001a32fc2a3be9cb415dc636a11ae98e03be9dc1f3fb6df7",
+      "bytes": 37436
+    },
+    {
+      "path": "tests/pg/helpers/live-pg.ts",
+      "sha256": "16f0c808f650994871579327ba19ae4a636a31feb731e41ca349e482d7e2297e",
+      "bytes": 13424
+    },
+    {
+      "path": "tests/pg/project-tasks.test.mts",
+      "sha256": "5d760a4daaa51f91376f1129f83b87afa2285970230f068197bb5236f989e132",
+      "bytes": 18207
+    },
+    {
+      "path": "tests/pg/run-attachment-history-upgrade.test.mts",
+      "sha256": "3b6c4f4a6ec4e01443250b56a57103dbe6b0e8873e99ac90d77e1601a32d5e77",
+      "bytes": 7535
+    },
+    {
+      "path": "tests/pg/run-attachment-history.test.mts",
+      "sha256": "79e550f409e37431748c80c76ecfa55a90157a3d1c4445f49834335726d374f0",
+      "bytes": 14777
+    }
+  ]
+}

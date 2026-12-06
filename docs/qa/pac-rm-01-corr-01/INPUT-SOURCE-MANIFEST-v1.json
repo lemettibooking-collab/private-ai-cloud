@@ -1,0 +1,63 @@
+{
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "branch": "feature/development-agent-module",
+  "priorBlockedManifest": {
+    "path": "/private/tmp/pac-rm-02/FINAL-BLOCKED-CHANGED-FILES-v1.json",
+    "sha256": "a07a1dbedf142dc1c4c31e14ba2e3ace022f92b99f63042678ff151a6903d122",
+    "files": 53,
+    "allBytesAndModesUnchanged": true
+  },
+  "files": [
+    {
+      "path": "db/migrations/0010_project_tasks.sql",
+      "sha256": "72a83675303f89840d3eda48cdfdd444ebf128555198f45070177fa62a740443"
+    },
+    {
+      "path": "db/migrations/0030_roadmap_epics.sql",
+      "sha256": "7ef1f304b50ffbf4a7205c54da21a2c773b1bf1ddffc8edf77d14ea2e611f6a9"
+    },
+    {
+      "path": "lib/tasks/owner-task-mutations.ts",
+      "sha256": "af6a21de8abbdf08d68d349f0e113cfe1831cc2e32c97e59cfd7ebfba93e039e"
+    },
+    {
+      "path": "lib/tasks/postgres-project-task-read.ts",
+      "sha256": "b9a1807482e1a50f65c7af56b292dc44307a41280f7fbd5f425a821a3a529e51"
+    },
+    {
+      "path": "lib/roadmap/epic-owner-commands.ts",
+      "sha256": "297099d5ba62e9305a0cbbf1eb5e423613fb4e0d088dd8cfaa42d145114fce3d"
+    },
+    {
+      "path": "lib/deployment/migrations.ts",
+      "sha256": "7e0aa58ac16ddf479f3bd642421067cd613f9e4d6110caef9f3f315d115b2e83"
+    },
+    {
+      "path": "tests/pg/helpers/live-pg.ts",
+      "sha256": "2e5c3a395a82bd31e709d31d496548364e99f3c448cc8363c65baee4412f4db2"
+    },
+    {
+      "path": "docs/architecture/pac-rm-00-epic-roadmap-adr-v2-candidate.md",
+      "sha256": "83c4aad6062c76a6f5854897c61ff7a8327eb3481191ed90cbb0e1c859a22011"
+    },
+    {
+      "path": "docs/architecture/pac-rm-02-roadmap-revision-integrity-adr-v2-candidate.md",
+      "sha256": "14f388a799b91ac28348aae9c9f1a3a77482c7686788008b87cf1b9f2368d90d"
+    },
+    {
+      "path": "docs/qa/pac-rm-02-approval-01/blocked/BLOCKED-REPORT-v1.md",
+      "sha256": "7e0ee0a693a94ddd1185899ee7ffe5ecb598be3c3e8851f6f5fbf7968c67f07a"
+    },
+    {
+      "path": "docs/qa/pac-rm-02-approval-01/blocked/REPRO-v1.json",
+      "sha256": "4857b63fc9e0f1c7abd1eeacf948a76c49bb148fc31ec31b1ca5c1a6665a8ef8"
+    },
+    {
+      "path": "docs/qa/pac-rm-02-approval-01/APPROVAL-BINDINGS-v1.json",
+      "sha256": "33f628495f2f6f130432b39743686ed988b976897c688ee24545a3f9610f827a"
+    }
+  ],
+  "newTaskSourceChanges": false,
+  "migrationSQLCreated": false,
+  "commitOrPush": false
+}
