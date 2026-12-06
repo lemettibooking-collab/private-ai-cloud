@@ -149,6 +149,58 @@ test("PG conflicting terminal result cannot overwrite result or release twice", 
   const f = await started("conflict-result"), r = f.create(); assert.equal((await r.reconcile(f.raw)).status, "settled"); const before = await settled(f);
   f.state.items = [savedAnswer("message_a", "turn_a", "Different bounded proposal report.")]; assertHeld(await r.reconcile(f.raw)); assert.deepEqual(await settled(f), before);
 });
+const staleSettlementCases = [
+  ...(["turn", "session", "none"] as const).map(known => ({ known, change: "identical" })),
+  ...["result", "usage", "consumed", "running", "missing", "transport", "failed"].map(change => ({ known: "turn" as const, change })),
+];
+for (const { known, change } of staleSettlementCases) test(`PG deterministic stale ${known} snapshot after settlement: ${change}`, async t => {
+  const f = await started(`stale-${known}-${change}`, known), other = await setup(f.raw.attempt.developmentRunId);
+  const trace: Record<string, unknown>[] = [];
+  let observed!: () => void, resume!: () => void, first = true;
+  const paused = new Promise<void>(resolve => { observed = resolve; });
+  const released = new Promise<void>(resolve => { resume = resolve; });
+  const delayed = f.create({ ...f.store,
+    async inspectProviderIdentity(raw: unknown) {
+      const d = await f.store.inspectProviderIdentity(raw);
+      trace.push({ operation: "inspectProviderIdentity", status: d.status, state: d.snapshot?.state });
+      // The store has COMMITted and returned its pooled connection before this barrier.
+      if (first) { first = false; observed(); await released; }
+      return d;
+    },
+    async recordEvidence(raw: unknown, evidence: unknown) {
+      const d = await f.store.recordEvidence(raw, evidence);
+      trace.push({ operation: "recordEvidence", verdict: d.verdict, status: d.status }); return d;
+    },
+    async recordDefinitiveOutcomeAndSettle(raw: unknown, fingerprint: unknown, receipt: unknown) {
+      const d = await f.store.recordDefinitiveOutcomeAndSettle(raw, fingerprint, receipt);
+      trace.push({ operation: "recordDefinitiveOutcomeAndSettle", verdict: d.verdict, status: d.status }); return d;
+    },
+  });
+  const lagging = delayed.reconcile(f.raw); await paused;
+  let winner, committed;
+  try {
+    winner = await f.create(other.store).reconcile(other.raw); committed = await settled(f);
+    if (change === "result") f.state.items = [savedAnswer("message_a", "turn_a", "Different bounded proposal report.")];
+    if (change === "usage") { f.state.turn.usage.output_tokens++; f.state.turn.usage.total_tokens++; }
+    if (change === "consumed") f.state.session.spend_control.consumed = 1;
+    if (change === "running") f.state.turn = savedTurn("turn_a", f.observation.sessionId, "in_progress");
+    if (change === "missing") f.state.items = [];
+    if (change === "transport") f.state.override = () => { throw Error("synthetic retrieval failure"); };
+    if (change === "failed") f.state.turn = savedTurn("turn_a", f.observation.sessionId, "failed");
+  } finally { resume(); }
+  const loser = await lagging;
+  t.diagnostic(JSON.stringify({ known, change, trace, decisions: [winner, loser].map(d => ({ status: d.status, reason: d.reason })) }));
+  assert.equal(winner.status, "settled"); assert.deepEqual(await settled(f), committed);
+  if (change === "identical") {
+    assert.deepEqual([winner.status, loser.status].sort(), ["idempotent", "settled"]);
+    assert.equal(loser.resultFingerprint, winner.resultFingerprint); assert.deepEqual(loser.normalizedResult, winner.normalizedResult);
+  } else {
+    assertHeld(loser);
+    assert.equal(loser.status, change === "running" ? "pending_reconciliation" : change === "transport" ? "unavailable" : "recovery_required");
+  }
+  const events = await db.admin.query("select count(*)::int as n from executor_attempt_events where workspace_id=$1 and development_run_id=$2 and operation='settle'", [live.primaryWorkspace.id, f.raw.attempt.developmentRunId]);
+  assert.equal(events.rows[0].n, 1); assert.ok(f.state.calls.every(c => c.method === "GET"));
+});
 test("PG foreign tenant opaque: zero retrieval, no partial output", async () => {
   const f = await started("foreign-tenant"), other = await setup(f.raw.attempt.developmentRunId, live.secondaryWorkspace.domain);
   assertHeld(await f.create(other.store).reconcile(other.raw)); assert.equal(f.state.calls.length, 0); await held(f);

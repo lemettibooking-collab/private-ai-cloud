@@ -17,6 +17,29 @@ test("known exact saved IDs reconstruct same proposal; replay frozen/fresh; inpu
   assert.deepEqual({ raw: f.raw, session: f.state.session, turn: f.state.turn, items: f.state.items }, before);
   assert.ok(f.state.calls.every(c => c.method === "GET")); assert.equal("createSession" in f.client, false); assert.equal("submitMessage" in f.reconciler, false);
 });
+for (const fault of ["conflict", "recovery_required", "missing-status", "read-denied", "read-throws", "unsettled", "request", "identity-request"])
+  test(`stale settlement confirmation fails closed: ${fault}`, async () => {
+    const f = memoryReconciler(); let reads = 0, settlements = 0;
+    const store = { ...f.store,
+      async recordEvidence() { return { verdict: "deny", status: fault === "conflict" || fault === "recovery_required" ? fault : fault === "missing-status" ? undefined : "denied" }; },
+      async inspectProviderIdentity() {
+        const d = await f.store.inspectProviderIdentity(); reads++;
+        if (reads === 1) return d;
+        if (fault === "read-throws") throw Error("synthetic database failure");
+        return { ...d, verdict: fault === "read-denied" ? "deny" : "allow",
+          snapshot: { ...d.snapshot, state: fault === "unsettled" ? "reconciliation_required" : "settled", requestFingerprint: fault === "request" ? "e".repeat(64) : d.snapshot.requestFingerprint },
+          providerIdentity: { ...d.providerIdentity, requestFingerprint: fault === "identity-request" ? "e".repeat(64) : d.providerIdentity.requestFingerprint } };
+      },
+      async recordDefinitiveOutcomeAndSettle(raw: unknown, fingerprint: string, receipt: unknown) {
+        settlements++; return f.store.recordDefinitiveOutcomeAndSettle(raw, fingerprint, receipt);
+      },
+    };
+    const r = reconciliation.createOpenAIAgentsRetrievalTestReconciler({ configuration: f.config, target: f.e.target, store, retrievalClient: f.client });
+    const d = await r.reconcile(f.raw); assertHeld(d);
+    assert.equal(d.status, fault === "read-throws" ? "unavailable" : "recovery_required");
+    assert.equal(reads, ["conflict", "recovery_required", "missing-status"].includes(fault) ? 1 : 2);
+    assert.equal(settlements, 0); assert.equal(f.facts().releases, 0);
+  });
 for (const status of ["queued", "in_progress", "waiting"]) test(`nonterminal turn ${status}: full hold, no retry`, async () => {
   const f = memoryReconciler(); f.state.turn = savedTurn("turn_a", "session_a", status);
   const d = await f.reconciler.reconcile(f.raw); assertHeld(d); assert.equal(d.status, "pending_reconciliation"); assert.equal(f.facts().releases, 0);

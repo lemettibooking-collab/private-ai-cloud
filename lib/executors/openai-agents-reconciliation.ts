@@ -104,7 +104,17 @@ function createReconciler(input: unknown) {
         // Persist known spend before turn scanning/terminality. Never erase prior usage or a larger reading.
         if (e.state !== "settled" && session.consumed !== null) {
           const recorded = await store.recordEvidence(raw, { usage: e.observedUsage ?? null, providerConsumedCents: session.consumed });
-          if (recorded.verdict !== "allow") return held("recovery_required", "provider_spend_observation_conflict");
+          if (recorded.verdict !== "allow") {
+            // A peer may have settled after our initial read. Only a definite state
+            // rejection permits one fresh read; conflicts/uncertain DB outcomes stay denied.
+            // This is NOT success: the complete terminal receipt must still match the
+            // authoritative committed result through the unchanged settlement fence below.
+            if (recorded.status !== "denied") return held("recovery_required", "provider_spend_observation_conflict");
+            const current = await store.inspectProviderIdentity(raw);
+            if (current.verdict !== "allow" || current.snapshot?.state !== "settled"
+              || current.snapshot.requestFingerprint !== p.requestFingerprint || current.providerIdentity?.requestFingerprint !== p.requestFingerprint)
+              return held("recovery_required", "provider_spend_observation_conflict");
+          }
         }
         if (financialObservation.overRequestedLimit) {
           if (e.state !== "settled") await store.markReconciliationRequired(raw);
