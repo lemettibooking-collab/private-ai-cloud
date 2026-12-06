@@ -1,0 +1,12 @@
+{
+  "signatureComparison": "PASS",
+  "result": {
+    "disposition": "CONDITIONAL_PASS",
+    "reviewId": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "retainedDevPackageRecords": 10,
+    "productionFindings": 0,
+    "generatedCodeQaAuthorized": false
+  },
+  "mode": "fresh raw audits and pure signature check; actual Linux CLI remains hosted gate"
+}

@@ -1,0 +1,13 @@
+{
+  "current_disposition": "unchanged; inapplicable to corrective source delta",
+  "previous_inventory_exit": 1,
+  "previous_inventory_result": "correctly rejects changed source",
+  "forbidden_by_unchanged_exact_path_gate": [
+    "lib/executors/openai-agents-reconciliation.ts",
+    "tests/executor-provider-reconciliation.test.mts",
+    "tests/pg/executor-provider-reconciliation.test.mts"
+  ],
+  "helper_sha256": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c",
+  "bypass_or_waiver_change": false,
+  "publication": "BLOCKED pending separately authorized exact-source revalidation"
+}

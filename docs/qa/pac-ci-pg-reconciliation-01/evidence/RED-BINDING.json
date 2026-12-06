@@ -1,0 +1,7 @@
+{
+  "lib/executors/openai-agents-reconciliation.ts": "c41aede50ddb9125d9f2be47c65e6a97af2a71f6d4774c7ced4dd7ebcdd86fc7",
+  "tests/pg/executor-provider-reconciliation.test.mts": "37741d1e715abc9802a0330e8c6e57d9d4144b985e5df2c1bbbc25e414caa0db",
+  "baseline": "64be4605efabab651e3a3745d8a353be9520614c",
+  "red_command": "node --test --test-name-pattern=PG deterministic stale tests/pg/executor-provider-reconciliation.test.mts",
+  "red_failures": 3
+}
