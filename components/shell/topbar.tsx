@@ -18,7 +18,7 @@ type TopbarProps = {
 const switcherProject = (project: OwnerConsoleProject): SwitcherProject =>
   ({ projectId: project.projectId, displayName: project.displayName, status: project.status });
 
-// Control-plane top bar: workspace (global) context → project context → Owner-critical indicators
+// Control-plane top bar: product identity → project context → Owner-critical indicators
 // (workspace-global approvals) → + New Task → interface language → session. Every value comes from
 // the shell read; the language selector is a presentation preference only.
 export function Topbar({ shell, selectedProject, locale, t }: TopbarProps) {
@@ -27,8 +27,8 @@ export function Topbar({ shell, selectedProject, locale, t }: TopbarProps) {
   const highRisk = summary.state === "available" ? summary.highRiskApprovals : 0;
 
   return (
-    <header className="pac-shell sticky top-0 z-20 flex h-12 shrink-0 items-center border-b border-line">
-      <Link className="flex h-full w-56 shrink-0 items-center gap-2.5 border-r border-line px-4" href="/dashboard">
+    <header className="pac-shell sticky top-0 z-20 flex min-h-12 shrink-0 flex-wrap items-center border-b border-line">
+      <Link className="flex h-12 w-auto shrink-0 items-center gap-2.5 border-r border-line px-4 lg:w-56" href="/dashboard">
         {/* Pre-sized 96px brand mark with transparent corners (public/brand), served as-is; decorative next to the name. */}
         <Image
           alt=""
@@ -42,15 +42,7 @@ export function Topbar({ shell, selectedProject, locale, t }: TopbarProps) {
         <span className="whitespace-nowrap text-[12.5px] font-semibold tracking-tight text-ink">Private AI Cloud</span>
       </Link>
 
-      <div className="flex min-w-0 flex-1 items-center gap-3 px-4">
-        {summary.state === "available" && (
-          <div className="hidden min-w-0 flex-col leading-tight lg:flex" title={t.topbar.workspaceTitle}>
-            <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-ink-3">{t.topbar.workspace}</span>
-            <span className="truncate text-[12.5px] text-ink-2">{summary.workspace.displayName}</span>
-          </div>
-        )}
-        {summary.state === "available" && <span aria-hidden className="hidden h-6 w-px bg-line lg:block" />}
-
+      <div className="flex min-w-0 flex-1 basis-full flex-wrap items-center gap-3 px-4 py-2 lg:basis-auto">
         <ProjectSwitcher
           available={summary.state === "available" && summary.projectsAvailable}
           labels={{
@@ -64,7 +56,7 @@ export function Topbar({ shell, selectedProject, locale, t }: TopbarProps) {
           truncated={summary.state === "available" && summary.projectsTruncated}
         />
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
           <Link
             aria-label={pending === null ? t.topbar.approvalsAria : format(t.topbar.approvalsAriaCount, { pending, high: highRisk })}
             className={`pac-control flex h-8 items-center gap-2 px-2.5 text-xs ${
