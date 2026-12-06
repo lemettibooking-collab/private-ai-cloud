@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "PAC-RM-00-GATE-01",
+  "date": "2026-12-06",
+  "timezone": "Europe/Moscow",
+  "baseline": "cfae4b60c15128fbf654362220eb993f7d0be4fa",
+  "branch": "feature/development-agent-module",
+  "mode": "DESIGN_REVIEW_ONLY",
+  "originalVerdict": "FAIL",
+  "revisedVerdict": "PASS_DESIGN_CONSISTENCY_EXACT_HASHES_ONLY",
+  "ownerApproval": "PENDING",
+  "designAcceptance": "NOT_ACCEPTED",
+  "pacRm01": "BLOCKED",
+  "sourceSecurityRevalidation": "PENDING_NEW_DOCUMENTATION_NOT_COVERED_BY_PRIOR_SOURCE_ALLOWLIST",
+  "independentReview": "INDEPENDENT-FOLLOWUP-v2.md",
+  "artifactSha256": {
+    "docs/architecture/pac-rm-00-epic-roadmap-adr-v2-candidate.md": "83c4aad6062c76a6f5854897c61ff7a8327eb3481191ed90cbb0e1c859a22011",
+    "docs/qa/pac-rm-00-gate-01/PROPOSAL-v1.md": "cf7860b20b0c217d2aa57f1d650ec41f7507f5d5ed20160e13f8cd27b5d741fe",
+    "docs/qa/pac-rm-00-gate-01/REVIEW-v1.md": "5167ad2fafbc1833ff85b6b6b6c39bb8d2eb868c26acb248953e4136efa2f959",
+    "docs/qa/pac-rm-00-gate-01/MIGRATION-0030-SPEC-v2.md": "570f0ca79bff3f4279da73c14ff89787498105c731bda19049b4f33f9a8d69a5",
+    "docs/qa/pac-rm-00-gate-01/INDEPENDENT-FOLLOWUP-v2.md": "3244c114abf92ae96150a0fcb2c167608212559295ff5dee5c6338c81de43f9c"
+  },
+  "sourceReferencesSha256": {
+    "docs/ROADMAP.md": "3fe66dc78c84540268fb38508f7b8960b3ff4f65619f7ff90fca3b577285638d",
+    "docs/architecture/roadmap-mvp-prerequisites-v1.md": "018027abe3434a31ff8a401dfd84e5435bc8a6e22f340220ec3aa1c9d1dc12ee",
+    "lib/tasks/project-task.ts": "30e1517a9b3c46eac434b98ef3c14606f3f03f5d74eb291aff414fa3d6212503",
+    "lib/tasks/owner-task-mutations.ts": "af6a21de8abbdf08d68d349f0e113cfe1831cc2e32c97e59cfd7ebfba93e039e",
+    "lib/db/roadmap-store.ts": "4535455f7ceafb7df989e00bf5313b96a2de31f19e6062fa58b515ae4aae871c",
+    "lib/db/roadmap-owner-read.ts": "b368057f2b7c6a543895edfce850044d6b77ba912e8d653a155eb52e5d25e30b",
+    "lib/db/development-controller-store.ts": "d8099044627215c6e0fc67d2c5360112435c0b624a5ed102374ad65248f6b84f",
+    "lib/db/roadmap-approvals.ts": "57a82f1aa765bf5950912e737a474d958083b98ac8b43492eb0b9edbe7fa65dd",
+    "lib/db/workflow-runtime-tenant.ts": "b493288af36626574c1dcabc6ca7d6b7da447948e922d9b2add38f94645c2f3f",
+    "lib/db/executor-start-transaction.ts": "4c87f49149b1179608d64e7293de5f28fe8311cf1c1aa79270ec9b2c21d5a366",
+    "lib/db/postgres.ts": "89ee40c9a572a558c3a79a9f585dfc42441d2e6c064d050df5a99305dc892ed0",
+    "db/migrations/0010_project_tasks.sql": "72a83675303f89840d3eda48cdfdd444ebf128555198f45070177fa62a740443",
+    "db/migrations/0019_roadmap_foundation.sql": "037bde00f15001da93b140faf6d5652f13d0a609d08d6473b2ddfbe2fffed2f7",
+    "db/migrations/0020_development_controller.sql": "2b8731c2e76288ee9566c58bbcb3c9c9cfefe62d152628a2750070927ee44790",
+    "scripts/verification/dependency-disposition.mjs": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c",
+    "lib/roadmap/development-controller-policy.ts": "e8caa037f9198696ce9e2e0f04f78ed6939d7482331da8524a44b667e1ef2bdd",
+    "lib/roadmap/development-controller.ts": "f8f801162a1c0f7fa9367c1699b5156b85001b6d9f6cc8512a235850ad0ab4df",
+    "lib/roadmap/development-gates.ts": "a2e1eb9ca3af4083ab0060e4bd30469aea13f1cd6182f3b6de2b1522d73a07df",
+    "lib/roadmap/owner-development-workflow.ts": "c4bb08b59626ba69a9d019c31ac600a4e7beda0486e1bdd04a74e6aca62dacc1",
+    "lib/roadmap/roadmap-contract.ts": "c0ec55fa486d46a4ce5c2c8eba19fa3748f748b7447003330ee4914725280206",
+    "lib/roadmap/roadmap-owner-commands.ts": "6893bb01f245b84fbe2f0ec8328cb3960ae35d298a5b4e825f69094ec252558d"
+  },
+  "changedFileManifest": [
+    "docs/architecture/pac-rm-00-epic-roadmap-adr-v2-candidate.md",
+    "docs/qa/pac-rm-00-gate-01/EVIDENCE-v1.json",
+    "docs/qa/pac-rm-00-gate-01/INDEPENDENT-FOLLOWUP-v2.md",
+    "docs/qa/pac-rm-00-gate-01/MIGRATION-0030-SPEC-v2.md",
+    "docs/qa/pac-rm-00-gate-01/PROPOSAL-v1.md",
+    "docs/qa/pac-rm-00-gate-01/REVIEW-v1.md"
+  ],
+  "manifestNote": "Only new design/review documentation. Evidence file enumerates itself without a self-hash. This is not a protected publication/source-integrity manifest.",
+  "checks": {
+    "headMatchesBaseline": true,
+    "existingTrackedBytesUnchanged": true,
+    "referenceBytesMatchBaseline": true,
+    "originalProposalPreservedByteForByte": true,
+    "localLinksValidated": 26,
+    "authoredDocumentWhitespace": "PASS",
+    "originalWhitespaceNote": "Original proposal preserved byte-for-byte, including intentional Markdown hard-break spaces; not reformatted.",
+    "gitDiffCheck": "PASS"
+  },
+  "notPerformed": [
+    "production code changes",
+    "SQL migration creation or execution",
+    "DB cluster or production DB access",
+    "provider calls",
+    "VPS operations",
+    "dependency or waiver changes",
+    "protected source manifest changes",
+    "Git commit/push/merge",
+    "runtime unit/PG/build gates (design only)"
+  ],
+  "remainingProofObligations": [
+    "Owner approval of exact ADR D1-D6 decisions",
+    "canonical registration and commit after approval",
+    "exact-source documentation security/integrity revalidation",
+    "RM-01 implementation and independent SQL/security/concurrency/migration gate"
+  ]
+}

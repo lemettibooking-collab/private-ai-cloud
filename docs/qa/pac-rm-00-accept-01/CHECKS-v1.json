@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "task": "PAC-RM-00-ACCEPT-01",
+  "baseline": "cfae4b60c15128fbf654362220eb993f7d0be4fa",
+  "lint": {
+    "exit": 0,
+    "warnings": 1
+  },
+  "typecheck": {
+    "exit": 0
+  },
+  "unitInitial": {
+    "exit": 1,
+    "node": "24.13.1",
+    "pass": 3720,
+    "fail": 11,
+    "failures": {
+      "localPortEPERM": 10,
+      "runtimeVersionMismatch": 1
+    }
+  },
+  "localPortRetry": {
+    "exit": 0,
+    "tests": 14,
+    "pass": 14,
+    "fail": 0
+  },
+  "unitPinned": {
+    "exit": 0,
+    "node": "24.22.2",
+    "npm": "11.8.0",
+    "toolchain": "existing /private/tmp/PAC-BASELINE-INTEGRATION-02/toolchain/bin",
+    "tests": 3731,
+    "pass": 3731,
+    "fail": 0,
+    "skipped": 0
+  },
+  "buildInitial": {
+    "exit": 1,
+    "reason": "Turbopack/PostCSS worker local port binding EPERM"
+  },
+  "buildPermissionRetry": {
+    "exit": 1,
+    "reason": "same local worker port binding EPERM"
+  },
+  "buildPinned": {
+    "exit": 1,
+    "node": "24.22.2",
+    "reason": "same local worker port binding EPERM"
+  },
+  "auditInitial": {
+    "fullExit": 1,
+    "productionExit": 1,
+    "classification": "network unavailable; raw errors preserved in compressed evidence"
+  },
+  "auditRetry": {
+    "fullExit": 1,
+    "productionExit": 0,
+    "signatureMatchesPreservedComparator": true,
+    "fullFindings": 10,
+    "productionFindings": 0,
+    "notSourceContextAcceptance": true
+  },
+  "gitDiffCheckPreCommit": {
+    "exit": 0,
+    "scope": "existing tracked documentation changes"
+  },
+  "postgresTests": {
+    "status": "NOT_APPLICABLE_DOCUMENTATION_ONLY",
+    "noClusterCreated": true
+  },
+  "hostedCI": {
+    "baseline": "success",
+    "candidate": "NOT_PUBLISHED_NOT_CONFIRMED",
+    "sourceGates": "BLOCKED_UNCHANGED_ALLOCATION"
+  },
+  "noDependencyChanges": true,
+  "noTestChangesOrSkips": true,
+  "overall": "BLOCKED",
+  "postCommitReceipt": "/tmp/pac-rm-00-accept-01/COMMIT-RECEIPT.json"
+}

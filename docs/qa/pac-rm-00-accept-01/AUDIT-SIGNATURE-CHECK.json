@@ -1,0 +1,13 @@
+{
+  "signatureComparator": {
+    "disposition": "CONDITIONAL_PASS",
+    "reviewId": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "retainedDevPackageRecords": 10,
+    "productionFindings": 0,
+    "generatedCodeQaAuthorized": false
+  },
+  "sourceContextValidationPerformed": false,
+  "hostedSourceDisposition": "BLOCKED_NEW_DOCUMENTATION_NOT_ALLOCATED",
+  "note": "Audit signature equivalence only; this does not extend source, OS, expiry, trust or generated-code QA scope."
+}

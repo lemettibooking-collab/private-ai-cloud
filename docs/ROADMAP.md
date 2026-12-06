@@ -24,8 +24,36 @@ superseded; historical decisions/review outcomes are preserved as history.
 No migration is created or executed by this documentation change.
 
 See [mandatory scope and allocation](architecture/roadmap-mvp-prerequisites-v1.md).
-The full PAC-RM-00 design still requires its separate independent design gate;
-this decision accepts prerequisites/allocation, not unimplemented runtime claims.
+The prerequisite/allocation decision above does not claim runtime implementation.
+The later Owner-approved detailed design and its remaining acceptance gates are
+registered below; the original prerequisite and review evidence remain unchanged.
+
+### PAC-RM-00 — detailed architecture approval (2026-12-06)
+
+The Owner explicitly approved decisions D1–D6 of the exact
+[ADR v2](architecture/pac-rm-00-epic-roadmap-adr-v2-candidate.md) reviewed by
+[PAC-RM-00-GATE-01 independent v2 design PASS](qa/pac-rm-00-gate-01/INDEPENDENT-FOLLOWUP-v2.md).
+Approved SHA-256 bindings:
+
+- ADR v2: `83c4aad6062c76a6f5854897c61ff7a8327eb3481191ed90cbb0e1c859a22011`.
+- [Migration 0030 specification v2](qa/pac-rm-00-gate-01/MIGRATION-0030-SPEC-v2.md):
+  `570f0ca79bff3f4279da73c14ff89787498105c731bda19049b4f33f9a8d69a5`.
+
+[Owner approval and acceptance record](qa/pac-rm-00-accept-01/OWNER-APPROVAL-v1.md)
+is the later authority for approval status. The reviewed ADR/specification and all
+original review/evidence bytes retain their historical PROPOSED/pending labels
+so their exact-hash independent PASS remains valid; those labels describe their
+creation time, not a withdrawal of the later Owner decision. V1 remains FAIL.
+
+PAC-RM-00 is **Owner approved; formal acceptance BLOCKED** pending exact-source
+publication/CI closure recorded in [acceptance report](qa/pac-rm-00-accept-01/REPORT-v1.md).
+The approval fixes Epic lifecycle, bounded metadata, strict pre-work membership,
+immutable approval/FeaturePlan/execution history, frozen completed/cancelled
+membership and migration responsibilities 0030–0033. It grants no AI/executor,
+financial, repository or automatic execution authority. PAC-RM-01 is not started
+and remains blocked in this acceptance task. No SQL migration is created.
+The existing conditional dependency/source disposition remains bounded to its
+reviewed source and expiry; documentation registration does not expand it.
 
 ## Current Owner-approved sequencing — PAC-ROADMAP-UPDATE-03 (2026-11-26)
 
