@@ -1,0 +1,11 @@
+{
+  "head_unchanged": true,
+  "all_source_files_unchanged": 1045,
+  "git_status_unchanged": true,
+  "product_refs_and_stash_unchanged": true,
+  "package_and_lock_unchanged": true,
+  "isolated_audit_copy_unchanged": true,
+  "fresh_signature_matches_integration_snapshot": true,
+  "only_new_artifacts_location": "/private/tmp/PAC-DEPENDENCY-SECURITY-REVIEW-01",
+  "verdict": "CONDITIONAL PASS; implementation/publication prerequisites remain"
+}

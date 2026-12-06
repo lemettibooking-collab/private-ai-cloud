@@ -1,9 +1,9 @@
 ---
-name: PAC Owner UI MVP Verification
+name: PAC Development Line Verification
 'on':
   push:
     branches:
-    - feature/pac-ui-mvp-01
+    - feature/development-agent-module
 permissions:
   contents: read
 env:
@@ -25,13 +25,17 @@ jobs:
       run: |
         set -euo pipefail
         sudo install -d -o root -g root -m 0755 /opt/pac-pilot-guard
-        sudo install -o root -g root -m 0444 scripts/verification/owner-ui-integrity.mjs /opt/pac-pilot-guard/owner-ui-integrity.mjs
-        sudo install -o root -g root -m 0444 docs/qa/pac-ui-mvp-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/baseline-integration-integrity.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/dependency-disposition.mjs /opt/pac-pilot-guard/dependency-disposition.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/dependency-descriptor.json /opt/pac-pilot-guard/dependency-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-full.json /opt/pac-pilot-guard/dependency-full.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-production.json /opt/pac-pilot-guard/dependency-production.json
     - name: Verify exact candidate manifest before execution
       run: |
         set -euo pipefail
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-        node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
     - name: Set up exact Node
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
       with:
@@ -85,11 +89,11 @@ jobs:
         sudo ip6tables -C OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
         sudo -u pacverify id
         sudo -u pacverify test ! -w /opt/pac-pilot-guard
-        sudo -u pacverify test ! -w /opt/pac-pilot-guard/owner-ui-integrity.mjs
+        sudo -u pacverify test ! -w /opt/pac-pilot-guard/baseline-integration-integrity.mjs
         sudo -u pacverify test ! -w /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
     - name: Unit lint typecheck and build
       run: |
-        sudo -u pacverify env -i PATH="$(dirname "$(command -v node)"):/usr/lib/postgresql/16/bin:/usr/bin:/bin" HOME=/home/pacverify PAC_EXPECTED_COMMIT="$GITHUB_SHA" USER=pacverify LOGNAME=pacverify CI=true NEXT_TELEMETRY_DISABLED=1 npm_config_cache=/tmp/pac-auto-verify/npm-cache HTTP_PROXY=http://127.0.0.1:3128 HTTPS_PROXY=http://127.0.0.1:3128 http_proxy=http://127.0.0.1:3128 https_proxy=http://127.0.0.1:3128 NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 NODE_USE_ENV_PROXY=1 bash --noprofile --norc <<'VERIFY'
+        sudo -u pacverify env -i PATH="$(dirname "$(command -v node)"):/usr/lib/postgresql/16/bin:/usr/bin:/bin" HOME=/home/pacverify PAC_EXPECTED_COMMIT="$GITHUB_SHA" USER=pacverify LOGNAME=pacverify CI=true GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" GITHUB_REF="$GITHUB_REF" NEXT_TELEMETRY_DISABLED=1 npm_config_cache=/tmp/pac-auto-verify/npm-cache HTTP_PROXY=http://127.0.0.1:3128 HTTPS_PROXY=http://127.0.0.1:3128 http_proxy=http://127.0.0.1:3128 https_proxy=http://127.0.0.1:3128 NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 NODE_USE_ENV_PROXY=1 bash --noprofile --norc <<'VERIFY'
         set -euo pipefail
         umask 077
         cd /tmp/pac-auto-verify/source
@@ -97,7 +101,7 @@ jobs:
         test "$(node --version)" = v24.22.2
         test "$(npm --version)" = 11.8.0
         test ! -e .env.local
-        node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
         failed=0
         run_stage() {
           name="$1"; shift
@@ -107,8 +111,10 @@ jobs:
           return "$rc"
         }
         run_stage npm-ci npm ci || exit 1
+        run_stage dependency-security node /opt/pac-pilot-guard/dependency-disposition.mjs --trusted-root /opt/pac-pilot-guard --evidence-dir /tmp/pac-auto-verify/audit-evidence || exit 1
         run_stage lint npm run lint || true
         run_stage typecheck npm run typecheck || true
+        run_stage security-boundaries node --test tests/controller-executor-pilot.test.mts tests/owner-controller-pilot.test.mts tests/controller-financial-risk-consent.test.mts tests/owner-development-workflow.test.mts tests/owner-overview-ux.test.mts tests/pilot-unavailable-ux.test.mts || true
         run_stage full-unit npm test || true
         run_stage build npm run build || true
         exit "$failed"
@@ -121,11 +127,59 @@ jobs:
         set -euo pipefail
         if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         cd /tmp/pac-auto-verify/source
-        node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
         git -c core.hooksPath=/dev/null diff --check
         echo PAC_DIFF_CHECK_PASS
         echo PAC_FINAL_INTEGRITY_PASS
         INTEGRITY
+    - name: Export allowlisted evidence as the unprivileged verification user
+      if: "${{ always() }}"
+      run: |
+        python3 - <<'EXPORT'
+        import os, pathlib, subprocess, json, hashlib
+        target=pathlib.Path(os.environ['RUNNER_TEMP'])/('pac-public-evidence-'+os.environ['GITHUB_JOB'])
+        target.mkdir(mode=0o700)
+        reader="""import os,sys,stat
+        p=sys.argv[1]
+        if not os.path.exists(p): sys.exit(3)
+        if os.path.realpath(p)!=p: sys.exit(4)
+        fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+        s=os.fstat(fd)
+        if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or s.st_uid!=os.getuid() or s.st_size>16777216: sys.exit(4)
+        with os.fdopen(fd,'rb') as f: data=f.read(16777217)
+        if len(data)>16777216: sys.exit(4)
+        sys.stdout.buffer.write(data)
+        """
+        required=['audit-full.json','audit-full.stderr.log','audit-full.status.json','audit-production.json','audit-production.stderr.log','audit-production.status.json']
+        audit=required+['disposition-result.json','blocked.json']
+        logs=['npm-ci.log','lint.log','typecheck.log','security-boundaries.log','dependency-security.log','full-unit.log','build.log','full-pg.log']
+        receipt={'files':{},'missing':[],'invalid':[]}
+        for name in audit+logs:
+          source='/tmp/pac-auto-verify/'+('audit-evidence/' if name in audit else '')+name
+          try:
+            result=subprocess.run(['sudo','-u','pacverify','python3','-c',reader,source],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+          except (subprocess.TimeoutExpired,OSError):
+            receipt['invalid'].append(name)
+            continue
+          if result.returncode==0:
+            (target/name).write_bytes(result.stdout)
+            receipt['files'][name]={'sha256':hashlib.sha256(result.stdout).hexdigest(),'bytes':len(result.stdout)}
+          elif result.returncode==3: receipt['missing'].append(name)
+          else: receipt['invalid'].append(name)
+        started=any(name in receipt['files'] for name in required)
+        failed=bool(receipt['invalid']) or (started and not all(name in receipt['files'] for name in required))
+        receipt.update(audits_started=started,export_failed=failed)
+        (target/'export-status.json').write_text(json.dumps(receipt,indent=2)+'\n')
+        if failed: raise SystemExit('PAC_EVIDENCE_EXPORT_BLOCKED')
+        EXPORT
+    - name: Preserve raw audit evidence and verification logs
+      if: "${{ always() }}"
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: pac-development-${{ github.sha }}-${{ github.job }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/pac-public-evidence-${{ github.job }}/
+        if-no-files-found: error
+        retention-days: 30
     - name: Remove disposable verification resources
       if: "${{ always() }}"
       run: |
@@ -175,13 +229,17 @@ jobs:
       run: |
         set -euo pipefail
         sudo install -d -o root -g root -m 0755 /opt/pac-pilot-guard
-        sudo install -o root -g root -m 0444 scripts/verification/owner-ui-integrity.mjs /opt/pac-pilot-guard/owner-ui-integrity.mjs
-        sudo install -o root -g root -m 0444 docs/qa/pac-ui-mvp-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/baseline-integration-integrity.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/dependency-disposition.mjs /opt/pac-pilot-guard/dependency-disposition.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/dependency-descriptor.json /opt/pac-pilot-guard/dependency-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-full.json /opt/pac-pilot-guard/dependency-full.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-production.json /opt/pac-pilot-guard/dependency-production.json
     - name: Verify exact candidate manifest before execution
       run: |
         set -euo pipefail
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-        node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
     - name: Verify required historical baselines
       run: |
         set -euo pipefail
@@ -254,7 +312,7 @@ jobs:
         sudo ip6tables -C OUTPUT -m owner --uid-owner "$verify_uid" -j REJECT
         sudo -u pacverify id
         sudo -u pacverify test ! -w /opt/pac-pilot-guard
-        sudo -u pacverify test ! -w /opt/pac-pilot-guard/owner-ui-integrity.mjs
+        sudo -u pacverify test ! -w /opt/pac-pilot-guard/baseline-integration-integrity.mjs
         sudo -u pacverify test ! -w /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
     - name: Provision PostgreSQL16
       run: |-
@@ -263,7 +321,7 @@ jobs:
         /usr/lib/postgresql/16/bin/postgres --version
     - name: Full PostgreSQL verification
       run: |
-        sudo -u pacverify env -i PATH="$(dirname "$(command -v node)"):/usr/lib/postgresql/16/bin:/usr/bin:/bin" HOME=/home/pacverify PAC_EXPECTED_COMMIT="$GITHUB_SHA" USER=pacverify LOGNAME=pacverify CI=true NEXT_TELEMETRY_DISABLED=1 npm_config_cache=/tmp/pac-auto-verify/npm-cache HTTP_PROXY=http://127.0.0.1:3128 HTTPS_PROXY=http://127.0.0.1:3128 http_proxy=http://127.0.0.1:3128 https_proxy=http://127.0.0.1:3128 NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 NODE_USE_ENV_PROXY=1 bash --noprofile --norc <<'VERIFY'
+        sudo -u pacverify env -i PATH="$(dirname "$(command -v node)"):/usr/lib/postgresql/16/bin:/usr/bin:/bin" HOME=/home/pacverify PAC_EXPECTED_COMMIT="$GITHUB_SHA" USER=pacverify LOGNAME=pacverify CI=true GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" GITHUB_REF="$GITHUB_REF" NEXT_TELEMETRY_DISABLED=1 npm_config_cache=/tmp/pac-auto-verify/npm-cache HTTP_PROXY=http://127.0.0.1:3128 HTTPS_PROXY=http://127.0.0.1:3128 http_proxy=http://127.0.0.1:3128 https_proxy=http://127.0.0.1:3128 NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 NODE_USE_ENV_PROXY=1 bash --noprofile --norc <<'VERIFY'
         set -euo pipefail
         umask 077
         cd /tmp/pac-auto-verify/source
@@ -271,7 +329,7 @@ jobs:
         test "$(node --version)" = v24.22.2
         test "$(npm --version)" = 11.8.0
         test ! -e .env.local
-        node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
         failed=0
         run_stage() {
           name="$1"; shift
@@ -281,6 +339,7 @@ jobs:
           return "$rc"
         }
         run_stage npm-ci npm ci || exit 1
+        run_stage dependency-security node /opt/pac-pilot-guard/dependency-disposition.mjs --trusted-root /opt/pac-pilot-guard --evidence-dir /tmp/pac-auto-verify/audit-evidence || exit 1
         postgres --version
         initdb --version
         postgres --version | grep -Eq 'PostgreSQL\) 16\.'
@@ -327,11 +386,59 @@ jobs:
         set -euo pipefail
         if [ ! -d /tmp/pac-auto-verify/source ]; then echo SOURCE_SETUP_MISSING; exit 1; fi
         cd /tmp/pac-auto-verify/source
-        node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
         git -c core.hooksPath=/dev/null diff --check
         echo PAC_DIFF_CHECK_PASS
         echo PAC_FINAL_INTEGRITY_PASS
         INTEGRITY
+    - name: Export allowlisted evidence as the unprivileged verification user
+      if: "${{ always() }}"
+      run: |
+        python3 - <<'EXPORT'
+        import os, pathlib, subprocess, json, hashlib
+        target=pathlib.Path(os.environ['RUNNER_TEMP'])/('pac-public-evidence-'+os.environ['GITHUB_JOB'])
+        target.mkdir(mode=0o700)
+        reader="""import os,sys,stat
+        p=sys.argv[1]
+        if not os.path.exists(p): sys.exit(3)
+        if os.path.realpath(p)!=p: sys.exit(4)
+        fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+        s=os.fstat(fd)
+        if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or s.st_uid!=os.getuid() or s.st_size>16777216: sys.exit(4)
+        with os.fdopen(fd,'rb') as f: data=f.read(16777217)
+        if len(data)>16777216: sys.exit(4)
+        sys.stdout.buffer.write(data)
+        """
+        required=['audit-full.json','audit-full.stderr.log','audit-full.status.json','audit-production.json','audit-production.stderr.log','audit-production.status.json']
+        audit=required+['disposition-result.json','blocked.json']
+        logs=['npm-ci.log','lint.log','typecheck.log','security-boundaries.log','dependency-security.log','full-unit.log','build.log','full-pg.log']
+        receipt={'files':{},'missing':[],'invalid':[]}
+        for name in audit+logs:
+          source='/tmp/pac-auto-verify/'+('audit-evidence/' if name in audit else '')+name
+          try:
+            result=subprocess.run(['sudo','-u','pacverify','python3','-c',reader,source],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+          except (subprocess.TimeoutExpired,OSError):
+            receipt['invalid'].append(name)
+            continue
+          if result.returncode==0:
+            (target/name).write_bytes(result.stdout)
+            receipt['files'][name]={'sha256':hashlib.sha256(result.stdout).hexdigest(),'bytes':len(result.stdout)}
+          elif result.returncode==3: receipt['missing'].append(name)
+          else: receipt['invalid'].append(name)
+        started=any(name in receipt['files'] for name in required)
+        failed=bool(receipt['invalid']) or (started and not all(name in receipt['files'] for name in required))
+        receipt.update(audits_started=started,export_failed=failed)
+        (target/'export-status.json').write_text(json.dumps(receipt,indent=2)+'\n')
+        if failed: raise SystemExit('PAC_EVIDENCE_EXPORT_BLOCKED')
+        EXPORT
+    - name: Preserve raw audit evidence and verification logs
+      if: "${{ always() }}"
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: pac-development-${{ github.sha }}-${{ github.job }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/pac-public-evidence-${{ github.job }}/
+        if-no-files-found: error
+        retention-days: 30
     - name: Remove disposable verification resources
       if: "${{ always() }}"
       run: |
@@ -386,12 +493,16 @@ jobs:
       run: |
         set -euo pipefail
         sudo install -d -o root -g root -m 0755 /opt/pac-pilot-guard
-        sudo install -o root -g root -m 0444 scripts/verification/owner-ui-integrity.mjs /opt/pac-pilot-guard/owner-ui-integrity.mjs
-        sudo install -o root -g root -m 0444 docs/qa/pac-ui-mvp-01/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/baseline-integration-integrity.mjs /opt/pac-pilot-guard/baseline-integration-integrity.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/CANDIDATE-MANIFEST.sha256 /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+        sudo install -o root -g root -m 0444 scripts/verification/dependency-disposition.mjs /opt/pac-pilot-guard/dependency-disposition.mjs
+        sudo install -o root -g root -m 0444 docs/qa/pac-baseline-integration-03/dependency-descriptor.json /opt/pac-pilot-guard/dependency-descriptor.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-full.json /opt/pac-pilot-guard/dependency-full.json
+        sudo install -o root -g root -m 0444 docs/qa/pac-dependency-security-review-01/audit-production.json /opt/pac-pilot-guard/dependency-production.json
     - name: Integrity before disposable Docker check
-      run: node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+      run: node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
     - name: Verify container modules and persistent disabled receipt
       run: node scripts/verification/pilot-container.mjs
     - name: Integrity after disposable Docker check
       if: "${{ always() }}"
-      run: node /opt/pac-pilot-guard/owner-ui-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256
+      run: node /opt/pac-pilot-guard/baseline-integration-integrity.mjs --trusted-manifest /opt/pac-pilot-guard/CANDIDATE-MANIFEST.sha256

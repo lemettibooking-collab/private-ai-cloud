@@ -1,0 +1,12 @@
+{
+  "finding": "GATE-01",
+  "actual_prepared_helper_sha256": "b29e3a79fa2af608ef598a3e07d70b7feab8bb9be63f8512820366103b3eded2",
+  "fake_npm_full_exit": 1,
+  "fake_npm_production_exit": 0,
+  "helper_exit": 0,
+  "raw_audit_json_present_in_output": false,
+  "advisory_ids_present_in_output": false,
+  "raw_json_persisted_by_helper": false,
+  "scope": "actual helper, isolated synthetic transport, no network/dependency modification",
+  "assertion": "confirmed output/evidence omission; not proof of safe current audit signature"
+}

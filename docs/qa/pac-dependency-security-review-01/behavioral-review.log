@@ -1,0 +1,15 @@
+PASS linux actual parser skips Windows escaping: npm
+PASS linux actual parser skips Windows escaping: npm install
+PASS linux actual parser skips Windows escaping: "tool.cmd"
+PASS darwin actual parser skips Windows escaping: npm
+PASS darwin actual parser skips Windows escaping: npm install
+PASS darwin actual parser skips Windows escaping: "tool.cmd"
+PASS simulated win32 positive control reaches actual cmd escaping
+PASS installed PostCSS8.5.15 reads synthetic external absolute .map with from unset
+PASS installed PostCSS8.5.15 reads synthetic traversal .map with from set
+PASS installed Next PostCSS8.5.23 denies absolute .map with from unset
+PASS installed Next PostCSS8.5.23 denies external traversal .map with from set
+PASS PostCSS8.5.23 positive control permits in-directory .map
+PASS explicit map:false blocks old parser external auto-load
+PASS installed minimatch escape is unsuitable as an authorization literal escape
+RESULT 14 PASS; no real subprocess/provider/VPS access

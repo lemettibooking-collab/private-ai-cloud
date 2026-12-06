@@ -1,0 +1,28 @@
+{
+  "full": {
+    "exit": 1,
+    "seconds": 2.99,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 1,
+      "critical": 1,
+      "total": 10
+    },
+    "error": null
+  },
+  "production": {
+    "exit": 0,
+    "seconds": 0.92,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "error": null
+  }
+}

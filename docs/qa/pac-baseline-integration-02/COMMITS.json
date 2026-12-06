@@ -1,0 +1,121 @@
+{
+  "branch": "feature/development-agent-module",
+  "baseline": "c778790777db18bf97d397ee97fca8cdd5e7cb28",
+  "head": "52814a18d9d4376d23e2888295deb34ada6a69af",
+  "head_tree": "1452479ba7f6b48ea767a9ccbd0a42abe1b45027",
+  "commits": [
+    {
+      "commit": "aacc7a0cd7101400551f4929d7270a3ca5f95593",
+      "tree": "b2df8bba0e869f71daf1e339e867cacc8d4f21d0",
+      "parent": "c778790777db18bf97d397ee97fca8cdd5e7cb28",
+      "subject": "fix(ui): explain unavailable Pilot prerequisites",
+      "paths": {
+        "app/workflows/development-execution/pilot/page.tsx": {
+          "mode": "100644",
+          "git_blob": "bcb5e1d872542d92dab34f5968f60ccdd3796cd3",
+          "sha256": "6c4d64644d92acb360c23bb0e40c972da245648db19ba0ab01ec5c3d119ac75a",
+          "bytes": 2733
+        },
+        "lib/i18n/controller-pilot-copy.ts": {
+          "mode": "100644",
+          "git_blob": "4667cee9240685593464b14a61de98863b0d9c91",
+          "sha256": "e1c7f7e3b7923c11ad2f808de6f854ac5f7896fc664e7e0dfd38c6ad49c92ba1",
+          "bytes": 4478
+        },
+        "tests/pg/owner-controller-pilot.test.mts": {
+          "mode": "100644",
+          "git_blob": "99424721a9ba466a5a04a3495838b16034df29d4",
+          "sha256": "2f7c1e619e283a74a799becbdfb0565a165041f8e03c1af5f72958ff47801f5c",
+          "bytes": 12005
+        },
+        "tests/pilot-unavailable-ux.test.mts": {
+          "mode": "100644",
+          "git_blob": "c93f191132431aa8e2691d5a2391abfc17989be8",
+          "sha256": "985f4368b7e158db9a54973edbd311e908c6f3e2d1e2c06f5009d59238efcd3d",
+          "bytes": 3056
+        }
+      }
+    },
+    {
+      "commit": "52814a18d9d4376d23e2888295deb34ada6a69af",
+      "tree": "1452479ba7f6b48ea767a9ccbd0a42abe1b45027",
+      "parent": "aacc7a0cd7101400551f4929d7270a3ca5f95593",
+      "subject": "feat(ui): consolidate reviewed Owner Console overviews",
+      "paths": {
+        "app/security/loading.tsx": {
+          "mode": "100644",
+          "git_blob": "33cbdc34542089ba2f135c55be2bb1bf4f5e613d",
+          "sha256": "4867c9464dc44db6b2476c834cb6ca9770e0d049bc651b7f7d737e3f1a13942c",
+          "bytes": 304
+        },
+        "app/security/page.tsx": {
+          "mode": "100644",
+          "git_blob": "166e688fe625b38a8dfa7b99ff3998be54785930",
+          "sha256": "7ed0695135462c538788e6c123c719f1e26f297530c5cb6d748542b5131d3b80",
+          "bytes": 1220
+        },
+        "app/settings/loading.tsx": {
+          "mode": "100644",
+          "git_blob": "33cbdc34542089ba2f135c55be2bb1bf4f5e613d",
+          "sha256": "4867c9464dc44db6b2476c834cb6ca9770e0d049bc651b7f7d737e3f1a13942c",
+          "bytes": 304
+        },
+        "app/settings/page.tsx": {
+          "mode": "100644",
+          "git_blob": "3a946da63210fad0be5cee574ebdcba4d27fc16b",
+          "sha256": "fa80b47d34cf52bcc3c97daa888c9860866e3f3841b2a533348662d7c2d0c50e",
+          "bytes": 1167
+        },
+        "app/usage/loading.tsx": {
+          "mode": "100644",
+          "git_blob": "33cbdc34542089ba2f135c55be2bb1bf4f5e613d",
+          "sha256": "4867c9464dc44db6b2476c834cb6ca9770e0d049bc651b7f7d737e3f1a13942c",
+          "bytes": 304
+        },
+        "app/usage/page.tsx": {
+          "mode": "100644",
+          "git_blob": "fd9463ac5f202b09469d65ada7eefce809e60882",
+          "sha256": "4387c12c53cded3ab9932584dd8b5ebe9cc6ab157e673ec4e2de9ca66dd12d53",
+          "bytes": 1072
+        },
+        "components/domain/owner-console/platform-overviews.tsx": {
+          "mode": "100644",
+          "git_blob": "08c37e1329c4ce304c42b41a3822456a22a2a6fe",
+          "sha256": "06a520f9fdd082e7ec98a7fba91dc42ea3a2ee0e2ed5ef7e29f48e1b7c161f95",
+          "bytes": 14368
+        },
+        "components/domain/owner-console/platform-presentation.ts": {
+          "mode": "100644",
+          "git_blob": "8a6ff465cdd9cd57d789f7c3c2935f0b89570273",
+          "sha256": "b95062c3e95fba95bca068b1770e4f34fc581cb0103cdeedefc68676308cd7ea",
+          "bytes": 952
+        },
+        "components/shell/topbar.tsx": {
+          "mode": "100644",
+          "git_blob": "4ef2c3cda5d1a056397e096b47298486f89ab514",
+          "sha256": "b5d0562470279a73556f477e23789c92e255935dc4b8b5b840d62ffd0e483afc",
+          "bytes": 6628
+        },
+        "lib/i18n/owner-overview-copy.ts": {
+          "mode": "100644",
+          "git_blob": "d674a3930094d96285554a8279fb04ba2709aa1b",
+          "sha256": "854cbbbd67d58e47400050168ab21ffb5da105bce88259ae7210ee18ce898427",
+          "bytes": 17644
+        },
+        "tests/fixtures/owner-overview-ui.mts": {
+          "mode": "100644",
+          "git_blob": "1d3958f17d1481edd0ef685feaf5db77fa3fb184",
+          "sha256": "6f5190545886e3e48903714e2bba3b3a23eae6f47711b042b1fcfd90705af6c0",
+          "bytes": 5944
+        },
+        "tests/owner-overview-ux.test.mts": {
+          "mode": "100644",
+          "git_blob": "a4a66401b0ddf2d6e7faf176b3b63dd4b5539f33",
+          "sha256": "736f017957c95ffa2203d6cd297103e91f3adfc9e399bdd030f82e80a35e07f4",
+          "bytes": 14720
+        }
+      }
+    }
+  ],
+  "published": false
+}

@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "name": "linux actual parser skips Windows escaping: npm",
+      "status": "PASS"
+    },
+    {
+      "name": "linux actual parser skips Windows escaping: npm install",
+      "status": "PASS"
+    },
+    {
+      "name": "linux actual parser skips Windows escaping: \"tool.cmd\"",
+      "status": "PASS"
+    },
+    {
+      "name": "darwin actual parser skips Windows escaping: npm",
+      "status": "PASS"
+    },
+    {
+      "name": "darwin actual parser skips Windows escaping: npm install",
+      "status": "PASS"
+    },
+    {
+      "name": "darwin actual parser skips Windows escaping: \"tool.cmd\"",
+      "status": "PASS"
+    },
+    {
+      "name": "simulated win32 positive control reaches actual cmd escaping",
+      "status": "PASS"
+    },
+    {
+      "name": "installed PostCSS8.5.15 reads synthetic external absolute .map with from unset",
+      "status": "PASS"
+    },
+    {
+      "name": "installed PostCSS8.5.15 reads synthetic traversal .map with from set",
+      "status": "PASS"
+    },
+    {
+      "name": "installed Next PostCSS8.5.23 denies absolute .map with from unset",
+      "status": "PASS"
+    },
+    {
+      "name": "installed Next PostCSS8.5.23 denies external traversal .map with from set",
+      "status": "PASS"
+    },
+    {
+      "name": "PostCSS8.5.23 positive control permits in-directory .map",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit map:false blocks old parser external auto-load",
+      "status": "PASS"
+    },
+    {
+      "name": "installed minimatch escape is unsuitable as an authorization literal escape",
+      "status": "PASS"
+    }
+  ],
+  "pass": 14,
+  "fail": 0,
+  "nativeWindowsExecution": false,
+  "realSubprocessesSpawned": 0,
+  "networkCalls": 0,
+  "onlySyntheticMapFilesRead": true
+}

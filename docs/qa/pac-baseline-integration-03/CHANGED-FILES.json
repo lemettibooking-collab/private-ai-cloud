@@ -1,0 +1,1000 @@
+{
+  "c778790777db18bf97d397ee97fca8cdd5e7cb28": [
+    {
+      "path": ".github/workflows/pac-owner-ui.yml",
+      "mode": "100644",
+      "sha256": "3a4052e92f42c32d2037887c5f71af68c3b0b03ba1be21b10bcde7a8cedb9a7c"
+    },
+    {
+      "path": "app/security/loading.tsx",
+      "mode": "100644",
+      "sha256": "4867c9464dc44db6b2476c834cb6ca9770e0d049bc651b7f7d737e3f1a13942c"
+    },
+    {
+      "path": "app/security/page.tsx",
+      "mode": "100644",
+      "sha256": "7ed0695135462c538788e6c123c719f1e26f297530c5cb6d748542b5131d3b80"
+    },
+    {
+      "path": "app/settings/loading.tsx",
+      "mode": "100644",
+      "sha256": "4867c9464dc44db6b2476c834cb6ca9770e0d049bc651b7f7d737e3f1a13942c"
+    },
+    {
+      "path": "app/settings/page.tsx",
+      "mode": "100644",
+      "sha256": "fa80b47d34cf52bcc3c97daa888c9860866e3f3841b2a533348662d7c2d0c50e"
+    },
+    {
+      "path": "app/usage/loading.tsx",
+      "mode": "100644",
+      "sha256": "4867c9464dc44db6b2476c834cb6ca9770e0d049bc651b7f7d737e3f1a13942c"
+    },
+    {
+      "path": "app/usage/page.tsx",
+      "mode": "100644",
+      "sha256": "4387c12c53cded3ab9932584dd8b5ebe9cc6ab157e673ec4e2de9ca66dd12d53"
+    },
+    {
+      "path": "app/workflows/development-execution/pilot/page.tsx",
+      "mode": "100644",
+      "sha256": "6c4d64644d92acb360c23bb0e40c972da245648db19ba0ab01ec5c3d119ac75a"
+    },
+    {
+      "path": "components/domain/owner-console/platform-overviews.tsx",
+      "mode": "100644",
+      "sha256": "06a520f9fdd082e7ec98a7fba91dc42ea3a2ee0e2ed5ef7e29f48e1b7c161f95"
+    },
+    {
+      "path": "components/domain/owner-console/platform-presentation.ts",
+      "mode": "100644",
+      "sha256": "b95062c3e95fba95bca068b1770e4f34fc581cb0103cdeedefc68676308cd7ea"
+    },
+    {
+      "path": "components/shell/topbar.tsx",
+      "mode": "100644",
+      "sha256": "b5d0562470279a73556f477e23789c92e255935dc4b8b5b840d62ffd0e483afc"
+    },
+    {
+      "path": "docs/AI_Infrastructure_Architecture_Decision_Orchestrator\u00a0\u2014 \u043a\u043e\u043f\u0438\u044f.md",
+      "mode": "100644",
+      "sha256": "209124dafbc4f5d3f73eb558105ede1d6360ba40ac86a9b9c6673ec69747028a"
+    },
+    {
+      "path": "docs/README.md",
+      "mode": "100644",
+      "sha256": "879c9d239e25f693fb01f8e833d349fae21b5075b22c61b23463b064120787d7"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "mode": "100644",
+      "sha256": "3fe66dc78c84540268fb38508f7b8960b3ff4f65619f7ff90fca3b577285638d"
+    },
+    {
+      "path": "docs/architecture/roadmap-mvp-prerequisites-v1.md",
+      "mode": "100644",
+      "sha256": "018027abe3434a31ff8a401dfd84e5435bc8a6e22f340220ec3aa1c9d1dc12ee"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/CANDIDATE-MANIFEST.sha256",
+      "mode": "100644",
+      "sha256": "735244e80876a89eceb65e02a3b49e829e18e58d4f326c55dbeac88b6f8a26cf"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/COMMITS.json",
+      "mode": "100644",
+      "sha256": "d0c0c19888d3e30637b500e48ca8af8a1a74b825204457901076e5d07d9095a3"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/DEPENDENCY-DRIFT.json",
+      "mode": "100644",
+      "sha256": "e5dfe25a3f4704932a909db26fd3ab2b76956530399f89510aa136c62325516b"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/HEAD-FILES.json",
+      "mode": "100644",
+      "sha256": "2f098ab46ad7f5948b8b345dafecf9271f88c383daae6b93935a5ba960bc7fa7"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/PRESERVED-EXCLUDED.json",
+      "mode": "100644",
+      "sha256": "c4f3881c9148050b9f9fee4e126e71d86b87dfbeb2c4949785186c710406de5f"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/REPORT.md",
+      "mode": "100644",
+      "sha256": "86cdc4250ba0a746932eb1041c87e5aff6c9a0ac6d7dc539a48e505c05728139"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "2a8287e2f28b2e07a556ef1caed8b9f98a3697abcb17a731e5c38c40f2f145e2"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/CANDIDATE-MANIFEST.sha256",
+      "mode": "100644",
+      "sha256": null,
+      "binding": "committed Git blob; avoid recursive hash"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/CHANGED-FILES.json",
+      "mode": "100644",
+      "sha256": null,
+      "binding": "committed Git blob; avoid recursive hash"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/LOCAL-VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "275d44991c390663048e6e1865656adb77688b0f59a5bc695d81724ca644215f"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/PREFLIGHT.json",
+      "mode": "100644",
+      "sha256": "001039039d8b8d5d43ff21e8a83f73434efebe51da8044667fd65301fbf16c6a"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/REPORT.md",
+      "mode": "100644",
+      "sha256": "8d26cbfe1be106a6b2da7f0744e52996434ed5e6c89eca1527c0c4f5108b8d45"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/SOURCE-SCOPE-VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "03c5292a1fa343face5e412bd0d29fe7e8de41a4a8ce0b29a0ccee0daf14c6db"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/dependency-descriptor.json",
+      "mode": "100644",
+      "sha256": "9ecef693acef0a3d8c45eed6896e736c1a0eb15cf54dc0087f567cc62dbcfde5"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/CLI-DARWIN.log",
+      "mode": "100644",
+      "sha256": "a798686c89c833d6ea591fa781f245e198ea84725562c4d1615e874b014c7bfc"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EFFECTS-ASSESSMENT.json",
+      "mode": "100644",
+      "sha256": "794b79288f98bcaa6b8edcb18350c8e4c35686e2359a0954df623841caa8b032"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "4909caf42959b6aeb7cf0df82e5ba0d3398f723fc809f7ca67314a79a6b44cf4"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EXPORT-RESULTS.json",
+      "mode": "100644",
+      "sha256": "400fec00e06624b0a21e1ca33a236d90801f24a07dbfe02735cc079c317d6750"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EXTRA-EVIDENCE-RESULTS.json",
+      "mode": "100644",
+      "sha256": "19cc6c775e4d592ba22d526c01a52d120af2d10de668f6bb3fa1b75e15690793"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/FINAL-REVIEW.json",
+      "mode": "100644",
+      "sha256": "252d8b222db9f2c1dedac95066bd6f0752f444b88a687e42a845046ed3f4cf07"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/FINAL-REVIEW.md",
+      "mode": "100644",
+      "sha256": "7ac612d2c5276b93c79337e11a7f9df5da3f1721abf62e854ad06e23f77b1b52"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/FINITE-EFFECTS-AND-EVIDENCE.json",
+      "mode": "100644",
+      "sha256": "2f0a7434251d28a6adefd7b5427fc85a6b07099d81ed0c2cf27f9db8aaabad4b"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/RESULTS.json",
+      "mode": "100644",
+      "sha256": "32ffd5d0cbae2a09ca9b71bda69d25deb1c21db6b87270148bd8c1abda9f998d"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/SOURCE-FENCE-RESULTS.json",
+      "mode": "100644",
+      "sha256": "ca96a9c0de9d214b0b42b5402b38e7b03da1f679198676e03b61c373d8bf5574"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/existing-tests-final.log",
+      "mode": "100644",
+      "sha256": "92f6c4db946d4a3a52bb35a3d83fe00113881d3e6801af30013b2bb53cd43df7"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/existing-tests-final2.log",
+      "mode": "100644",
+      "sha256": "db74a571d9648a49151b99f870d6aa9202ef0a23b187f590e1595b078e268c98"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/existing-tests.log",
+      "mode": "100644",
+      "sha256": "f9765312117fd47122dc3b2192ef1692253c32ccf596d8dbc566a4680a3ac98e"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/export-attacks.py",
+      "mode": "100644",
+      "sha256": "dfc66e9388f8dc6355212148b74da0cd14e0266fde65d44c3b81d2468f2f68b8"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/extra-evidence-checks.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "fe59c5a98baf9e2d2c6b082d287fa1ef66f92e97a3770170a1aa14ef77a9a320"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/finite-effects.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "34927d474b5e771bf85a77ace87411cbffff28588ca795e8536afd78d3d54fc8"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/independent-verifier.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "cf0d0f15bc5d01754509e11d7831ebb5eda5a244d8e09b0c66aee6e01cac7d19"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/source-fence-attacks-final.log",
+      "mode": "100644",
+      "sha256": "24cacc9e986d5e5dc036054ffdaf1864a07a9449a8df90af5d36f0cd0f66b950"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/source-fence-attacks.log",
+      "mode": "100644",
+      "sha256": "c7eacfb66ebfd93861dab3ef6e1a1bff0e86a88073dc8aa5f1a2626ae4d0254a"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/source-fence-attacks.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "0e7c457fccc0776ca0ec242e138b9f3d3b0c6f50e18f590a0eea9e52ea176f14"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/write-final-report.py",
+      "mode": "100644",
+      "sha256": "9378c592a4db6fdbc302345d91132a31c8a1254d30f578897d833def19d7e4ee"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "955dbfb8e0118b86f912947538d0afb44b9a5f8cc7e6bdf302870553e7ea82fb"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/PG-RERUN-RESULT.json",
+      "mode": "100644",
+      "sha256": "476568dffd5ec1306e0042d629b3d1a7081d58cebf60fc5481a1ab58602c80dd"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/PG-RESULT.json",
+      "mode": "100644",
+      "sha256": "6d97ff7ec4f913a8aeba4d1ff08725667230a6d4340ac1ca2cb19128c4fd9842"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/build.log.gz",
+      "mode": "100644",
+      "sha256": "321339418d7806827b65edb2128254cd3d9690249fdefa79af5787aaa302b44c"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/dependency-local-verification-final.log.gz",
+      "mode": "100644",
+      "sha256": "ee156bf8e055189f77030b98513a53854574e0157784269482e54c9fe6483a68"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/gate-unit-final.log.gz",
+      "mode": "100644",
+      "sha256": "170590535882996b5969dacd7551794dc48a85173b1dd610d783a56225e0d0dd"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/lint-final.log.gz",
+      "mode": "100644",
+      "sha256": "45016a336cf9e3f1adbf6c85464337b3c94469850b69fb071662c03ebd66d4c9"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/npm-ci.log.gz",
+      "mode": "100644",
+      "sha256": "c7aa2088731ac9769bfc339e65080276d24673db756af8fbdae66d00da079af3"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/pg-focused-rerun.log.gz",
+      "mode": "100644",
+      "sha256": "9c70d1898f4ed78867363080a335c48598667b77e6239c6305b5a2543009bc8e"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/pg-full-rerun.log.gz",
+      "mode": "100644",
+      "sha256": "663fe21e0902a45bf2cefa563ebb64e076c0a9fa75abd25bfbaf6d7af7bbb8d0"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/pg.log.gz",
+      "mode": "100644",
+      "sha256": "cf74c258b26ef8a6cf236529c01b3c8ed5fbed74f59e60f72e924878b7cb4ac3"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/typecheck-final.log.gz",
+      "mode": "100644",
+      "sha256": "faddccf51341126e74f35a2da39b1c28b4ee1d9df4b40a38ee12cb008bc04576"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/unit-final.log.gz",
+      "mode": "100644",
+      "sha256": "069432e97adb56a5f137f34e1cb9c44e268416355e0d84dc6b16aa1ab4b420ef"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-AUDIT-STATUS.json",
+      "mode": "100644",
+      "sha256": "7564644ee7de02fec9c48fc4ced6ced5c3fedc4b980deb2d4e10bfdb1cd991b6"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-EFFECTS-DRIFT.json",
+      "mode": "100644",
+      "sha256": "3b22e43b7ef1537558e6619301118a63810375f293da19e228e0cbb2117dfbb0"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-full.json",
+      "mode": "100644",
+      "sha256": "0288fad728b16ae3f292c83fb865783aedeaa3a541759cacf5fca9a29088e376"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-full.stderr.log",
+      "mode": "100644",
+      "sha256": "7360af5a7522315a264354d6acf7f69dea315f9c633c66e5c840db1e07fd0ca2"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-production.json",
+      "mode": "100644",
+      "sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-production.stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/AUDIT-RESULTS.json",
+      "mode": "100644",
+      "sha256": "64cdcd116009f7a8eeefcf317d9ba794891f1c5a1301cf3fc3b5ad34ee2d2219"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/BEFORE.json",
+      "mode": "100644",
+      "sha256": "600ebc0ef11ca0185339ab33825bee9643f5e50c9079bb8641f49ae443c6f01b"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/BEHAVIORAL-RESULTS.json",
+      "mode": "100644",
+      "sha256": "cee9a788f4868f11dad31f9c34e0494092af6b0b9b564580f1bacdd7fb2451fd"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/COMMAND-BOUNDARY-RESULTS.json",
+      "mode": "100644",
+      "sha256": "b6c66df392e3bbbcd807493c19450c66b6bee24a0ab79bcadfc64fad7defd063"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/COMPLETE-FINDINGS.json",
+      "mode": "100644",
+      "sha256": "b1924a6696b82bceb2a9da8aea085877e521d5b2e665840f9bb01d90cff0137e"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/DISPOSITION.json",
+      "mode": "100644",
+      "sha256": "9cb4c17d04c6d6a8c875993d23cdae95571c0e14d12d641ed1874893f5dd8152"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "b5b6844f53d4e56b3990b637328d1715a207cb3c6306238ae8350c47f3d6f6df"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/EXACT-SPAWN-GRAPH.json",
+      "mode": "100644",
+      "sha256": "aa6746d16327b55bffcb541442fa570a80239ad47b1283d2963dc360e13baf69"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/GATE-OUTPUT-FINDING.json",
+      "mode": "100644",
+      "sha256": "eb96f2e8eacdd2b8c0296986e96fcfebfcb527a4ac024e92b4c416424ddcd6ca"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/READ-ONLY-VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "4ebeddc10520a1ae2848ad2a831e8a51c8dfc9728f4272427b2081f4bdfc694a"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/REPORT.txt",
+      "mode": "100644",
+      "sha256": "823b0b5e959f77fcae8b313d5e744f84e950e33f0205befca9fae4c8d1b70d76"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/STORAGE-MAP.json",
+      "mode": "100644",
+      "sha256": "1833bfac5df6452c4d84b395aa4575271407db13ceb86fe3464c915131b0abb4"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-full-stderr.log",
+      "mode": "100644",
+      "sha256": "7360af5a7522315a264354d6acf7f69dea315f9c633c66e5c840db1e07fd0ca2"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-full.json",
+      "mode": "100644",
+      "sha256": "c586d5b2ea6b61dd2707c7681d6830763d0ed03686efce71d641fe52ad3f1d18"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-production-stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-production.json",
+      "mode": "100644",
+      "sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/behavioral-review.log",
+      "mode": "100644",
+      "sha256": "91022d30113a7d10b02711d6a868efa1c0b1db5c629a0bda0c41908c862b6f1c"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/behavioral-review.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "1fda73a176b4ab18374784c2cb7d6a0da38e1fac26eb01db94c56d35782d2c1f"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/command-boundary-review.log",
+      "mode": "100644",
+      "sha256": "4337ab5038f00ddae44631233c8a06cfbe2d01c025a98febee231c37200591c1"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/command-boundary-review.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "fdade93d7565ff66f94c208a15d97d54a6045b8b3d16a7775f9f8d23b71e850f"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/cross-spawn-7.1.1.json",
+      "mode": "100644",
+      "sha256": "b17bbbd0ba2caa54b87a5b3633df552f47cf98cefed0898ce61fb281ee6c860c"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/gate-actual-stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/gate-actual-stdout.log",
+      "mode": "100644",
+      "sha256": "fccebead107f958a8693d8e0c485ae6da1c15324a0434106daebe86ab9170c20"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/gate-output-review.py",
+      "mode": "100644",
+      "sha256": "eb00b4c3b2107a6e5b02fbc2e401b7b08dcfb71aa7b90a208f8ca07ccfba280f"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/installed-graph.json",
+      "mode": "100644",
+      "sha256": "0efe271c047b8b80219bf26f7847ebe479c815648162b03edf598399c84e683d"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/npm-ls-stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/tailwind-postcss-4.3.2.json",
+      "mode": "100644",
+      "sha256": "94a390a534afdc61f713fcd087f7a304ad42bc67b949e5da868fa01a84263213"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/typescript-estree-latest.json",
+      "mode": "100644",
+      "sha256": "c1aae7e0c7b4b48bf3de8d0fdba21378750c5eb7e14fba30d6df164798410f7e"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/write-review.py",
+      "mode": "100644",
+      "sha256": "d62b108d445fcd6be706d830271af9e2ded1a14f0cfcd86c6bf22f5b2ca8a63a"
+    },
+    {
+      "path": "lib/i18n/controller-pilot-copy.ts",
+      "mode": "100644",
+      "sha256": "e1c7f7e3b7923c11ad2f808de6f854ac5f7896fc664e7e0dfd38c6ad49c92ba1"
+    },
+    {
+      "path": "lib/i18n/owner-overview-copy.ts",
+      "mode": "100644",
+      "sha256": "854cbbbd67d58e47400050168ab21ffb5da105bce88259ae7210ee18ce898427"
+    },
+    {
+      "path": "scripts/verification/baseline-integration-integrity.mjs",
+      "mode": "100644",
+      "sha256": "443baa10312ccdc4e8598561ec2b6e46145f0fdb4e786a3d176cd488f778ead2"
+    },
+    {
+      "path": "scripts/verification/dependency-disposition.mjs",
+      "mode": "100644",
+      "sha256": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c"
+    },
+    {
+      "path": "tests/dependency-disposition.test.mts",
+      "mode": "100644",
+      "sha256": "b1b1d42b3d295ae3d7c846021d345d95557e8a617f4872bbe4a598681fc0de30"
+    },
+    {
+      "path": "tests/fixtures/owner-overview-ui.mts",
+      "mode": "100644",
+      "sha256": "6f5190545886e3e48903714e2bba3b3a23eae6f47711b042b1fcfd90705af6c0"
+    },
+    {
+      "path": "tests/owner-overview-ux.test.mts",
+      "mode": "100644",
+      "sha256": "736f017957c95ffa2203d6cd297103e91f3adfc9e399bdd030f82e80a35e07f4"
+    },
+    {
+      "path": "tests/pg/owner-controller-pilot.test.mts",
+      "mode": "100644",
+      "sha256": "2f7c1e619e283a74a799becbdfb0565a165041f8e03c1af5f72958ff47801f5c"
+    },
+    {
+      "path": "tests/pilot-unavailable-ux.test.mts",
+      "mode": "100644",
+      "sha256": "985f4368b7e158db9a54973edbd311e908c6f3e2d1e2c06f5009d59238efcd3d"
+    }
+  ],
+  "52814a18d9d4376d23e2888295deb34ada6a69af": [
+    {
+      "path": ".github/workflows/pac-owner-ui.yml",
+      "mode": "100644",
+      "sha256": "3a4052e92f42c32d2037887c5f71af68c3b0b03ba1be21b10bcde7a8cedb9a7c"
+    },
+    {
+      "path": "docs/AI_Infrastructure_Architecture_Decision_Orchestrator\u00a0\u2014 \u043a\u043e\u043f\u0438\u044f.md",
+      "mode": "100644",
+      "sha256": "209124dafbc4f5d3f73eb558105ede1d6360ba40ac86a9b9c6673ec69747028a"
+    },
+    {
+      "path": "docs/README.md",
+      "mode": "100644",
+      "sha256": "879c9d239e25f693fb01f8e833d349fae21b5075b22c61b23463b064120787d7"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "mode": "100644",
+      "sha256": "3fe66dc78c84540268fb38508f7b8960b3ff4f65619f7ff90fca3b577285638d"
+    },
+    {
+      "path": "docs/architecture/roadmap-mvp-prerequisites-v1.md",
+      "mode": "100644",
+      "sha256": "018027abe3434a31ff8a401dfd84e5435bc8a6e22f340220ec3aa1c9d1dc12ee"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/CANDIDATE-MANIFEST.sha256",
+      "mode": "100644",
+      "sha256": "735244e80876a89eceb65e02a3b49e829e18e58d4f326c55dbeac88b6f8a26cf"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/COMMITS.json",
+      "mode": "100644",
+      "sha256": "d0c0c19888d3e30637b500e48ca8af8a1a74b825204457901076e5d07d9095a3"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/DEPENDENCY-DRIFT.json",
+      "mode": "100644",
+      "sha256": "e5dfe25a3f4704932a909db26fd3ab2b76956530399f89510aa136c62325516b"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/HEAD-FILES.json",
+      "mode": "100644",
+      "sha256": "2f098ab46ad7f5948b8b345dafecf9271f88c383daae6b93935a5ba960bc7fa7"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/PRESERVED-EXCLUDED.json",
+      "mode": "100644",
+      "sha256": "c4f3881c9148050b9f9fee4e126e71d86b87dfbeb2c4949785186c710406de5f"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/REPORT.md",
+      "mode": "100644",
+      "sha256": "86cdc4250ba0a746932eb1041c87e5aff6c9a0ac6d7dc539a48e505c05728139"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-02/VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "2a8287e2f28b2e07a556ef1caed8b9f98a3697abcb17a731e5c38c40f2f145e2"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/CANDIDATE-MANIFEST.sha256",
+      "mode": "100644",
+      "sha256": null,
+      "binding": "committed Git blob; avoid recursive hash"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/CHANGED-FILES.json",
+      "mode": "100644",
+      "sha256": null,
+      "binding": "committed Git blob; avoid recursive hash"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/LOCAL-VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "275d44991c390663048e6e1865656adb77688b0f59a5bc695d81724ca644215f"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/PREFLIGHT.json",
+      "mode": "100644",
+      "sha256": "001039039d8b8d5d43ff21e8a83f73434efebe51da8044667fd65301fbf16c6a"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/REPORT.md",
+      "mode": "100644",
+      "sha256": "8d26cbfe1be106a6b2da7f0744e52996434ed5e6c89eca1527c0c4f5108b8d45"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/SOURCE-SCOPE-VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "03c5292a1fa343face5e412bd0d29fe7e8de41a4a8ce0b29a0ccee0daf14c6db"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/dependency-descriptor.json",
+      "mode": "100644",
+      "sha256": "9ecef693acef0a3d8c45eed6896e736c1a0eb15cf54dc0087f567cc62dbcfde5"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/CLI-DARWIN.log",
+      "mode": "100644",
+      "sha256": "a798686c89c833d6ea591fa781f245e198ea84725562c4d1615e874b014c7bfc"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EFFECTS-ASSESSMENT.json",
+      "mode": "100644",
+      "sha256": "794b79288f98bcaa6b8edcb18350c8e4c35686e2359a0954df623841caa8b032"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "4909caf42959b6aeb7cf0df82e5ba0d3398f723fc809f7ca67314a79a6b44cf4"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EXPORT-RESULTS.json",
+      "mode": "100644",
+      "sha256": "400fec00e06624b0a21e1ca33a236d90801f24a07dbfe02735cc079c317d6750"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/EXTRA-EVIDENCE-RESULTS.json",
+      "mode": "100644",
+      "sha256": "19cc6c775e4d592ba22d526c01a52d120af2d10de668f6bb3fa1b75e15690793"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/FINAL-REVIEW.json",
+      "mode": "100644",
+      "sha256": "252d8b222db9f2c1dedac95066bd6f0752f444b88a687e42a845046ed3f4cf07"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/FINAL-REVIEW.md",
+      "mode": "100644",
+      "sha256": "7ac612d2c5276b93c79337e11a7f9df5da3f1721abf62e854ad06e23f77b1b52"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/FINITE-EFFECTS-AND-EVIDENCE.json",
+      "mode": "100644",
+      "sha256": "2f0a7434251d28a6adefd7b5427fc85a6b07099d81ed0c2cf27f9db8aaabad4b"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/RESULTS.json",
+      "mode": "100644",
+      "sha256": "32ffd5d0cbae2a09ca9b71bda69d25deb1c21db6b87270148bd8c1abda9f998d"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/SOURCE-FENCE-RESULTS.json",
+      "mode": "100644",
+      "sha256": "ca96a9c0de9d214b0b42b5402b38e7b03da1f679198676e03b61c373d8bf5574"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/existing-tests-final.log",
+      "mode": "100644",
+      "sha256": "92f6c4db946d4a3a52bb35a3d83fe00113881d3e6801af30013b2bb53cd43df7"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/existing-tests-final2.log",
+      "mode": "100644",
+      "sha256": "db74a571d9648a49151b99f870d6aa9202ef0a23b187f590e1595b078e268c98"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/existing-tests.log",
+      "mode": "100644",
+      "sha256": "f9765312117fd47122dc3b2192ef1692253c32ccf596d8dbc566a4680a3ac98e"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/export-attacks.py",
+      "mode": "100644",
+      "sha256": "dfc66e9388f8dc6355212148b74da0cd14e0266fde65d44c3b81d2468f2f68b8"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/extra-evidence-checks.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "fe59c5a98baf9e2d2c6b082d287fa1ef66f92e97a3770170a1aa14ef77a9a320"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/finite-effects.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "34927d474b5e771bf85a77ace87411cbffff28588ca795e8536afd78d3d54fc8"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/independent-verifier.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "cf0d0f15bc5d01754509e11d7831ebb5eda5a244d8e09b0c66aee6e01cac7d19"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/source-fence-attacks-final.log",
+      "mode": "100644",
+      "sha256": "24cacc9e986d5e5dc036054ffdaf1864a07a9449a8df90af5d36f0cd0f66b950"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/source-fence-attacks.log",
+      "mode": "100644",
+      "sha256": "c7eacfb66ebfd93861dab3ef6e1a1bff0e86a88073dc8aa5f1a2626ae4d0254a"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/source-fence-attacks.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "0e7c457fccc0776ca0ec242e138b9f3d3b0c6f50e18f590a0eea9e52ea176f14"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/independent/write-final-report.py",
+      "mode": "100644",
+      "sha256": "9378c592a4db6fdbc302345d91132a31c8a1254d30f578897d833def19d7e4ee"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "955dbfb8e0118b86f912947538d0afb44b9a5f8cc7e6bdf302870553e7ea82fb"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/PG-RERUN-RESULT.json",
+      "mode": "100644",
+      "sha256": "476568dffd5ec1306e0042d629b3d1a7081d58cebf60fc5481a1ab58602c80dd"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/PG-RESULT.json",
+      "mode": "100644",
+      "sha256": "6d97ff7ec4f913a8aeba4d1ff08725667230a6d4340ac1ca2cb19128c4fd9842"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/build.log.gz",
+      "mode": "100644",
+      "sha256": "321339418d7806827b65edb2128254cd3d9690249fdefa79af5787aaa302b44c"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/dependency-local-verification-final.log.gz",
+      "mode": "100644",
+      "sha256": "ee156bf8e055189f77030b98513a53854574e0157784269482e54c9fe6483a68"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/gate-unit-final.log.gz",
+      "mode": "100644",
+      "sha256": "170590535882996b5969dacd7551794dc48a85173b1dd610d783a56225e0d0dd"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/lint-final.log.gz",
+      "mode": "100644",
+      "sha256": "45016a336cf9e3f1adbf6c85464337b3c94469850b69fb071662c03ebd66d4c9"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/npm-ci.log.gz",
+      "mode": "100644",
+      "sha256": "c7aa2088731ac9769bfc339e65080276d24673db756af8fbdae66d00da079af3"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/pg-focused-rerun.log.gz",
+      "mode": "100644",
+      "sha256": "9c70d1898f4ed78867363080a335c48598667b77e6239c6305b5a2543009bc8e"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/pg-full-rerun.log.gz",
+      "mode": "100644",
+      "sha256": "663fe21e0902a45bf2cefa563ebb64e076c0a9fa75abd25bfbaf6d7af7bbb8d0"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/pg.log.gz",
+      "mode": "100644",
+      "sha256": "cf74c258b26ef8a6cf236529c01b3c8ed5fbed74f59e60f72e924878b7cb4ac3"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/typecheck-final.log.gz",
+      "mode": "100644",
+      "sha256": "faddccf51341126e74f35a2da39b1c28b4ee1d9df4b40a38ee12cb008bc04576"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/local/unit-final.log.gz",
+      "mode": "100644",
+      "sha256": "069432e97adb56a5f137f34e1cb9c44e268416355e0d84dc6b16aa1ab4b420ef"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-AUDIT-STATUS.json",
+      "mode": "100644",
+      "sha256": "7564644ee7de02fec9c48fc4ced6ced5c3fedc4b980deb2d4e10bfdb1cd991b6"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-EFFECTS-DRIFT.json",
+      "mode": "100644",
+      "sha256": "3b22e43b7ef1537558e6619301118a63810375f293da19e228e0cbb2117dfbb0"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-full.json",
+      "mode": "100644",
+      "sha256": "0288fad728b16ae3f292c83fb865783aedeaa3a541759cacf5fca9a29088e376"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-full.stderr.log",
+      "mode": "100644",
+      "sha256": "7360af5a7522315a264354d6acf7f69dea315f9c633c66e5c840db1e07fd0ca2"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-production.json",
+      "mode": "100644",
+      "sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105"
+    },
+    {
+      "path": "docs/qa/pac-baseline-integration-03/refresh-audit-production.stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/AUDIT-RESULTS.json",
+      "mode": "100644",
+      "sha256": "64cdcd116009f7a8eeefcf317d9ba794891f1c5a1301cf3fc3b5ad34ee2d2219"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/BEFORE.json",
+      "mode": "100644",
+      "sha256": "600ebc0ef11ca0185339ab33825bee9643f5e50c9079bb8641f49ae443c6f01b"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/BEHAVIORAL-RESULTS.json",
+      "mode": "100644",
+      "sha256": "cee9a788f4868f11dad31f9c34e0494092af6b0b9b564580f1bacdd7fb2451fd"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/COMMAND-BOUNDARY-RESULTS.json",
+      "mode": "100644",
+      "sha256": "b6c66df392e3bbbcd807493c19450c66b6bee24a0ab79bcadfc64fad7defd063"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/COMPLETE-FINDINGS.json",
+      "mode": "100644",
+      "sha256": "b1924a6696b82bceb2a9da8aea085877e521d5b2e665840f9bb01d90cff0137e"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/DISPOSITION.json",
+      "mode": "100644",
+      "sha256": "9cb4c17d04c6d6a8c875993d23cdae95571c0e14d12d641ed1874893f5dd8152"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "b5b6844f53d4e56b3990b637328d1715a207cb3c6306238ae8350c47f3d6f6df"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/EXACT-SPAWN-GRAPH.json",
+      "mode": "100644",
+      "sha256": "aa6746d16327b55bffcb541442fa570a80239ad47b1283d2963dc360e13baf69"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/GATE-OUTPUT-FINDING.json",
+      "mode": "100644",
+      "sha256": "eb96f2e8eacdd2b8c0296986e96fcfebfcb527a4ac024e92b4c416424ddcd6ca"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/READ-ONLY-VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "4ebeddc10520a1ae2848ad2a831e8a51c8dfc9728f4272427b2081f4bdfc694a"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/REPORT.txt",
+      "mode": "100644",
+      "sha256": "823b0b5e959f77fcae8b313d5e744f84e950e33f0205befca9fae4c8d1b70d76"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/STORAGE-MAP.json",
+      "mode": "100644",
+      "sha256": "1833bfac5df6452c4d84b395aa4575271407db13ceb86fe3464c915131b0abb4"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-full-stderr.log",
+      "mode": "100644",
+      "sha256": "7360af5a7522315a264354d6acf7f69dea315f9c633c66e5c840db1e07fd0ca2"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-full.json",
+      "mode": "100644",
+      "sha256": "c586d5b2ea6b61dd2707c7681d6830763d0ed03686efce71d641fe52ad3f1d18"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-production-stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/audit-production.json",
+      "mode": "100644",
+      "sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/behavioral-review.log",
+      "mode": "100644",
+      "sha256": "91022d30113a7d10b02711d6a868efa1c0b1db5c629a0bda0c41908c862b6f1c"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/behavioral-review.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "1fda73a176b4ab18374784c2cb7d6a0da38e1fac26eb01db94c56d35782d2c1f"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/command-boundary-review.log",
+      "mode": "100644",
+      "sha256": "4337ab5038f00ddae44631233c8a06cfbe2d01c025a98febee231c37200591c1"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/command-boundary-review.mjs.evidence.txt",
+      "mode": "100644",
+      "sha256": "fdade93d7565ff66f94c208a15d97d54a6045b8b3d16a7775f9f8d23b71e850f"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/cross-spawn-7.1.1.json",
+      "mode": "100644",
+      "sha256": "b17bbbd0ba2caa54b87a5b3633df552f47cf98cefed0898ce61fb281ee6c860c"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/gate-actual-stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/gate-actual-stdout.log",
+      "mode": "100644",
+      "sha256": "fccebead107f958a8693d8e0c485ae6da1c15324a0434106daebe86ab9170c20"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/gate-output-review.py",
+      "mode": "100644",
+      "sha256": "eb00b4c3b2107a6e5b02fbc2e401b7b08dcfb71aa7b90a208f8ca07ccfba280f"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/installed-graph.json",
+      "mode": "100644",
+      "sha256": "0efe271c047b8b80219bf26f7847ebe479c815648162b03edf598399c84e683d"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/npm-ls-stderr.log",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/tailwind-postcss-4.3.2.json",
+      "mode": "100644",
+      "sha256": "94a390a534afdc61f713fcd087f7a304ad42bc67b949e5da868fa01a84263213"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/typescript-estree-latest.json",
+      "mode": "100644",
+      "sha256": "c1aae7e0c7b4b48bf3de8d0fdba21378750c5eb7e14fba30d6df164798410f7e"
+    },
+    {
+      "path": "docs/qa/pac-dependency-security-review-01/write-review.py",
+      "mode": "100644",
+      "sha256": "d62b108d445fcd6be706d830271af9e2ded1a14f0cfcd86c6bf22f5b2ca8a63a"
+    },
+    {
+      "path": "scripts/verification/baseline-integration-integrity.mjs",
+      "mode": "100644",
+      "sha256": "443baa10312ccdc4e8598561ec2b6e46145f0fdb4e786a3d176cd488f778ead2"
+    },
+    {
+      "path": "scripts/verification/dependency-disposition.mjs",
+      "mode": "100644",
+      "sha256": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c"
+    },
+    {
+      "path": "tests/dependency-disposition.test.mts",
+      "mode": "100644",
+      "sha256": "b1b1d42b3d295ae3d7c846021d345d95557e8a617f4872bbe4a598681fc0de30"
+    }
+  ]
+}

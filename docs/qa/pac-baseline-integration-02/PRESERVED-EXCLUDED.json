@@ -1,0 +1,2743 @@
+{
+  "durable_backup": "$HOME/PAC-backups/",
+  "verification": {
+    "status": "PASS",
+    "backup_root": "/Users/rabota2/PAC-backups",
+    "verified_backup_files": [
+      {
+        "name": "FINAL-VERIFICATION.json",
+        "sha256": "6340da57f7361f83656523a764843ecc139aff0e82fde3207c34d6fee044f4bb",
+        "bytes": 1593
+      },
+      {
+        "name": "PRESERVATION-INDEX.json",
+        "sha256": "68d08321f37dd65bc3ee5d550240dd112d54efafe2f757b38b4b8ae090053052",
+        "bytes": 33899
+      },
+      {
+        "name": "baseline.json",
+        "sha256": "a01431a9c1f4022d96bcd0f999f45b5bf9d1aeeb580d7a97d7e0586fe4abe973",
+        "bytes": 316571
+      },
+      {
+        "name": "e2e-archive-members.json",
+        "sha256": "6190b75c02e7a0430df2f495319274abd45e1ccd889dfab48f109046982f954b",
+        "bytes": 129603
+      },
+      {
+        "name": "e2e-source-and-evidence.tar.gz",
+        "sha256": "704ef9ee0429af7b31e470c97d00b07f692c59e76358e2fb31935bc07cc07822",
+        "bytes": 3611338
+      },
+      {
+        "name": "inventory.json",
+        "sha256": "1cad1206f1df9c5abbd2f401ae873d43c31d6cafd525167f049dd8422e58a010",
+        "bytes": 2347546
+      },
+      {
+        "name": "pr2-isolated-ci-evidence.tar.gz",
+        "sha256": "202925fb9b76bd8cdf9dfc8c6442c4b6f3d8187e3d0e9dce827d7aa8547f6f26",
+        "bytes": 44584
+      },
+      {
+        "name": "primary-archive-members.json",
+        "sha256": "4afb4f97d0efc048bfb032ce5f40cd398163f58cb4bbd0dc459c84b53a86f10f",
+        "bytes": 124255
+      },
+      {
+        "name": "primary-source-and-evidence.tar.gz",
+        "sha256": "cad09919d104c6236654740066da642fbbe19452ce903973b48a6ae3571af33b",
+        "bytes": 10844871
+      },
+      {
+        "name": "repository-history.bundle",
+        "sha256": "34e46b4c9729fcc9c9529fb89f27f6555edb74f7c3b9b3bd9ba3a021e33c7e5f",
+        "bytes": 7332793
+      },
+      {
+        "name": "ui-archive-members.json",
+        "sha256": "8d7a9099e80704a882fe0fdd3c06391ec240b574c15f07110986d47f769d2ab3",
+        "bytes": 120954
+      },
+      {
+        "name": "ui-source-and-evidence.tar.gz",
+        "sha256": "acc525e92ca83706e579097c8e6e276a941001f741445d41050d7865683d7bdf",
+        "bytes": 3316045
+      }
+    ],
+    "verified_source_archives": 3,
+    "verified_pr2_archive": true,
+    "current_original_source_files_unchanged": 3128,
+    "source_json_hashes_verified": true
+  },
+  "dirty_tracked_paths_preserved": 10,
+  "untracked_paths_relocated": 433,
+  "actions": [
+    {
+      "path": "docs/ROADMAP.md",
+      "original_sha256": "5f0dc17aed3770105afe4156f193b5fa81d4f8e923d15ae3038424717b35ff18",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/contracts/sandbox-execution.ts",
+      "original_sha256": "c965d37b92ccd113df1ca96734a0022f6618d633bbe1e9d5d48c35c98f11c778",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/db/ai044-subscription-approvals.ts",
+      "original_sha256": "281cb0da20039825235194dd75b8a784863e03c877b8d8f23a46735179f0b72a",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/db/executor-start-store.ts",
+      "original_sha256": "e9039009dc1f6ecbd0d539079b88be34d780bf7d13e027c2c2441a6f2f94d8d7",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/db/openai-api-approvals.ts",
+      "original_sha256": "cdea2f48b75e0a0a8f56c75614ca189b7dce91c9a8093b3eb591634d18a963ef",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/executors/openai-agents-executor.ts",
+      "original_sha256": "5ca5e9920c3ff5aaa26d4248fac84d0a30c82882e24e3d84b3cb5834da48bb18",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/executors/openai-agents-reconciliation.ts",
+      "original_sha256": "d7e98fc2e71ef84e3d5fce761f7963c2dd377b558d15fa0bc3c136c08c27fcc2",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/executors/openai-agents-retrieval.ts",
+      "original_sha256": "517748269fddbc819da808a2907bedbd222c8495e0e24ac68ffe17604a6ea1d8",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/roadmap/development-controller.ts",
+      "original_sha256": "b826944708ed4704e3fc3d36e250c373097fc1970941e309ae17bd62a5affd74",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "tests/durable-executor-start-store.test.mts",
+      "original_sha256": "34ed2b2ca9df7eec7d012e1ed244bdb22c433c5d3ec7029465c00a6f845be49f",
+      "action": "preserve dirty variant; restore exact current HEAD before ff-only",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "DEPENDENCY-SECURITY-TRIAGE.md",
+      "original_sha256": "1f3cc8720e5fc646b6610a2569937ba1807d7a6ef1932a14667e9f8e76ea7096",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "FIRST-LIVE-RUN-APPROVAL-CHECKLIST.md",
+      "original_sha256": "f76a4709927cbcb1447f0746cc3b59e87f578a7ab1bf4eaa1b9e025dbc4046f0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "GIT-ANCESTRY-AND-INTEGRATION-PLAN.md",
+      "original_sha256": "838739e28e2780a88ecc638da6c085bec743b7ba89ee552468a4a6fc7c103260",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "RECONCILIATION_RECORD"
+    },
+    {
+      "path": "INCLUDE-EXCLUDE-DECISIONS.md",
+      "original_sha256": "70ef683c92d5a74f6733428049a6ae3ad6566ba54a8b74ef55709a43256eebcf",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "RECONCILIATION_RECORD"
+    },
+    {
+      "path": "MIGRATION-ALLOCATION.md",
+      "original_sha256": "dd8eb5228d259f2ae05244d745107af898e89ab3a5dac7e5edcb70b6e1b72bfa",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "RECONCILIATION_RECORD"
+    },
+    {
+      "path": "OWNER-RUNTIME-PROFILE-CANDIDATE.md",
+      "original_sha256": "de5da38591a1d1b355fd321dec33c31608d068140571ea85fded4205f94af55c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-CHANGED-FILES.md",
+      "original_sha256": "f4617e3b550a36b434ec9d68b1fa1facbb9f755fba673ac5bca25d588c18323c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "7cc48336a85b644b799768d13ca5972a0ecfe03cfd6389a8a8efa55abea3a24a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-LIFECYCLE-CHANGED-FILES.md",
+      "original_sha256": "a9accca921488e3e5f87a4bebc84d3fdf590aac506bf09cc4fa199068b45305e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-LIFECYCLE-EXECUTOR-HANDOFF.md",
+      "original_sha256": "5d04cac454e074508a62b8ba74bc26630f1bde39bdc54b6a2c60f10f264588ea",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-LIFECYCLE-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "2b33db8e032c13d7a7a1dc56b385b500504e5c1273b0d0c860de1eacd165ce9d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-LIFECYCLE-INTEGRATION.md",
+      "original_sha256": "eed2356beb06d599cffb0deeb71fdcca929422e3dab3b7ad177ff60fa0cb3102",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-LIFECYCLE-REPORT.md",
+      "original_sha256": "c43e5529016d59f2ecd62610317a61d23c351183854a64776c9e7e959167c121",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02A-REPORT.md",
+      "original_sha256": "7e34f827ab4e9ac0717a5988ddfc45f9941572578e25056df6ac6d60765887eb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02B-CALL-GRAPH.md",
+      "original_sha256": "a645ef0788ac606da3a96bef960471541b7f7d01539d3221b780bc173e8917cd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02B-CHANGED-FILES.md",
+      "original_sha256": "1d25a10e67fe18edb134a922721ca5a71c056e07845dda029dda33084e5224c4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02B-HANDOFF.md",
+      "original_sha256": "1532bdb4c7f6edc62be76b766badcf88d90045b9db74676131eb0836e99cd6df",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02B-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "513d0370e33fa48cf127a50ada648efd56f3cfccfc1289c43c8bc23d93bcbe84",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02B-REPORT.md",
+      "original_sha256": "77953e6183f11e63762827cd3fd6506654e0779d07d88badcf024d96f5caaf94",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02C-ACTIVATION-HANDOFF.md",
+      "original_sha256": "2724bfecaf72b8c2a7e1bc421a08541bcb750438cfd1558639d23c3ba7e7ce35",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02C-CI-HANDOFF.md",
+      "original_sha256": "e7ec58160a8d16afce86766cf7aad8cef0591c0ab35d4657f36788fe6c163786",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02C-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "4ee7bc340ce098f6a56f9af031bc1c520b3e38b13a83efd639d21456b669afa2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02C-R1-CI-HANDOFF.md",
+      "original_sha256": "aedebadebf37d1c19cf6c257e7af3a9d99864e87330307d9cc9adab609489134",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02C-R1-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "8add5aa04fe20f9675f4ff82b8818bb14e89877d836c86a1b04805ac7d4bce26",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02C-R1-REPORT.md",
+      "original_sha256": "30e5492556ae7dc36498885251c5d5c9c016ae41dbf7b5b87eed361096c1485b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-02C-REPORT.md",
+      "original_sha256": "29aeb813cb216c02e166907b995d945f16164fcf8513f9e2446c365935b91d3e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-AUTO-CI-01-REPORT.md",
+      "original_sha256": "d29182d26ae3a291bafb7e48b3e583eacf82d8aea0ce497e32deea8ff7bc9b4e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-CI-02-PUBLICATION-SECURITY-REVIEW.md",
+      "original_sha256": "43502d0fa69fe27fb5e9c32e48f85ca5306915fee1f557db953a9792cf8e5e20",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-CI-02-REPORT.md",
+      "original_sha256": "140d944cf8d63c3860751d13e9dfcb6841de6819e04fe1e1bf319e9e611ef4ba",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-CI-03-CI-INDEPENDENT-VERIFICATION.md",
+      "original_sha256": "f3da84acaa8f81495aa72f6371261e7d59a7ba4140ebfe60484009b13b646b5e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-CI-03-CORRECTIVE-REPORT.md",
+      "original_sha256": "5ed586ea9a09fd70e4a3ed55066266945344fe53c504dddfec57319428b750bf",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-CI-03-EXECUTION-REPORT.md",
+      "original_sha256": "d20e527ce87b15d390726cd3f77ceb444fa8f4c33b6981e2547c404c479a8d3f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-CI-03-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "7847234ac099f3aa04e0f619dc00e613bc07aa986035665ab7b3596283205f3b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-01-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "1ab7cc06c6175dd2f4ff8af160bdeff125b982882db81434b74ae0013009f337",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-01-READINESS.md",
+      "original_sha256": "c32ddba3e6715999bca48a54385cf39675645505467dbe61962b365485ad5210",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-02A-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "af6d825bf9fb9148adf02a050db5ac9fccd8336d29ff5bae1a56094d334af23c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-02A-REPORT.md",
+      "original_sha256": "496bc2f219051eaf641b1177947800034ba66d13e3d748aad22aae1cf9dafce8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-02B-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "e43468b416ec397f5475b153488d02ff966d52dda0c942b0df154c6d9e926dea",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-02B-REPORT.md",
+      "original_sha256": "4abace5c90c8c2bbcd259ae063aa85608d36bd39477695d97fcff601fe521795",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-02C-INDEPENDENT-SECURITY-REVIEW.md",
+      "original_sha256": "01e911bdb7855c06b7a37d95c9ec6afd431c613739a0d9d88c2439025f01c082",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-PILOT-02C-REPORT.md",
+      "original_sha256": "98a877600525838a55b5e2f0c78b75d993e95d733eef9a64995ffa4d9fec0d99",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "PAC-AUTO-REAL-RUN-READINESS.md",
+      "original_sha256": "12e6045a14448a5bcce472120b28ff82431f7d444780f617e420d2e7f1681597",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "PAC-BASELINE-RECONCILIATION-01-REPORT.md",
+      "original_sha256": "9bdfc2f39f4889c9baee18b1b578f951e6de96b3d03b334e85db7fde0ed3b4c7",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "RECONCILIATION_RECORD"
+    },
+    {
+      "path": "PILOT-FEATUREPLAN-DRAFT.md",
+      "original_sha256": "515b726387118ce7777bbcdead48c9c7d598f108de20c656a8fc2d57f5537521",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "POST-DEPLOYMENT-CHANGES.json",
+      "original_sha256": "c82f6924a0b35534d95ef19baa8353119e2bfcd36d078711ccd1856617355153",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "RECONCILIATION_RECORD"
+    },
+    {
+      "path": "REAL-RUNTIME-PROFILE-CANDIDATE.md",
+      "original_sha256": "8cf721d04d176d5d11884fe8edbc9ebb08a792d6c34fddb37b2067107ffdfb21",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "RISKS-AND-BLOCKERS.md",
+      "original_sha256": "6d9b08ced93cd313bef122b9177ed3e525caf87d02c05d492d5e525a69b0f9c3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "RECONCILIATION_RECORD"
+    },
+    {
+      "path": "VPS-BASELINE-MANIFEST.json",
+      "original_sha256": "d5040dd2783aa68c0ff26dc9f99367c9c7ee058027bc8efd53573023cd4f37e7",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "RECONCILIATION_RECORD"
+    },
+    {
+      "path": "docs/qa/PAC-AUTO-CI-01-EVIDENCE.tar.gz",
+      "original_sha256": "ce8354044b8e6f538cfa09f0a1acbe315bef7684d776c549d26a5a12e157ea16",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/PAC-AUTO-CI-01-EVIDENCE.tar.sha256",
+      "original_sha256": "171097c1660bc81546096f49a7468f61ecd744feb1d273c2d501ee623ef77194",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/build-failure.log",
+      "original_sha256": "b8e6ace0e61517c691001519c40a01ea915961adeacd74611f79f58f2026eda4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/executor-baseline-red.log",
+      "original_sha256": "2c19f590d2b6788e8f3e1ec0486ec18a8462c8395b1f4361edbd17afa235e504",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/focused-unit.log",
+      "original_sha256": "dfae5ad9691ca975f699af83c19f3fa9c556a8abfedc1e4ffdad1f5ebc192d22",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/independent-executor-red.log",
+      "original_sha256": "c0f8afe499365f6df55aa55af573f6c694de9e77429826fe47a9db1f0d6aeafe",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/independent-pg.log",
+      "original_sha256": "b5c2497374e36d2b4406ecb58bd3c8a297a8d1f451d764efe47872db3648ebc2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/independent-sandbox-red.log",
+      "original_sha256": "4cf993f6619bdc4fc7418c501b2721c0b2fe181097d2cc73462a714dd6443225",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/independent-unit.log",
+      "original_sha256": "f6eb0659ed025a52c467ce38aa86e50d3fdff499342e399eb17244e392cdc4a4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/lifecycle-pg.log",
+      "original_sha256": "def7eaefd38bcf462675c1a8ff368440bd0d95b1bb2984b13e53568d08c9fff3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/lint.log",
+      "original_sha256": "f4ac1194ac1c5c7bd6e989d38b4e401dd91172dfd481d85d31317f93751690d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/prior-counterexample.log",
+      "original_sha256": "61962e3bdb34b5d04d8184a54872f7a7fb42091eecbca43c596c035be229c280",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/regression-pg.log",
+      "original_sha256": "0a6482e059f3414982c50b4821df53c4b2b52edec84ecf1fd11b48aadb25234c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/sandbox-baseline-red.log",
+      "original_sha256": "d3e374c97cbc48d787e25288ea922238b545d79ae6959f9ddfeec6816c4d5d26",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a-lifecycle/verification.md",
+      "original_sha256": "65d3afc8e45cd64b694084b4abd5e19598c6f411a927b1399ea64af9c67230fd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/build-network-retry-failure.log",
+      "original_sha256": "89409de4032890bb5065bd806fa6977028bb8542350b873d9560abb2b80da564",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/build-original-failure.log",
+      "original_sha256": "fe16b2b5125f3042c4fa85d03b9282f93506b12edb116fc60abeb9163402431e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/existing-controller-executor-pg.log",
+      "original_sha256": "d27710ff61d4098e528881a09a59a4535566d1f42dd8899f00a8b186584544fb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/focused-final.log",
+      "original_sha256": "86a658f3adb185fd7915c99ab34b902a8c4345ba665770eaece1f8f2327d5bf2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/independent-resolver-pg.log",
+      "original_sha256": "070f763011053c0b36f58b53547b045836d4096b9e9d2de7908c5b02c71324ae",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/independent-resolver-unit.log",
+      "original_sha256": "b75845840560d877a0b0308b32ccc2977825aab2af54e6fd69df36ce8d52ded8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/independent-storage.log",
+      "original_sha256": "0a08dae0e4e3a1cc25e2da6cc91b0c38a18364b3801d64b408325598e6813e4a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/lifecycle-counterexample.log",
+      "original_sha256": "fb6eb9aff62dd93d6fac07b3bbcfaed9b7108730178b23ff519ef31b3e52f650",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/lint.log",
+      "original_sha256": "f4ac1194ac1c5c7bd6e989d38b4e401dd91172dfd481d85d31317f93751690d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/profile-and-preparation-pg.log",
+      "original_sha256": "6d127eaf199a18ef0e2ffd5fddcf7eafddec2c5cae18b640fd6477fefc8cbbb1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02a/verification.md",
+      "original_sha256": "fa4af49ff1316fcfc692f5b0057dcaeaaa8b5b2ad868a56d4222994c703cc077",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/build-failure.log",
+      "original_sha256": "f1d5639ab7cfce818dfd54cfdf8904941cdd87b10b9e0be4b211ccd4f3d832ba",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/e2e-pg.log",
+      "original_sha256": "727d1e25ee804635c49f2c1284afbff40c623fedb194c407214b26c8bfd91d5c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/focused-unit.log",
+      "original_sha256": "44c8bc0714e16320a2fadaf1fd922160632b55e7750ccd888e191e926689908b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/independent-e2e.log",
+      "original_sha256": "7feff4cc344cd7aefd083028819646c4211ecd956e53255ef3cac0856ab506ae",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/independent-snapshot.json",
+      "original_sha256": "b2abd939217f0f08f46ae14128cb82801e210f992dfd01b846c81b0eff235e70",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/independent-unit.log",
+      "original_sha256": "91127bd2ae81f61f87bca10fdff34d337b392668ffcdda71b46c32192e2ed58d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/lint.log",
+      "original_sha256": "f4ac1194ac1c5c7bd6e989d38b4e401dd91172dfd481d85d31317f93751690d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/regression-pg.log",
+      "original_sha256": "213ad77f11f4e0924d294883a05a7bc46620d92897cb6c7ad39022d69a443903",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/unit-full-summary.log",
+      "original_sha256": "d122c22e8fc83bc7e24e5e3474f448808b2bd1a36ea3144590ffbd9bf3165004",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02b/verification.md",
+      "original_sha256": "53f992e84ee131c68f509cba344896d886525deeaa99de111cb31b7b861423b2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/CANDIDATE-MANIFEST.sha256",
+      "original_sha256": "dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/CANDIDATE.sha256",
+      "original_sha256": "ba799a76e2528380dc292cf012450945c62a38133267c975d58703b0daaf6f8f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/CANDIDATE.tar.gz",
+      "original_sha256": "5dcfb25903fbbfc841a6384f6afaad5acad68096f0e231e6788308e301693dd3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/IMPLEMENTATION.patch",
+      "original_sha256": "353ddbd93e68805a11a49fec3fbb671f38ab6d0f4fa5be47e00ee9b3e2567404",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/SHA256SUMS.txt",
+      "original_sha256": "ecb5482384ed036544faabc74f3616ad0b58135e0a14bc82e493faf85ce95be0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/VERIFICATION.md",
+      "original_sha256": "d330baf16d8612a65cb53c35d2fc0102408e14fa4810e78048a556babdb39304",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/build-isolated.log",
+      "original_sha256": "b5596d85322b87077165dbc69470a94222056254d80f65a78d76126950155a02",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/build-workspace.log",
+      "original_sha256": "490a550bb150c89ff19cde385a57eb2c05e2a1b74da39744ed3f2d5459b81927",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/independent-attacks-final.log",
+      "original_sha256": "c345767a30498ea4cc90ccbf88215bb3badbc97535d3aaa62895f97574a31fc9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/independent-pg-selected.log",
+      "original_sha256": "d3dde592a3ff1f8ea2f811cc0978605258fd1ac92d52db3df7a7020253f23a56",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/independent-process-final.log",
+      "original_sha256": "7f1f6f9d35acd363b7e1f45a6a1ffddf9fa09ddc184016d96aeb344b63f17b68",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/independent-revocation-final.log",
+      "original_sha256": "839e60e92e44efac794b349e187e8b9dd912f21d632978d588c48d23da34b9db",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/independent-typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/independent-unit-final.log",
+      "original_sha256": "c3275893f09588e44c405e4cfd3fa65cfeb39b1875132a1ac8ba40f9265df4d4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/lint.log",
+      "original_sha256": "f4ac1194ac1c5c7bd6e989d38b4e401dd91172dfd481d85d31317f93751690d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/npm-test-summary.log",
+      "original_sha256": "a700c757d2bb968d6687470c6e671e1ea18b6e57d38b8f5401322679472168a5",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/postgresql-auth-regate.log",
+      "original_sha256": "da1b84e827cde53b811bfbe52bfa5fd59f32c38ac432b4ffcc67bc2574668f1b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/postgresql-combined.log",
+      "original_sha256": "04587ab03e73a02bd1f33fa77259c17722b6d0cfcf6346ed6c0afb4632570b12",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/postgresql-r1-final.log",
+      "original_sha256": "af899bbf544e3910164898d279b61f3120c51ef3c1fef7af69ac3fa8986a28e2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/red-accepted02c-restart.log",
+      "original_sha256": "acbe170f990839a6806eb3ac6ae1415514b74bf7de45ecad6bcb14236041b25b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c-r1/unit.log",
+      "original_sha256": "a3a592859ca3d6c06b6661d8c51558530d8a222917fb9bc74096095efe71fe7c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/IMPLEMENTATION.patch",
+      "original_sha256": "c8503393fe67dedc27abdcd1bb7b1eb5afad112f0129cd08b74836721b38b3a3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/SHA256SUMS.txt",
+      "original_sha256": "7e54901d3046365f8a264abf20004ef8c396943ed35ba680ef58b70bb68aefab",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/VERIFICATION.md",
+      "original_sha256": "4d4be7b4cecc43a425eab522a7a2ceb41d9832ab4efdd73ec174096987852c3a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/author-pg-final-reviewed.log",
+      "original_sha256": "9fe078ce55b566c4d11ed1de9b74c8e2c504fd6f004b8619a4cdd06c7da49d8c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/build.log",
+      "original_sha256": "3debbe0ca4b2c770a0a5399b8ecb21d33569fc714e733427386692d7a7020e73",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/independent-credential-attack-green.log",
+      "original_sha256": "657d2ec93f289f18ac4a9a0f9fffeac6e5f1f0a0e62928aa7df0283bea376db7",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/independent-credential-attack-red.log",
+      "original_sha256": "a7fe8fe0c7d94e2e54b5fb0e577d68c797fcb650024ed56d6c9da532675937ad",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/independent-focused-unit.log",
+      "original_sha256": "dfdc76e2ac713550a8534ad8633f694bc4bd66dc3c37ea00b7b1097e88aa6868",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/independent-pg-echo-timeout.log",
+      "original_sha256": "7cbc15963b004abd9d58c7958e959cccdf915a705fa968d6575f3648ce51e1c2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/independent-pg-transport.log",
+      "original_sha256": "27e1f3942a93f642cdd3e23a367868b1dddab344334ba2a078d60d37cd47f406",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/independent-transport-unit.log",
+      "original_sha256": "a38f5e0ecdd385dab21a475b1d70afaf8ba6c2e59528d68a3e7b5820392417fb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/independent-typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/lint.log",
+      "original_sha256": "f4ac1194ac1c5c7bd6e989d38b4e401dd91172dfd481d85d31317f93751690d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/npm-test-summary.log",
+      "original_sha256": "20e4f99b27c4f3b7915fe19ab8d9a7e7b013a9aee35e68664e87ba7c717caef4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/postgresql.log",
+      "original_sha256": "9fe078ce55b566c4d11ed1de9b74c8e2c504fd6f004b8619a4cdd06c7da49d8c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/red-controller-guard.log",
+      "original_sha256": "37a470f1e64bc1df4cc101f672231165a63ed199d27bf6369571ad13b3f77482",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-02c/unit.log",
+      "original_sha256": "be0fb99440b3d3304ec20a161ee955cc0ccb472a39a6bc79d10deef5e540b695",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/CANDIDATE-MANIFEST.sha256",
+      "original_sha256": "dc1994374e9bd73625e6024c9c0dd133146818cac25bd54c9a3dc6f283ccd128",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/CANDIDATE.sha256",
+      "original_sha256": "ba799a76e2528380dc292cf012450945c62a38133267c975d58703b0daaf6f8f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/CANDIDATE.tar.gz",
+      "original_sha256": "5dcfb25903fbbfc841a6384f6afaad5acad68096f0e231e6788308e301693dd3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/COMMAND-LEDGER.json",
+      "original_sha256": "f58194a5781312992926edd531ed08b88b8dbdf97a1236d6cfc7a4c1abda870d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/EVIDENCE-MANIFEST.sha256",
+      "original_sha256": "e29dae35e648a2c6971e97ae7d31dc296079b22d19992a68fccab4438080e7af",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/INDEPENDENT-VERIFICATION.md",
+      "original_sha256": "f3c258a3346635d2040914b44398b80c17d8a4d247f76acdb4655549e25448bd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/PUBLICATION-PLAN.md",
+      "original_sha256": "a33d05fcf8c85ef3729a9e40fa242654bbc2faefff6125c56801e01a283f7879",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/RESULTS.json",
+      "original_sha256": "67614e98700e715edea1d37dc98fe72919c904c1ab75f5c48b2f8899baf9d2c4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/integrity-helper.log",
+      "original_sha256": "ef445953fb8c7e5f666a520b9e072bfe7dde554dd5e82d7a77dff081b8bd9521",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/integrity.json",
+      "original_sha256": "d3a21fdc1c2af4ba0fd34547fa517d82dd0c18ccaf480db5478b83dff6a7a83e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/node-SHASUMS256.txt",
+      "original_sha256": "aec92ae945293821c22aed4c37b97741688254bac353b861fc9fb25b81ce4567",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/node-download.log",
+      "original_sha256": "674901f82f6e019b4e55fc1f4b68bec820d58a3f449a9da0fb7e148f472b439a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/node-official.json",
+      "original_sha256": "1191d9254c52ff4c62b5d0428915cf225c72312d0957013f4f7f7a832ee5e17a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/post-integrity.log",
+      "original_sha256": "ef445953fb8c7e5f666a520b9e072bfe7dde554dd5e82d7a77dff081b8bd9521",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/verify-candidate.py",
+      "original_sha256": "4fd807ac0fd6da7867ef0e356164fef093480c712229bb0195deda7a7f221a43",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/vm-cleanup.log",
+      "original_sha256": "47d18cd4790da5432d46c1e989629d2569e04478b1c4130098c1b1bab73c3b86",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/vm-create-retry.log",
+      "original_sha256": "99aaa49c653c366c2189b554d116075e86449ba734c76d220a814c043db1cef3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-01/vm-create.log",
+      "original_sha256": "60e460e83403dcc9b1ce3537ad448500ac2ec99672f10601e7c56f9686220bc2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/EVIDENCE.sha256",
+      "original_sha256": "7f0730aba2e70abbdfc3f082603e88cc987d040c717f3e9ad7ba9a98b945b792",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/REPORTS.sha256",
+      "original_sha256": "e64709aaed806ec4271de5ea31917fe6f1c9de385d63c62d234bdd6ed302a1dc",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/actionlint.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/candidate-integrity.log",
+      "original_sha256": "ef445953fb8c7e5f666a520b9e072bfe7dde554dd5e82d7a77dff081b8bd9521",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/final-gitleaks-redacted.json",
+      "original_sha256": "36129eb940c17ffeffef0522e0c5fc8529e97261d8357fb253fc158237540376",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/final-gitleaks.log",
+      "original_sha256": "e0471123554d205497df55c34b934d333ca2a021e182f2e9b90413ff2dbc0668",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/final-jobs.json",
+      "original_sha256": "0e20c9d723094bcc145e72a4e12a6c776eefa1ecd75d7ef0f7f90666cb19240c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/final-refs.txt",
+      "original_sha256": "42be5a6c2de592797f8b5267228c339cdbe534977e36204d9a58222252e72fcb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/final-run.json",
+      "original_sha256": "cf53e8a41b80eece3b71e8fbebc4dc7dd2189784a24008d155c8cc306eeb161e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/final-runs.json",
+      "original_sha256": "61fdcb840d6e0d5b49548cb3699a7b69f36bea42b4e991c5f45f6cae58cf485e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/frozen-evidence-whitespace.log",
+      "original_sha256": "b313b78e712652b8dfdab9b85dbf2b06122134993f61e5cfa20f4fe720e3d3df",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/full-pg-failed-tests.json",
+      "original_sha256": "b04b6e68a1efc79c357363a5ea000bee682f3e1bd7bfe8c5f96dff0ac586e60f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/gitleaks-redacted.json",
+      "original_sha256": "6861b4757e84adbbbbbcc9942f89a9fbd647d5f5c069f72a68f7aa2100c4c052",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/initial-run.json",
+      "original_sha256": "61fdcb840d6e0d5b49548cb3699a7b69f36bea42b4e991c5f45f6cae58cf485e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/post-push-refs.txt",
+      "original_sha256": "42be5a6c2de592797f8b5267228c339cdbe534977e36204d9a58222252e72fcb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/post-run-local-integrity.json",
+      "original_sha256": "11ef66cf2219d095f4971ab40ba83479f7e899130fbab03ecab87066d0a294d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/postgresql-job.log",
+      "original_sha256": "5138d7ccb5ac35f1b67f61cdae6869887b67b92548c977a057bcacc561104383",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/postgresql-results.json",
+      "original_sha256": "035bf05a74e54de86965def31cbdee1e11472bb54862f17cfcafd998b29318d3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/publication-metadata.json",
+      "original_sha256": "9df43fa6035c6219f59ac95079dc15d001e13b57c322ab38492e23d61d510fab",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/published-workflow.yml",
+      "original_sha256": "203ccfb55220f158e3e370ee0e3868555d3f0665fe3726f8b658cfc30761eac4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/push.log",
+      "original_sha256": "5ed7aa955e21bcb0e4ec12065c5f96f4635b2b944a701e3ea72182ffb95b2603",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/scanner-dispositions.json",
+      "original_sha256": "2646cbd32719cf92b4ddf90213c85ef8ebf2b6dfaba90e3a999e1d9efe96fddc",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/staged-tree-proof.json",
+      "original_sha256": "554d4f0ab3f703615a41db361fa65a628424eac754f67aa4cecc96602ce8c5eb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/unit-job.log",
+      "original_sha256": "9843fe826c84fe8c29bdb389a46d08decb55cf60f37dbeda2d176585f1e3d53e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/unit-results.json",
+      "original_sha256": "5f31bec3489cd072446a63ba05272c6034e14c0b0250d938bae78daad80692d0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-02/worktree-integrity.json",
+      "original_sha256": "2910f1da6ddf79bf7e7be7867af6a7a75530ac55b11ddb1b68f2d99a5ce9ec5b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/ACCEPTED-HASHES.json",
+      "original_sha256": "3c86303c85b276d79f0ba82b2fc184f9480555b1ebe9a888f5aa3d799d18608e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/CANDIDATE-MANIFEST.sha256",
+      "original_sha256": "81b185f3b3271e751e6a08131cafc1d615e811b5758de4610a2610cb6ed881e8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/CORRECTIVE.patch",
+      "original_sha256": "bab699f38654c6bfd0b6f1885a38389c2a03d59f48813bbbc18c60ca8d64f136",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/EVIDENCE.sha256",
+      "original_sha256": "b03f95119bd964a4371058c9f7a8e20083d658d6d882443666e13d097a614b06",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/LOCAL-RESULTS.json",
+      "original_sha256": "9982bd7747233809938fd43687c1688a8fd46832e5673cfcafe6684647232e0a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/LOCAL-TOOLCHAIN.json",
+      "original_sha256": "35febc75db7226545dc1b847a1f3e54d17fb262c66ff85f2ef6a5fc9e74b7747",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/PROVENANCE.json",
+      "original_sha256": "a0aea93478437aec31fd2d8e5f13617b15352e0cbfe0b5c5f4d981c6f16452d0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/PROVENANCE.md",
+      "original_sha256": "4ede086140d232798919ccd5d7febbdf3769748f02cc0b33cc84d0a7a0bb7510",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/SECOND-RUN-EXECUTION-PLAN.md",
+      "original_sha256": "3f9187420a71d1ccdf516acc0c10f8ce845225e5a43e4429d05ccb752fbfa8d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/cleanup-investigation/RESULT.md",
+      "original_sha256": "674b15f35b2234366b60f88cfd9065625dd6387485403430f03956c4f3f1c30b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/cleanup-investigation/green-complete.log",
+      "original_sha256": "fadac74510116307f6d85986dcc5dbac8219893571f4489a2943bbdca5b52e75",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/cleanup-investigation/intermediate-harness-missing-import.log",
+      "original_sha256": "68ac47309e35729405e91fb3761f90cb4aefbce3d5ae4cf0b288aea16350d409",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/cleanup-investigation/node-after-abort.log",
+      "original_sha256": "b9da1a72da4e70ef1481c8dcdd7baff515eed6d56a4f4a08580efeaa8f049041",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/cleanup-investigation/red-module-abort.log",
+      "original_sha256": "624c24221ace7874edb184e8ebed5b2f8eb64dcf0b9cd1579edff674928eec8c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/AUTHORIZATION.md",
+      "original_sha256": "d75f1a8e217cfd01bcfa0b59e0d2ff94f5ff5b66d347826c81db1a90c423d9d9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/COMMIT.json",
+      "original_sha256": "198b88c8ac225387f1516e52c678f1489b73ab5c58222ea0a03f806d129e1704",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/EVIDENCE.sha256",
+      "original_sha256": "10d3baf62f267bd65d0c45ba320ffb7179385c00e4407cfe87e09ee6fb17f596",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/FINAL-SUMMARY.json",
+      "original_sha256": "588ea936ac12b78af202139a172ea880479493e5e8e45e077cd290cc1fb21157",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/PUBLICATION-RECHECK.md",
+      "original_sha256": "0e617b27759275912d1ea2c65374650bd92f2660dcb29d24210d5e45b5778dde",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/STAGED-TREE-PROOF.json",
+      "original_sha256": "5bdeccd94ccf1c290f60d3f1074595fc9c775ccd5a2ca4ffb993958155596ab8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/actionlint.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/all-runs-for-commit.json",
+      "original_sha256": "13ed081571d878984cbc7eedd7f9b0134b6e342129f306e1fabb01d66790ba42",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/final-jobs.json",
+      "original_sha256": "2e23747ea94891f312e5f8d0cea7eabfb2aea59987c399faddb2f9dca22ef9d4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/final-refs.txt",
+      "original_sha256": "5c7a1334ded313d8bc58169e776ba15fc06d06f7d4d7b9e48e4ff73c3149e0b0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/final-run.json",
+      "original_sha256": "270325e0b00f12a30c72f60c0eecc4a4520072740812bbcd4af9f56d18ab39e3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/gitleaks-redacted.json",
+      "original_sha256": "187bc20ab2f2c42f2abe7adef68bbf9bc5e84daa730337e39138e31855206a18",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/gitleaks.log",
+      "original_sha256": "6a309c63340871af0860b46d9281d41403efd74463a8502aa3b3e4fa43169305",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/gitleaks.toml",
+      "original_sha256": "27630a96d6c55755cc37620f3933d5cab94b1eb78a726a32e11212972525d76e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/independent-postgresql-recheck.json",
+      "original_sha256": "96088783c0867e8d51b228d8b724eff1565ec9375bc7698e9fa763f3adf3b974",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/independent-unit-recheck.json",
+      "original_sha256": "6d95d09a048b8f2af4042c5fc41bd32abb9702f28fecfd15ea9b4cab566a3518",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/initial-run.json",
+      "original_sha256": "e4fd970516ca129f5d8276d8383479438c6228244a767523a44c9e538a78f498",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/post-push-refs.txt",
+      "original_sha256": "5c7a1334ded313d8bc58169e776ba15fc06d06f7d4d7b9e48e4ff73c3149e0b0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/postgresql-job.log",
+      "original_sha256": "583d3bde17c9e374ca42a3303255c76603af9d8e9e70e001a392c131f1fabcb1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/postgresql-results.json",
+      "original_sha256": "2236539fa7c8e020255925340fc4e0be5510bb254a2e77b86ec495d847cd4e7f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/pre-push-refs.txt",
+      "original_sha256": "42be5a6c2de592797f8b5267228c339cdbe534977e36204d9a58222252e72fcb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/push.log",
+      "original_sha256": "36c15512ba02b698446d24e30f3a61ed0d0b7af817440b210f6bf2c5a74f2525",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/registered-workflows.json",
+      "original_sha256": "b63c26b6e9d9115d06fe5736005a5096ddb397c9a1e61a3c83d14520c74f1b7b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/scanner-dispositions.json",
+      "original_sha256": "2646cbd32719cf92b4ddf90213c85ef8ebf2b6dfaba90e3a999e1d9efe96fddc",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/scanner-metadata.json",
+      "original_sha256": "259e685a7756cc548b6282c74745d2570baa55ff5d99b58ad53b5ee66521fe2a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/unit-job.log",
+      "original_sha256": "d2110356958bcb8fd257bd7780e02a4d3bf1228000a5f61c0c5d8c05aca38862",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/execution-02/unit-results.json",
+      "original_sha256": "c1049c0a972cd47d22d5c746f45744c4647faf3b1607d29b66a4bdee96ec2ce0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/independent-proof.json",
+      "original_sha256": "228de5fb8d9b0928e72859f71065c56aa8fdba6beb932a8c918e02d965ee9c16",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/independent-results.json",
+      "original_sha256": "72a5377fa756c8b3229254c964dc49483bd7ec0a92d0b908733f58fbb2e40779",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/independent-review.py",
+      "original_sha256": "af1d0f7becb5a466c71c58a6e68c60676eff390635c9e304dc46a6db66b33eb2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/actionlint.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/build-physical-deps.log",
+      "original_sha256": "ccea18b8681749b9b780c54558f9ef9e3177875abbc6b72dff30c6213dcc1496",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/build.log",
+      "original_sha256": "6efe7a1213f79b012c29d45d638c69acdd40dfc10eb215ba5bd84671f6adb13d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/focused-pg.log",
+      "original_sha256": "fb1c51abb6697b35358b56b3ffef55982985641fa841ea4804331d56497bb1f4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/full-pg.log",
+      "original_sha256": "6e9eb7e0bd4a0652abdd211313f6e81727eb6cca0cd32e462e2f1c99385cb285",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/history-missing-baseline.log",
+      "original_sha256": "27d15efd06f6d6f66c592b29568857317678debfca33b663db889a7b277271d0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/history-preflight.log",
+      "original_sha256": "3fe0bf843ef80881f510eab9f7fcbfff434e81c33d70a195f61534933cbcda20",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/lint.log",
+      "original_sha256": "cf90393b560a6ef7907e271dc6b6966f8917b8a9f2da2534ee47b223953f29d6",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/pg-cleanup-count.log",
+      "original_sha256": "de0241e175cc16a10d870f9a18d91a91dfe777ac0719a6308d803360be0166cc",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/pg-init.log",
+      "original_sha256": "249c7e3cd77b3a861448a068c78a673a3143c5513cc65d71b8f63b4a659bd216",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/pg-stop.log",
+      "original_sha256": "a3a214acc67caa6378e7b8c264a02d35629a1da02dd287f155d0c66e8c3b8406",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/pg-version.log",
+      "original_sha256": "7436cae6bd10a97df942204a1f16cadf16b902c1d8ee7872a5e084cf3f1d6b4d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/pinned-npm-version.log",
+      "original_sha256": "b396e3e19de55c61b6773383a0a92ee45dd6cddcbec8a09d731a6f2caefa2c5b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/remote-refs.txt",
+      "original_sha256": "42be5a6c2de592797f8b5267228c339cdbe534977e36204d9a58222252e72fcb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/unit-pinned-local.log",
+      "original_sha256": "60ea76c9556ebf5672743a26c96e93f380ddb690bd060bcb05fa6a44dd64faad",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/local-verification/unit.log",
+      "original_sha256": "6d181608b7aa92c61bc874174163fb9b54b8881ac9215efa0d2a7234d86b7157",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/node-official-SHASUMS256.txt",
+      "original_sha256": "aec92ae945293821c22aed4c37b97741688254bac353b861fc9fb25b81ce4567",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-ci-03/proposed-workflow.yml",
+      "original_sha256": "ed8bebc42c2307113f82ba1fef948965fd33eb60ea31cdd1065eff8982abfc6d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/BASELINE-VERIFICATION.json",
+      "original_sha256": "3d105ae5142284a7d9e4b7102d009a974750f86dcb0735b82b9a985b55584b08",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/EVIDENCE.sha256",
+      "original_sha256": "eb99bf39819e334a71c0349c535c6150572a80321fab69f9094da47cc656180c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/EXTERNAL-REPOSITORY-FACTS.json",
+      "original_sha256": "6ffd3429cd6579816aa6d9c7c44a7324b650d1abb36d1f2f46b96aeebde2feac",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/FINAL-VERIFICATION.json",
+      "original_sha256": "ec42dec7f54e43d716b4a08be382d93f046b7f4f4169f34e221ff87a4421d855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/INDEPENDENT-PROOF.json",
+      "original_sha256": "293b35f0c4dd84adea66ba487d14a0dc7e82a083b66275780d5324d5393d6284",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/PATH-SCOPE-PROOF.json",
+      "original_sha256": "d6d9940fbb354a5b23b94d12973c983aa4eb62ec5eb1cff4d789c212d36601e1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/PRIMARY-SOURCES.md",
+      "original_sha256": "92a5ee692e35d570f02008d40e6841836e1b488e95e5b8ed092ea100c1406af3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/SOURCE-ANCHORS.json",
+      "original_sha256": "0414d4051b128553e24cc41d1f870426aa9c1c05b6347213b8424f42f6be5ca4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/EVIDENCE.sha256",
+      "original_sha256": "3d21f1b896c31218e78ecc8a68b8bb519d84c4942217daa8c69e3617ba667f8f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/audit-all.json",
+      "original_sha256": "cc21d54316a76795877148cc6b77639b6aa2ea68de13305241eba53c2681e55c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/audit-all.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/audit-production.json",
+      "original_sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/audit-production.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/audit-provenance.json",
+      "original_sha256": "43b3205f4470a78d6345113f0921c60ad51ce4200a47f84caecd0be26cd8ceed",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/audit-sandbox-network-error.json",
+      "original_sha256": "abcf9a393d63fc0f7562b87bb163684d54549d4b96c7775e2ebc24f8633e15d6",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/audit-sandbox-network-error.stderr",
+      "original_sha256": "64821a63534bfb37b6552e1bc80eaa2b851ce94e42759848070396c3abf7294f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/primary-source-checks.json",
+      "original_sha256": "514aeb1e088c4d545389f6879d57193d7abfb4c1846b9e6fb91d97a1f3bb4197",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/tailwind-4.3.2-proposal-metadata.json",
+      "original_sha256": "94a390a534afdc61f713fcd087f7a304ad42bc67b949e5da868fa01a84263213",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/dependency/typescript-estree-8.74.0-proposal-metadata.json",
+      "original_sha256": "c1aae7e0c7b4b48bf3de8d0fdba21378750c5eb7e14fba30d6df164798410f7e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-01/scope-proof.mjs",
+      "original_sha256": "1e0d582a9a2dc97e3d14280818e68334a7a0536dec79ee4871879e67f13e79c8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/CANDIDATE-MANIFEST.sha256",
+      "original_sha256": "e6f78bfe47bfdbcbaaee1b6c6aa58119429a2bf1934db8ccf33e9472e03262c8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/EVIDENCE.sha256",
+      "original_sha256": "39a179606b678f58ac9ae485c337236b58a1fc0304274569d059e7be2411e3ef",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/FINAL-VERIFICATION.json",
+      "original_sha256": "c35e0adf88e0c6d9d15a3fc0e64202f6a5de4cbe4438bc893b59b443b26e2001",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/IMPLEMENTATION.patch",
+      "original_sha256": "19f77e1e83002efb7cc667694c0b0e97e4b7c7d73d69c3658472f1559e45bca9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/REMAINING-PILOT-BLOCKERS.md",
+      "original_sha256": "53c8cb4af1e2c6608bdfdfdc7be6221bed5be60285dc5d35f14ec758cf663ebc",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/SOURCE-DELTA.json",
+      "original_sha256": "165d6e881a783fb98e530734e9720b7921d365d23650bce3e1785f50e379f883",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/TEST-RESULTS.json",
+      "original_sha256": "4020eac9c65b810349c69dc431d9414f1a3f1ea8ace47a73b7a4ba278d00c868",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/EVIDENCE.sha256",
+      "original_sha256": "f582fa55f7f51f6e0b522e7773a68b02da6074a775ee8acded44ccbdd9266eee",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/FINAL-PROOF.json",
+      "original_sha256": "1cdc7922157e3755331db55ca7077d2c50f2428dd6995f0751d79bda23c32f69",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/HARNESS-NOTES.md",
+      "original_sha256": "a184d6aa6ecfde981023b7b4fcd60f4d0636eec74537dfac573462bda4b2d9a4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/baseline-red.log",
+      "original_sha256": "b0909fb82cd1fe7ee501f128e0609821b516517d40d98b671699312eee1eb979",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/final-fixed.log",
+      "original_sha256": "31ed0bb8b9b3b77547979959a6778913157f0c8b528bcb8fd693477304c6942c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/fixed.log",
+      "original_sha256": "f2ac0f0f53dcd43b479f3982fd1f84ebea0acbc0b0d6158d6af76071a1dc6246",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/missing_stable_scope_fingerprint.log",
+      "original_sha256": "d47b9c580c7ddca3ee69c33949172428e21c7a48bf5855fa70bdf36ac9dc3325",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/mutants.py",
+      "original_sha256": "aa29b5dcb0b3f6c9b539a1ce009d13e87613d2c2445521bbbae9f4e841a929f4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/mutation-results.json",
+      "original_sha256": "3f706bcb0239575bfb314e693e968709d40ce4da965ca7b60fb96754c37e81c2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/read_to_write_union.log",
+      "original_sha256": "5f746ec0aac910820d03603e5b43f2b0c969d2347fc21c40fa23508a9322e621",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/results.json",
+      "original_sha256": "1e65c9859f0c29c526eae49699827fc04fda0e3a452f40a886db4dbb155d7c2f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/review.mjs",
+      "original_sha256": "6922682fff4820b2ab71f1148667b900f5cca15e9408188be174416cf7a83d3e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/independent/unchecked_context_read.log",
+      "original_sha256": "80d7aacc8b0b892e102c24f4664d972fa989b063faf2c6c0589b081735ce0cb1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/build.log",
+      "original_sha256": "0f252e4fd72902e38a6cb69891c8d5c04b51c0bdd84504707f4dd3295960aebe",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/lint-final.log",
+      "original_sha256": "3c3f0adc59e4247d5b6c9c6e1b6a5f96c518b5a6565f6f77a3d7e42ffefd96b4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/lint.log",
+      "original_sha256": "80ddee79454cc1027f235e5c9faaf9fe789a14ea7e852e1fd24b2147fc5d229c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/pg-cleanup-count.log",
+      "original_sha256": "f71778d61dc6548f825cab27696355c6d80fb4648398de86b8a65e9ce8302afb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/pg-full.log",
+      "original_sha256": "395b48b7896525dcba750682e26eaa98ef7ac496451652bd14008a5feaa02aa7",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/pg-init.log",
+      "original_sha256": "5aed344f330a4f23bfa46537f34246eef6714acc79035e0ff6a7f353f8b23143",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/pg-new.log",
+      "original_sha256": "c5b5d907d53774593aa60c6b7e8631d6980009712c56be21a4d65e9557a0497f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/pg-stop.log",
+      "original_sha256": "a3a214acc67caa6378e7b8c264a02d35629a1da02dd287f155d0c66e8c3b8406",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/pg-version.log",
+      "original_sha256": "7436cae6bd10a97df942204a1f16cadf16b902c1d8ee7872a5e084cf3f1d6b4d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/typecheck-final.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/unit-full.log",
+      "original_sha256": "bbcee88633541d0cf0cc1d35fd00ae49bbcbe3fcca1a965edfd11cfb20546513",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/unit-new-green.log",
+      "original_sha256": "28988e02155bcc947b89c4a56ae352623e714b4a52a8714aab9267b0583635f7",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02a/local-verification/unit-red-baseline.log",
+      "original_sha256": "09257e7bcbaf236f34b7db2df767f7d1ec42f08e1111d6f6acfc7e93cc8e3c1f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/BASELINE-VERIFICATION.json",
+      "original_sha256": "ea271c8d2586fb8dd1cf27d8dd2f2f788fb664e74abe8f7b44c4f82d254672a1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/CANDIDATE-MANIFEST.sha256",
+      "original_sha256": "695b98a8af6965e069f289f0938d7f22516a33ad90cec83939ebb57b51472ed5",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/ENVIRONMENT-FAILURES.md",
+      "original_sha256": "41d003e8154e52adf58833df0182b083be72b4d7d0f14d6e9203f5093da6571f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/EVIDENCE.sha256",
+      "original_sha256": "e6bd9dbeddd79c3a0e8f0d3a28b9b15271161465683ca49c4f75aaf567b06eb3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/FINAL-VERIFICATION.json",
+      "original_sha256": "acf68c2862766b097a4ffff0f4a0fafc76b3e658f6b44b70711f03cc313d41aa",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/FINANCIAL-SEMANTICS-AND-RISK-MATRIX.md",
+      "original_sha256": "b2516d7824d91c6f54d2aa767dfdba961c48b0d7d09ccde83621d88cbd193e16",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/FIRST-REAL-RUN-FINANCIAL-APPROVAL-PROPOSAL.md",
+      "original_sha256": "102de9de145801243d1a2fe78245e0e236e1317caaf98ea0e19aee8189c7a451",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/IMPLEMENTATION.patch",
+      "original_sha256": "8076de7ecc4c90107a4e995c00d4759a8e8ac90f7110d193a5bcf469e5eda926",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/REMAINING-PILOT-BLOCKERS.md",
+      "original_sha256": "2cbfb2d0d58b48b94172e6c4a791ae8d50768340d339c60c16b56d1b22665742",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/SOURCE-DELTA.json",
+      "original_sha256": "41ee93bd04cd38173b43cd1e9956fd9c09ca622f69397ea350387b69103b4a89",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/TEST-COMMANDS.md",
+      "original_sha256": "0556aa628b0173c4a9ee0ff744f1d75ad8187bb9e4f344806c41fe21b034a5cd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/TEST-RESULTS.json",
+      "original_sha256": "a50e5e39a211ab925e456db8cb74551bfc6fe18a83620efd16e8bcc2320e0492",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/BASELINE-INDEPENDENT.json",
+      "original_sha256": "3c9d62232dffb7309f125f4188467c179b2692ea480b6e4b619cec7336a2bda8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/PRIMARY-SOURCES.md",
+      "original_sha256": "f9ee078ebb80a374e0f44d3184d7250c5e4c0f08da68c4cd1330a2ad47df6883",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/REVIEWED-INCREMENTAL-HASHES.json",
+      "original_sha256": "6b48d2ee69ce12f125e97d8d147fbc4c5418b796c4bb138a9516b4b2e6b7d294",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/financial-pure-review.mjs",
+      "original_sha256": "01f89dff857aad95973dbf98b44193defa90850b686795a50cc35216d58fcc3a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/pure-baseline-red.json",
+      "original_sha256": "6e0a3c774efe1b2af19e06ad40993d9d112ff4b3b0180147aa7a06454b6577b5",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/pure-baseline-red.stderr",
+      "original_sha256": "9e7ffe32dfb210b3a8513d107271aea2326954dca4c0df28cfe595cc9cc39505",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/pure-candidate-green.json",
+      "original_sha256": "d11553e8e70245da6e7584ade956208934a2a9fd785aa1d003e98919d80937d5",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/pure-candidate-green.stderr",
+      "original_sha256": "84b6a121e872081cb8d1884f30b364f4c0043fcba2f098732fef07eaf9e7a810",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/recovery-baseline-red.json",
+      "original_sha256": "49b97b5b13ef501cbc82eb5d98d02429334ddaa2e0f92b89faba8a9564b37dda",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/recovery-baseline-red.stderr",
+      "original_sha256": "d7aaeda44e960eb70bc6709c72716bc8974572e92478c22ed2e912c075de1527",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/recovery-candidate-green.json",
+      "original_sha256": "4d6556f7e986046af4888566ec39b64de791cb8fb2189a59ca43d31013356f41",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/recovery-candidate-green.stderr",
+      "original_sha256": "5181edcd97eb70786d9bef0bf9dd007f23bc692d298daa60eb39ebf6584a565f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/recovery-review.mjs",
+      "original_sha256": "518eeef4a129549b02131bbfbc4b47ad82728e0e4acb7477700787ea617a3f95",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/root-baseline-red.json",
+      "original_sha256": "b7bbb7da88ca64229afdea3b2fbf41f0dc958a23a9676ddc2b543c3a42886adf",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/root-baseline-red.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/root-candidate-green.json",
+      "original_sha256": "e300214e1d321de6367fa466460c710dacd0fa200ec8283b6ba928936b58d7b0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/root-candidate-green.stderr",
+      "original_sha256": "b7ef367a4f149b54376131cf59686fad8a422c388abc5eb8175338d3f174bc43",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/server-root-review.mjs",
+      "original_sha256": "cf305c212edaaa0ae6cdb945c7cb109e64f8ead0ee5665421321558e645a686f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/sse-baseline-red.json",
+      "original_sha256": "ac175b30d553a681c33dcc47d95292afe72cf6b2a689d7735c1065cf38e589c3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/sse-baseline-red.stderr",
+      "original_sha256": "c745a55d2e3caea02b3c1fe8d145b5a6de389c0c5471b9e002240ba54694ee1b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/sse-candidate-green.json",
+      "original_sha256": "0b11551e4e2598925bfaca838ef494552df5c83231d99ff8c83cd05ae67b3219",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/sse-candidate-green.stderr",
+      "original_sha256": "0151e25b98a7b365c4d9b7a2049ddcae75168104569d282e138a598153dfb372",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/independent/sse-review.mjs",
+      "original_sha256": "2da87781aedf9a71ee7982eedd8cd3a05bcc9bcf88cc083b8513b2f9487e88bd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/build.log",
+      "original_sha256": "9f20bc2854ecfc28465ec0ce0ced3719fd50282560ce19e02e23461b9e3e97b5",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/diff-check.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/encoding-recheck.log",
+      "original_sha256": "0376f4b587143107578b9772538c4868d4219e3c40dfc4eb8c7284f81033711a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/focused-existing-unit.log",
+      "original_sha256": "00cf0709da28cf22dea0fedf6a5a4bef6d172942f14dd89d2b31cf6b75e6fd92",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/focused-pg.log",
+      "original_sha256": "6bd050bd6d0930f323f3f19a4b0c7f6e3adaf38a620d3ecdeba1f0e6f0ac1adb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/full-pg-sqlascii-failed.log",
+      "original_sha256": "dfacf88d98dcd896b790ea1a2d148b0c4d692b66c9fbd48c26f818e798aba621",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/full-pg.log",
+      "original_sha256": "b81b5a5df009eccb29213cdc4dd47f1afb0522ff62bec4dc6ead2faad679a8b9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/lint.log",
+      "original_sha256": "b63c157552d298d12a8a3ec68f296e5d7ea4a9020945a6fe1810a94fc233c764",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/new-unit-baseline-red.log",
+      "original_sha256": "d159630b5f12cc6931a5a502689373f17ffb0d28e91907a2c3ca8f1019d68b0d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/new-unit.log",
+      "original_sha256": "bbe257209b6f3b0f896fb53b086c45e1e5b148bc751a6ef61b5fedf3a6d1bc97",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/node-version.log",
+      "original_sha256": "6a0cec2e157365c1a8ac6d1715733b7c3321a7c5565862a701ca71ef00359d04",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/npm-version.log",
+      "original_sha256": "b396e3e19de55c61b6773383a0a92ee45dd6cddcbec8a09d731a6f2caefa2c5b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-final-cleanup-count.log",
+      "original_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-final-stop.log",
+      "original_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-first-cleanup-count.log",
+      "original_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-first-stop.log",
+      "original_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-init-retry.log",
+      "original_sha256": "9d5f474769a6f790f1c4ccd897b9e1b7b326edd02af52f8ee067785467729507",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-init-utf8.log",
+      "original_sha256": "50b39fe0113907c22b7ca09fd33b577b1c7a3b33964e61367c5e8a632f9633d3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-init.log",
+      "original_sha256": "b7c426c7e1e415067acf93a784f3c7457dd625eec451be3f0dd9a57fd5fb907f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/pg-version.log",
+      "original_sha256": "f248c708fd189ab2174676bc6f87df0fdeb992734932a3d861decd1dcb88bc7e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/platform.log",
+      "original_sha256": "91b527a012a5e364db1e9aed750cbdf7b5d4632cf4d75acb40c7f351e0049a71",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/typecheck.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02b/local-verification/unit.log",
+      "original_sha256": "9666a29b1dc74a41409ce0925ad2936aa9aa736bbdd1d6b0e3b2fd9b1f4898a8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/BASELINE-VERIFICATION.json",
+      "original_sha256": "f424d7eca9e92169526b954458d8c3641de1b27ae1d5f6ff8d060f6b5f0d7eca",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/CANDIDATE-MANIFEST.sha256",
+      "original_sha256": "44003a72f5853fe56b5e39f21dc164fbcdfe96bd3c3ea9bcf6f46d37d3d58567",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/DURABLE-CONSENT-CONTRACT.md",
+      "original_sha256": "7bf509e28ea9be7844acfbf817eb264931547f3b779ef132c1eee5de9f7b9bd2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/FIRST-LIVE-RUN-APPROVAL-CHECKLIST.md",
+      "original_sha256": "a52d656c45aa5d522d5698b49cc4faf9d15d3f29e78ae6d5118c0ba8d9f0374d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/IMPLEMENTATION.patch",
+      "original_sha256": "9c088bb46b7389624c51f045d73826b3df3f43401680d6fe5f10338bfbb18c55",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/SOURCE-DELTA.json",
+      "original_sha256": "859520646a511af41e695c8eb6d07ac09a946805008300e78a2524069f1dff15",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/TEST-COMMANDS.md",
+      "original_sha256": "af8badcf72ffbc7f65ba8a71bae126aa0c184e95789e69372c608c8124cef40c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/VERIFICATION-FAILURES.md",
+      "original_sha256": "61599efded52d9d7af315130fe0357cef40e87f378b952a52816cf76d588dfa4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/authority-order-before-red.json",
+      "original_sha256": "623ed333984710a80244f9b3d99fe12e2633e9842435c0167533b889e06f9f86",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/authority-order-before-red.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/authority-order-green.json",
+      "original_sha256": "3c50393ee3bc5262b58ba4f4af0230b22d88707f7212103950481cd29632443e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/authority-order-green.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/authority-order-review.mjs",
+      "original_sha256": "a78114d6606d250374280cace3cc8c4a4b8b31d99a828cc3318f874eac076ae1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/consent-green.json",
+      "original_sha256": "82da6d10883df20394d979c5f2be39e2e8e902d74fa3d9f7e220845cc4ecfea6",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/consent-green.stderr",
+      "original_sha256": "5173ea4b6d40b045eb7dd0535295c6a9abed4d0c97ffb0e9a96d95daed138995",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/consent-review.mjs",
+      "original_sha256": "d3c852b35ecac5928c008559958f92c425489f381c595d9894a00fbc170218ae",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/financial-pure-review.mjs",
+      "original_sha256": "01f89dff857aad95973dbf98b44193defa90850b686795a50cc35216d58fcc3a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/financial-regression-green.json",
+      "original_sha256": "db46343f509cbcecf3f1c447b597a11e875ab3b15c086410f66c2ce6f7bcfbde",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/financial-regression-green.stderr",
+      "original_sha256": "b2f8815b5ff8ab00b53c22f53dd10bcc04e00fc914e7aaf85fab2330bf643a98",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/orphan-post-audit-before-red.json",
+      "original_sha256": "176016758576a1fd8f8cc003c6c8362bef582320682ad9e9270faf878c390592",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/orphan-post-audit-before-red.stderr",
+      "original_sha256": "ca3ce4784b95344d14f32ea7091e18c4dfd2abd0e5f01d52637675418898ef77",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/recovery-regression-green.json",
+      "original_sha256": "502c9126a70398f500aa32da72e4c309db27cc38e1fdf6064f596102c2dac6eb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/recovery-regression-green.stderr",
+      "original_sha256": "5a5c265f25e6f55e07c078d8968d3558d2649a3098706481a4e42b21ad087989",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/recovery-review.mjs",
+      "original_sha256": "518eeef4a129549b02131bbfbc4b47ad82728e0e4acb7477700787ea617a3f95",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/removed-final-fences-mutant-red.json",
+      "original_sha256": "2479c8ce1903d3bdbdf4d58cb70c71298f807f03e20d33630a14322cfa52e463",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/removed-final-fences-mutant-red.stderr",
+      "original_sha256": "874fcb84fc2d58bb160eb3b3a9feddd0c494a82a9ab2e3b9e2705960c9148ab6",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/repo-authority-before.txt",
+      "original_sha256": "688b448b8408ef84bf2a21f557c044bbad3539e99468fecaa779b84b611bebc4",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/repository-fence-before-red.json",
+      "original_sha256": "3749aaef68f376f45a49799c07b67e103332ebb42ce5a4043af73fd6d0b1d77d",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/repository-fence-before-red.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/repository-fence-green.json",
+      "original_sha256": "10240cf6fb298a3128781cf330329fe29d4ec79e370a47f0dc11ae4e17d2713f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/repository-fence-green.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/repository-fence-review.mjs",
+      "original_sha256": "45886a338d096d9ed351df2af85ed3e748f6664881a641de320fef4e9486f767",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/root-green.json",
+      "original_sha256": "68198ff1d523be8a992a76574faa796a159fe1bda98feef69db69aff1159408a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/root-green.stderr",
+      "original_sha256": "dd7772c5546d752c0d9aa9e390ac98b5dba4841983cb996764c8757fd792e2c8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/server-root-review.mjs",
+      "original_sha256": "cf305c212edaaa0ae6cdb945c7cb109e64f8ead0ee5665421321558e645a686f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/sse-regression-green.json",
+      "original_sha256": "734a0504ae5da1f63f140c6fae793efe696a95d11cfd1040f62c7b1ccffcea64",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/sse-regression-green.stderr",
+      "original_sha256": "db7fb5b933cae542af8df131d7efa346e9fc47ea177e071441dc9504d03055fd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/independent/sse-review.mjs",
+      "original_sha256": "2da87781aedf9a71ee7982eedd8cd3a05bcc9bcf88cc083b8513b2f9487e88bd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/focused-errors.log",
+      "original_sha256": "b57867c0708fdd17e0cd3c729610fd6f328728e947d242498d7a11c67f6b5374",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/focused-pg-draft-failed.log",
+      "original_sha256": "1ec7fa2d6577715f57909741b249003929ffc7251467f0ce1b653ef3b7c341b1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/focused-pg-race-fixture-failed.log",
+      "original_sha256": "29ac4248d45f14dfe739713d2817969e233deb6ab0f25b095cd66ce1184411fa",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/focused-pg.log",
+      "original_sha256": "39b4442a44a7df45be8faa50b296237e68dfa67cb0677f62f5d44531e0909469",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/import-regression.log",
+      "original_sha256": "6d4f620e688a6faa757c048e8d3f36a3a5c73494bb21a6c653f3705acbbfead0",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/new-unit-baseline-red.log",
+      "original_sha256": "ef52ac3482caa4688496d720949ece14e10afe07d136245881103aa7fca03a12",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/new-unit.log",
+      "original_sha256": "2dfcb61850675116a55aa1a82b774db26ba808fb58d946ddb13d55333f49fdc2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/pg-init.log",
+      "original_sha256": "44c49e5080a4d234f170b9a8eef8499ec4299d136611183a29207acfdc5119db",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/typecheck-initial.log",
+      "original_sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/unit-owner-import-inventory-failed.log",
+      "original_sha256": "139eb19a9e6e639c27069aca4309ba9acac550aaaa4d0182da8085ec45524b71",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "docs/qa/pac-auto-pilot-02c/local-verification/unit.log",
+      "original_sha256": "36a357ca19030d6804fa187227bee8e741ddc6b817be6627f9680d21faa8699e",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "UNKNOWN"
+    },
+    {
+      "path": "lib/composition/controller-executor-recovery.server.ts",
+      "original_sha256": "36f19a8f44fde1ce97d3db94e1bfae66e2619fe962df1631201f4462a070d403",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/controller-executor-recovery.ts",
+      "original_sha256": "ab90d564c2f2146966b0a81b38f54d9e3e7064a4bd83a2fd1da77fa015bf547f",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/controller-executor.server.ts",
+      "original_sha256": "75fcc98397fbc98ca356e654fdbf645fbf37f13d311ac7d9b794d7a3d8fdace2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/composition/controller-executor.ts",
+      "original_sha256": "a9d7f69365a48610b637652b5696edd310fcc274c7fbcde0af9f5bbe0361b974",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/composition/controller-preparation-grant.ts",
+      "original_sha256": "dc314fe7fb909f41e91067b92e7e1e97ae20173dfccb6342047128ba5db515ca",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/controller-preparation.server.ts",
+      "original_sha256": "16d07e5c5d328356e81cccd91a3cdb0e7a1245161c4fdf2202778619e34bc591",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/controller-preparation.ts",
+      "original_sha256": "c1261c0fdc58b70cb435ba2213545ba6d9bcf621a90c2ff175d25f7df9168c1b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/composition/single-worker-lifecycle.server.ts",
+      "original_sha256": "470878c90493cf69d31b8c99a924b8387aa800ac28dd7acbe1853fc90a278931",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/single-worker-lifecycle.ts",
+      "original_sha256": "b97d05403a209ab666d161a618b7217f38a3f5454160546bad955f39ae3a5bde",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/trusted-development-preparation.server.ts",
+      "original_sha256": "dea76a50e7979b4282987d446cfe05f708a9d3efdea21c82518f5aa87ddc4e90",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/trusted-development-preparation.ts",
+      "original_sha256": "a1aa7c570a8d6f57937f88eda63a9e30f47e86225910a9468407ec133ee31214",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/trusted-runtime-profile.server.ts",
+      "original_sha256": "9fb8eb7883f4b3c7e57fde2f725a0a0bbccce82a31206f2539c1f83e80e219e2",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/composition/trusted-runtime-profile.ts",
+      "original_sha256": "a5981877f65ff97e4f71322896e333971a7496e7aea41fcc74387001685630e8",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "lib/db/worker-lifetime-journal.ts",
+      "original_sha256": "b5a2f81a6bd3b825d34491b575f4892375043d84d97df15067b51541a359b956",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/db/worker-lifetime-start-fence.ts",
+      "original_sha256": "f8041e5fb559945a440aa9698a8a6bf5d167f150fe7dc65d9777d5e7486a1d47",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/executors/executor-credential-isolation.ts",
+      "original_sha256": "e2ab5222935013caca23b5d79a45c3c1bb6a19e1a50551e1c1e1543c484f239a",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/sandbox/single-worker-worktree-storage.ts",
+      "original_sha256": "b07750b43bb724690fec2159f7f39813003e386515c7cee24772699491999e6c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "lib/sandbox/worker-lifetime-sandbox.ts",
+      "original_sha256": "1d4bd8a1099069b23d9610c47218881851a25452ac8b004f24e98a4f00a959fb",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/controller-executor-recovery.test.mts",
+      "original_sha256": "04fbb78c12964cf8f6853055c20e7a2afdfbd8e84984ab05ce485461aa8b1034",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/controller-executor.test.mts",
+      "original_sha256": "f85438a6ad955d6c29f1a97edc726b1379a78de6457715b4b5d8bb9914dda599",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/controller-preparation.test.mts",
+      "original_sha256": "1c3d40c3ef07ccb142f548adb7943bd28f604d120c784bd81e9f1943a04e3b79",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/fixtures/controller-preparation.mts",
+      "original_sha256": "cd5ba1796971841580d77700302feb671bffa25edf5a71f3dbd2c4643202de73",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "tests/fixtures/controller-recovery-child.mts",
+      "original_sha256": "c5329ca2b5f185559636bacf54b0f58306a4b0868d12a4ec122b24db5eb6f063",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/fixtures/controller-recovery.mts",
+      "original_sha256": "ee20793a3fa3353cd61020c768575270ab9770515ed9d26977c3d1476ef4f8ed",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "tests/fixtures/single-worker-storage-child.mts",
+      "original_sha256": "8f687a7febe4e69ae1faba7e621db9db20b982c89fcd6d371370cecf90abedec",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/fixtures/worker-lifecycle-child.mts",
+      "original_sha256": "a0504ec2fc9adbf4ed3fa60a9535130d21da5d0e0affe5450957418a817c4611",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/fixtures/worker-lifecycle.mts",
+      "original_sha256": "ca4d55cf11393ba6ad9ef2bd18f86e29ec09233e638e112fbce47af084db0425",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/pg/controller-executor-e2e.test.mts",
+      "original_sha256": "048b7963414fdef8a8bf75ec4ecf91822ae7aed5ef341014858a338e20b3a3f3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "SUPERSEDED"
+    },
+    {
+      "path": "tests/pg/controller-executor-recovery.test.mts",
+      "original_sha256": "09656690b8876e8d46149830bd60d3d335fbc608b0141693a9ab9ee8dea570bd",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/pg/controller-preparation-e2e.test.mts",
+      "original_sha256": "02418ffbd74832e0342f45fbb53a68ffc2d691c80d5191878d9744897ed60e7c",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/pg/trusted-development-preparation.test.mts",
+      "original_sha256": "e4c02782bac67d73eca75d7c1adcb51f8f9071554797d0d5e228655aa0f59288",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/pg/trusted-runtime-profile.test.mts",
+      "original_sha256": "deab0c2759606bd4d21fbfb3112b25552c83ce5c7d106c57f79689ab0c6cc0b3",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/pg/worker-lifecycle.test.mts",
+      "original_sha256": "77fe76fed1534e0b08a0737447ace27d0394355354b557f278fdfe5e50bea646",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/single-worker-worktree-storage.test.mts",
+      "original_sha256": "219b985efda1a294d8c11b630fc6a5caa782c0eba6c4521b16c8af43a31eb215",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/trusted-development-preparation.test.mts",
+      "original_sha256": "9b68bd454aeb51b04b8cfdd30373e3502ef0e547b17d219177e12f26140fb1c1",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/trusted-runtime-profile.test.mts",
+      "original_sha256": "4ded6862e62f74bc950ab5a9c1d2c22da04b17aeb97901198f35a51734efaec9",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/worker-lifetime-journal.test.mts",
+      "original_sha256": "3c19ecc4d7b31c9b59bf42847dcdb5ffe32d6b8b7090638856f846fa9292310b",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    },
+    {
+      "path": "tests/worker-lifetime-sandbox.test.mts",
+      "original_sha256": "7ddab6d2726f4793df1838a8e94b9c4f6ae26fed22f3af2ca9bf0bbbaa186855",
+      "action": "relocate individually verified excluded/colliding untracked file",
+      "classification": "INCLUDED_IN_VPS_BASELINE"
+    }
+  ],
+  "holding_location": "/private/tmp/PAC-BASELINE-INTEGRATION-02/holding",
+  "original_e2e_ui_worktrees_retained_unchanged": true,
+  "excluded_safeLabel": {
+    "core_sha256": "f4847c272de9a1be595186153d73a99966278537b7d696e5da87fc2a33182e73",
+    "server_sha256": "8398237dec86e12dc6b362dc54d35ac35da2c6884e120c144576b3bf8c7a5f82",
+    "matches_baseline": true
+  },
+  "old_branches_worktrees_stash_archives_deleted": false
+}

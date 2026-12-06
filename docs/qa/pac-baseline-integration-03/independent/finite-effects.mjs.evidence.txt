@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const root=process.cwd(),helper=root+'/scripts/verification/dependency-disposition.mjs';
+const {verifyAuditDisposition:verify}=await import(pathToFileURL(helper));
+const original=JSON.parse(readFileSync(root+'/docs/qa/pac-dependency-security-review-01/audit-full.json'));
+const prod=JSON.parse(readFileSync(root+'/docs/qa/pac-dependency-security-review-01/audit-production.json'));
+const fresh=JSON.parse(readFileSync('/private/tmp/PAC-BASELINE-INTEGRATION-03/audit-full.json'));
+const A=structuredClone(original), B=structuredClone(original);B.vulnerabilities['@typescript-eslint/utils'].effects=['typescript-eslint'];B.vulnerabilities['@typescript-eslint/type-utils'].effects=['@typescript-eslint/eslint-plugin'];
+const results=[];function check(name,fn){fn();results.push({name,status:'PASS'});}function deny(name,mutate){check(name,()=>{let x=structuredClone(B);mutate(x);assert.throws(()=>verify(x,prod,original,prod));});}
+check('tuple A accepted',()=>verify(A,prod,original,prod));check('tuple B accepted',()=>verify(B,prod,original,prod));check('fresh B accepted',()=>verify(fresh,prod,original,prod));
+deny('mixed tuple one denied',x=>x.vulnerabilities['@typescript-eslint/utils'].effects=A.vulnerabilities['@typescript-eslint/utils'].effects);
+deny('mixed tuple two denied',x=>x.vulnerabilities['@typescript-eslint/type-utils'].effects=[]);
+deny('extra effect denied',x=>x.vulnerabilities['@typescript-eslint/utils'].effects.push('unknown'));
+deny('duplicate effect denied',x=>x.vulnerabilities['@typescript-eslint/utils'].effects.push('typescript-eslint'));
+deny('advisory data changed despite B denied',x=>{const v=Object.values(x.vulnerabilities).find(v=>v.via.some(a=>typeof a==='object'));v.via.find(a=>typeof a==='object').range='*';});
+deny('other package effect changed denied',x=>x.vulnerabilities.postcss.effects.push('unknown'));
+deny('node changed denied',x=>x.vulnerabilities.postcss.nodes.push('node_modules/fake'));
+deny('PostCSS omitted denied',x=>{delete x.vulnerabilities.postcss;x.metadata.vulnerabilities.total--;});
+check('expected corpus cannot be switched to B',()=>assert.throws(()=>verify(B,prod,B,prod)));
+const dir=root+'/docs/qa/pac-dependency-security-review-01/',index=JSON.parse(readFileSync(dir+'EVIDENCE-INDEX.json')),map=JSON.parse(readFileSync(dir+'STORAGE-MAP.json')),external='/private/tmp/PAC-DEPENDENCY-SECURITY-REVIEW-01/';const sha=b=>createHash('sha256').update(b).digest('hex');
+check('all 27 indexed artifacts plus original index bytes preserved and exactly two storage renames',()=>{assert.equal(Object.keys(index).length,27);assert.deepEqual(Object.keys(map).sort(),Object.keys(index).sort());let renames=0;for(const [name,item]of Object.entries(index)){const m=map[name],bytes=readFileSync(dir+m.storedPath);assert.equal(sha(bytes),item.sha256);assert.equal(bytes.length,item.bytes);assert.equal(m.sha256,item.sha256);assert.equal(sha(readFileSync(external+name)),item.sha256);if(name!==m.storedPath){renames++;assert.equal(m.storedPath,name+'.evidence.txt');assert.ok(name.endsWith('.mjs'));}}assert.equal(renames,2);assert.equal(sha(readFileSync(dir+'EVIDENCE-INDEX.json')),sha(readFileSync(external+'EVIDENCE-INDEX.json')));});
+writeFileSync('/private/tmp/PAC-CI-SECURITY-REGATE-03/FINITE-EFFECTS-AND-EVIDENCE.json',JSON.stringify({helperSha256:sha(readFileSync(helper)),results},null,2));console.log(JSON.stringify({passed:results.length,results}));

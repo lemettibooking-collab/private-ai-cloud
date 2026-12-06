@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+const policy=await import('/Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/lib/local-handoff/local-handoff-policy.ts');
+const cases=[];
+for(const text of ['npm run lint && echo REVIEW','npm run lint -- --env-info','npm run build -- --inspect-config','npm --prefix /tmp run build','cmd.exe /c REVIEW','node --test tests/../../outside.test.mts','node --test tests/a.test.mts;echo REVIEW']){
+ assert.equal(policy.parseVerificationCommand(text),null,text);cases.push({input:text,status:'denied'});
+}
+for(const text of ['npm run lint','npm run build','git diff --check','node --test tests/review.test.mts']){
+ const p=policy.parseVerificationCommand(text);assert.ok(p);assert.ok(Array.isArray(p.args));cases.push({input:text,status:'bounded command accepted'});
+}
+writeFileSync('/private/tmp/PAC-DEPENDENCY-SECURITY-REVIEW-01/COMMAND-BOUNDARY-RESULTS.json',JSON.stringify({cases,pass:cases.length,spawnCalls:0},null,2)+'\n');
+console.log('PASS',cases.length,'actual parser checks; no command execution');

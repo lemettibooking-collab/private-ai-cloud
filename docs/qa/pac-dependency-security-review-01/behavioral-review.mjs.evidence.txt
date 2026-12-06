@@ -1,0 +1,40 @@
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const root='/Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud';
+const out='/private/tmp/PAC-DEPENDENCY-SECURITY-REVIEW-01';
+const require=createRequire(root+'/package.json');
+const code=readFileSync(root+'/node_modules/cross-spawn/lib/parse.js','utf8');
+const realEscape=require(root+'/node_modules/cross-spawn/lib/util/escape.js');
+const results=[];
+function test(name,fn){fn();results.push({name,status:'PASS'});console.log('PASS',name);}
+function parser(platform){
+ let resolveCalls=0,escapeCalls=0;const module={exports:{}};
+ const fakeRequire=n=>n==='path'?(platform==='win32'?path.win32:path.posix):n==='./util/resolveCommand'?()=>{resolveCalls++;return 'C:\\node_modules\\.bin\\npm.cmd';}:n==='./util/readShebang'?()=>null:n==='./util/escape'?{command:x=>{escapeCalls++;return realEscape.command(x);},argument:(...x)=>{escapeCalls++;return realEscape.argument(...x);}}:(()=>{throw Error('unexpected import');})();
+ vm.runInNewContext(code,{module,exports:module.exports,require:fakeRequire,process:{platform,env:{comspec:'cmd.exe'}}},{filename:'actual-installed-cross-spawn-parse.js',timeout:1000});
+ return {parse:module.exports,counts:()=>({resolveCalls,escapeCalls})};
+}
+for(const os of ['linux','darwin'])for(const command of ['npm','npm install','"tool.cmd"'])test(os+' actual parser skips Windows escaping: '+command,()=>{
+ const p=parser(os),args=['review\\\\" --injected-review-flag','x&echo review'];const result=p.parse(command,args,{shell:false});
+ assert.equal(result.command,command);assert.deepEqual(Array.from(result.args),args);assert.equal(result.options.shell,false);assert.deepEqual(p.counts(),{resolveCalls:0,escapeCalls:0});
+});
+test('simulated win32 positive control reaches actual cmd escaping',()=>{const p=parser('win32'),r=p.parse('npm',['review\\\\" --flag'],{shell:false});assert.equal(r.command,'cmd.exe');assert.deepEqual(Array.from(r.args).slice(0,3),['/d','/s','/c']);assert.ok(p.counts().resolveCalls>0&&p.counts().escapeCalls>0);});
+const f=out+'/synthetic-map-fixture';mkdirSync(f+'/css',{recursive:true});
+const sentinel='SYNTHETIC_REVIEW_MAP_SENTINEL';const map=JSON.stringify({version:3,file:'review.css',sources:['review-only.txt'],sourcesContent:[sentinel],names:[],mappings:'AAAA'});
+writeFileSync(f+'/outside.map',map);writeFileSync(f+'/css/inside.map',map);
+const Old=require(root+'/node_modules/postcss/lib/previous-map.js');
+const Fixed=require(root+'/node_modules/next/node_modules/postcss/lib/previous-map.js');
+const absolute=`a{}\n/*# sourceMappingURL=${f}/outside.map */`;
+const traversal='a{}\n/*# sourceMappingURL=../outside.map */';
+test('installed PostCSS8.5.15 reads synthetic external absolute .map with from unset',()=>assert.ok(new Old(absolute,{}).text.includes(sentinel)));
+test('installed PostCSS8.5.15 reads synthetic traversal .map with from set',()=>assert.ok(new Old(traversal,{from:f+'/css/input.css'}).text.includes(sentinel)));
+test('installed Next PostCSS8.5.23 denies absolute .map with from unset',()=>assert.equal(new Fixed(absolute,{}).text,undefined));
+test('installed Next PostCSS8.5.23 denies external traversal .map with from set',()=>assert.equal(new Fixed(traversal,{from:f+'/css/input.css'}).text,undefined));
+test('PostCSS8.5.23 positive control permits in-directory .map',()=>assert.ok(new Fixed('a{}\n/*# sourceMappingURL=inside.map */',{from:f+'/css/input.css'}).text.includes(sentinel)));
+test('explicit map:false blocks old parser external auto-load',()=>assert.equal(new Old(absolute,{map:false}).text,undefined));
+const minimatch=require(root+'/node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch/dist/commonjs/index.js');
+test('installed minimatch escape is unsuitable as an authorization literal escape',()=>{const escaped=minimatch.escape('!secret.txt');assert.equal(escaped,'!secret.txt');assert.equal(minimatch.minimatch('other.txt',escaped),true);});
+writeFileSync(out+'/BEHAVIORAL-RESULTS.json',JSON.stringify({results,pass:results.length,fail:0,nativeWindowsExecution:false,realSubprocessesSpawned:0,networkCalls:0,onlySyntheticMapFilesRead:true},null,2)+'\n');
+console.log('RESULT',results.length,'PASS; no real subprocess/provider/VPS access');

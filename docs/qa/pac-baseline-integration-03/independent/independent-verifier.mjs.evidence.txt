@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const root='/Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud';
+const helper=root+'/scripts/verification/dependency-disposition.mjs';
+const h=await import(pathToFileURL(helper).href+'?independent='+Date.now());
+const dir=root+'/docs/qa/pac-dependency-security-review-01/';
+const fullBytes=readFileSync(dir+'audit-full.json'),productionBytes=readFileSync(dir+'audit-production.json');
+const full=JSON.parse(fullBytes),prod=JSON.parse(productionBytes);
+const descriptor=JSON.parse(readFileSync(root+'/docs/qa/pac-baseline-integration-03/dependency-descriptor.json'));
+const ctx={platform:'linux',scope:'owner_reviewed_source_only',now:Date.parse('2026-12-06T15:40:00+03:00'),packageSha256:descriptor.packageSha256,lockSha256:descriptor.lockSha256,fullBytes,productionBytes};
+const cases=[];
+function ok(name,fn){fn();cases.push({name,status:'PASS'});}
+const changed=(o,fn)=>{const copy=structuredClone(o);fn(copy);return copy;};
+ok('valid exact Linux context accepted',()=>h.validateContext(descriptor,ctx));
+ok('Windows denied',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,platform:'win32'})));
+ok('macOS denied in CLI gate context',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,platform:'darwin'})));
+ok('unknown scope denied',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,scope:'generated_code'})));
+ok('exact expiry denied',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,now:Date.parse(descriptor.expiresAt)})));
+ok('one ms before expiry accepted',()=>h.validateContext(descriptor,{...ctx,now:Date.parse(descriptor.expiresAt)-1}));
+ok('NaN clock denied',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,now:NaN})));
+ok('changed package denied',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,packageSha256:'0'.repeat(64)})));
+ok('changed lock denied',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,lockSha256:'0'.repeat(64)})));
+ok('modified expected full bytes denied',()=>assert.throws(()=>h.validateContext(descriptor,{...ctx,fullBytes:Buffer.from('{}')})));
+ok('expanded expiry descriptor denied',()=>assert.throws(()=>h.validateContext({...descriptor,expiresAt:'2027-01-01'},ctx)));
+ok('generated-code authorization descriptor denied',()=>assert.throws(()=>h.validateContext({...descriptor,generatedCodeQaAuthorized:true},ctx)));
+ok('extra descriptor property denied',()=>assert.throws(()=>h.validateContext({...descriptor,bypass:true},ctx)));
+ok('known findings receive conditional label',()=>assert.equal(h.verifyAuditDisposition(full,prod,full,prod).disposition,'CONDITIONAL_PASS'));
+for(const [field,mutate] of [
+ ['new advisory',a=>a.vulnerabilities['cross-spawn'].via.push({source:999999,name:'cross-spawn',range:'*',severity:'critical'})],
+ ['changed range',a=>a.vulnerabilities['cross-spawn'].range='*'],
+ ['changed severity',a=>a.vulnerabilities['cross-spawn'].severity='low'],
+ ['changed effects',a=>a.vulnerabilities['@typescript-eslint/type-utils'].effects.push('injected')],
+ ['changed nodes',a=>a.vulnerabilities['cross-spawn'].nodes.push('node_modules/injected')],
+ ['removed advisory',a=>a.vulnerabilities['cross-spawn'].via.pop()],
+ ['missing package',a=>delete a.vulnerabilities['cross-spawn']],
+ ['audit error',a=>a.error={code:'FAIL'}],
+ ['wrong audit version',a=>a.auditReportVersion=3],
+ ['malformed vulnerabilities',a=>a.vulnerabilities=[]],
+ ['false aggregate count',a=>a.metadata.vulnerabilities.total=0],
+]) ok(field+' denied',()=>assert.throws(()=>h.verifyAuditDisposition(changed(full,mutate),prod,full,prod)));
+ok('production finding denied',()=>assert.throws(()=>h.verifyAuditDisposition(full,changed(prod,p=>{p.vulnerabilities.injected={name:'injected',severity:'low',range:'*',via:[],nodes:[],effects:[]};p.metadata.vulnerabilities.total=1;}),full,prod)));
+ok('unexpected full exit denied',()=>assert.throws(()=>h.verifyAuditDisposition(full,prod,full,prod,{full:0,production:0})));
+ok('unexpected production exit denied',()=>assert.throws(()=>h.verifyAuditDisposition(full,prod,full,prod,{full:1,production:1})));
+ok('both raw audits collected on invalid first report',()=>{let calls=0;const saved=[],shown=[];const result=h.collectAudits(()=>({status:++calls===1?1:0,stdout:calls===1?'INVALID_JSON':'{}',stderr:'public audit stderr'}),(...a)=>saved.push(a),(...a)=>shown.push(a));assert.equal(calls,2);assert.equal(saved.length,2);assert.equal(shown.length,2);assert.equal(result.full.stdout,'INVALID_JSON');});
+ok('second audit collected after first subprocess exception',()=>{let calls=0;const saved=[],shown=[];h.collectAudits(()=>{calls++;if(calls===1)throw Error('fake spawn');return {status:0,stdout:'{}',stderr:''};},(...a)=>saved.push(a),(...a)=>shown.push(a));assert.equal(calls,2);assert.equal(saved.length,2);assert.equal(shown.length,2);});
+const result={helperSha256:createHash('sha256').update(readFileSync(helper)).digest('hex'),pass:cases.length,fail:0,cases,scope:'independent actual-export behavior; fake audit subprocess transport; no source changes or network'};
+writeFileSync('/private/tmp/PAC-CI-SECURITY-REGATE-03/RESULTS.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({pass:cases.length,fail:0,helperSha256:result.helperSha256}));

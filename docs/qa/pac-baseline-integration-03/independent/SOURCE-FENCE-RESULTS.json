@@ -1,0 +1,61 @@
+{
+  "pass": 13,
+  "fail": 0,
+  "cases": [
+    {
+      "name": "integrity valid",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity content-tamper",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity missing-file",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity extra-file",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity wrong-head",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity self-manifest-and-forged-git",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity symlink",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity mode-tamper",
+      "status": "PASS"
+    },
+    {
+      "name": "integrity manifest-traversal",
+      "status": "PASS"
+    },
+    {
+      "name": "source scope allowed",
+      "status": "PASS"
+    },
+    {
+      "name": "source scope unrelated-source",
+      "status": "PASS"
+    },
+    {
+      "name": "source scope bad-ancestry",
+      "status": "PASS"
+    },
+    {
+      "name": "source scope integrity-failure",
+      "status": "PASS"
+    }
+  ],
+  "helperSha256": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c",
+  "checkerSha256": "443baa10312ccdc4e8598561ec2b6e46145f0fdb4e786a3d176cd488f778ead2",
+  "scope": "actual checker/private source fence executed in isolated VM; native fixture FS; stub Git/subprocess only, no Git mutation"
+}

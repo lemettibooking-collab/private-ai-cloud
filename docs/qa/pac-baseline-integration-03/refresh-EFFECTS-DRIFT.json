@@ -1,0 +1,26 @@
+{
+  "material_advisory_set_unchanged": true,
+  "exact_risk_records_except_effects_unchanged": true,
+  "differences": [
+    {
+      "package": "@typescript-eslint/type-utils",
+      "field": "effects",
+      "approved": [],
+      "fresh": [
+        "@typescript-eslint/eslint-plugin"
+      ]
+    },
+    {
+      "package": "@typescript-eslint/utils",
+      "field": "effects",
+      "approved": [
+        "@typescript-eslint/eslint-plugin",
+        "typescript-eslint"
+      ],
+      "fresh": [
+        "typescript-eslint"
+      ]
+    }
+  ],
+  "audit_sha256": "0288fad728b16ae3f292c83fb865783aedeaa3a541759cacf5fca9a29088e376"
+}

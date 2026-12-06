@@ -1,0 +1,29 @@
+{
+  "finding": "CI-EFFECTS-01",
+  "assessment": "NONMATERIAL_DERIVED_AUDIT_METADATA",
+  "fresh_raw_sha256": "0288fad728b16ae3f292c83fb865783aedeaa3a541759cacf5fca9a29088e376",
+  "unchanged_all_other_vulnerability_fields": true,
+  "unchanged_counts": true,
+  "finite_whole_tuple_alternatives": [
+    {
+      "@typescript-eslint/utils": [
+        "@typescript-eslint/eslint-plugin",
+        "typescript-eslint"
+      ],
+      "@typescript-eslint/type-utils": []
+    },
+    {
+      "@typescript-eslint/utils": [
+        "typescript-eslint"
+      ],
+      "@typescript-eslint/type-utils": [
+        "@typescript-eslint/eslint-plugin"
+      ]
+    }
+  ],
+  "policy": "exactly either complete tuple; mixed combinations, unknown effects and every other field difference deny",
+  "risk_scope_unchanged": true,
+  "expiry_unchanged": "2026-12-13T23:59:59+03:00",
+  "requires_corrective_diff_regate": true,
+  "no_advisory_or_severity_suppressed": true
+}

@@ -1,0 +1,326 @@
+{
+  "task": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+  "date": "2026-12-06",
+  "timezone": "Europe/Moscow",
+  "mode": "read-only; evidence artifacts outside repository only",
+  "verdict": "CONDITIONAL PASS",
+  "verdict_scope": "known Owner-reviewed source on Linux CI and trusted macOS local development only; no publication authorization",
+  "integration_current_status": "BLOCKED until gate/evidence conditions implemented and separately reviewed",
+  "head": "52814a18d9d4376d23e2888295deb34ada6a69af",
+  "head_tree": "1452479ba7f6b48ea767a9ccbd0a42abe1b45027",
+  "source_files": 1045,
+  "source_inventory_digest": "93c9ab14e839ba43357ce6d39eb8cf09c4eb1109616cc5bd8d8893927700728c",
+  "package_sha256": "e05a832cc0e250759988f4bb863be166c2b896023e7dfb129d29da91e40d4991",
+  "lock_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988",
+  "audit_results": {
+    "full": {
+      "exit": 1,
+      "seconds": 2.99,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 8,
+        "high": 1,
+        "critical": 1,
+        "total": 10
+      },
+      "error": null
+    },
+    "production": {
+      "exit": 0,
+      "seconds": 0.92,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "error": null
+    }
+  },
+  "advisories": [
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "installed": "7.0.6",
+      "affected_7x": ">=7.0.0 <7.1.0",
+      "patched_7x": "7.1.0",
+      "affected_6x": "<6.0.7",
+      "patched_6x": "6.0.7",
+      "os": "Windows cmd.exe only",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "installed": "7.0.6",
+      "affected_7x": ">=7.0.4 <7.1.0",
+      "patched_7x": "7.1.0",
+      "affected_6x": "=6.0.6",
+      "patched_6x": "6.0.7",
+      "os": "Windows cmd.exe only",
+      "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "installed": "7.0.6",
+      "affected_7x": ">=7.0.0 <7.1.1",
+      "patched_7x": "7.1.1",
+      "affected_6x": "<6.0.8",
+      "patched_6x": "6.0.8",
+      "os": "Windows cmd.exe only",
+      "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "installed": "8.5.15 root dev / 8.5.23 Next production",
+      "affected": "<=8.5.17",
+      "patched": "8.5.18",
+      "os": "OS-independent filesystem path handling",
+      "url": "https://github.com/postcss/postcss/security/advisories/GHSA-r28c-9q8g-f849"
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "installed": "8.5.15 root dev / 8.5.23 Next production",
+      "affected": "<=8.5.22",
+      "patched": "8.5.23",
+      "os": "OS-independent filesystem path handling",
+      "url": "https://github.com/postcss/postcss/security/advisories/GHSA-fxqj-rqcc-2cmp"
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "installed": "10.2.5 nested / 3.1.5 root",
+      "affected": ">=7.0.0 <11.0.1 (GitHub reviewed/NPM range)",
+      "patched": "11.0.1",
+      "maintainer_page_note": "maintainer page version field names10.2.6; description discusses that release; broader reviewed range retained conservatively",
+      "conditions": "attacker patterns with optimizationLevel>=2",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "installed": "10.2.5 nested / 3.1.5 root",
+      "affected": ">=7.4.0 <=11.0.7",
+      "patched": "11.0.8",
+      "conditions": "escape output reused as trusted literal matching/authorization",
+      "url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-c859-jr93-m5j4"
+    }
+  ],
+  "graph": {
+    "root": "private-ai-cloud@0.1.0",
+    "root_dependency": "eslint@^9",
+    "installed_parent": "eslint@9.39.4",
+    "parent_requirement": "cross-spawn@^7.0.6",
+    "nodes": [
+      {
+        "path": "node_modules/cross-spawn",
+        "version": "7.0.6",
+        "installed_version": "7.0.6",
+        "dev": true,
+        "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
+        "requires": {
+          "path-key": "^3.1.0",
+          "shebang-command": "^2.0.0",
+          "which": "^2.0.1"
+        }
+      },
+      {
+        "path": "node_modules/isexe",
+        "version": "2.0.0",
+        "installed_version": "2.0.0",
+        "dev": true,
+        "integrity": "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==",
+        "requires": {}
+      },
+      {
+        "path": "node_modules/path-key",
+        "version": "3.1.1",
+        "installed_version": "3.1.1",
+        "dev": true,
+        "integrity": "sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==",
+        "requires": {}
+      },
+      {
+        "path": "node_modules/shebang-command",
+        "version": "2.0.0",
+        "installed_version": "2.0.0",
+        "dev": true,
+        "integrity": "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==",
+        "requires": {
+          "shebang-regex": "^3.0.0"
+        }
+      },
+      {
+        "path": "node_modules/shebang-regex",
+        "version": "3.0.0",
+        "installed_version": "3.0.0",
+        "dev": true,
+        "integrity": "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==",
+        "requires": {}
+      },
+      {
+        "path": "node_modules/which",
+        "version": "2.0.2",
+        "installed_version": "2.0.2",
+        "dev": true,
+        "integrity": "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==",
+        "requires": {
+          "isexe": "^2.0.0"
+        }
+      }
+    ],
+    "bundled_next_copy": {
+      "path": "node_modules/next/dist/compiled/cross-spawn",
+      "version": "not declared by vendored package metadata",
+      "producer": "next@16.4.6",
+      "sha256": "d491d28d390ba0da47cdf9b376f4adf1f1e1bec32ca2c201cbc2bfd6ea3119ce"
+    }
+  },
+  "conditions": [
+    "Only the exact Owner-reviewed consolidation source and separately reviewed CI/governance delta; no arbitrary descendant, fork or untrusted PR coverage.",
+    "CI remains Linux Ubuntu; macOS exception covers trusted local development only. No Windows CI/development execution under this disposition.",
+    "No untrusted generated-code build/test/lint/QA, CSS/source-map processing or executable configuration is admitted by this disposition.",
+    "No provider credentials, production DB access, private host mounts, Docker socket grants or new runtime/executor/finance authority.",
+    "Preserve exact lock/package/config source bindings and full immutable source manifest; fail closed on unknown audit/network/parse/integrity results.",
+    "Fresh full and production raw audits, original exit codes and stderr evidence must remain visible and retained; production vulnerability set must stay empty.",
+    "Every current advisory ID/range/severity/node and changed TypeScript-ESLint effect list remains in the exact reviewed signature; never match only counts.",
+    "Expiration:2026-12-13T23:59:59+03:00, or immediately on scope/OS/lock/config/advisory/source-trust change or suspected exploitation, whichever first.",
+    "Windows requires cross-spawn7.1.1+ and independent review of Next vendored copy before enablement; root override alone cannot patch vendored code.",
+    "Generated-code QA remains blocked until PostCSS8.5.23+ is verified on every actual processing path or a separately approved, tested containment exception exists."
+  ],
+  "behavioral_results": {
+    "results": [
+      {
+        "name": "linux actual parser skips Windows escaping: npm",
+        "status": "PASS"
+      },
+      {
+        "name": "linux actual parser skips Windows escaping: npm install",
+        "status": "PASS"
+      },
+      {
+        "name": "linux actual parser skips Windows escaping: \"tool.cmd\"",
+        "status": "PASS"
+      },
+      {
+        "name": "darwin actual parser skips Windows escaping: npm",
+        "status": "PASS"
+      },
+      {
+        "name": "darwin actual parser skips Windows escaping: npm install",
+        "status": "PASS"
+      },
+      {
+        "name": "darwin actual parser skips Windows escaping: \"tool.cmd\"",
+        "status": "PASS"
+      },
+      {
+        "name": "simulated win32 positive control reaches actual cmd escaping",
+        "status": "PASS"
+      },
+      {
+        "name": "installed PostCSS8.5.15 reads synthetic external absolute .map with from unset",
+        "status": "PASS"
+      },
+      {
+        "name": "installed PostCSS8.5.15 reads synthetic traversal .map with from set",
+        "status": "PASS"
+      },
+      {
+        "name": "installed Next PostCSS8.5.23 denies absolute .map with from unset",
+        "status": "PASS"
+      },
+      {
+        "name": "installed Next PostCSS8.5.23 denies external traversal .map with from set",
+        "status": "PASS"
+      },
+      {
+        "name": "PostCSS8.5.23 positive control permits in-directory .map",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit map:false blocks old parser external auto-load",
+        "status": "PASS"
+      },
+      {
+        "name": "installed minimatch escape is unsuitable as an authorization literal escape",
+        "status": "PASS"
+      }
+    ],
+    "pass": 14,
+    "fail": 0,
+    "nativeWindowsExecution": false,
+    "realSubprocessesSpawned": 0,
+    "networkCalls": 0,
+    "onlySyntheticMapFilesRead": true
+  },
+  "command_boundary_results": {
+    "cases": [
+      {
+        "input": "npm run lint && echo REVIEW",
+        "status": "denied"
+      },
+      {
+        "input": "npm run lint -- --env-info",
+        "status": "denied"
+      },
+      {
+        "input": "npm run build -- --inspect-config",
+        "status": "denied"
+      },
+      {
+        "input": "npm --prefix /tmp run build",
+        "status": "denied"
+      },
+      {
+        "input": "cmd.exe /c REVIEW",
+        "status": "denied"
+      },
+      {
+        "input": "node --test tests/../../outside.test.mts",
+        "status": "denied"
+      },
+      {
+        "input": "node --test tests/a.test.mts;echo REVIEW",
+        "status": "denied"
+      },
+      {
+        "input": "npm run lint",
+        "status": "bounded command accepted"
+      },
+      {
+        "input": "npm run build",
+        "status": "bounded command accepted"
+      },
+      {
+        "input": "git diff --check",
+        "status": "bounded command accepted"
+      },
+      {
+        "input": "node --test tests/review.test.mts",
+        "status": "bounded command accepted"
+      }
+    ],
+    "pass": 11,
+    "spawnCalls": 0
+  },
+  "prepared_gate_finding": {
+    "finding": "GATE-01",
+    "actual_prepared_helper_sha256": "b29e3a79fa2af608ef598a3e07d70b7feab8bb9be63f8512820366103b3eded2",
+    "fake_npm_full_exit": 1,
+    "fake_npm_production_exit": 0,
+    "helper_exit": 0,
+    "raw_audit_json_present_in_output": false,
+    "advisory_ids_present_in_output": false,
+    "raw_json_persisted_by_helper": false,
+    "scope": "actual helper, isolated synthetic transport, no network/dependency modification",
+    "assertion": "confirmed output/evidence omission; not proof of safe current audit signature"
+  },
+  "review_independence_limit": "The prepared CI helper was authored by this assistant in the preceding implementation turn. This read-only third-party dependency disposition does not independently accept that helper implementation; its corrective diff needs a different reviewer. No library/dependency fixes were authored here."
+}

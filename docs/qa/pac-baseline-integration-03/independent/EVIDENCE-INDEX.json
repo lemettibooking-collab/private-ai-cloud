@@ -1,0 +1,82 @@
+{
+  "finite-effects.mjs": {
+    "storedPath": "finite-effects.mjs.evidence.txt",
+    "sha256": "34927d474b5e771bf85a77ace87411cbffff28588ca795e8536afd78d3d54fc8"
+  },
+  "source-fence-attacks.mjs": {
+    "storedPath": "source-fence-attacks.mjs.evidence.txt",
+    "sha256": "0e7c457fccc0776ca0ec242e138b9f3d3b0c6f50e18f590a0eea9e52ea176f14"
+  },
+  "FINITE-EFFECTS-AND-EVIDENCE.json": {
+    "storedPath": "FINITE-EFFECTS-AND-EVIDENCE.json",
+    "sha256": "2f0a7434251d28a6adefd7b5427fc85a6b07099d81ed0c2cf27f9db8aaabad4b"
+  },
+  "RESULTS.json": {
+    "storedPath": "RESULTS.json",
+    "sha256": "32ffd5d0cbae2a09ca9b71bda69d25deb1c21db6b87270148bd8c1abda9f998d"
+  },
+  "export-attacks.py": {
+    "storedPath": "export-attacks.py",
+    "sha256": "dfc66e9388f8dc6355212148b74da0cd14e0266fde65d44c3b81d2468f2f68b8"
+  },
+  "EFFECTS-ASSESSMENT.json": {
+    "storedPath": "EFFECTS-ASSESSMENT.json",
+    "sha256": "794b79288f98bcaa6b8edcb18350c8e4c35686e2359a0954df623841caa8b032"
+  },
+  "source-fence-attacks.log": {
+    "storedPath": "source-fence-attacks.log",
+    "sha256": "c7eacfb66ebfd93861dab3ef6e1a1bff0e86a88073dc8aa5f1a2626ae4d0254a"
+  },
+  "FINAL-REVIEW.json": {
+    "storedPath": "FINAL-REVIEW.json",
+    "sha256": "252d8b222db9f2c1dedac95066bd6f0752f444b88a687e42a845046ed3f4cf07"
+  },
+  "existing-tests-final2.log": {
+    "storedPath": "existing-tests-final2.log",
+    "sha256": "db74a571d9648a49151b99f870d6aa9202ef0a23b187f590e1595b078e268c98"
+  },
+  "existing-tests-final.log": {
+    "storedPath": "existing-tests-final.log",
+    "sha256": "92f6c4db946d4a3a52bb35a3d83fe00113881d3e6801af30013b2bb53cd43df7"
+  },
+  "FINAL-REVIEW.md": {
+    "storedPath": "FINAL-REVIEW.md",
+    "sha256": "7ac612d2c5276b93c79337e11a7f9df5da3f1721abf62e854ad06e23f77b1b52"
+  },
+  "extra-evidence-checks.mjs": {
+    "storedPath": "extra-evidence-checks.mjs.evidence.txt",
+    "sha256": "fe59c5a98baf9e2d2c6b082d287fa1ef66f92e97a3770170a1aa14ef77a9a320"
+  },
+  "source-fence-attacks-final.log": {
+    "storedPath": "source-fence-attacks-final.log",
+    "sha256": "24cacc9e986d5e5dc036054ffdaf1864a07a9449a8df90af5d36f0cd0f66b950"
+  },
+  "CLI-DARWIN.log": {
+    "storedPath": "CLI-DARWIN.log",
+    "sha256": "a798686c89c833d6ea591fa781f245e198ea84725562c4d1615e874b014c7bfc"
+  },
+  "SOURCE-FENCE-RESULTS.json": {
+    "storedPath": "SOURCE-FENCE-RESULTS.json",
+    "sha256": "ca96a9c0de9d214b0b42b5402b38e7b03da1f679198676e03b61c373d8bf5574"
+  },
+  "independent-verifier.mjs": {
+    "storedPath": "independent-verifier.mjs.evidence.txt",
+    "sha256": "cf0d0f15bc5d01754509e11d7831ebb5eda5a244d8e09b0c66aee6e01cac7d19"
+  },
+  "EXPORT-RESULTS.json": {
+    "storedPath": "EXPORT-RESULTS.json",
+    "sha256": "400fec00e06624b0a21e1ca33a236d90801f24a07dbfe02735cc079c317d6750"
+  },
+  "write-final-report.py": {
+    "storedPath": "write-final-report.py",
+    "sha256": "9378c592a4db6fdbc302345d91132a31c8a1254d30f578897d833def19d7e4ee"
+  },
+  "EXTRA-EVIDENCE-RESULTS.json": {
+    "storedPath": "EXTRA-EVIDENCE-RESULTS.json",
+    "sha256": "19cc6c775e4d592ba22d526c01a52d120af2d10de668f6bb3fa1b75e15690793"
+  },
+  "existing-tests.log": {
+    "storedPath": "existing-tests.log",
+    "sha256": "f9765312117fd47122dc3b2192ef1692253c32ccf596d8dbc566a4680a3ac98e"
+  }
+}

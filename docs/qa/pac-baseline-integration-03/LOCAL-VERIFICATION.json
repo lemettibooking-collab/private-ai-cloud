@@ -1,0 +1,65 @@
+{
+  "toolchain": {
+    "node": "24.22.2",
+    "npm": "11.8.0"
+  },
+  "npm_ci_exit": 0,
+  "lint_exit": 0,
+  "lint_preexisting_warnings": 1,
+  "typecheck_exit": 0,
+  "standard_build_exit": 0,
+  "unit": {
+    "tests": 3690,
+    "pass": 3690,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "pg_initial": {
+    "pass": 975,
+    "fail": 1,
+    "scope": "unchanged recovery test; original log retained"
+  },
+  "pg_focused_rerun": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "pg_full_rerun": {
+    "tests": 976,
+    "pass": 976,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "pg_cleanup": {
+    "scope": "disposable local PostgreSQL16 UTF8 fixtures only; no existing DB/schema touched",
+    "focused_exit_code": 0,
+    "test_exit_code": 0,
+    "remaining_test_databases": 0,
+    "cluster_stop_exit": 0,
+    "status_after_stop": 3,
+    "cluster_removed": true
+  },
+  "dependency": {
+    "result": "CONDITIONAL_PASS",
+    "full_audit_exit": 1,
+    "production_audit_exit": 0,
+    "affected_package_records": 10,
+    "moderate": 8,
+    "high": 1,
+    "critical": 1,
+    "production_findings": 0,
+    "local_mode": "pure policy comparison on macOS; actual Linux CLI remains hosted gate"
+  },
+  "independent_ci_review": {
+    "verdict": "PASS",
+    "cases": 71,
+    "author_tests_independently_run": 32
+  },
+  "source_scope": "394 application/dependency/database paths unchanged from 52814a1; all 29 migrations unchanged",
+  "hosted_acceptance": "PENDING exact committed and published head",
+  "timing_risk": "initial full PG failed one time-sensitive recovery retrieval assertion under parallel load; unchanged focused and full reruns passed. Causality is not conclusively proven; no tests or limits changed."
+}
