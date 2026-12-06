@@ -11,6 +11,7 @@ export default async function OwnerControllerPilotPage() {
   return <main className="mx-auto max-w-3xl space-y-6 p-8">
     <h1 className="text-2xl">{copy.title}</h1>
     <p>{copy.status}: {copy.states[view.status]}</p>
+    {view.status === "unavailable" && <p>{copy.unavailableExplanation}</p>}
     {view.selection && <>
       <dl className="break-all space-y-2">
         <dt>{copy.projectTask}</dt><dd>{view.projectId} / {view.projectTaskId}</dd>

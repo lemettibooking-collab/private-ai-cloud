@@ -1,5 +1,6 @@
 export const controllerPilotCopy = {
   ru: {
+    unavailableExplanation: "Одобрение FeaturePlan не запускает AI. Pilot требует отдельной серверной авторизации и подготовки окружения.",
     title: "Пилот: панель состояния агента разработки", status: "Состояние",
     states: { unavailable: "Недоступно", observed: "Наблюдение", ready: "Подготовлено", attempted: "Попытка выполнена", disabled: "Отключено", released: "Ресурсы освобождены" },
     projectTask: "Проект / Задача", plan: "Утверждённый план", baseline: "Базовая ревизия Git", model: "Модель", exposure: "Резервация PAC (микродоллары)", request: "Отпечаток запроса",
@@ -11,6 +12,7 @@ export const controllerPilotCopy = {
     cleanup: "Освободить ресурсы, если существующий механизм выполнения разрешает",
   },
   en: {
+    unavailableExplanation: "FeaturePlan approval does not start AI. Pilot requires separate server authorization and environment preparation.",
     title: "Development Agent Status Panel — Owner pilot", status: "Status",
     states: { unavailable: "Unavailable", observed: "Observed", ready: "Prepared", attempted: "Attempted", disabled: "Disabled", released: "Released" },
     projectTask: "Project / Task", plan: "Approved plan", baseline: "Git baseline", model: "Model", exposure: "PAC reservation (USD micros)", request: "Request fingerprint",

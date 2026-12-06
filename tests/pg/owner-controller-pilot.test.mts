@@ -28,13 +28,13 @@ async function compile(path: string, deps: Record<string, unknown>) {
   new Function("require", "exports", code)((name: string) => { assert.ok(Object.hasOwn(deps, name), name); return deps[name]; }, exports);
   return exports;
 }
-for (const kind of ["success", "pinned-object-context", "no-owner", "missing-ack", "wrong-request", "db-drift", "unsafe-git-permissions", "grant-revoked", "receipt-used", "restart", "owner-revoked", "wrong-owner-grant", "timeout"] as const)
+for (const kind of ["success", "pinned-object-context", "missing-grant", "invalid-grant", "no-owner", "missing-ack", "wrong-request", "db-drift", "unsafe-git-permissions", "grant-revoked", "receipt-used", "restart", "owner-revoked", "wrong-owner-grant", "timeout"] as const)
   test(`trusted Owner page/action to real Controller and disposable DB with fake POST: ${kind}`, async () => {
     const f = await controllerPreparationFixture(db, "entry-" + kind, { readFiles: Object.fromEntries(entry.pilotReadPaths.map(p => [p, "export const status = 'draft';\n"])), writePaths: [entry.pilotWritePath] });
     const home = join(f.scratch, "host-home"), directory = join(home, ".config/private-ai-cloud");
     await mkdir(directory, { recursive: true, mode: 0o700 });
     for (const p of ["pilot-records", "pilot-worktrees"]) await mkdir(join(directory, p), { mode: 0o700 });
-    await writeFile(join(directory, "controller-executor-pilot-grant.json"), JSON.stringify(f.grant), { mode: 0o600 });
+    if (kind !== "missing-grant") await writeFile(join(directory, "controller-executor-pilot-grant.json"), kind === "invalid-grant" ? JSON.stringify({ privateSentinel: "private-grant-must-not-leak" }) : JSON.stringify(f.grant), { mode: 0o600 });
     const previous = { fetch: globalThis.fetch, workspace: process.env.APP_DEMO_WORKSPACE_SLUG, slot: host.__pacOwnerControllerPilot };
     delete host.__pacOwnerControllerPilot; process.env.APP_DEMO_WORKSPACE_SLUG = f.domain;
     let session: unknown = f.session, posts = 0, grantReads = 0, keyReads = 0;
@@ -69,6 +69,16 @@ for (const kind of ["success", "pinned-object-context", "no-owner", "missing-ack
         return new Response(events.map((e: unknown) => `data: ${JSON.stringify(e)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
       };
       if (kind === "no-owner") { session = null; assert.equal((await page()).status, "unavailable"); assert.equal(grantReads, 0); assert.equal(keyReads, 0); assert.equal(posts, 0); return; }
+      if (kind === "missing-grant" || kind === "invalid-grant") {
+        const unavailable = await page();
+        assert.deepEqual(unavailable, { status: "unavailable", runtimeDispatchAllowed: false });
+        assert.equal(grantReads, 1); assert.equal(keyReads, 0); assert.equal(posts, 0);
+        session = null;
+        assert.deepEqual(await page(), unavailable);
+        assert.equal(grantReads, 1); assert.equal(keyReads, 0); assert.equal(posts, 0);
+        assert.equal(host.__pacOwnerControllerPilot, undefined);
+        return;
+      }
       let view = await page(); assert.equal(view.status, "observed"); assert.ok(view.selection);
       const form = (actionName: string) => { const data = new FormData(); data.set("action", actionName); data.set("selection", view.selection!); return data; };
       if (kind === "unsafe-git-permissions") await chmod(join(f.root, ".git"), 0o755);
