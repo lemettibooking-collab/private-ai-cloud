@@ -1,0 +1,37 @@
+TAP version 13
+# (node:52353) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-auto-02c.zMKEJp/red/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-auto-02c.zMKEJp/red/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup
+not ok 1 - original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup
+  ---
+  duration_ms: 8156.983017
+  type: 'test'
+  location: '/private/tmp/pac-auto-02c.zMKEJp/red/tests/pg/controller-executor-e2e.test.mts:52:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pac-auto-02c.zMKEJp/red/tests/pg/controller-executor-e2e.test.mts:55:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1110:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18855.224089

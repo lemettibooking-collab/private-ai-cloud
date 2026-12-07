@@ -1,0 +1,18 @@
+{
+  "reviewer": "/root/rm01_source_security",
+  "independentlyCompared": true,
+  "independentlyCollected": false,
+  "collection": "parent CI engineer performed fresh official-registry audit; reviewer independently executes original comparator against exact raw reports",
+  "fullSha256": "c586d5b2ea6b61dd2707c7681d6830763d0ed03686efce71d641fe52ad3f1d18",
+  "productionSha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105",
+  "originalFullSha256": "c586d5b2ea6b61dd2707c7681d6830763d0ed03686efce71d641fe52ad3f1d18",
+  "originalProductionSha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105",
+  "verdict": {
+    "disposition": "CONDITIONAL_PASS",
+    "reviewId": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "retainedDevPackageRecords": 10,
+    "productionFindings": 0,
+    "generatedCodeQaAuthorized": false
+  }
+}

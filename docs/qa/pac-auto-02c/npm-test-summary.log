@@ -1,0 +1,30 @@
+ℹ tests 3565
+ℹ suites 0
+ℹ pass 3564
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111386.588156
+
+test at tests/runtime-contract.test.mts:70:1
+✖ runtime and verification metadata matches the supported contract (9.339816ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '24.13.1'
+  - '24.22.2'
+        ^
+  
+      at TestContext.<anonymous> (file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/tests/runtime-contract.test.mts:79:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '24.13.1',
+    expected: '24.22.2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

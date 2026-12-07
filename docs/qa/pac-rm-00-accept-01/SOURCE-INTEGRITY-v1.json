@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "task": "PAC-RM-00-ACCEPT-01",
+  "baseline": "cfae4b60c15128fbf654362220eb993f7d0be4fa",
+  "baselineTree": "8f6cda5cdeccb7fac2f066b0792d4bff4730868c",
+  "unchangedBaselineFiles": 1204,
+  "modifiedBaselinePaths": [
+    "docs/README.md",
+    "docs/ROADMAP.md"
+  ],
+  "allAdditionsDocumentationOnly": true,
+  "approvedHashesVerifiedAgainstIndependentPASS": true,
+  "allOriginalReviewEvidencePreserved": true,
+  "preservedInputsSha256": "b06f8284e7891ebb08a2bfcc701d2a5d496ce5d1bd0001c66f16696d86d3b5b6",
+  "unchangedControlSha256": {
+    "package.json": "e05a832cc0e250759988f4bb863be166c2b896023e7dfb129d29da91e40d4991",
+    "package-lock.json": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988",
+    ".github/workflows/pac-owner-ui.yml": "b17dca6bcd49940a04f710015d4ff1684461688befdbf91cbc7df707a2127f6d",
+    ".github/workflows/quality.yml": "09af140bf53572f01c055dbbe6b589628d4b9445e72a23c50cce3dd016a0b077",
+    "scripts/verification/reconciliation-source-integrity-v1.mjs": "9fc88dce9e39ee3925877ec2a2954205e1f4458b3bb40a9371fb6451ac1f2a2f",
+    "scripts/verification/reconciliation-dependency-disposition-v1.mjs": "3a71f0d573dbe3e13dbec93370ad4295587a989ce39f786572709db02ada7e75",
+    "scripts/verification/dependency-disposition.mjs": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c",
+    "docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json": "2c32ccfab04806ffd87e7452f69b36812349973f44c3dbb1eca37c8b5abd8012",
+    "docs/qa/pac-ci-pg-reconciliation-02/CANDIDATE-MANIFEST.sha256": "a481300ddfe69ca0b2495e55f06830a015d0c8f113135048ee64c8d3aca915c2"
+  },
+  "all29MigrationsUnchanged": true,
+  "newMigrationAbsent": true,
+  "sourceIntegrityManifest": "docs/qa/pac-rm-00-accept-01/CANDIDATE-MANIFEST-v1.sha256",
+  "manifestSelfBinding": "Git blob plus external final review and commit receipt; not recursive hashing",
+  "hostedSourceDisposition": "BLOCKED_UNCHANGED_INVENTORY_AND_SOURCE_ALLOCATION",
+  "newInventoryDoesNotAuthorizePublication": true,
+  "independentInitialReview": "independent/DOCUMENTATION-SECURITY-REVIEW-v1.md",
+  "finalIndependentReviewExternal": "/tmp/pac-rm-00-accept-01/independent/FINAL-EXACT-SOURCE-REVIEW-v1.json"
+}

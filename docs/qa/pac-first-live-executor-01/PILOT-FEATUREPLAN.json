@@ -1,0 +1,38 @@
+{
+  "id": "development-agent-status-panel",
+  "title": "Development Agent Status Panel",
+  "goal": "Return one read-only React status-panel proposal using only the explicitly granted Git context.",
+  "status": "draft",
+  "tasks": [
+    {
+      "id": "status-panel",
+      "sequence": 1,
+      "title": "Development Agent Status Panel",
+      "goal": "Propose one small component displaying task and executor status from props with explicit unknown labels.",
+      "scope": [
+        "One read-only presentation component; reuse the existing status badge."
+      ],
+      "nonGoals": [
+        "No execution controls, provider calls, shell, DB, filesystem, auth changes, dependencies, networking or Git mutations.",
+        "Do not execute the proposal or claim QA/Security passed."
+      ],
+      "allowedPaths": [
+        "components/domain/development-agent-status-panel.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Status is provided through props; no business reads or writes.",
+        "Unknown states are displayed as unknown, never success.",
+        "Reuse existing StatusBadge and keep changes inside the single granted path.",
+        "Return only the changes/report JSON proposal accepted by the existing executor validator."
+      ],
+      "verificationCommands": [
+        "npm run typecheck",
+        "npm test"
+      ],
+      "dependencyIds": [],
+      "riskLevel": "low",
+      "priority": "P0",
+      "requiresOwnerApproval": true
+    }
+  ]
+}

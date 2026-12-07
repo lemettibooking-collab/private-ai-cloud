@@ -1,0 +1,1 @@
+После обязательных и независимых PG-проверок read-only pg_database показал единственную non-template базу `postgres`; helper test databases отсутствовали. `pg_ctl -m fast -w stop` завершился exit 0 (`server stopped`), отсутствие postmaster.pid подтверждено. Созданный этой задачей pgdata удалён. Production БД и существующие кластеры не затрагивались.

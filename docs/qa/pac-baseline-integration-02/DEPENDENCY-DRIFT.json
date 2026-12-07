@@ -1,0 +1,186 @@
+{
+  "status": "BLOCKED",
+  "scope": "new advisory metadata requires independent disposition; no remediation or waiver authorized",
+  "counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 8,
+    "high": 1,
+    "critical": 1,
+    "total": 10
+  },
+  "production": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "changes": [
+    {
+      "package": "@typescript-eslint/type-utils",
+      "historical": {
+        "name": "@typescript-eslint/type-utils",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          "@typescript-eslint/typescript-estree",
+          "@typescript-eslint/utils"
+        ],
+        "effects": [
+          "@typescript-eslint/eslint-plugin"
+        ],
+        "range": "6.16.0 - 8.72.2",
+        "nodes": [
+          "node_modules/@typescript-eslint/type-utils"
+        ],
+        "fixAvailable": true
+      },
+      "current": {
+        "name": "@typescript-eslint/type-utils",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          "@typescript-eslint/typescript-estree",
+          "@typescript-eslint/utils"
+        ],
+        "effects": [],
+        "range": "6.16.0 - 8.72.2",
+        "nodes": [
+          "node_modules/@typescript-eslint/type-utils"
+        ],
+        "fixAvailable": true
+      }
+    },
+    {
+      "package": "@typescript-eslint/utils",
+      "historical": {
+        "name": "@typescript-eslint/utils",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          "@typescript-eslint/typescript-estree"
+        ],
+        "effects": [
+          "typescript-eslint"
+        ],
+        "range": "6.16.0 - 8.72.2",
+        "nodes": [
+          "node_modules/@typescript-eslint/utils"
+        ],
+        "fixAvailable": true
+      },
+      "current": {
+        "name": "@typescript-eslint/utils",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          "@typescript-eslint/typescript-estree"
+        ],
+        "effects": [
+          "@typescript-eslint/eslint-plugin",
+          "typescript-eslint"
+        ],
+        "range": "6.16.0 - 8.72.2",
+        "nodes": [
+          "node_modules/@typescript-eslint/utils"
+        ],
+        "fixAvailable": true
+      }
+    },
+    {
+      "package": "cross-spawn",
+      "historical": {
+        "name": "cross-spawn",
+        "severity": "critical",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1250823,
+            "name": "cross-spawn",
+            "dependency": "cross-spawn",
+            "title": "cross-spawn: Command injection on Windows when spawning batch files",
+            "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+            "severity": "critical",
+            "cwe": [
+              "CWE-78"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <7.1.0"
+          }
+        ],
+        "effects": [],
+        "range": "7.0.0 - 7.0.6",
+        "nodes": [
+          "node_modules/cross-spawn"
+        ],
+        "fixAvailable": true
+      },
+      "current": {
+        "name": "cross-spawn",
+        "severity": "critical",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1250823,
+            "name": "cross-spawn",
+            "dependency": "cross-spawn",
+            "title": "cross-spawn: Command injection on Windows when spawning batch files",
+            "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+            "severity": "critical",
+            "cwe": [
+              "CWE-78"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <7.1.0"
+          },
+          {
+            "source": 1251546,
+            "name": "cross-spawn",
+            "dependency": "cross-spawn",
+            "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+            "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+            "severity": "high",
+            "cwe": [
+              "CWE-88"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.4 <7.1.0"
+          },
+          {
+            "source": 1251581,
+            "name": "cross-spawn",
+            "dependency": "cross-spawn",
+            "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+            "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+            "severity": "high",
+            "cwe": [
+              "CWE-78"
+            ],
+            "cvss": {
+              "score": 8.1,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            },
+            "range": ">=7.0.0 <7.1.1"
+          }
+        ],
+        "effects": [],
+        "range": "7.0.0 - 7.1.0",
+        "nodes": [
+          "node_modules/cross-spawn"
+        ],
+        "fixAvailable": true
+      }
+    }
+  ]
+}

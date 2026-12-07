@@ -1,0 +1,80 @@
+{
+  "reviewer": "/root/rm01_source_security",
+  "fixtureOnly": true,
+  "repositoryModified": false,
+  "fixtureDetachedCommit": "eb9b5ff85495279a06450da5682376feb6028db4",
+  "fixtureTree": "68a13dd92ed7c6236aeaa85a15cebb491b4d0db1",
+  "manifestSha256": "221b931894644a80935c242c3478116d850cb8208be7271f16fa7402d6e12be9",
+  "checkerSha256": "559feb8e6cd279998335085cf6d9ee4de9f0f32990bf15c5065d9d8723873214",
+  "results": [
+    {
+      "name": "exact detached candidate complete inventory/HEAD/source/6whitespace",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects mutable app/layout.tsx",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects mutable db/migrations/0030_roadmap_epics.sql",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects mutable scripts/verification/epic-foundation-dependency-v1.mjs",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects mutable docs/qa/pac-rm-01-accept-01/source-disposition-v1.json",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects mutable docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects unauthorized untracked file",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects executable mode change",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects source symlink",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects info/attributes whitespace suppression",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "full checker rejects dangling info/attributes symlink",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    },
+    {
+      "name": "repository whitespace suppression config cannot suppress six observations",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects wrong expected HEAD",
+      "status": "FAIL",
+      "message": ""
+    },
+    {
+      "name": "frozen manifest rejects coordinated source/manifest rehash",
+      "status": "FAIL",
+      "message": "unexpected checker status 0  "
+    }
+  ],
+  "positiveOutput": ""
+}

@@ -1,0 +1,84 @@
+(node:63723) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/controller-preparation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing/forged preparation grant or session denies without database, filesystem or external access (3.664774ms)
+(node:63724) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ durable prerequisite: restart-safe reservation (1.719738ms)
+✔ durable prerequisite: cross-instance aggregate exposure (14.979994ms)
+✔ durable prerequisite: cross-instance single start (0.280238ms)
+✔ durable prerequisite: durable factual-attempt replay prevention (0.498073ms)
+✔ durable schema owns factual-attempt uniqueness (0.822697ms)
+✔ trusted factory rejects forged/cloned tenant, hostile configuration and unknown fields before DB access (45.901858ms)
+✔ B3 mapped Run cannot bypass controller binding through an old unbound factory (12.453242ms)
+✔ B3 optional binding rejects malformed/proxy/getter inputs without executing hostile accessors (20.963333ms)
+✔ different provider cannot reuse the OpenAI account/exposure route (8.221377ms)
+✔ request policy is explicit, provenance-checked and bound to provider before DB work (35.055497ms)
+✔ invalid financial policy {"maximumExposureUsdMicros":9999,"totalExposureUsdMicros":1000000000,"reservationTtlMs":60000} (9.564452ms)
+✔ invalid financial policy {"maximumExposureUsdMicros":20000,"totalExposureUsdMicros":19999,"reservationTtlMs":60000} (8.944411ms)
+✔ invalid financial policy {"maximumExposureUsdMicros":20000,"totalExposureUsdMicros":1000000000,"reservationTtlMs":0} (9.528398ms)
+✔ invalid financial policy {"maximumExposureUsdMicros":20000,"totalExposureUsdMicros":1000000000,"reservationTtlMs":60001} (9.579382ms)
+✔ invalid financial policy {"maximumExposureUsdMicros":20000,"totalExposureUsdMicros":1000000001,"reservationTtlMs":60000} (5.732777ms)
+✔ untrusted/hostile invocation, amount and fingerprints deny without DB work, traps or partial output (11.036815ms)
+✔ trusted dispatch approval must be literal synchronous true (false) (6.236815ms)
+✔ trusted dispatch approval must be literal synchronous true (null) (5.282911ms)
+✔ trusted dispatch approval must be literal synchronous true (true) (4.470733ms)
+✔ trusted dispatch approval must be literal synchronous true ([object Promise]) (3.546774ms)
+✔ start capability minted only after acknowledged COMMIT, private/single-use, fresh/frozen, no input mutation (16.311415ms)
+✔ DB failure at executor-transaction:begin: null capability, destroyed session, latched recovery/no retry (5.574066ms)
+✔ DB failure at executor:attempt-lock: null capability, destroyed session, latched recovery/no retry (6.096981ms)
+✔ DB failure at executor-transaction:commit: null capability, destroyed session, latched recovery/no retry (11.000865ms)
+✔ SQLSTATE 40001, rollback failure=false: transaction session disposition (7.075223ms)
+✔ SQLSTATE 08006, rollback failure=false: transaction session disposition (7.031208ms)
+✔ SQLSTATE 40001, rollback failure=true: transaction session disposition (6.537682ms)
+✔ corrupt row fails closed {"state":"start_committed"} (9.156392ms)
+✔ corrupt row fails closed {"provider_spend_limit_cents":"2"} (8.192552ms)
+✔ corrupt row fails closed {"observed_input_tokens":"1"} (5.401316ms)
+✔ corrupt row fails closed {"reconciliation":"usage_unknown"} (5.22435ms)
+✔ corrupt row fails closed {"expires_ms":"999"} (9.178532ms)
+✔ corrupt row fails closed {"event_version":0} (8.753974ms)
+✔ transaction primitives: budget and attempt locks, conditional start and workspace scoping are pinned (0.811344ms)
+✔ production OpenAI transport rejects durable capability with zero credential reads; facade has no issuer/route (15.355652ms)
+✔ current authority mismatch denies stale bind/start null (6.265546ms)
+✔ current authority mismatch denies stale bind/start {"authority_status":"revoked","revoked_ms":"1000"} (8.207145ms)
+✔ current authority mismatch denies stale bind/start {"current_attempt_number":2,"current_attempt_kind":"corrective"} (6.961746ms)
+✔ current authority mismatch denies stale bind/start {"canonical_run_fingerprint":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"} (8.416696ms)
+✔ current authority mismatch denies stale bind/start {"admission_fingerprint":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"} (6.386805ms)
+✔ current authority mismatch denies stale bind/start {"plan_id":"other-plan"} (6.907613ms)
+✔ current authority mismatch denies stale bind/start {"task_id":"other-task"} (5.770211ms)
+✔ exposure immutable authority binding authority_generation mismatch denies start (4.551292ms)
+✔ exposure immutable authority binding canonical_run_fingerprint mismatch denies start (4.49538ms)
+✔ exposure immutable authority binding admission_fingerprint mismatch denies start (5.090723ms)
+✔ current lock order precedes budget and attempt locks (7.24428ms)
+(node:63725) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/trusted-development-preparation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preflight rejects forged authority, foreign project and getters before any database access (6.184765ms)
+✔ protected profile refuses refs, secret paths, traversal and empty grants (2.739069ms)
+(node:63726) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/composition/trusted-runtime-profile.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing, malformed, revoked and request-supplied profiles deny without database/filesystem access (3.083986ms)
+(node:63727) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/db/worker-lifetime-journal.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ journal rejects rehashed semantic contradictions, changed identity, duplicate key and deleted complete history (80.611972ms)
+(node:63728) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/contracts/sandbox-execution.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preparation-only exact-file sandbox can prepare and cancel, and cannot start any local command (61.508654ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1510.243785

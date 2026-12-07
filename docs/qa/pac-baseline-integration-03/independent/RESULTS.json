@@ -1,0 +1,128 @@
+{
+  "helperSha256": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c",
+  "pass": 30,
+  "fail": 0,
+  "cases": [
+    {
+      "name": "valid exact Linux context accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "Windows denied",
+      "status": "PASS"
+    },
+    {
+      "name": "macOS denied in CLI gate context",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown scope denied",
+      "status": "PASS"
+    },
+    {
+      "name": "exact expiry denied",
+      "status": "PASS"
+    },
+    {
+      "name": "one ms before expiry accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "NaN clock denied",
+      "status": "PASS"
+    },
+    {
+      "name": "changed package denied",
+      "status": "PASS"
+    },
+    {
+      "name": "changed lock denied",
+      "status": "PASS"
+    },
+    {
+      "name": "modified expected full bytes denied",
+      "status": "PASS"
+    },
+    {
+      "name": "expanded expiry descriptor denied",
+      "status": "PASS"
+    },
+    {
+      "name": "generated-code authorization descriptor denied",
+      "status": "PASS"
+    },
+    {
+      "name": "extra descriptor property denied",
+      "status": "PASS"
+    },
+    {
+      "name": "known findings receive conditional label",
+      "status": "PASS"
+    },
+    {
+      "name": "new advisory denied",
+      "status": "PASS"
+    },
+    {
+      "name": "changed range denied",
+      "status": "PASS"
+    },
+    {
+      "name": "changed severity denied",
+      "status": "PASS"
+    },
+    {
+      "name": "changed effects denied",
+      "status": "PASS"
+    },
+    {
+      "name": "changed nodes denied",
+      "status": "PASS"
+    },
+    {
+      "name": "removed advisory denied",
+      "status": "PASS"
+    },
+    {
+      "name": "missing package denied",
+      "status": "PASS"
+    },
+    {
+      "name": "audit error denied",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong audit version denied",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed vulnerabilities denied",
+      "status": "PASS"
+    },
+    {
+      "name": "false aggregate count denied",
+      "status": "PASS"
+    },
+    {
+      "name": "production finding denied",
+      "status": "PASS"
+    },
+    {
+      "name": "unexpected full exit denied",
+      "status": "PASS"
+    },
+    {
+      "name": "unexpected production exit denied",
+      "status": "PASS"
+    },
+    {
+      "name": "both raw audits collected on invalid first report",
+      "status": "PASS"
+    },
+    {
+      "name": "second audit collected after first subprocess exception",
+      "status": "PASS"
+    }
+  ],
+  "scope": "independent actual-export behavior; fake audit subprocess transport; no source changes or network"
+}

@@ -1,0 +1,15 @@
+(node:83129) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup (6044.169907ms)
+✔ ambiguous/revoked/lost start retains hold: {"timeout":true} (4917.685214ms)
+✔ escaped credential in nested SSE proposal cannot settle or appear in audit/results (4766.464343ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17289.516471

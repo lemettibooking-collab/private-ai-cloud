@@ -1,0 +1,14 @@
+{
+  "signatureComparison": "PASS",
+  "auditResult": {
+    "disposition": "CONDITIONAL_PASS",
+    "reviewId": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "retainedDevPackageRecords": 10,
+    "productionFindings": 0,
+    "generatedCodeQaAuthorized": false
+  },
+  "sourceScope": "INAPPLICABLE_TO_NEW_APPLICATION_DELTA",
+  "executionOrPublicationAuthorized": false,
+  "note": "Pure advisory signature comparison only. Existing Linux CLI/source/expiry guard was not bypassed or changed."
+}

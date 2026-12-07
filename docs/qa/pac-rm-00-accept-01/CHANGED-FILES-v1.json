@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "baseline": "cfae4b60c15128fbf654362220eb993f7d0be4fa",
+  "files": [
+    {
+      "path": "docs/README.md",
+      "status": "M",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "status": "M",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/pac-rm-00-epic-roadmap-adr-v2-candidate.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/AUDIT-SIGNATURE-CHECK.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/BASELINE-GITHUB-CI.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/CANDIDATE-MANIFEST-v1.sha256",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/CHANGED-FILES-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/CHECKS-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/OWNER-APPROVAL-v1.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/PRESERVED-INPUTS.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/REPORT-v1.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/SOURCE-INTEGRITY-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/AUDIT-STATUS.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-full-retry.json.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-full-retry.stderr.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-full.json.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-full.stderr.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-production-retry.json.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-production-retry.stderr.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-production.json.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/audit-production.stderr.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/build-host.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/build-permission-retry.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/build-supported.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/lint.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/local-port-tests-retry.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/typecheck.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/unit-host.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/evidence/unit-supported.log.gz",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/independent/DOCUMENTATION-SECURITY-REVIEW-v1.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/independent/SOURCE-GATE-PROBES.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-accept-01/independent/SOURCE-REVIEW.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-gate-01/EVIDENCE-v1.json",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-gate-01/INDEPENDENT-FOLLOWUP-v2.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-gate-01/MIGRATION-0030-SPEC-v2.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-gate-01/PROPOSAL-v1.md",
+      "status": "A",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/qa/pac-rm-00-gate-01/REVIEW-v1.md",
+      "status": "A",
+      "mode": "100644"
+    }
+  ],
+  "note": "Exact documentation-only path/mode manifest. Bytes for all files except the complete manifest itself are bound by CANDIDATE-MANIFEST-v1.sha256; manifest self bound by committed Git blob and external review receipt."
+}

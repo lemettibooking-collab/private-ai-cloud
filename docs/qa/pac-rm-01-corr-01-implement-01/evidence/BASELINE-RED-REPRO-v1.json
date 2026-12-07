@@ -1,0 +1,225 @@
+{
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "reviewer": "/root",
+  "mode": "author_reexecution_baseline0030_red",
+  "databasePrefix": "aipc_pgtest_",
+  "sourceWrites": false,
+  "providerCalls": false,
+  "port": 55681,
+  "scenarios": [
+    {
+      "operation": "DELETE",
+      "legitimateOwnerAttachment": true,
+      "ownerMembershipBefore": "conflict",
+      "before": {
+        "safe": false,
+        "links": 1,
+        "audits": 1
+      },
+      "ordinaryDmlCommitted": true,
+      "rowsChanged": 1,
+      "after": {
+        "safe": true,
+        "links": 0,
+        "audits": 1
+      },
+      "ownerMembershipAfter": "applied",
+      "attachmentAuditPreserved": true,
+      "attachmentAuditSha256": "f464befcd10351c9b6b412999a99a51f6d418ca532d4dfbc81565e635a8157cb",
+      "runtimeRunPreserved": true,
+      "taskRowPreserved": true,
+      "sqlDdlOrTriggerDisableUsed": false,
+      "bypassConfirmed": true
+    },
+    {
+      "operation": "UPDATE",
+      "legitimateOwnerAttachment": true,
+      "ownerMembershipBefore": "conflict",
+      "before": {
+        "safe": false,
+        "links": 1,
+        "audits": 1
+      },
+      "ordinaryDmlCommitted": true,
+      "rowsChanged": 1,
+      "after": {
+        "safe": true,
+        "links": 0,
+        "audits": 1
+      },
+      "ownerMembershipAfter": "applied",
+      "attachmentAuditPreserved": true,
+      "attachmentAuditSha256": "579b348aa6370abf6f60bc8bfd821fe408e81445bd97175b40b255d889dbf833",
+      "runtimeRunPreserved": true,
+      "taskRowPreserved": true,
+      "sqlDdlOrTriggerDisableUsed": false,
+      "bypassConfirmed": true
+    },
+    {
+      "operation": "TRUNCATE",
+      "legitimateOwnerAttachment": true,
+      "ownerMembershipBefore": "conflict",
+      "before": {
+        "safe": false,
+        "links": 1,
+        "audits": 1
+      },
+      "ordinaryDmlCommitted": true,
+      "rowsChanged": null,
+      "after": {
+        "safe": true,
+        "links": 0,
+        "audits": 1
+      },
+      "ownerMembershipAfter": "applied",
+      "attachmentAuditPreserved": true,
+      "attachmentAuditSha256": "7abf50a137eb76f6d6cb2aa57f5ef3f8e5fdeba70e39ea1699c842c1256be5a2",
+      "runtimeRunPreserved": true,
+      "taskRowPreserved": true,
+      "sqlDdlOrTriggerDisableUsed": false,
+      "bypassConfirmed": true
+    }
+  ],
+  "migrations": [
+    {
+      "name": "0001_initial_p0_schema.sql",
+      "sha256": "507e66aa93e6af2e7797f6a0658ed606927e9bb3cf45247a1c38f248d5f8bb47"
+    },
+    {
+      "name": "0002_workflow_runtime_durability.sql",
+      "sha256": "c1f956637cc6abee2def461b20526c3e3fb89b199e878ea9b0a9f26c4c52145e"
+    },
+    {
+      "name": "0003_workflow_runtime_approvals.sql",
+      "sha256": "59180e0fb0b647798352b8849e4205354888865fb63992110b83e16b5f88e9e6"
+    },
+    {
+      "name": "0004_workflow_runtime_observability.sql",
+      "sha256": "49121d113233a1b66c8c66d903bd9d95158be71615979a83ece8342256dde082"
+    },
+    {
+      "name": "0005_pinned_provider_request_model.sql",
+      "sha256": "25670a50386a45b08dfc2d7a2f7cdf4715f77b762380524c67c678aab94974e7"
+    },
+    {
+      "name": "0006_model_invocation_budgets.sql",
+      "sha256": "20a2cf330a2b3d9fd0f15afe568cdfcae1f060a0f7260353cdc4dc46d98d0990"
+    },
+    {
+      "name": "0007_workspace_tenant_integrity.sql",
+      "sha256": "0dc0bd1b1f38f6e4bc143cf1b91f9c5ecd3498d283d1a89333604a2a7912fe7f"
+    },
+    {
+      "name": "0008_auth_identities.sql",
+      "sha256": "ebcf44d141f712bcb36d346ac97fc1b638a2a522304b9711f47c9d12420e4e3c"
+    },
+    {
+      "name": "0009_project_registry.sql",
+      "sha256": "3669b97095398dc963d0cc498aa3dd2c6b6ce9f73238fe3a636c72785742d530"
+    },
+    {
+      "name": "0010_project_tasks.sql",
+      "sha256": "72a83675303f89840d3eda48cdfdd444ebf128555198f45070177fa62a740443"
+    },
+    {
+      "name": "0011_project_task_feature_plans.sql",
+      "sha256": "0a5ba1dff7ccf75830261bdfb17682de8acd9f983a12396cfc5065c0aeb0ef7e"
+    },
+    {
+      "name": "0012_durable_invocation_results_and_planning_requests.sql",
+      "sha256": "1c1827d505909f4e75043f4179d0a298c06503cb816d77a8b8f82b38ddc5ce24"
+    },
+    {
+      "name": "0013_executor_start_exposure.sql",
+      "sha256": "f86eeea849aaa2b738d418bcd78ceac869c628a94db758b13668bf06fb79edf4"
+    },
+    {
+      "name": "0014_executor_current_authority.sql",
+      "sha256": "f4e82dccf69e2b60797d6f7bfc0af4986ac89a70c2ead30ec401c58592a666f2"
+    },
+    {
+      "name": "0015_executor_outcome_settlement.sql",
+      "sha256": "46cfbafe63264ef2871037b7a01e06a647120132c78cb7ec78a74b8952885348"
+    },
+    {
+      "name": "0016_executor_provider_execution_identity.sql",
+      "sha256": "b41672ef2f3c75cbb377645da352db687b250d3883e3df53fe8263931ef3e7a2"
+    },
+    {
+      "name": "0017_executor_provider_constraint.sql",
+      "sha256": "80047c5a58965567a3c93eb6415df48fb249701f4701f997c31bda40a0cfa1c9"
+    },
+    {
+      "name": "0018_executor_authority_rebinding.sql",
+      "sha256": "5eb8b8cfcf83ec240ea8a4e5cc1a13e90fb69730cbcc622d3133591f9407f37a"
+    },
+    {
+      "name": "0019_roadmap_foundation.sql",
+      "sha256": "037bde00f15001da93b140faf6d5652f13d0a609d08d6473b2ddfbe2fffed2f7"
+    },
+    {
+      "name": "0020_development_controller.sql",
+      "sha256": "2b8731c2e76288ee9566c58bbcb3c9c9cfefe62d152628a2750070927ee44790"
+    },
+    {
+      "name": "0021_ai044_subscription_approval.sql",
+      "sha256": "f78043b70d10481734787c12f04f577479c0b275a50cfb246ef2b9f2100f7d13"
+    },
+    {
+      "name": "0022_openai_api_cost_reservations.sql",
+      "sha256": "c72ec5e17fadd24882d3d621def785280d06ec6391b362259c46c2f231f64b58"
+    },
+    {
+      "name": "0023_project_repository_knowledge_versions.sql",
+      "sha256": "275ef92213b6d7206cb4682421182216769ca2107fad1703584690e1de459fb6"
+    },
+    {
+      "name": "0024_project_planning_drafts.sql",
+      "sha256": "58b5b22617eb0ba5419652ce6b0098521d700152781cbcb58b6098f2b6b40b1e"
+    },
+    {
+      "name": "0025_project_planning_generation.sql",
+      "sha256": "be5caea11e6ee55ed2b78df96fd7bb2efbf6238e0e0dd097f428a39a8deaeb17"
+    },
+    {
+      "name": "0026_project_planning_api_reservations.sql",
+      "sha256": "7591414b624c390b0e21c45bac50f5e02706e1b1412222ac02b24b47b626287c"
+    },
+    {
+      "name": "0027_project_planning_api_cost_evidence.sql",
+      "sha256": "b4585672dd1c027946bda2d6db17e59dcefe92761171ba7702c072f5c583bbb8"
+    },
+    {
+      "name": "0028_project_planning_generated_drafts.sql",
+      "sha256": "46fe2f20adc687627ce0ab27c2f4dc235ac39f248863c17bb3fafcc559ef1094"
+    },
+    {
+      "name": "0029_project_planning_numeric_normalization.sql",
+      "sha256": "c30a10046a733e9f3901280df45fd51f67bd1c067d3f06c1df9978a6fd5cdc1d"
+    },
+    {
+      "name": "0030_roadmap_epics.sql",
+      "sha256": "7ef1f304b50ffbf4a7205c54da21a2c773b1bf1ddffc8edf77d14ea2e611f6a9"
+    }
+  ],
+  "cleanup": {
+    "databaseDropped": true,
+    "roleDropped": true,
+    "remainingFixtureDatabases": 4
+  },
+  "server": {
+    "version": "PostgreSQL 16.15 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit",
+    "num": 160015
+  },
+  "role": {
+    "current_user": "pac_corr01_red_dml",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolinherit": false,
+    "can_create_schema": false,
+    "can_delete_attachment": true,
+    "table_owner": "pac_corr01"
+  },
+  "result": "CONFIRMED_HISTORY_ERASURE_BYPASS"
+}

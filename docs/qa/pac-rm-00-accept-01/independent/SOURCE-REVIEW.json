@@ -1,0 +1,179 @@
+{
+  "baseline": "cfae4b60c15128fbf654362220eb993f7d0be4fa",
+  "preservedInputs": {
+    "docs/architecture/pac-rm-00-epic-roadmap-adr-v2-candidate.md": {
+      "expected": "83c4aad6062c76a6f5854897c61ff7a8327eb3481191ed90cbb0e1c859a22011",
+      "observed": "83c4aad6062c76a6f5854897c61ff7a8327eb3481191ed90cbb0e1c859a22011",
+      "matches": true
+    },
+    "docs/qa/pac-rm-00-gate-01/EVIDENCE-v1.json": {
+      "expected": "0f15798748f4623b3f7f3981fdabdcc2f98d844cb8874d123edab4580ed3a860",
+      "observed": "0f15798748f4623b3f7f3981fdabdcc2f98d844cb8874d123edab4580ed3a860",
+      "matches": true
+    },
+    "docs/qa/pac-rm-00-gate-01/INDEPENDENT-FOLLOWUP-v2.md": {
+      "expected": "3244c114abf92ae96150a0fcb2c167608212559295ff5dee5c6338c81de43f9c",
+      "observed": "3244c114abf92ae96150a0fcb2c167608212559295ff5dee5c6338c81de43f9c",
+      "matches": true
+    },
+    "docs/qa/pac-rm-00-gate-01/MIGRATION-0030-SPEC-v2.md": {
+      "expected": "570f0ca79bff3f4279da73c14ff89787498105c731bda19049b4f33f9a8d69a5",
+      "observed": "570f0ca79bff3f4279da73c14ff89787498105c731bda19049b4f33f9a8d69a5",
+      "matches": true
+    },
+    "docs/qa/pac-rm-00-gate-01/PROPOSAL-v1.md": {
+      "expected": "cf7860b20b0c217d2aa57f1d650ec41f7507f5d5ed20160e13f8cd27b5d741fe",
+      "observed": "cf7860b20b0c217d2aa57f1d650ec41f7507f5d5ed20160e13f8cd27b5d741fe",
+      "matches": true
+    },
+    "docs/qa/pac-rm-00-gate-01/REVIEW-v1.md": {
+      "expected": "5167ad2fafbc1833ff85b6b6b6c39bb8d2eb868c26acb248953e4136efa2f959",
+      "observed": "5167ad2fafbc1833ff85b6b6b6c39bb8d2eb868c26acb248953e4136efa2f959",
+      "matches": true
+    }
+  },
+  "controls": {
+    ".github/workflows/pac-owner-ui.yml": {
+      "sha256": "b17dca6bcd49940a04f710015d4ff1684461688befdbf91cbc7df707a2127f6d",
+      "baselineIdentical": true
+    },
+    "scripts/verification/dependency-disposition.mjs": {
+      "sha256": "6c65520e1ef5e11f64527b7be80a4dd1dc6dc51ed29f59cc7912bf590422281c",
+      "baselineIdentical": true
+    },
+    "scripts/verification/reconciliation-dependency-disposition-v1.mjs": {
+      "sha256": "3a71f0d573dbe3e13dbec93370ad4295587a989ce39f786572709db02ada7e75",
+      "baselineIdentical": true
+    },
+    "scripts/verification/reconciliation-source-integrity-v1.mjs": {
+      "sha256": "9fc88dce9e39ee3925877ec2a2954205e1f4458b3bb40a9371fb6451ac1f2a2f",
+      "baselineIdentical": true
+    },
+    "docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json": {
+      "sha256": "2c32ccfab04806ffd87e7452f69b36812349973f44c3dbb1eca37c8b5abd8012",
+      "baselineIdentical": true
+    },
+    "docs/qa/pac-ci-pg-reconciliation-02/CANDIDATE-MANIFEST.sha256": {
+      "sha256": "a481300ddfe69ca0b2495e55f06830a015d0c8f113135048ee64c8d3aca915c2",
+      "baselineIdentical": true
+    },
+    "docs/qa/pac-baseline-integration-03/dependency-descriptor.json": {
+      "sha256": "9ecef693acef0a3d8c45eed6896e736c1a0eb15cf54dc0087f567cc62dbcfde5",
+      "baselineIdentical": true
+    },
+    "package.json": {
+      "sha256": "e05a832cc0e250759988f4bb863be166c2b896023e7dfb129d29da91e40d4991",
+      "baselineIdentical": true
+    },
+    "package-lock.json": {
+      "sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988",
+      "baselineIdentical": true
+    }
+  },
+  "trackedDelta": [
+    "docs/README.md",
+    "docs/ROADMAP.md"
+  ],
+  "untrackedAtReview": [
+    "docs/architecture/pac-rm-00-epic-roadmap-adr-v2-candidate.md",
+    "docs/qa/pac-rm-00-accept-01/OWNER-APPROVAL-v1.md",
+    "docs/qa/pac-rm-00-gate-01/EVIDENCE-v1.json",
+    "docs/qa/pac-rm-00-gate-01/INDEPENDENT-FOLLOWUP-v2.md",
+    "docs/qa/pac-rm-00-gate-01/MIGRATION-0030-SPEC-v2.md",
+    "docs/qa/pac-rm-00-gate-01/PROPOSAL-v1.md",
+    "docs/qa/pac-rm-00-gate-01/REVIEW-v1.md"
+  ],
+  "deltaDocsOnly": true,
+  "reviewedNewBytes": {
+    "docs/ROADMAP.md": "081184151ae11ac27cf51d0e894a5beb243c618e53ae07ba9c6cbe01a285d93e",
+    "docs/README.md": "d86afc4606cb295da9455d2b201ca4444b6ad82c647b0048d55981603b286af4",
+    "docs/qa/pac-rm-00-accept-01/OWNER-APPROVAL-v1.md": "d0e004ab2c58f3e9421ed1cd252a03a58090f4a8357be088634fdefe3c6f4897"
+  },
+  "originalSourceReferenceChecks": {
+    "docs/ROADMAP.md": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": false
+    },
+    "docs/architecture/roadmap-mvp-prerequisites-v1.md": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/tasks/project-task.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/tasks/owner-task-mutations.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/db/roadmap-store.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/db/roadmap-owner-read.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/db/development-controller-store.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/db/roadmap-approvals.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/db/workflow-runtime-tenant.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/db/executor-start-transaction.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/db/postgres.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "db/migrations/0010_project_tasks.sql": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "db/migrations/0019_roadmap_foundation.sql": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "db/migrations/0020_development_controller.sql": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "scripts/verification/dependency-disposition.mjs": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/roadmap/development-controller-policy.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/roadmap/development-controller.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/roadmap/development-gates.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/roadmap/owner-development-workflow.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/roadmap/roadmap-contract.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    },
+    "lib/roadmap/roadmap-owner-commands.ts": {
+      "recordedHashMatchesBaseline": true,
+      "currentMatchesBaseline": true
+    }
+  },
+  "note": "ROADMAP current differs intentionally for approved registration; original recorded Roadmap hash checked against baseline, not overwritten."
+}

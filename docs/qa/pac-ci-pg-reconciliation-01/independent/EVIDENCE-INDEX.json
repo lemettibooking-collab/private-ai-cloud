@@ -1,0 +1,38 @@
+{
+  "AUTHOR-TESTS.log": {
+    "sha256": "f9d1992474c79e2116b0357b620fbdd1b136fe2e56e77923b39d4a3d59889255"
+  },
+  "BASELINE-HASHES.json": {
+    "sha256": "a870ff34438ca64dd775765f09d15890ae362bf95f0843662f8da79a71f7bd32"
+  },
+  "FINAL-REVIEW.json": {
+    "sha256": "7ccb6f43560d691f63278c72f8947b677143407b4c9f0289f75fb75fbc06c1d3"
+  },
+  "FINAL-REVIEW.md": {
+    "sha256": "b1a7214e16b54c514b720610e07b1f729cadbba8f46744abf9e2d43ebbc04aea"
+  },
+  "INDEPENDENT-ATTACKS.json": {
+    "sha256": "c13111b46c35d168b6fcdf1af15f6682ce67cf85c463aafcdaa83ba87c26a02c"
+  },
+  "INDEPENDENT-GREEN.log": {
+    "sha256": "fe651fc3ef26f8be2ace8dbdd84a59b4aaeddc9b899a76c06d525c094db0d00d"
+  },
+  "INDEPENDENT-RED.json": {
+    "sha256": "5b90538d9f5df5416b3c8d70af05655942728c962920a20a58306c894e43ef52"
+  },
+  "INDEPENDENT-RED.log": {
+    "sha256": "cf6241d32632b8585fc9ce0adb57eb1511790b5f690476c9379271a3fa4e8ea8"
+  },
+  "PATCH-HASHES.json": {
+    "sha256": "0b58815429d2d833532fa808f49c8b33c9cb733cd43affb9c773e41c45c9ce51"
+  },
+  "SOURCE-ANALYSIS.md": {
+    "sha256": "d7d2a3c5ba8b1d3c3f5776b663d386da2529160b9adeb056c5a694c2936e9891"
+  },
+  "baseline-reconciler.ts": {
+    "sha256": "9d3c47835befc5097a2be9391aea31d8d0f88785f819740de24c802b067b0356"
+  },
+  "independent-attacks.mjs": {
+    "sha256": "dae797fea8b99079e76c8bd8d23804eda9594606b8e7b9abc0312c097a4544d3"
+  }
+}

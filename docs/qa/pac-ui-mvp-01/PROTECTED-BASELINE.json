@@ -1,0 +1,38 @@
+{
+  "package.json": {
+    "unchanged": true,
+    "sha256": "e05a832cc0e250759988f4bb863be166c2b896023e7dfb129d29da91e40d4991"
+  },
+  "package-lock.json": {
+    "unchanged": true,
+    "sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988"
+  },
+  "Dockerfile": {
+    "unchanged": true,
+    "sha256": "a80ed3a42a3e87c84f1f76c07cb2e5fcf3b93e6abceef38435465ed16b5ff97a"
+  },
+  "lib/composition/owner-controller-pilot.server.ts": {
+    "unchanged": true,
+    "sha256": "1d1afa7906131f3e19c1cc11454200818119f641685484b1cd5c867a3a04ecc3"
+  },
+  "lib/composition/owner-controller-pilot.ts": {
+    "unchanged": true,
+    "sha256": "c64ca32a2327e8885ca2bf3d96facede714590d59120632fba7d448b3b29cab8"
+  },
+  "lib/db/executor-start-store.ts": {
+    "unchanged": true,
+    "sha256": "1845120c19f3aa6621939979839383541791340a2266a2f88f658d7c682d7edc"
+  },
+  "lib/composition/controller-executor.ts": {
+    "unchanged": true,
+    "sha256": "8d4ac310708a34dc5ca0274b6b87bbe64348975018778a0946cf33cb3fc4ab81"
+  },
+  "lib/composition/controller-executor.server.ts": {
+    "unchanged": true,
+    "sha256": "6e3056965dd86c7eef7d76d2ce2cb1c8a19603a5bf0265f46a0240e655c91858"
+  },
+  "lib/composition/controller-financial-risk-consent.ts": {
+    "unchanged": true,
+    "sha256": "1f288fdda2fbe5a5e2bc8f092fbd1a1be3fca66d575240e3116469fd24f84763"
+  }
+}

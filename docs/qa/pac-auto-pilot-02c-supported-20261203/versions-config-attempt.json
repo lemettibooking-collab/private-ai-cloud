@@ -1,0 +1,9 @@
+{
+  "command": [
+    "sh",
+    "-c",
+    "node --version && npm --version"
+  ],
+  "exit_code": 1,
+  "seconds": 0.22
+}

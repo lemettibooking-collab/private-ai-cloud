@@ -1,0 +1,116 @@
+{
+  "reviewId": "PAC-RM-01-CORR-01-IMPLEMENT-01-INDEPENDENT-STANDARD-REVIEW-v1",
+  "reviewer": "/root/rm01_source_security",
+  "independentFromImplementationAuthor": true,
+  "date": "2026-12-07",
+  "timezone": "Europe/Moscow",
+  "verdict": "FAIL",
+  "scope": "Independent static final-v4 implementation review and execution of existing standard regressions only",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "candidateManifestSha256": "67839d8a3db1a8f85ad991673bb64682ab4b53a8050d22a618fd9dc9042292d4",
+  "independentFrozenManifestSha256": "c4d435870ae0f3c89a471c79ad2e5fe89aaa4521f8e200a51849779ed5a475e7",
+  "sourceFiles": 1385,
+  "correctiveFiles": 14,
+  "sourceHashesUnchangedAfterTesting": true,
+  "executed": {
+    "fullPostgres": {
+      "command": "node --test --test-concurrency=2 tests/pg/*.test.mts",
+      "testFiles": 76,
+      "tests": 1035,
+      "pass": 1035,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exit": 0,
+      "seconds": 991.351,
+      "ownDisposablePostgres16": true
+    },
+    "newTransactionUnit": {
+      "command": "node --test tests/owner-task-transaction.test.mts",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    }
+  },
+  "executionAuthorship": "Reviewer independently ran existing author/baseline suites on own frozen copy and own disposable cluster. Reviewer authored no new SQL attack or mutation harness and no production/test code. Tests remain authored by root/prior authors.",
+  "findings": [
+    {
+      "id": "IMP-01",
+      "severity": "HIGH",
+      "status": "BLOCKING",
+      "classification": "Static integrity inconsistency; not an executed attack",
+      "path": "db/migrations/0030a_run_attachment_history_integrity.sql",
+      "lines": [
+        19,
+        20,
+        64,
+        65,
+        106,
+        108,
+        109
+      ],
+      "finding": "Legacy validation compares link UUID to retained audit entity UUID globally across workspaces. Future link/audit pair guards check history and pair only inside proposed workspace;0010 audit uniqueness is workspace-scoped. A future link can alias a retained foreign audit-only entity UUID while local pair checks pass, producing an inventory the same legacy validator rejects. This violates retained identity/future consistency required by C1/C3.",
+      "recommendedCorrection": "Reject retained attachment audit entity UUID reuse before future link INSERT, preserving server-generated exact Owner replay. Add foreign-audit-only UUID collision regression with RED/GREEN; independently re-gate exact revised source."
+    },
+    {
+      "id": "IMP-02",
+      "severity": "HIGH",
+      "status": "BLOCKING_INDEPENDENT_ACCEPTANCE",
+      "classification": "Mandatory executable proof gaps, not a demonstrated runtime bypass",
+      "paths": [
+        "tests/pg/run-attachment-history-upgrade.test.mts",
+        "tests/pg/run-attachment-history.test.mts",
+        "tests/pg/epic-foundation.test.mts",
+        "tests/pg/deployment-migrations.test.mts"
+      ],
+      "finding": "Current populated upgrade uses raw SQL application without tracked pac_schema_migrations history; it does not prove30-row ledger constraint upgrade/receipt preservation or receipted0031 denial. Non-RC tests do not exercise affected membership/task identity UPDATE. Old task-lock barriers do not establish an observed direct-SQL RC guard waiter or attachment versus identity race.",
+      "recommendedCorrection": "Add ordinary regression cases for tracked populated30-row ledger upgrade and receipt immutability, synthetic already-receipted0031 denial without applying0031, non-RC affected membership/identity UPDATE, observed directSQL guard-wait freshness, and attachment/identity race. Run independently on exact final source; retain old suites."
+    }
+  ],
+  "regressionResult": "PASS",
+  "independentImplementationAcceptance": "FAIL:IMP-01 static retained-identity inconsistency and IMP-02 mandatory executable coverage gaps remain in exact v4",
+  "priorReviewDisposition": "Original earlier tool-blocked reviewer remains NOT_COMPLETED historical. This review is a distinct safer standard verification; no prior evidence relabelled.",
+  "sourceAndCiAllocation": "NOT_PREPARED; not assessed or accepted here. Existing source-bound unit rejection is not waived.",
+  "notIndependentlyExecuted": [
+    "Author baseline RED reproductions and old-helper RED/GREEN evidence",
+    "Full npm unit/security/lint/typecheck/build and dependency audits; root owns those reports",
+    "Adversarial custom probes beyond existing regression suites",
+    "Mandatory schedules listed in IMP-02, absent from the existing suite",
+    "New v5 correction source or tests proposed by root after this freeze"
+  ],
+  "environment": {
+    "node": "24.22.2",
+    "npm": "11.8.0",
+    "postgres": "16.15",
+    "initialSandboxInit": "EPERM shmget failure preserved; authorized elevated init/start and full execution succeeded",
+    "walBounds": "Server-only128MB max/32MB min/60s checkpoint after validated own PID/datadir; fsync and synchronous_commit remain on",
+    "loopbackPort": 55682,
+    "clusterStoppedAndRemoved": true,
+    "privateServerLog": "Private outside repo; raw server error SQL is not published as public evidence"
+  },
+  "authority": {
+    "commitOrPush": false,
+    "rm02Unfrozen": false,
+    "newRuntimeProviderFinancialAuthority": false,
+    "vpsOrProductionTouched": false,
+    "historicalSourceOrWaiverChanged": false
+  },
+  "evidenceSha256": {
+    "AUTHOR-CANDIDATE-CODE-MANIFEST-v4.json": "67839d8a3db1a8f85ad991673bb64682ab4b53a8050d22a618fd9dc9042292d4",
+    "INDEPENDENT-FROZEN-SOURCE-v1.json": "c4d435870ae0f3c89a471c79ad2e5fe89aaa4521f8e200a51849779ed5a475e7",
+    "BASELINE-PRESERVATION-v1.json": "45a80b3b1d0bf02b5588122c334b4e8ca40b467e69616c46d0628d973feb815e",
+    "TOOLCHAIN-v1.json": "08502ff90833301611d226935f042cd96e4359904a4cc8bce69d47a6ae452798",
+    "PG-EXECUTION-v1.json": "3b380c06bdeac6979b83fdf3dde6775870fa4d839958e2f12dbd37d7f7c6e1dc",
+    "pg-independent-final.log": "d15ed501e5a74d3e3f814aa6dd11388d6c14596736de13615f3b8f14e4a59a81",
+    "owner-task-transaction.log": "777ff04f2629592cf484aae4891f0e1298de2aba11059e9e877c26c16e43cc95",
+    "STATIC-FINDINGS-v1.json": "a9c2ef50dc4a187151ca6bf8cae63ccccf1cee8249e098301d4c71b5e84044e8",
+    "DISPOSABLE-WAL-SETTINGS-v1.json": "1c89b6839c9b2c01ad60563e5bf0836c0eb9afb4482f466b21327e8e70f253ce",
+    "CLUSTER-CLEANUP-v1.json": "d4de9ad999a9ea0617f2ea85ad6abb7fc3426e82fd58479955979e32df06287c",
+    "SETUP-NOTE-v1.json": "dc81c559d74828e4ff703bf780fd7aa97c1cad8491bd733152e3a9efef34a50d",
+    "pg-init.log": "8dbd9962d983e4176bb240e49d0e4e70b0490dccbfdb3848638e753ea12cedcc",
+    "pg-init-supported.log": "a56222ff2d8663c10d1bc5ca77c8f8d2d2173c4d5de4fa3f50c07267d464a908",
+    "pg-start.log": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "pg-stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+  }
+}

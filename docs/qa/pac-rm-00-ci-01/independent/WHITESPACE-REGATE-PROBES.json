@@ -1,0 +1,84 @@
+{
+  "syntheticRepository": "/tmp/pac-rm-ci-regate-v4tskhpz/source",
+  "results": [
+    {
+      "scenario": "regular Git info suppression",
+      "old": {
+        "exit": 0,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": false
+      },
+      "new": {
+        "exit": 1,
+        "specificInfoRejection": true,
+        "unexpectedDiagnosticRejection": false
+      }
+    },
+    {
+      "scenario": "dangling Git info symlink",
+      "old": {
+        "exit": 1,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": true
+      },
+      "new": {
+        "exit": 1,
+        "specificInfoRejection": true,
+        "unexpectedDiagnosticRejection": false
+      }
+    },
+    {
+      "scenario": "global config suppression with hostile attribute environment",
+      "old": {
+        "exit": 0,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": false
+      },
+      "new": {
+        "exit": 1,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": true
+      }
+    },
+    {
+      "scenario": "linked worktree common-dir info suppression",
+      "old": {
+        "exit": 0,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": false
+      },
+      "new": {
+        "exit": 1,
+        "specificInfoRejection": true,
+        "unexpectedDiagnosticRejection": false
+      }
+    },
+    {
+      "scenario": "linked worktree private gitdir info present",
+      "old": {
+        "exit": 1,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": true
+      },
+      "new": {
+        "exit": 1,
+        "specificInfoRejection": true,
+        "unexpectedDiagnosticRejection": false
+      }
+    },
+    {
+      "scenario": "clean historical-only control",
+      "old": {
+        "exit": 0,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": false
+      },
+      "new": {
+        "exit": 0,
+        "specificInfoRejection": false,
+        "unexpectedDiagnosticRejection": false
+      }
+    }
+  ],
+  "systemAttributeLimit": "No host system attribute file changed. Corrected invocation forces GIT_ATTR_NOSYSTEM=1 and core.attributesFile=/dev/null, and removes hostile GIT_ATTR_SOURCE; actual native global and linked Gitdir cases exercised."
+}

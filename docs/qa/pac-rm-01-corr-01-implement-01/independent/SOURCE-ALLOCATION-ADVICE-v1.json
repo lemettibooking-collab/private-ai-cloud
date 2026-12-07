@@ -1,0 +1,51 @@
+{
+  "reviewId": "PAC-RM-01-CORR-01-IMPLEMENT-01-SOURCE-ALLOCATION-ADVICE-v1",
+  "reviewer": "/root/rm01_source_security",
+  "mode": "READ_ONLY_ADVICE_AND_SOURCE_PROJECTION_INSPECTION",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "verdict": "BLOCKED_PENDING_NEW_ALLOCATION_AND_PROJECTED_REGISTRATION",
+  "findings": [
+    {
+      "id": "CI-SOURCE-01",
+      "severity": "HIGH",
+      "status": "BLOCKING_PUBLICATION_ALLOCATION",
+      "paths": [
+        "docs/README.md",
+        "docs/ROADMAP.md"
+      ],
+      "observation": "Actual root canonical docs contain prior uncommitted RM02 approval/IN PROGRESS registration and references to excluded frozen RM02 docs. Exact root bytes therefore cannot be included in correction-only publication projection without publishing frozen WIP or dangling references. The existing registration-v1 review remains valid only for its root registration scope, not a future different projected document.",
+      "recommendedCorrection": "Preserve root WIP and v1 review/registration hashes; reconstruct correction-only canonical docs from accepted d15 baseline plus corrective registration in isolated publication projection. Issue new versioned projection registration/hash receipt and independent registration review against those exact projected bytes. Do not copy entire dirty canonical docs or silently reuse v1 canonical-file hashes."
+    }
+  ],
+  "codeProjectionInspection": "PROJECTION-INSPECTION-v1.json",
+  "acceptedEpicDescriptorSha256": "043fdc4b612ba8fc9c83b54e9a4432dc8a1c1f2a25e62427c3077fbe96191db4",
+  "requiredPreservedRestrictions": {
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "allowedOs": [
+      "linux"
+    ],
+    "scope": "owner_reviewed_source_only",
+    "generatedCodeQaAuthorized": false,
+    "advisorySignatures": "Original exact comparison unchanged; full10dev/production0 only if fresh audit proves match",
+    "historicalManifestsHelpersDispositions": "Immutable; new versions only"
+  },
+  "minimumNewVersionedSurface": [
+    "New source checker cloned from accepted Epic checker, only manifest target changed; preserve exact six historical whitespace observations and hardened Git attribute configuration.",
+    "New dependency allocation helper imports unchanged Epic dependency helper; schema5 descriptor pins accepted Epic descriptor SHA and delegates inherited context/advisory rules. sourceBase exact d15e4873d39f4bcc8855c795ebc2b58e7425f99e.",
+    "Literal exact13 corrective code hashes, literal projected approval/design documentation hashes, exact finite addedPaths and modifiedPaths. No root RM02 paths or generic migration suffix grants.",
+    "All3existing workflow jobs reroute only new guard/manifest/descriptor and freeze new dependency helper plus all four transitive parent modules and original four parent descriptors. Keep existing before/after guards, unprivileged user, fixed network, stage status accounting, builds and PostCSS restrictions.",
+    "One new exact-source negative/positive test suite. Preserve existing Epic allocation tests with exactly two literal pinned baseline snapshots: workflow and tests/epic-foundation-source-allocation.test.mts. New suite validates actual modified workflow and historical test bytes. Do not change older documentation/reconciliation suites or their fixtures.",
+    "New correction-specific full complete-source manifest and descriptor; own manifest self entry remains Git-blob/external-root-frozen bound, not a recursive digest; every other leaf hash/mode bound.",
+    "New versioned canonical projection registration/independent review against correction-only README/Roadmap bytes; preserve previous root registration evidence, and include only needed approved corrective authority and QA evidence."
+  ],
+  "mandatoryNewProbes": [
+    "Altered current app/migration0030a, migration0031 addition, generic0030b suffix, old0030 bytes, dependencies, helpers, descriptors, manifests, foreign workflow and unauthorized additions all deny.",
+    "RM02 source/docs and dirty canonical root docs must not enter publication inventory; exact projection inventory independently checked against baseline+finite corrective allowance.",
+    "Full source checker positive and adversarial mutations in external detached candidate; canonical /private/tmp path required on macOS, with mandatory output markers to reject noop-main harnesses.",
+    "Exact6historical whitespace only; extra diagnostic and local suppression attributes/config deny; external frozen manifest defeats coordinated source/manifest rehash.",
+    "Inherited Linux-only, scope, expiry actual-use checks, no generatedCodeQaAuthorized expansion; exact advisory signatures and all parent descriptors. Actual Darwin main must deny, not count as hosted Linux execution."
+  ],
+  "noRepositoryFilesEdited": true,
+  "noSqlExecuted": true,
+  "noPush": true
+}

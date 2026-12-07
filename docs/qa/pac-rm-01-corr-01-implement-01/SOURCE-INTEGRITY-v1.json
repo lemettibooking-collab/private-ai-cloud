@@ -1,0 +1,18 @@
+{
+  "status": "BYTE_INTEGRITY_VERIFIED_NOT_PUBLICATION_ALLOCATION_PASS",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "branch": "feature/development-agent-module",
+  "codeManifestSha256": "b03759162732de99e5e1a3118d54f7c6692aa456f71d60f30f635d382e94b355",
+  "codeOnlyProjectionFiles": 1384,
+  "codeOnlyProjectionTree": "672345e3a43a77595ced76373f46be5553e484ce",
+  "codeOverlayFiles": 13,
+  "protectedBaselineRootPathsUnchanged": 1369,
+  "allMigrations0001Through0030Unchanged": true,
+  "approvedDesignAndPriorEvidenceUnchanged": true,
+  "prior70PathsExceptAuthorizedCanonicalRegistrationPreserved": true,
+  "registration4ExactHashesPreserved": true,
+  "rootCanonicalDocsAreNotPublicationProjection": true,
+  "securityAllocation": "NOT_PREPARED",
+  "independentImplementation": "NOT_COMPLETED",
+  "commitOrPush": false
+}

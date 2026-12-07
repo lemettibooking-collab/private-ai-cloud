@@ -1,0 +1,8 @@
+{
+  "normalizedJavaScriptIdentical": true,
+  "nodeBuiltin": "stripTypeScriptTypes",
+  "mode": "transform",
+  "runtimeSha256": "8b2a892e5466d07bbbeda93f4b629d5073d884dfc539014b11875ec5083ca65c",
+  "initialStripComparison": "Default strip preserves type-width whitespace and differed only in padding; initial comparison failure retained separately",
+  "v5ExecutionNotRelabelled": true
+}

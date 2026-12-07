@@ -1,0 +1,61 @@
+{
+  "gate": "PASS",
+  "behavior_verdict": "PASS",
+  "reviewer_independent": true,
+  "production_modified": false,
+  "production_files_verified": 369,
+  "accepted_existing_files_verified": 855,
+  "existing_file_delta": [
+    ".github/workflows/pac-first-live-candidate.yml",
+    "docs/qa/pac-first-live-e2e-01/PUBLICATION-MANIFEST.sha256",
+    "tests/pg/project-roadmap-enrollment.test.mts"
+  ],
+  "test_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+  "corrected_manifest_sha256": "64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac",
+  "historical_supported_manifest_sha256": "4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d",
+  "observed_sqlstate": "55P03",
+  "hosted_original_sqlstate": "unknown_not_logged",
+  "synthetic_negative_controls": {
+    "40P01": "rejected_expected",
+    "XX000": "rejected_expected"
+  },
+  "independent_focused": {
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0
+  },
+  "full_verification": {
+    "pg": {
+      "pass": 931,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "files": 69
+    },
+    "unit": {
+      "pass": 3598,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "related": {
+      "pass": 38,
+      "fail": 0
+    },
+    "lint": 0,
+    "typecheck": 0,
+    "build": 0
+  },
+  "workflow_minimal_normalized_equality": true,
+  "source_implementation_unchanged": true,
+  "no_push_or_rerun": true,
+  "runtimeDispatchAllowed": false,
+  "scope": "independent behavior/source/workflow/local-results re-gate; final publication/tree closure follows externally",
+  "cleanup": {
+    "remaining_test_databases": 0,
+    "cluster_stopped": true,
+    "cluster_removed": true
+  },
+  "final_tree_closure": "PENDING_PUBLICATION_CLOSURE",
+  "report_sha256": "34b35326d2678e62ff2b50e4e57dcf0ab7f4b6f2a16f42cdbc727e1d704313d9"
+}

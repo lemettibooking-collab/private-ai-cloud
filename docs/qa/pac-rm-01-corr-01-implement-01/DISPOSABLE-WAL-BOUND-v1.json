@@ -1,0 +1,10 @@
+{
+  "port": 55681,
+  "scope": "Task-owned disposable PG16 only",
+  "before": "1GB|80MB|5min|on|on",
+  "after": "128MB|32MB|1min|on|on",
+  "reload": true,
+  "checkpoint": true,
+  "durabilityRelaxed": false,
+  "productionOrVpsChanged": false
+}

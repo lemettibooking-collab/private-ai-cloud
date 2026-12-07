@@ -1,0 +1,34 @@
+(node:99769) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/local-handoff/local-handoff-policy.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ preparation-only exact-file sandbox can prepare and cancel, and cannot start any local command (5.521429ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.765297
+
+✖ failing tests:
+
+test at tests/worker-lifetime-sandbox.test.mts:5:1
+✖ preparation-only exact-file sandbox can prepare and cancel, and cannot start any local command (5.521429ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'deny' !== 'allow'
+  
+      at TestContext.<anonymous> (file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/tests/worker-lifetime-sandbox.test.mts:18:62)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'deny',
+    expected: 'allow',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

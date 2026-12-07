@@ -1,0 +1,70 @@
+{
+  "root": "private-ai-cloud@0.1.0",
+  "root_dependency": "eslint@^9",
+  "installed_parent": "eslint@9.39.4",
+  "parent_requirement": "cross-spawn@^7.0.6",
+  "nodes": [
+    {
+      "path": "node_modules/cross-spawn",
+      "version": "7.0.6",
+      "installed_version": "7.0.6",
+      "dev": true,
+      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
+      "requires": {
+        "path-key": "^3.1.0",
+        "shebang-command": "^2.0.0",
+        "which": "^2.0.1"
+      }
+    },
+    {
+      "path": "node_modules/isexe",
+      "version": "2.0.0",
+      "installed_version": "2.0.0",
+      "dev": true,
+      "integrity": "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==",
+      "requires": {}
+    },
+    {
+      "path": "node_modules/path-key",
+      "version": "3.1.1",
+      "installed_version": "3.1.1",
+      "dev": true,
+      "integrity": "sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==",
+      "requires": {}
+    },
+    {
+      "path": "node_modules/shebang-command",
+      "version": "2.0.0",
+      "installed_version": "2.0.0",
+      "dev": true,
+      "integrity": "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==",
+      "requires": {
+        "shebang-regex": "^3.0.0"
+      }
+    },
+    {
+      "path": "node_modules/shebang-regex",
+      "version": "3.0.0",
+      "installed_version": "3.0.0",
+      "dev": true,
+      "integrity": "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==",
+      "requires": {}
+    },
+    {
+      "path": "node_modules/which",
+      "version": "2.0.2",
+      "installed_version": "2.0.2",
+      "dev": true,
+      "integrity": "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==",
+      "requires": {
+        "isexe": "^2.0.0"
+      }
+    }
+  ],
+  "bundled_next_copy": {
+    "path": "node_modules/next/dist/compiled/cross-spawn",
+    "version": "not declared by vendored package metadata",
+    "producer": "next@16.4.6",
+    "sha256": "d491d28d390ba0da47cdf9b376f4adf1f1e1bec32ca2c201cbc2bfd6ea3119ce"
+  }
+}

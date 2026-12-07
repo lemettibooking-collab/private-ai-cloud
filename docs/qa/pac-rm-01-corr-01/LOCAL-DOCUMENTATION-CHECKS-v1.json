@@ -1,0 +1,13 @@
+{
+  "task": "PAC-RM-01-CORR-01",
+  "verdict": "DESIGN_PASS_EXACT_V2_PENDING_OWNER",
+  "prior53PathsBytesAndModesUnchanged": true,
+  "baselineProtectedPathsUnchanged": 1378,
+  "v1FAILAndV2PASSBindingsVerified": true,
+  "newMarkdownWhitespace": "PASS",
+  "trackedDiffWhitespace": "PASS",
+  "implementationTests": "NOT_APPLICABLE_TO_DESIGN_ONLY_TASK_NOT_EXECUTED",
+  "migrationOrProductionCodeChangedByThisTask": false,
+  "commitOrPush": false,
+  "rm02": "BLOCKED"
+}

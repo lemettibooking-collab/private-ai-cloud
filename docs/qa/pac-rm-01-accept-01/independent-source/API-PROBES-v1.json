@@ -1,0 +1,517 @@
+{
+  "reviewer": "/root/rm01_source_security",
+  "baseline": "97014df160bd9d387408c8e11f68bcce9328e08e",
+  "actualPlatform": "darwin",
+  "injectedLinuxContextIsNotProductionExecution": true,
+  "results": [
+    {
+      "name": "positive finite source allocation/context",
+      "status": "PASS"
+    },
+    {
+      "name": "all 57 frozen hashes and input-manifest checksum",
+      "status": "PASS"
+    },
+    {
+      "name": "context platform darwin",
+      "status": "PASS"
+    },
+    {
+      "name": "context platform win32",
+      "status": "PASS"
+    },
+    {
+      "name": "context platform freebsd",
+      "status": "PASS"
+    },
+    {
+      "name": "context platform linux-ish",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid/expired time 1797195599000",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid/expired time 1797195599001",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid/expired time NaN",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid/expired time Infinity",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid/expired time 0",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation scope",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation packageSha256",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation lockSha256",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation fullBytes",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation productionBytes",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation parentDescriptorBytes",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation reconciliationDescriptorBytes",
+      "status": "PASS"
+    },
+    {
+      "name": "context mutation documentationDescriptorBytes",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation expiresAt",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation allowedOs",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation generatedCodeQaAuthorized",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation scope",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation sourceBase",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation reviewId",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation documentationDescriptorSha256",
+      "status": "PASS"
+    },
+    {
+      "name": "descriptor mutation extra",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized delta app/unreviewed.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized delta db/migrations/0031_unapproved.sql",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized delta .github/workflows/quality.yml",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized delta package-lock.json",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized delta scripts/verification/dependency-disposition.mjs",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized delta docs/qa/pac-rm-01-accept-01/unreviewed.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation db/migrations/0030_roadmap_epics.sql",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/CHANGED-IMPLEMENTATION-v1.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/CHECKS-v1.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/REPORT-v1.md",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/SOURCE-INTEGRITY-v1.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/CLUSTER-CLEANUP.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/build-frozen-final.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/build.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/corrections-green.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/domain.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/lint-frozen-final.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-expanded.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-final-epic-green.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-final-epic.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-final-full.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-freeze-epic.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-frozen-final.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-full.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-green.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-init.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-initial.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-release-candidate.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-start.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/pg-stop.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/planning-red-confirmed.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/planning-red.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/published-source-boundary.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/task-identity-red.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/terminal-noop-red.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/typecheck-frozen-final.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/typecheck-initial.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/unit-final.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/unit-freeze-focused.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/unit-freeze-full.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/unit-frozen-final.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/unit-full.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/evidence/workspace-digest-red.log.gz",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/INITIAL-PROBES.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/INTENT-PROBES.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/ORDINARY-REVIEW-v1.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v2.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v2.md",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v3.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v3.md",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v4.json",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v4.md",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation lib/db/roadmap-store.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation lib/roadmap/epic-contract.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation lib/roadmap/epic-owner-commands.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/deployment-foundation.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/deployment-migrations.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/epic-contract.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/owner-task-create.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/pg/deployment-migrations.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/pg/epic-foundation.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/pg/executor-provider-constraint.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/pg/executor-provider-identity.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation .github/workflows/pac-owner-ui.yml",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation scripts/verification/epic-foundation-source-v1.mjs",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation scripts/verification/epic-foundation-dependency-v1.mjs",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/roadmap-documentation-source.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation tests/epic-foundation-source-allocation.test.mts",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01-accept-01/historical-pac-owner-ui.yml.txt",
+      "status": "PASS"
+    },
+    {
+      "name": "byte mutation docs/qa/pac-rm-01-accept-01/historical-roadmap-documentation-source.test.mts.txt",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing duplicate",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing missing",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing deletion",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing rename",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing mode",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing symlinkmode",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing oldmode",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing traversal",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing absolute",
+      "status": "PASS"
+    },
+    {
+      "name": "delta framing newline",
+      "status": "PASS"
+    },
+    {
+      "name": "exact historical advisory signatures retained",
+      "status": "PASS"
+    },
+    {
+      "name": "advisory signature mutation severity",
+      "status": "PASS"
+    },
+    {
+      "name": "advisory signature mutation range",
+      "status": "PASS"
+    },
+    {
+      "name": "advisory signature mutation nodes",
+      "status": "PASS"
+    },
+    {
+      "name": "advisory signature mutation effects",
+      "status": "PASS"
+    },
+    {
+      "name": "advisory signature mutation via",
+      "status": "PASS"
+    },
+    {
+      "name": "production finding injected",
+      "status": "PASS"
+    },
+    {
+      "name": "audit failure status {\"full\":0,\"production\":0}",
+      "status": "PASS"
+    },
+    {
+      "name": "audit failure status {\"full\":1,\"production\":1}",
+      "status": "PASS"
+    },
+    {
+      "name": "audit failure status {\"full\":null,\"production\":0}",
+      "status": "PASS"
+    },
+    {
+      "name": "six exact historical whitespace observations",
+      "status": "PASS"
+    },
+    {
+      "name": "whitespace missing",
+      "status": "PASS"
+    },
+    {
+      "name": "whitespace extra",
+      "status": "PASS"
+    },
+    {
+      "name": "whitespace duplicate",
+      "status": "PASS"
+    },
+    {
+      "name": "whitespace suppressed",
+      "status": "PASS"
+    },
+    {
+      "name": "whitespace content",
+      "status": "PASS"
+    },
+    {
+      "name": "historical whitespace file bytes changed",
+      "status": "PASS"
+    },
+    {
+      "name": "actual Darwin main denies before npm or trusted-root execution",
+      "status": "PASS"
+    }
+  ],
+  "sourceSha256": {
+    ".github/workflows/pac-owner-ui.yml": "937461fef9278f3261beb74c9becfcc04811714fd8b6e9ea41fbdeb8519d59d2",
+    "scripts/verification/epic-foundation-source-v1.mjs": "559feb8e6cd279998335085cf6d9ee4de9f0f32990bf15c5065d9d8723873214",
+    "scripts/verification/epic-foundation-dependency-v1.mjs": "51a78649c5bda64a4d6aa2236843a4b6aab411cec802c8de5af9ff10493a451d",
+    "tests/roadmap-documentation-source.test.mts": "7acc107c48bcaeb13d13380a1363a542aa836979d000a06dcd7aabe1fe406f68",
+    "tests/epic-foundation-source-allocation.test.mts": "311c5b44204436c342701f5fb0a6ea8e53a91584681129419e2b46b2c47a989a",
+    "docs/qa/pac-rm-01-accept-01/source-disposition-v1.json": "6438156247acfd42070a278b62de7da5d069b350fedd53df6a70ca69bb3e151b",
+    "docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256": "221b931894644a80935c242c3478116d850cb8208be7271f16fa7402d6e12be9"
+  }
+}

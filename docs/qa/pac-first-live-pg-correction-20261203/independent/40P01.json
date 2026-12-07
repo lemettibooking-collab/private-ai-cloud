@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern",
+    "^enrollment and FeaturePlan save coexist",
+    "/private/tmp/pac-first-live-pg-correction-20261203/review/reject-40P01.mts"
+  ],
+  "exit_code": 1,
+  "seconds": 1.81
+}

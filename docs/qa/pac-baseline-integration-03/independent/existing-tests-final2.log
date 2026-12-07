@@ -1,0 +1,40 @@
+✔ exact reviewed signature is conditional, retaining all ten dev package records and PostCSS restriction (38.622718ms)
+✔ reject actual unsupported context darwin (24.515676ms)
+✔ reject actual unsupported context win32 (11.182564ms)
+✔ reject actual unsupported context unknown (2.523816ms)
+✔ context rejects exact expiry (2.985643ms)
+✔ context rejects expired (42.406321ms)
+✔ context rejects unknown clock (2.375815ms)
+✔ context rejects untrusted source (12.39428ms)
+✔ context rejects changed lock (3.243032ms)
+✔ context rejects changed package (2.734678ms)
+✔ context rejects tampered expected audit (2.565067ms)
+✔ descriptor rejects extended expiry (2.389666ms)
+✔ descriptor rejects widened OS (4.451033ms)
+✔ descriptor rejects QA authority (2.315395ms)
+✔ descriptor rejects unknown descriptor field (5.689492ms)
+✔ descriptor rejects changed source baseline (3.896032ms)
+✔ reject changed or unavailable audit: advisory (12.940662ms)
+✔ reject changed or unavailable audit: range (3.312692ms)
+✔ reject changed or unavailable audit: severity (3.1837ms)
+✔ reject changed or unavailable audit: effects (0.77281ms)
+✔ reject changed or unavailable audit: removed (1.358941ms)
+✔ reject changed or unavailable audit: production (18.847331ms)
+✔ reject changed or unavailable audit: error (0.492432ms)
+✔ reject changed or unavailable audit: shape (0.49553ms)
+✔ reject changed or unavailable audit: counts (0.475444ms)
+✔ raw full/prod bytes and actual status are preserved before invalid reports are evaluated (8.291807ms)
+✔ timeout or transport throw still captures both audits, never changing an error into a clean report (30.073712ms)
+✔ unexpected audit exit code is denied (0.470837ms)
+✔ evidence persistence failure still exposes and collects both reports; gate retains failure (0.423522ms)
+✔ exact second correlated effects tuple preserves the same reviewed advisory set (5.64848ms)
+✔ mixed, never-reviewed effects tuple denied: true (0.737245ms)
+✔ mixed, never-reviewed effects tuple denied: false (0.520498ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 965.417281

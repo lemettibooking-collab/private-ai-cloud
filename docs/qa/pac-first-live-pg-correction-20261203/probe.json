@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "^enrollment and FeaturePlan save coexist",
+    "--test-reporter=tap",
+    "/private/tmp/pac-first-live-pg-correction-20261203/probe/original-deterministic-red.mts"
+  ],
+  "exit_code": 1,
+  "seconds": 2.58
+}

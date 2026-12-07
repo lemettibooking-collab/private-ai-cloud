@@ -1,0 +1,12 @@
+[
+  {
+    "name": "owner-workflow",
+    "ruEnKeys": 33,
+    "status": "PASS"
+  },
+  {
+    "name": "platform-console",
+    "ruEnKeys": 52,
+    "status": "PASS"
+  }
+]

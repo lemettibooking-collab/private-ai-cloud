@@ -1,0 +1,71 @@
+{
+  "unit": {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit_code": 0,
+    "seconds": 126.18,
+    "counts": {
+      "tests": 3598,
+      "pass": 3598,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "pg": {
+    "command": [
+      "npm",
+      "run",
+      "test:pg"
+    ],
+    "exit_code": 0,
+    "seconds": 368.56,
+    "counts": {
+      "tests": 930,
+      "pass": 930,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "lint": {
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exit_code": 0,
+    "seconds": 128.92
+  },
+  "typecheck": {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0,
+    "seconds": 118.73
+  },
+  "build": {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit_code": 0,
+    "seconds": 104.91
+  },
+  "versions": {
+    "command": [
+      "sh",
+      "-c",
+      "node --version && npm --version"
+    ],
+    "exit_code": 0,
+    "seconds": 0.62
+  }
+}

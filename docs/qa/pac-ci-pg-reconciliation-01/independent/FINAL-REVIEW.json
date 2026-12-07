@@ -1,0 +1,48 @@
+{
+  "review": "PAC-CI-PG-RECONCILIATION-01 independent executor security and PostgreSQL source review",
+  "baseline": "64be4605efabab651e3a3745d8a353be9520614c",
+  "verdict": "PASS",
+  "reviewedPaths": {
+    "lib/executors/openai-agents-reconciliation.ts": "9ed4db87142dc8374d0a8a87dff2907816aa429738226a4cb0236e86df7d20a2",
+    "tests/executor-provider-reconciliation.test.mts": "c5cb41fa0cb1942041e87a5aed297118c378afab5ccf931b4c279ab22651e765",
+    "tests/pg/executor-provider-reconciliation.test.mts": "e555ff476d7d3fd695cda32bc85c04d8462c0b5207435281a5428597c432e99e"
+  },
+  "independentAttackCases": 21,
+  "independentAttackGreen": 21,
+  "independentBaselineRed": {
+    "pass": 20,
+    "fail": 1,
+    "positiveFailure": "recovery_required instead of idempotent",
+    "method": "baseline reconciler fetched from exact Git blob, external copy rewrites only relative import specifiers to absolute file URLs; real current contract/capture code; deterministic in-memory trusted store boundaries"
+  },
+  "authorTestsIndependentlyRun": {
+    "pass": 137,
+    "fail": 0,
+    "skipped": 0
+  },
+  "authorRealPgEvidenceReviewed": {
+    "red": 3,
+    "focusedGreenPass": 109,
+    "focusedGreenFail": 0
+  },
+  "securityFindings": [],
+  "closedDuringReview": [
+    {
+      "id": "TEST-CANARY-01",
+      "finding": "New unit negatives used the legitimate f64 request fingerprint; mutation was ineffective.",
+      "resolution": "Both mismatch branches now use e64, independently rerun137/137."
+    }
+  ],
+  "scopeChecks": [
+    "Only three authorized production/test paths changed",
+    "No DB/transaction/outcome/store changes",
+    "No dependency, lockfile, migration, CI or disposition changes",
+    "Original concurrency assertion remains exact and unchanged"
+  ],
+  "limitations": [
+    "Reviewer made zero repository, Git, database, network or provider mutations; no independent real PostgreSQL run. Author real PostgreSQL RED/GREEN evidence was inspected.",
+    "Full local regression/quality gates are separate required acceptance evidence; not preapproved by this code security verdict.",
+    "Unchanged previous-source dependency disposition and complete source manifest do not cover the new application/test delta. Publication cannot satisfy current frozen-source gate without a separately authorized exact-source revalidation and manifest plan. Do not silently expand the disposition.",
+    "No hosted run or publication of this patch is authorized by this verdict. Existing expiry, Linux trusted-source and PostCSS/generated-code restrictions remain."
+  ]
+}

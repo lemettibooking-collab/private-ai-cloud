@@ -1,0 +1,6 @@
+{
+  "baselineDeltaAccepted": true,
+  "additionalRoadmapModificationRejected": true,
+  "additionalApprovalRecordRejected": true,
+  "mode": "pure helper validation, simulated post-commit documentation entries; no commit/CI/network"
+}

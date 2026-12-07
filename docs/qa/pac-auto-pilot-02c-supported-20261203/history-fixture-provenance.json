@@ -1,0 +1,13 @@
+{
+  "revisions": [
+    "7a623a53c07bda2b4b15b96bce100fa3382a5d51",
+    "45c55e56ed98df2e40822cee1e3c89ca90a54d1a",
+    "2e1812685ba8c5fb616225db81fcddf9cc53cc46"
+  ],
+  "objects": 1016,
+  "pack_bytes": 2900204,
+  "pack_sha256": "55db25c87cbf8249ea8122a8d4749c681431238ee5f25220f7b8c073c97742d6",
+  "new_commits_created": false,
+  "original_metadata_modified": false,
+  "copied_configuration_hooks_credentials": false
+}

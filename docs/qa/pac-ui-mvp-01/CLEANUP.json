@@ -1,0 +1,9 @@
+{
+  "postgresql": "16.15 (Homebrew)|UTF8",
+  "remainingTestDatabases": 0,
+  "stopExit": 0,
+  "stoppedStatusExit": 3,
+  "dataAndSocketRemoved": true,
+  "httpSmokePortClosed": true,
+  "productionResourcesTouched": false
+}

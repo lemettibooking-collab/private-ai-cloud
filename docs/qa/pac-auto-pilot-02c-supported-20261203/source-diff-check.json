@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "file": "lib/composition/controller-financial-risk-consent.ts",
+    "exit_code": 1,
+    "output": ""
+  },
+  {
+    "file": "lib/executors/openai-agents-financial-semantics.ts",
+    "exit_code": 1,
+    "output": ""
+  },
+  {
+    "file": "tests/controller-financial-risk-consent.test.mts",
+    "exit_code": 1,
+    "output": ""
+  },
+  {
+    "file": "tests/executor-independent-context.test.mts",
+    "exit_code": 1,
+    "output": ""
+  },
+  {
+    "file": "tests/openai-financial-semantics.test.mts",
+    "exit_code": 1,
+    "output": ""
+  },
+  {
+    "file": "tests/pg/independent-context-scope.test.mts",
+    "exit_code": 1,
+    "output": ""
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "GATE-EVIDENCE-ADDENDUM.json": {
+    "sha256": "a919728623f14f5e931c9ccdf343362e6cce4546e910a12ed23f721597ca742f"
+  },
+  "GATE-EVIDENCE-ADDENDUM.md": {
+    "sha256": "f9bac49a0b1a6d8373195a2cf322c70510379fa113f1fc97c62f71d2229e5232"
+  },
+  "FINAL-REVIEW.json": {
+    "sha256": "7ccb6f43560d691f63278c72f8947b677143407b4c9f0289f75fb75fbc06c1d3"
+  },
+  "FINAL-REVIEW.md": {
+    "sha256": "b1a7214e16b54c514b720610e07b1f729cadbba8f46744abf9e2d43ebbc04aea"
+  },
+  "EVIDENCE-INDEX.json": {
+    "sha256": "d31db1a68c3b69771d3c988f00d95ba82e83ad2fdf2d98c3106f3e6f72370076"
+  }
+}

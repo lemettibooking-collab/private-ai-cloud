@@ -1,0 +1,534 @@
+{
+  "baseline": "64be4605efabab651e3a3745d8a353be9520614c",
+  "correctionReview": "docs/qa/pac-ci-pg-reconciliation-01/independent/FINAL-REVIEW.json",
+  "modifiedExisting": [
+    {
+      "path": ".github/workflows/pac-owner-ui.yml",
+      "mode": "100644",
+      "sha256": "b17dca6bcd49940a04f710015d4ff1684461688befdbf91cbc7df707a2127f6d"
+    },
+    {
+      "path": "lib/executors/openai-agents-reconciliation.ts",
+      "mode": "100644",
+      "sha256": "9ed4db87142dc8374d0a8a87dff2907816aa429738226a4cb0236e86df7d20a2"
+    },
+    {
+      "path": "tests/executor-provider-reconciliation.test.mts",
+      "mode": "100644",
+      "sha256": "c5cb41fa0cb1942041e87a5aed297118c378afab5ccf931b4c279ab22651e765"
+    },
+    {
+      "path": "tests/pg/executor-provider-reconciliation.test.mts",
+      "mode": "100644",
+      "sha256": "e555ff476d7d3fd695cda32bc85c04d8462c0b5207435281a5428597c432e99e"
+    }
+  ],
+  "added": [
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/CHANGED-FILES.json",
+      "mode": "100644",
+      "sha256": "8f37554658b3db66e50952132c496956d7bf65086ff8d4e0e3531e59c192c3ba",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "740388b131fa2a2f0ac1741b722ff90341f66feb782d92a6670c6712e7565220",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/REPORT.md",
+      "mode": "100644",
+      "sha256": "7190dc06574febe17c3ca28d3d48da555a11a7ae23b3b9751aaf3a67bbd3221e",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/VERIFICATION.json",
+      "mode": "100644",
+      "sha256": "eab13af901cce35abf70052a63bb5170bb38efb52e6d703bb9251b694254f462",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/AUDIT-SIGNATURE-CHECK.json",
+      "mode": "100644",
+      "sha256": "d715da218a9b5fa6ded912c79dcda4eaea7a80867d06110ee0be82ac0ce84492",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/AUDIT-STATUS.json",
+      "mode": "100644",
+      "sha256": "bd551a8b594ec32f6eb5c9875e0d06a3afe611fb0aa1324401e9f165af0efb09",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/BUILD-SECURITY-RESULTS.json",
+      "mode": "100644",
+      "sha256": "3daf6ed79ef22f91f50c8c24ada618065385cc3368722d666f011b42530570f4",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/LOCAL-QUALITY-RESULTS.json",
+      "mode": "100644",
+      "sha256": "21a1539dcbf176b65ae4ddb835a7233c0af8990e5272f626448c2e6c0c69fac3",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/PATCH.diff.gz",
+      "mode": "100644",
+      "sha256": "bcf2da86f4512394636f4e807a095f0d8063d6764defc7a6e6500e3558b07a4f",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/RED-BINDING.json",
+      "mode": "100644",
+      "sha256": "5a6fea7aec4c59a4db98333ff754231a53ece9bfaa49d48252f846a2172d252b",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/SOURCE-GATE-APPLICABILITY.json",
+      "mode": "100644",
+      "sha256": "2071acf60bc333466d7ded7e847c089dd95a2b9df2e7d897e364e9008dda50d9",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/SOURCE-INTEGRITY.json",
+      "mode": "100644",
+      "sha256": "0a570858bc10caf2ae6a568408701fff1881a90e30d262fa2c7e63b71ab7be1d",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/audit-full.json",
+      "mode": "100644",
+      "sha256": "0288fad728b16ae3f292c83fb865783aedeaa3a541759cacf5fca9a29088e376",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/audit-full.stderr.log.gz",
+      "mode": "100644",
+      "sha256": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/audit-production.json",
+      "mode": "100644",
+      "sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/audit-production.stderr.log.gz",
+      "mode": "100644",
+      "sha256": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/build.log.gz",
+      "mode": "100644",
+      "sha256": "c2b4bde2127467d63046c9ff79953bf079d8a9de704fae02883ab351927f1ff2",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/focused-green/PG-RESULT.json",
+      "mode": "100644",
+      "sha256": "28153cfa11c00f09ca33c01f824867dd0a6929eee967a9562157aa9857d7dbf5",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/focused-green/pg-cleanup.log.gz",
+      "mode": "100644",
+      "sha256": "6e4a66decd63b73b127911f41584fa554bbc70d3060c4bc91f65565b8598fef4",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/focused-green/pg-init.log.gz",
+      "mode": "100644",
+      "sha256": "7a4c67e4cde54350f36297b9e49554a6ab0aaee1e510e3229f57fc52e20de235",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/focused-green/pg-start.log.gz",
+      "mode": "100644",
+      "sha256": "832ddd3f081a377ef33282d1a5873958de655de6e168f2d235890df2ae8f4b9a",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/focused-green/pg.log.gz",
+      "mode": "100644",
+      "sha256": "7b05efcd253ca6440bf1e8b5e6695d575222aa2f717b44c19e7ee89829bd027c",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/full-green/PG-RESULT.json",
+      "mode": "100644",
+      "sha256": "dbb34642660ca11342e013b756c0b8c5e56bc606a0c2ef7460d3ac5c591b1d7f",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/full-green/pg-cleanup.log.gz",
+      "mode": "100644",
+      "sha256": "6e4a66decd63b73b127911f41584fa554bbc70d3060c4bc91f65565b8598fef4",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/full-green/pg-init.log.gz",
+      "mode": "100644",
+      "sha256": "8df21681dc4e33faaa486bb8f1930d11ff9969b428dbb1fc7dac9c5b19e10553",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/full-green/pg-start.log.gz",
+      "mode": "100644",
+      "sha256": "832ddd3f081a377ef33282d1a5873958de655de6e168f2d235890df2ae8f4b9a",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/full-green/pg.log.gz",
+      "mode": "100644",
+      "sha256": "e6e7ea355911d365f019cb11092d43961c5b2e718977ebec1820753a9ede8a5e",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/green-initial/PG-RESULT.json",
+      "mode": "100644",
+      "sha256": "28153cfa11c00f09ca33c01f824867dd0a6929eee967a9562157aa9857d7dbf5",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/green-initial/pg-cleanup.log.gz",
+      "mode": "100644",
+      "sha256": "6e4a66decd63b73b127911f41584fa554bbc70d3060c4bc91f65565b8598fef4",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/green-initial/pg-init.log.gz",
+      "mode": "100644",
+      "sha256": "185c3578c5ac8349317b412959aaed49f606f16e46015512775062c0f97d7c4a",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/green-initial/pg-start.log.gz",
+      "mode": "100644",
+      "sha256": "832ddd3f081a377ef33282d1a5873958de655de6e168f2d235890df2ae8f4b9a",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/green-initial/pg.log.gz",
+      "mode": "100644",
+      "sha256": "fc7b36cd4f29af038d388479d8b7cb6d992ace67bc0446efcf508f69f5cfe0cc",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/hosted-original.log.gz",
+      "mode": "100644",
+      "sha256": "2aa98b5a4a054711ea04dbd0e3dac609d420d8563765150103b74819aaba9a3e",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/lint.log.gz",
+      "mode": "100644",
+      "sha256": "45016a336cf9e3f1adbf6c85464337b3c94469850b69fb071662c03ebd66d4c9",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/original/PG-RESULT.json",
+      "mode": "100644",
+      "sha256": "28153cfa11c00f09ca33c01f824867dd0a6929eee967a9562157aa9857d7dbf5",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/original/pg-cleanup.log.gz",
+      "mode": "100644",
+      "sha256": "6e4a66decd63b73b127911f41584fa554bbc70d3060c4bc91f65565b8598fef4",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/original/pg-init.log.gz",
+      "mode": "100644",
+      "sha256": "b29ec8a6bdef458d3b5b24775c604fb405077f1a94ac0f6531f96ab695a900b6",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/original/pg-start.log.gz",
+      "mode": "100644",
+      "sha256": "832ddd3f081a377ef33282d1a5873958de655de6e168f2d235890df2ae8f4b9a",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/original/pg.log.gz",
+      "mode": "100644",
+      "sha256": "f428a3bca239d5d45ed9cdfb669ee2b9105c1d284d0bbc8145f13517e33b4908",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/previous-source-integrity.log.gz",
+      "mode": "100644",
+      "sha256": "2458531c979779c1727c195190a14dd5ad62d70ff1fb94be547bb8f82431537f",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/red-tests.patch.gz",
+      "mode": "100644",
+      "sha256": "5083844b8118d7f6ec0f470f465cc6b7d25d4d164bef60eb81d4fdc4f3187266",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/red/PG-RESULT.json",
+      "mode": "100644",
+      "sha256": "6d97ff7ec4f913a8aeba4d1ff08725667230a6d4340ac1ca2cb19128c4fd9842",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/red/pg-cleanup.log.gz",
+      "mode": "100644",
+      "sha256": "6e4a66decd63b73b127911f41584fa554bbc70d3060c4bc91f65565b8598fef4",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/red/pg-init.log.gz",
+      "mode": "100644",
+      "sha256": "59952745409867b08bb877e46124352bedb57686f06ab0d37c162128eb94183c",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/red/pg-start.log.gz",
+      "mode": "100644",
+      "sha256": "832ddd3f081a377ef33282d1a5873958de655de6e168f2d235890df2ae8f4b9a",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/red/pg.log.gz",
+      "mode": "100644",
+      "sha256": "cbf4e02f1b7c1c8ce32e5d2e0dcadc195e85a4a32e48a50b0caad86a071e04a6",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/run-pg.py.gz",
+      "mode": "100644",
+      "sha256": "6151e496c93e2fecdb078dc8bc8eb38f3a3ef2b3775e8fc16325b7a95aa84af2",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/security-boundaries.log.gz",
+      "mode": "100644",
+      "sha256": "3eb8d8ff0e5adff4e8a81bb7adcdc04e7ea44dfbeed5d81c51ff13256526b8e2",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/typecheck.log.gz",
+      "mode": "100644",
+      "sha256": "faddccf51341126e74f35a2da39b1c28b4ee1d9df4b40a38ee12cb008bc04576",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/unit-focused-final.log.gz",
+      "mode": "100644",
+      "sha256": "8d6c6817a184215a3871f55d82b7166d07e71d9d16758a341f0cc1b579875194",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/unit-focused.log.gz",
+      "mode": "100644",
+      "sha256": "3a9a1f7f0fb64659910d35ffd5fd15e6acbf166bcd6b3d84830e43d632fce09a",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/evidence/unit-full.log.gz",
+      "mode": "100644",
+      "sha256": "ef10ffeb3082f93dbd2221013712d704d8ac76e433194a56f8a852fe7b76b603",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/ADDENDUM-EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "3791e291cc48d429c843629ab024986a021937e856acbab1c52af5f7533ea65b",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/AUTHOR-TESTS.log.gz",
+      "mode": "100644",
+      "sha256": "24904c8f9d1d32b8dcea52d8f3c2ff0f96516506a151bfd4cc1a3578b4e728e6",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/BASELINE-HASHES.json",
+      "mode": "100644",
+      "sha256": "a870ff34438ca64dd775765f09d15890ae362bf95f0843662f8da79a71f7bd32",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "d31db1a68c3b69771d3c988f00d95ba82e83ad2fdf2d98c3106f3e6f72370076",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/FINAL-REVIEW.json",
+      "mode": "100644",
+      "sha256": "7ccb6f43560d691f63278c72f8947b677143407b4c9f0289f75fb75fbc06c1d3",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/FINAL-REVIEW.md",
+      "mode": "100644",
+      "sha256": "b1a7214e16b54c514b720610e07b1f729cadbba8f46744abf9e2d43ebbc04aea",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/GATE-EVIDENCE-ADDENDUM.json",
+      "mode": "100644",
+      "sha256": "a919728623f14f5e931c9ccdf343362e6cce4546e910a12ed23f721597ca742f",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/GATE-EVIDENCE-ADDENDUM.md",
+      "mode": "100644",
+      "sha256": "f9bac49a0b1a6d8373195a2cf322c70510379fa113f1fc97c62f71d2229e5232",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/INDEPENDENT-ATTACKS.json",
+      "mode": "100644",
+      "sha256": "c13111b46c35d168b6fcdf1af15f6682ce67cf85c463aafcdaa83ba87c26a02c",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/INDEPENDENT-GREEN.log.gz",
+      "mode": "100644",
+      "sha256": "5251224ff920b74587bf159ab1a8911d07ea97ecd996de3e6b71cc0dc4b08ad0",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/INDEPENDENT-RED.json",
+      "mode": "100644",
+      "sha256": "5b90538d9f5df5416b3c8d70af05655942728c962920a20a58306c894e43ef52",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/INDEPENDENT-RED.log.gz",
+      "mode": "100644",
+      "sha256": "43d271349facaa3b389f7e4058d1a96474f69852bdfa2d84dfca1f61faf61de9",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/PATCH-HASHES.json",
+      "mode": "100644",
+      "sha256": "0b58815429d2d833532fa808f49c8b33c9cb733cd43affb9c773e41c45c9ce51",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/SOURCE-ANALYSIS.md",
+      "mode": "100644",
+      "sha256": "d7d2a3c5ba8b1d3c3f5776b663d386da2529160b9adeb056c5a694c2936e9891",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/baseline-reconciler.ts.gz",
+      "mode": "100644",
+      "sha256": "e61e6c142aed9213693d55cfe0bf7c4fdd1930488779c0d01542d7c3b7ac7b9c",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-01/independent/independent-attacks.mjs.gz",
+      "mode": "100644",
+      "sha256": "0123b8f70cb0c22fa4a5fd2ae013c6b54d9bc66c601880f1cd712adbac527dcf",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/AUDIT-SIGNATURES.json",
+      "mode": "100644",
+      "sha256": "b46642167c9413f357f4012709c98a1a88666097f2d9ab85c7a88d3f97ab9bca",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/AUDIT-STATUS.json",
+      "mode": "100644",
+      "sha256": "bd551a8b594ec32f6eb5c9875e0d06a3afe611fb0aa1324401e9f165af0efb09",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/CANDIDATE-MANIFEST.sha256",
+      "mode": "100644",
+      "sha256": null,
+      "binding": "committed blob/frozen complete manifest"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/CHANGED-FILES.json",
+      "mode": "100644",
+      "sha256": null,
+      "binding": "committed blob/frozen complete manifest"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/EVIDENCE-INDEX.json",
+      "mode": "100644",
+      "sha256": "a0f7fc065972ef7b077cb7f37c74d4d38e1f805336c24255594748eabe35e536",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/PREFLIGHT.json",
+      "mode": "100644",
+      "sha256": "e73fc392f249999f5f3459ab7fa97899f0a25fed8b8c46fdca9d648fb3600833",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/REVALIDATION.md",
+      "mode": "100644",
+      "sha256": "18579a7aed24feaab132dad5b30757b5b27f05db8371f9019b6f27dde2663185",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/audit-full.json",
+      "mode": "100644",
+      "sha256": "0288fad728b16ae3f292c83fb865783aedeaa3a541759cacf5fca9a29088e376",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/audit-full.stderr.log.gz",
+      "mode": "100644",
+      "sha256": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/audit-production.json",
+      "mode": "100644",
+      "sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/audit-production.stderr.log.gz",
+      "mode": "100644",
+      "sha256": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/focused-tests.log.gz",
+      "mode": "100644",
+      "sha256": "beead033f4ce835b691bef68b50fa7cdcd4b2bf97eb92680f869104d0bbec811",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "docs/qa/pac-ci-pg-reconciliation-02/source-disposition-v1.json",
+      "mode": "100644",
+      "sha256": "2c32ccfab04806ffd87e7452f69b36812349973f44c3dbb1eca37c8b5abd8012",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "scripts/verification/reconciliation-dependency-disposition-v1.mjs",
+      "mode": "100644",
+      "sha256": "3a71f0d573dbe3e13dbec93370ad4295587a989ce39f786572709db02ada7e75",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "scripts/verification/reconciliation-source-integrity-v1.mjs",
+      "mode": "100644",
+      "sha256": "9fc88dce9e39ee3925877ec2a2954205e1f4458b3bb40a9371fb6451ac1f2a2f",
+      "binding": "SHA-256"
+    },
+    {
+      "path": "tests/reconciliation-source-disposition.test.mts",
+      "mode": "100644",
+      "sha256": "fbeb40dd0c7dd7fa4a0c917b6375914626243dd173b245b2e37188f41f091e8f",
+      "binding": "SHA-256"
+    }
+  ],
+  "noDeletedPaths": true,
+  "historicalEvidencePreserved": true
+}

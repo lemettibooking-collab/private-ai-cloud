@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "/private/tmp/pac-02c-supported-20261202/review/attacks.mts"
+  ],
+  "exit_code": 1,
+  "seconds": 0.69
+}

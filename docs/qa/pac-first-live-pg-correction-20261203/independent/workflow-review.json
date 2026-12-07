@@ -1,0 +1,9 @@
+{
+  "minimal_workflow_normalized_equality": true,
+  "workflow_sha256": "cc093ab7407d50e545ca21e895e2d3ae02dee25e2542ca32f596d8eeaed882b8",
+  "integrity_checkpoints": 6,
+  "node_pin_count": 8,
+  "npm_pin_count": 8,
+  "fetch_depth_zero": 2,
+  "production_changes": []
+}

@@ -1,0 +1,56 @@
+{
+  "reviewId": "PAC-RM-01-ACCEPT-01-SOURCE-SECURITY-v1",
+  "reviewer": "/root/rm01_source_security",
+  "authorIndependent": true,
+  "mode": "Read-only repository review; independently authored external executable attack probes",
+  "baseline": "97014df160bd9d387408c8e11f68bcce9328e08e",
+  "verdict": "PASS_REVIEW_PENDING_FINAL_SOURCE_ATTESTATION",
+  "findings": [],
+  "probeCounts": {
+    "API_context_delta_advisory_whitespace": 125,
+    "detached_full_source_checker": 14,
+    "exact_CI_preservation": 3
+  },
+  "unchangedBaselineFiles": 1268,
+  "unchangedMigrations0001Through0029": 29,
+  "dependencyDisposition": {
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "allowedOs": [
+      "linux"
+    ],
+    "scope": "owner_reviewed_source_only",
+    "generatedCodeQaAuthorized": false,
+    "advisorySignatureComparison": "MATCH:10 dev package records,0 production findings; fresh raw reports independently compared, collected by parent"
+  },
+  "inspectedSha256": {
+    ".github/workflows/pac-owner-ui.yml": "937461fef9278f3261beb74c9becfcc04811714fd8b6e9ea41fbdeb8519d59d2",
+    "scripts/verification/epic-foundation-source-v1.mjs": "559feb8e6cd279998335085cf6d9ee4de9f0f32990bf15c5065d9d8723873214",
+    "scripts/verification/epic-foundation-dependency-v1.mjs": "51a78649c5bda64a4d6aa2236843a4b6aab411cec802c8de5af9ff10493a451d",
+    "tests/roadmap-documentation-source.test.mts": "7acc107c48bcaeb13d13380a1363a542aa836979d000a06dcd7aabe1fe406f68",
+    "tests/epic-foundation-source-allocation.test.mts": "cc7cdfc56d412411cf7cb7121e308e66dc32f492dbe0217d91c3323230b28a08"
+  },
+  "evidence": [
+    "API-PROBES-v1.json",
+    "GIT-SOURCE-PROBES-v2.json",
+    "STRUCTURE-PROBES-v1.json",
+    "AUDIT-COMPARISON-v1.json",
+    "HISTORICAL-PRESERVATION-v1.json"
+  ],
+  "limitations": [
+    "Final descriptor/complete manifest remain pending finite evidence additions and final exact-source attestation.",
+    "Actual host is Darwin; direct production entrypoint was independently executed and denied as required. Injected Linux context tests validate pure guards only; no successful Linux hosted execution claimed.",
+    "Detached Git fixture commit exists only outside repository and is not a publication commit. Root frozen manifest is simulated by independent external bytes, not a Linux root-owned bootstrap execution.",
+    "Standard local build EPERM is a separate publication blocker; security review does not waive it."
+  ],
+  "harnessCorrection": {
+    "initialResult": "GIT-SOURCE-PROBES-v1.json is INVALID_HARNESS, not product failure or successful execution",
+    "cause": "macOS /tmp symlink argv path differs from canonical import.meta.url so module main guard did not execute",
+    "correction": "GIT-SOURCE-PROBES-v2 uses /private/tmp canonical helper and requires both complete-integrity and six-whitespace output markers;14/14 probes PASS",
+    "preserved": [
+      "GIT-SOURCE-PROBES-v1.json",
+      "git-probes.py",
+      "GIT-SOURCE-PROBES-v2.json",
+      "git-probes-v2.py"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "disposable local PostgreSQL16 UTF8 fixtures only; no existing DB/schema touched",
+  "test_exit_code": 1,
+  "remaining_test_databases": 0,
+  "cluster_stop_exit": 0,
+  "status_after_stop": 3,
+  "cluster_removed": true
+}

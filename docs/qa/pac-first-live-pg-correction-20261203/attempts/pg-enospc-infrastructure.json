@@ -1,0 +1,9 @@
+{
+  "exit_code": 1,
+  "cause": "ENOSPC in both PostgreSQL server and result writer",
+  "server_disk_error_count": 25,
+  "aggregate_counts": "unavailable: runner log/metadata incomplete",
+  "source_changed": false,
+  "cleanup": "Only own failed .next/audit cache, disposablePGdata and completed prior task tmp fixtures removed",
+  "next_execution": "same69 PostgreSQL files, concurrency1; no skipped assertions/tests"
+}

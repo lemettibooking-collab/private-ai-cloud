@@ -1,0 +1,33 @@
+{
+  "reviewId": "PAC-RM-01-CORR-01-IMPLEMENT-01-PROJECTION-INSPECTION-v1",
+  "reviewer": "/root/rm01_source_security",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "codeManifestSha256": "bda7516f954028e1d226a1781e48c58abe157da47f8efd92c62dae90cae8e497",
+  "codeFiles": 13,
+  "baselineFiles": 1380,
+  "unchangedBaselineFiles": 1371,
+  "projectionFiles": 1384,
+  "addedCodeFiles": [
+    "db/migrations/0030a_run_attachment_history_integrity.sql",
+    "lib/deployment/migration-inventory.ts",
+    "tests/pg/run-attachment-history-upgrade.test.mts",
+    "tests/pg/run-attachment-history.test.mts"
+  ],
+  "modifiedCodeFiles": [
+    "lib/deployment/migrations.ts",
+    "lib/tasks/owner-task-mutations.ts",
+    "tests/deployment-foundation.test.mts",
+    "tests/deployment-migrations.test.mts",
+    "tests/pg/deployment-migrations.test.mts",
+    "tests/pg/executor-provider-constraint.test.mts",
+    "tests/pg/executor-provider-identity.test.mts",
+    "tests/pg/helpers/live-pg.ts",
+    "tests/pg/project-tasks.test.mts"
+  ],
+  "projectionExcludesFrozenRm02Code": true,
+  "projectionExcludesNewDocumentation": true,
+  "rootVsProjectionCodeHashesMatch": true,
+  "approved0030Unchanged": true,
+  "dependencyBytesUnchanged": true,
+  "status": "PASS_CODE_PROJECTION_ONLY"
+}

@@ -1,0 +1,13 @@
+{
+  "server_version": "16.15 (Homebrew)",
+  "encoding": "UTF8",
+  "disposable_cluster_only": true,
+  "remaining_disposable_databases": 0,
+  "cluster_stopped": true,
+  "pg_ctl_stop_exit_code": 0,
+  "pg_ctl_stopped_status_exit_code": 3,
+  "cluster_removed": true,
+  "final_cluster_enospc_events": 0,
+  "generated_build_output_removed_after_success": true,
+  "production_database_access": false
+}

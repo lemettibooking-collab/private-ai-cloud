@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "path": "/private/tmp/pac-rm-01-corr-01-implement-01/pg-full.log",
+      "bytes": 16353,
+      "sha256": "f5b811c2cd967b5061cd07a11484577057e86905925574c73c01958db49902b2",
+      "scope": "Preserved private original; not source allocation proof"
+    },
+    {
+      "path": "/private/tmp/pac-rm-01-corr-01-implement-01/pg-final-focused.log",
+      "bytes": 12942,
+      "sha256": "e5a0e76034d1bac867672b2b0bf84f1770ef5e3b08bd78412147cfd25ebe9b15",
+      "scope": "Preserved private original; not source allocation proof"
+    },
+    {
+      "path": "/private/tmp/pac-rm-01-corr-01-implement-01/red/repro.mjs",
+      "bytes": 11076,
+      "sha256": "9a2600d4a15e0a06013a9a8750f2a0791647614df8e71314d8f1c0942f2cef18",
+      "scope": "Preserved private original; not source allocation proof"
+    }
+  ],
+  "fullPgDisposition": "ENVIRONMENT_FAILURE_ENOSPC_POSTGRES_UNAVAILABLE_NO_PASS"
+}

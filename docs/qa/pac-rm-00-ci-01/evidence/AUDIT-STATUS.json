@@ -1,0 +1,9 @@
+{
+  "fullExit": 1,
+  "productionExit": 0,
+  "registry": "https://registry.npmjs.org",
+  "readOnlyPackageLockOnly": true,
+  "signatureMatchesPreservedCorpus": true,
+  "fullFindings": 10,
+  "productionFindings": 0
+}

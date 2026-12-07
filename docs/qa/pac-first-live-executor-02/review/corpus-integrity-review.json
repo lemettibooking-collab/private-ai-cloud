@@ -1,0 +1,127 @@
+{
+  "source_candidate_head": "30ae94d242411fcba28494c5bf12bc76b3bbfefb",
+  "synthetic_private_fixture_commit": "c20b6b959b3f243fc7172dc4b3331dc28b93394d",
+  "candidate_files_without_self": 936,
+  "complete_inventory": 937,
+  "bracket_paths": 13,
+  "checker_sha256": "35a611620d5d5385a63f42c1f448ba4c3870d9af1969ed41f9cf7c2cc9732d96",
+  "checks": [
+    {
+      "name": "corpus-direct-valid",
+      "protected_checker": false,
+      "expected_success": true,
+      "exit_code": 0,
+      "log_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19"
+    },
+    {
+      "name": "corpus-protected-valid",
+      "protected_checker": true,
+      "expected_success": true,
+      "exit_code": 0,
+      "log_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19"
+    },
+    {
+      "name": "corpus-direct-checker-bypass",
+      "protected_checker": false,
+      "expected_success": true,
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "corpus-protected-checker-tamper",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "225ef78e0d0341489917921ffa08f69f322c6de2f8eda318e772769febc328df"
+    },
+    {
+      "name": "corpus-source-tamper",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "63cce6b37773f3a60ad1b2801b50a190d12d315fcafe147043452e15728c2e7a"
+    },
+    {
+      "name": "corpus-workflow-tamper",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "30ff4c0488cf72b04480451045758354ba8bfb0d42f49641dcd09cd9a278fd8f"
+    },
+    {
+      "name": "corpus-evidence-tamper",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "e1ce41c762e89aa406cb928f9058f5c8ccbff99b474d3ed2d4c54e86788f2b89"
+    },
+    {
+      "name": "corpus-manifest-self-tamper",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "1de22fca2ea410c1b0037e82cabbfbe7cad39dde127c8d4272de5a6f7cabc230"
+    },
+    {
+      "name": "corpus-manifest-missing-inventory-entry",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "7d45de494c49cb4a80a010c82be7473de77477cf6500986fb3a5f58c69d34ca6"
+    },
+    {
+      "name": "corpus-missing-bracket-source",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "a28f45ac14bf01afaa7364ac33bcf9688ca2a873dacc8a1a95754046abf06caa"
+    },
+    {
+      "name": "corpus-extra-untracked",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "5de9ce40e1b3489c39684be9fe5ff283cf321c253cc1e5411dbd36043f6c2365"
+    },
+    {
+      "name": "corpus-extra-staged",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "c386541ba460c3a3c4eccd51c8d07c500eec9bae2b36aef5ed9e8e2274c20e60"
+    },
+    {
+      "name": "corpus-wrong-expected-commit",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "4cd76cc8a69d5a4872f37f9cd29566e89eadc6fe60d1a7b80029fc9227a3fa1f"
+    },
+    {
+      "name": "corpus-unfrozen-git-replacement-bypass",
+      "protected_checker": true,
+      "expected_success": true,
+      "exit_code": 0,
+      "log_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19"
+    },
+    {
+      "name": "corpus-frozen-git-replacement-denied",
+      "protected_checker": true,
+      "expected_success": false,
+      "exit_code": 1,
+      "log_sha256": "27a2315e54c988f337b1ef60117cc7bf2bfb58df2e5c883ae7af7d722c579a45"
+    },
+    {
+      "name": "corpus-restored-clean",
+      "protected_checker": true,
+      "expected_success": true,
+      "exit_code": 0,
+      "log_sha256": "5945dd1cb8912e9d70e40dd37db84a137a78b8807dfef95fe8c13dee1aba7c19"
+    }
+  ],
+  "current_mutable_checker_bypass_reproduced": true,
+  "protected_checker_rejects_bypass": true,
+  "frozen_manifest_rejects_git_replacement": true,
+  "candidate_source_edited": false,
+  "fixture_removed": true
+}

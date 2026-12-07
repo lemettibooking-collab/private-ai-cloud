@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+  "sourceBase": "52814a18d9d4376d23e2888295deb34ada6a69af",
+  "expiresAt": "2026-12-13T23:59:59+03:00",
+  "scope": "owner_reviewed_source_only",
+  "allowedOs": [
+    "linux"
+  ],
+  "generatedCodeQaAuthorized": false,
+  "packageSha256": "e05a832cc0e250759988f4bb863be166c2b896023e7dfb129d29da91e40d4991",
+  "lockSha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988",
+  "fullSha256": "c586d5b2ea6b61dd2707c7681d6830763d0ed03686efce71d641fe52ad3f1d18",
+  "productionSha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105"
+}

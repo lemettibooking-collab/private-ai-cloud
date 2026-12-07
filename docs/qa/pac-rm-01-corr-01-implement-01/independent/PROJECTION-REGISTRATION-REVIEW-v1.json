@@ -1,0 +1,89 @@
+{
+  "reviewId": "PAC-RM-01-CORR-01-IMPLEMENT-01-PROJECTION-REGISTRATION-REVIEW-v1",
+  "reviewer": "/root/rm01_source_security",
+  "independentFromProjectionAuthor": true,
+  "date": "2026-12-07",
+  "timezone": "Europe/Moscow",
+  "mode": "READ_ONLY_PROJECTED_CANONICAL_REGISTRATION_AND_HASH_REVIEW_ONLY",
+  "verdict": "PASS",
+  "scope": "Exactly two correction-only projected canonical documents and their binding receipt; NOT implementation, SQL, source-allocation or publication acceptance",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "projectionRoot": "/private/tmp/pac-rm-01-corr-01-implement-01/publication-doc-projection",
+  "projectionReceipt": {
+    "path": "docs/qa/pac-rm-01-corr-01-implement-01/PUBLICATION-PROJECTION-v1.json",
+    "sha256": "57a45082dc9d87cc9fe216bb5e8f9a55e64beda425d116f828f9f484129f953f"
+  },
+  "files": [
+    {
+      "path": "docs/README.md",
+      "baselineSha256": "d86afc4606cb295da9455d2b201ca4444b6ad82c647b0048d55981603b286af4",
+      "projectedSha256": "28d22814c29a914a3b33b7d56a9f5c4949c9d4521f570763eff4e1ee0c6d6cfe",
+      "preservedRootSha256": "c36cb53a6d212251fdb1b602bffa7cfd960286ea114fa341444f0f1fcf5fa27f",
+      "mode": "100644",
+      "onlyCorrectiveAdditions": true
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "baselineSha256": "081184151ae11ac27cf51d0e894a5beb243c618e53ae07ba9c6cbe01a285d93e",
+      "projectedSha256": "6fe3b5ca6575b02b55f6e0bb1338c5add1490859aa0e807dac7f2b8d770aee2f",
+      "preservedRootSha256": "c716ae5501f62527a60359ed779fc73c4afcb14d82e51f7aa2f8a96fa9338abc",
+      "mode": "100644",
+      "onlyCorrectiveAdditions": true
+    }
+  ],
+  "originalRootRegistration": {
+    "manifestPath": "/private/tmp/pac-rm-01-corr-01-implement-01/REGISTRATION-MANIFEST-v1.json",
+    "manifestSha256": "fc084205d12faaec204e14397855d9b3e9607cce43fdf3c765f4117657a408f1",
+    "allFourOriginalRegisteredRootPathsStillMatch": true,
+    "rootCanonicalWipPreserved": true,
+    "oldRegistrationReviewReusedForDifferentBytes": false
+  },
+  "requiredFutureIncludedReferencesSha256": {
+    "docs/qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md": "3a791918f886234abba02a10774b1143864a8f8c1dc2d4f98f79c786379bff0c",
+    "docs/qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json": "27c7326e6fa205509c4414c622200b2196837ff968806b72783595b1c71f248d"
+  },
+  "allSevenApprovedDesignBindingsStillMatch": true,
+  "checks": {
+    "projectionContainsExactlyTwoRegularNonExecutableFiles": true,
+    "acceptedBaselineCanonicalBytesPreservedExceptCorrectiveAdditions": true,
+    "rootCorrectiveRegistrationBlockMatchesProjectedBlockExactly": true,
+    "newLinksExactlyTwoApprovedCorrectiveReferences": true,
+    "frozenRm02SectionsLinksCodeAndAuthorityExcluded": true,
+    "rm02BlockedFrozenExplicit": true,
+    "C1C4AndExact0030aAllocationPreserved": true,
+    "noRuntimePublicationProductionOrWaiverAuthorityExpanded": true,
+    "headUnchanged": true
+  },
+  "findingDisposition": {
+    "id": "CI-SOURCE-01",
+    "status": "RESOLVED_FOR_THESE_PROJECTED_DOCUMENT_BYTES_ONLY",
+    "rootMixedCanonicalWipStillNotPublicationSource": true
+  },
+  "findings": [],
+  "limitations": [
+    "Independent source/CI allocation remains NOT_PREPARED and has no PASS verdict from this review.",
+    "This is a two-document proposed publication projection; required future references are present and hash-checked in root, but must be included exactly in any future complete publication inventory.",
+    "No independent executable SQL/PG implementation verdict is issued or inferred. Reported incomplete reviewer/full-PG/build gates remain blockers for overall acceptance.",
+    "Root mixed canonical WIP and prior registration receipts remain unchanged; their different bytes are not substituted for these projected bytes."
+  ],
+  "authority": {
+    "implementationAccepted": false,
+    "sourceAllocationAccepted": false,
+    "commitOrPushAuthorized": false,
+    "productionOrVpsAuthorized": false,
+    "dependencyDispositionRenewed": false,
+    "rm02Unfrozen": false
+  },
+  "repositoryFilesEdited": false,
+  "sqlExecuted": false,
+  "projectedDiffs": [
+    {
+      "path": "docs/README.md",
+      "diff": "--- accepted/docs/README.md\n+++ projected/docs/README.md\n@@ -57,3 +57,6 @@\n 2. Repository code is the evidence for implementation status. A planning document is not.\n 3. Do not edit QA reports or applied migrations. Do not rewrite historical documents beyond their supersession notice.\n 4. A strategic change requires a new roadmap version approved by the Owner.\n+\n+- [Run attachment correction Owner approval](qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md) \u2014 exact v2/C1\u2013C4 approval; RM02 stays blocked.\n+- [Run attachment correction SHA-256 bindings](qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json) \u2014 immutable registration evidence.\n"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "diff": "--- accepted/docs/ROADMAP.md\n+++ projected/docs/ROADMAP.md\n@@ -27,6 +27,19 @@\n The prerequisite/allocation decision above does not claim runtime implementation.\n The later Owner-approved detailed design and its remaining acceptance gates are\n registered below; the original prerequisite and review evidence remain unchanged.\n+\n+### PAC-RM-01-CORR-01 \u2014 Owner-approved durability correction (2026-12-07)\n+\n+Owner approved exact independently DESIGN-PASS-reviewed corrective v2 and C1\u2013C4.\n+[Approval record](qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md) and\n+[SHA-256 bindings](qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json)\n+authorize separate correction implementation after registration integrity PASS.\n+The explicit supplemental slot is `0030a_run_attachment_history_integrity.sql`;\n+0001\u20130030 and reserved0031\u20130033 remain unchanged. Immutable retention, specified\n+READ COMMITTED restrictions and conservative legacy history are approved.\n+RM-02 WIP remains **BLOCKED/FROZEN** until corrective implementation independent\n+acceptance. This registration is not implementation, CI or hosted acceptance;\n+no push, merge, production/VPS operation or dependency waiver renewal is authorized.\n \n ### PAC-RM-00 \u2014 detailed architecture approval (2026-12-06)\n \n"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "reviewer": "/root/rm01_source_security",
+  "fixtureOnly": true,
+  "repositoryModified": false,
+  "fixtureDetachedCommit": "f8d6257a44251fdc24597bdbc49d637bf23a2b5e",
+  "fixtureTree": "68a13dd92ed7c6236aeaa85a15cebb491b4d0db1",
+  "manifestSha256": "221b931894644a80935c242c3478116d850cb8208be7271f16fa7402d6e12be9",
+  "checkerSha256": "559feb8e6cd279998335085cf6d9ee4de9f0f32990bf15c5065d9d8723873214",
+  "results": [
+    {
+      "name": "exact detached candidate complete inventory/HEAD/source/6whitespace",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects mutable app/layout.tsx",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects mutable db/migrations/0030_roadmap_epics.sql",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects mutable scripts/verification/epic-foundation-dependency-v1.mjs",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects mutable docs/qa/pac-rm-01-accept-01/source-disposition-v1.json",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects mutable docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects unauthorized untracked file",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects executable mode change",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects source symlink",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects info/attributes whitespace suppression",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects dangling info/attributes symlink",
+      "status": "PASS"
+    },
+    {
+      "name": "repository whitespace suppression config cannot suppress six observations",
+      "status": "PASS"
+    },
+    {
+      "name": "full checker rejects wrong expected HEAD",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen manifest rejects coordinated source/manifest rehash",
+      "status": "PASS"
+    }
+  ],
+  "positiveOutput": "PAC_HISTORICAL_WHITESPACE_OBSERVATIONS=6\nPAC_DEVELOPMENT_COMPLETE_INTEGRITY_PASS files=1336 commit=f8d6257a44251fdc24597bdbc49d637bf23a2b5e\n"
+}

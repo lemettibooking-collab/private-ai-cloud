@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/pg/independent-context-scope.test.mts",
+    "tests/pg/executor-provider-reconciliation.test.mts",
+    "tests/pg/executor-outcome.test.mts",
+    "tests/pg/controller-executor-e2e.test.mts"
+  ],
+  "exit_code": 0,
+  "seconds": 285.32
+}

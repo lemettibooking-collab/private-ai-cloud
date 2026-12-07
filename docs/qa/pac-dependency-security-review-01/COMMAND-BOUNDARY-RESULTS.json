@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "input": "npm run lint && echo REVIEW",
+      "status": "denied"
+    },
+    {
+      "input": "npm run lint -- --env-info",
+      "status": "denied"
+    },
+    {
+      "input": "npm run build -- --inspect-config",
+      "status": "denied"
+    },
+    {
+      "input": "npm --prefix /tmp run build",
+      "status": "denied"
+    },
+    {
+      "input": "cmd.exe /c REVIEW",
+      "status": "denied"
+    },
+    {
+      "input": "node --test tests/../../outside.test.mts",
+      "status": "denied"
+    },
+    {
+      "input": "node --test tests/a.test.mts;echo REVIEW",
+      "status": "denied"
+    },
+    {
+      "input": "npm run lint",
+      "status": "bounded command accepted"
+    },
+    {
+      "input": "npm run build",
+      "status": "bounded command accepted"
+    },
+    {
+      "input": "git diff --check",
+      "status": "bounded command accepted"
+    },
+    {
+      "input": "node --test tests/review.test.mts",
+      "status": "bounded command accepted"
+    }
+  ],
+  "pass": 11,
+  "spawnCalls": 0
+}

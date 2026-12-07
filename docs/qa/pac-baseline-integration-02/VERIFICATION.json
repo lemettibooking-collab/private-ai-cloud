@@ -1,0 +1,163 @@
+{
+  "toolchain": {
+    "node": "24.22.2",
+    "npm": "11.8.0",
+    "official_node_archive_sha256": "d5e336d588c45be0c37dbd52cc29895593009ca4997a77a1fd02815131ed0e52"
+  },
+  "npm_ci": {
+    "exit": 0,
+    "installed_packages": 380
+  },
+  "lint": {
+    "exit": 0,
+    "preexisting_warnings": 1
+  },
+  "typecheck": {
+    "exit": 0
+  },
+  "unit": {
+    "exit": 0,
+    "pass": 3658,
+    "fail": 0,
+    "skipped": 0
+  },
+  "pg": {
+    "exit": 0,
+    "pass": 976,
+    "fail": 0,
+    "skipped": 0,
+    "cleanup": {
+      "scope": "disposable local PostgreSQL16 UTF8 fixtures only; no existing DB/schema touched",
+      "test_exit_code": 0,
+      "remaining_test_databases": 0,
+      "cluster_stop_exit": 0,
+      "status_after_stop": 3,
+      "cluster_removed": true
+    }
+  },
+  "build": {
+    "exit": 0,
+    "command": "npm run build",
+    "engine": "default Turbopack; no webpack substitution"
+  },
+  "pilot_focused": {
+    "exit": 0,
+    "pass": 14
+  },
+  "owner_focused": {
+    "exit": 0,
+    "pass": 57
+  },
+  "dependency_comparator_harness": {
+    "pass": 7,
+    "actual_fresh_advisory_drift": "correctly denied"
+  },
+  "dependency_gate": {
+    "status": "BLOCKED",
+    "all_dev_records": 10,
+    "moderate": 8,
+    "high": 1,
+    "critical": 1,
+    "production_records": 0,
+    "new_advisories": [
+      "GHSA-m6qr-m48x-3xhh",
+      "GHSA-w3gc-668g-rf8f"
+    ],
+    "independent_updated_disposition": false
+  },
+  "workflow_yaml": {
+    "parsed": true,
+    "jobs": [
+      "unit_build",
+      "postgresql",
+      "container"
+    ],
+    "target": "feature/development-agent-module",
+    "permissions": "contents:read"
+  },
+  "publication": {
+    "remote_branches": [
+      {
+        "name": "ci/pac-auto-candidate-01",
+        "sha": "7a623a53c07bda2b4b15b96bce100fa3382a5d51"
+      },
+      {
+        "name": "ci/pac-first-live-candidate-01",
+        "sha": "1eff63b641ea3ca6da08baadd21eb95526e63670"
+      },
+      {
+        "name": "feature/development-agent-module",
+        "sha": "3808cbaebb2a71d7a984eff55de7628185b36ee9"
+      },
+      {
+        "name": "feature/pac-first-live-executor-02",
+        "sha": "3808cbaebb2a71d7a984eff55de7628185b36ee9"
+      },
+      {
+        "name": "feature/pac-ui-mvp-01",
+        "sha": "c778790777db18bf97d397ee97fca8cdd5e7cb28"
+      },
+      {
+        "name": "main",
+        "sha": "16be15391848626d5ce57e65a95b4a180c690498"
+      },
+      {
+        "name": "review/pac-dev02-e01-closure",
+        "sha": "3999dfcc881cf8b5010296b6f38e6ff8f3570ea9"
+      }
+    ],
+    "runs_for_local_head": [],
+    "pushed": false
+  },
+  "limitations": [
+    "No hosted run for unpublished head",
+    "No independent gate or dependency waiver issued by this author",
+    "CI/roadmap proposals are uncommitted after stop condition"
+  ],
+  "external_evidence": {
+    "npm-ci.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/npm-ci.log",
+      "sha256": "637e625d7e1f722b6fd4df60ba9e283f8ef81084794c23ca9f8aa68d13798665"
+    },
+    "lint.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/lint.log",
+      "sha256": "f4ac1194ac1c5c7bd6e989d38b4e401dd91172dfd481d85d31317f93751690d9"
+    },
+    "typecheck.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/typecheck.log",
+      "sha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073"
+    },
+    "unit.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/unit.log",
+      "sha256": "6e26689fa4404c10963437cf0f1726922c6597011f13e997d1137b4262eeabbf"
+    },
+    "build.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/build.log",
+      "sha256": "9062fde7085926c9bb3f1da6e8c576de738e6cbb11bd2b5bdf49c4cdb9ea2f48"
+    },
+    "pg.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/pg.log",
+      "sha256": "58b04ad97f2ffff66a4610a9ef610b079e7ce909527371e646f6222f145c3b50"
+    },
+    "pg-cleanup.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/pg-cleanup.log",
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    "dependency-attacks.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/dependency-attacks.log",
+      "sha256": "30e14637fde750958b39396256e246c2806aac52274106148b13ac4b8c788fc0"
+    },
+    "actual-drift-denial.log": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/actual-drift-denial.log",
+      "sha256": "922c9a2b2e941b95befcff004458b27ab5e043846ffbfabab5a33934ecceb629"
+    },
+    "network-audit-all.json": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/network-audit-all.json",
+      "sha256": "c586d5b2ea6b61dd2707c7681d6830763d0ed03686efce71d641fe52ad3f1d18"
+    },
+    "network-audit-production.json": {
+      "path": "/private/tmp/PAC-BASELINE-INTEGRATION-02/network-audit-production.json",
+      "sha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/owner-controller-pilot.test.mts",
+    "tests/openai-agents-current-protocol.test.mts",
+    "tests/controller-executor.test.mts",
+    "tests/openai-financial-semantics.test.mts",
+    "tests/owner-console-i18n.test.mts",
+    "tests/owner-console-visual.test.mts",
+    "tests/owner-task-create.test.mts"
+  ],
+  "exit_code": 0,
+  "seconds": 2.42,
+  "source_integrity_before_after": true,
+  "build_worker_resource_setting": null
+}

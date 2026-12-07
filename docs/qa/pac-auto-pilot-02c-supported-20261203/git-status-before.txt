@@ -1,0 +1,27 @@
+ M lib/composition/controller-executor.server.ts
+ M lib/composition/controller-executor.ts
+ M lib/composition/controller-preparation.ts
+ M lib/composition/trusted-runtime-profile.ts
+ M lib/contracts/executor-adapter.ts
+ M lib/db/executor-start-store.ts
+ M lib/executors/executor-current-authority.ts
+ M lib/executors/executor-provider-request.ts
+ M lib/executors/openai-agents-executor.ts
+ M lib/executors/openai-agents-reconciliation.ts
+ M lib/executors/openai-agents-request.ts
+ M lib/executors/openai-agents-retrieval.ts
+ M lib/roadmap/development-controller-policy.ts
+ M lib/roadmap/development-controller.ts
+ M tests/fixtures/controller-preparation.mts
+ M tests/fixtures/controller-recovery.mts
+ M tests/fixtures/executor-provider-reconciliation.mts
+ M tests/pg/controller-executor-e2e.test.mts
+ M tests/pg/executor-outcome.test.mts
+ M tests/pg/executor-provider-reconciliation.test.mts
+?? PAC-AUTO-PILOT-02C-FINAL-VERIFICATION.md
+?? lib/composition/controller-financial-risk-consent.ts
+?? lib/executors/openai-agents-financial-semantics.ts
+?? tests/controller-financial-risk-consent.test.mts
+?? tests/executor-independent-context.test.mts
+?? tests/openai-financial-semantics.test.mts
+?? tests/pg/independent-context-scope.test.mts

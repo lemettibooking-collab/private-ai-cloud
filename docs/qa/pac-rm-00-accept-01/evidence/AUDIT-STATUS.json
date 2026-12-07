@@ -1,0 +1,13 @@
+{
+  "initial": {
+    "full": 1,
+    "production": 1
+  },
+  "permissionRetry": {
+    "full": 1,
+    "production": 0
+  },
+  "fullVulnerabilities": 10,
+  "productionVulnerabilities": 0,
+  "collector": "exec_command exit results, official fixed registry, package-lock-only, ignore-scripts"
+}

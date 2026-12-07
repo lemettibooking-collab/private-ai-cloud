@@ -1,0 +1,72 @@
+{
+  "review": "PAC-RM-01 ordinary independent architecture/security review",
+  "baseline": "97014df160bd9d387408c8e11f68bcce9328e08e",
+  "verdict": "FAIL_PENDING_PREWORK_CORRECTION_AND_FINAL_GATES",
+  "reviewedSha256": {
+    "db/migrations/0030_roadmap_epics.sql": "179e72aeab9913fcc9b71568a6213fd64f615d8ba6352828f99d103a8521d9b0",
+    "lib/roadmap/epic-contract.ts": "189d6e49afe45292b76b68fac99641271afe9557bc71b8eafdab4a0076f036f0",
+    "lib/roadmap/epic-owner-commands.ts": "89a468b6cf735a1d3e4c33165b2f5ab0eb8c4ebe81e94fd955a74f5a28272b15",
+    "lib/db/roadmap-store.ts": "adbaf77935fa0e542bcff4a4e4992380c1dab6cc4caeb511d094801cc2ee5b7c",
+    "tests/epic-contract.test.mts": "625d5f0c194bfa0f615256dae15b70a372183b408b5e8218b7885b64e6a1ca48",
+    "tests/pg/epic-foundation.test.mts": "ae4b0bfbf1569fa67f0ade12717f39a23ca0141ff563095734ca768651bc6010"
+  },
+  "findings": [
+    {
+      "id": "RM01-01",
+      "severity": "MEDIUM",
+      "status": "CORRECTED",
+      "description": "SQL JSON numeric scale differed from TypeScript canonical numeric representation; original direct SQL1.0 commit replayed as conflict. Corrected serializer normalizes bounded integral numbers and independent GREEN confirms API replay.",
+      "evidence": [
+        "INITIAL-PROBES.json",
+        "INTENT-PROBES.json"
+      ]
+    },
+    {
+      "id": "RM01-02",
+      "severity": "MEDIUM",
+      "status": "CORRECTED",
+      "description": "SQL reason validation accepted non-string JSON through ->> and expected intent copied original value. Explicit string validation now present; independent corrected probe rejects numeric reason.",
+      "evidence": [
+        "INTENT-PROBES.json"
+      ],
+      "originalExecutionLimit": "Former reason acceptance identified by static code audit; independent probe executed after correction had saved, so not claimed as executed old-byte RED."
+    },
+    {
+      "id": "RM01-03",
+      "severity": "HIGH",
+      "status": "CORRECTED",
+      "description": "Metadata-only raw SQL update could also change blocker state; old guards did not constrain full semantic delta. Immediate same-status blocker freeze and full before/after comparison now enforce operation scope; independent corrected probe rejects change.",
+      "evidence": [
+        "INTENT-PROBES.json"
+      ],
+      "originalExecutionLimit": "Former blocker acceptance identified by static code audit; independent probe executed corrected SQL, no old-byte execution claim."
+    },
+    {
+      "id": "RM01-04",
+      "severity": "MEDIUM",
+      "status": "OPEN_BLOCKING",
+      "location": "db/migrations/0030_roadmap_epics.sql:128-133",
+      "description": "Conservative prework query omits project_task_planning_requests, another durable same-project/task WorkflowRun binding. Existing planning begin records run_id without creating project_task_runs or changing task status; unknown/in-flight/historical planning binding can therefore coexist with membership mutation despite ADR D3 any task-linked Workflow Run/orphan fail-closed restriction.",
+      "correction": "Deny membership mutation when any task planning-request binding exists, including unknown/missing Run state, and add local dummy regression. An unsaved candidate or saved draft alone must remain allowed. If deliberately excluded, obtain explicit Owner clarification rather than silently relaxing D3.",
+      "evidenceMode": "Static code/dataflow proof; no additional mutation experiment performed."
+    }
+  ],
+  "positiveObservations": [
+    "Owner/tenant/project authorization precedes protected business and replay reads",
+    "Immediate factual OLD/NEW event generation and depth<2 direct evidence denial",
+    "Typed command, event, audit and task bridge deferred checks with immutable evidence",
+    "Manual task row/version untouched and enrolled task+1 exact historical-shape journal",
+    "Sorted Epic/task locking; explicit attachment-first and membership-first test schedules",
+    "Terminal Epic and completed member freezing; new table TRUNCATE guards",
+    "Milestone, FeaturePlan and historical migration bytes preserved by upgrade regression",
+    "Existing inventory tests only advance explicit count and retain old029 assertion; no prior test/assertion deleted"
+  ],
+  "reviewLimits": [
+    "Repository remained read-only to reviewer",
+    "Independent probes used only uniquely named disposable reviewer databases on explicitly task-owned loopback PostgreSQL and dropped them afterward",
+    "No real provider, production DB, VPS, source publication, commit/push or security-waiver change",
+    "Original numeric probe recorded a fixture after-hook double-close artifact after result capture; no full test suite PASS claimed from that harness; corrected intent harness uses direct setup and completes cleanly",
+    "29-test focused PG GREEN inspected, broader unit/PG suites still running at review; build log records EPERM, not PASS",
+    "Actual deployed role privileges not inspected: existing operations docs explicitly describe administrative pac bootstrap role; owner/DDL/disabled-trigger tampering remains outside trigger guarantee"
+  ]
+}

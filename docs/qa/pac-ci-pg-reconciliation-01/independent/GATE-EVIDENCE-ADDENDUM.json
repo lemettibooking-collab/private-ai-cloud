@@ -1,0 +1,45 @@
+{
+  "review": "Independent review gate-evidence addendum",
+  "patchReviewVerdict": "PASS",
+  "reviewedPathHashesUnchanged": {
+    "lib/executors/openai-agents-reconciliation.ts": "9ed4db87142dc8374d0a8a87dff2907816aa429738226a4cb0236e86df7d20a2",
+    "tests/executor-provider-reconciliation.test.mts": "c5cb41fa0cb1942041e87a5aed297118c378afab5ccf931b4c279ab22651e765",
+    "tests/pg/executor-provider-reconciliation.test.mts": "e555ff476d7d3fd695cda32bc85c04d8462c0b5207435281a5428597c432e99e"
+  },
+  "authorEvidenceInspected": {
+    "unitFull": {
+      "pass": 3698,
+      "fail": 0,
+      "skipped": 0
+    },
+    "fullPostgresql": {
+      "pass": 986,
+      "fail": 0,
+      "skipped": 0,
+      "server": "16.15 (Homebrew)",
+      "isolation": "read committed",
+      "testExit": 0,
+      "remainingTestDatabases": 0,
+      "clusterRemoved": true
+    },
+    "lintExit": 0,
+    "typecheckExit": 0,
+    "securityBoundariesLog": {
+      "pass": 57,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "reviewerExecution": "read-only inspection and hash recheck; no independent repeat of full suites",
+  "build": "production build output observed complete; exit receipt not included in this addendum",
+  "evidenceSha256": {
+    "/private/tmp/PAC-CI-PG-RECONCILIATION-01/LOCAL-QUALITY-RESULTS.json": "21a1539dcbf176b65ae4ddb835a7233c0af8990e5272f626448c2e6c0c69fac3",
+    "/private/tmp/PAC-CI-PG-RECONCILIATION-01/full-green/PG-RESULT.json": "dbb34642660ca11342e013b756c0b8c5e56bc606a0c2ef7460d3ac5c591b1d7f",
+    "/private/tmp/PAC-CI-PG-RECONCILIATION-01/full-green/pg.log": "429ea8b136b85bc58a6efe1431de8ef8044b170412dc03a3b5657e6e840d4e8b",
+    "/private/tmp/PAC-CI-PG-RECONCILIATION-01/unit-full.log": "15437dee0f4dd2d616e2538d029f9fa35b11cab8fd5664689191aa1d8659641e",
+    "/private/tmp/PAC-CI-PG-RECONCILIATION-01/security-boundaries.log": "05ccada1509456bb08537700182c28a4bd6b558e78e646749c3fc3aea7f34fbd"
+  },
+  "publication": "BLOCKED by unchanged previous-source disposition/manifest; prior review limitations remain",
+  "priorReviewSha256": "7ccb6f43560d691f63278c72f8947b677143407b4c9f0289f75fb75fbc06c1d3",
+  "priorEvidenceIndexSha256": "d31db1a68c3b69771d3c988f00d95ba82e83ad2fdf2d98c3106f3e6f72370076"
+}

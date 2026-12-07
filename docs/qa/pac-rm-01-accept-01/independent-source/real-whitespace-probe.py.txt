@@ -1,0 +1,18 @@
+import pathlib,json,subprocess,hashlib,os
+P=pathlib.Path;o=P('/tmp/pac-rm-01-accept-01-source-review').resolve();c=o/'detached-candidate-v2';node='/private/tmp/PAC-BASELINE-INTEGRATION-02/toolchain/bin/node';manifest='docs/qa/pac-rm-01-accept-01/CANDIDATE-MANIFEST.sha256';trusted=o/'frozen-manifest.sha256';checker=o/'frozen-source-checker.mjs'
+def cmd(*args,env=None):
+ p=subprocess.run(args,cwd=c,env=env,capture_output=True,text=True);assert p.returncode==0,p.stderr;return p.stdout.strip()
+head=cmd('git','rev-parse','HEAD');mb=(c/manifest).read_bytes();tb=trusted.read_bytes();p=c/'lib/roadmap/epic-contract.ts';original=p.read_bytes()
+try:
+ changed=original+b'\n// Independent actual Git whitespace probe \n';p.write_bytes(changed)
+ (c/manifest).write_text(mb.decode().replace(hashlib.sha256(original).hexdigest()+'  lib/roadmap/epic-contract.ts',hashlib.sha256(changed).hexdigest()+'  lib/roadmap/epic-contract.ts'));trusted.write_bytes((c/manifest).read_bytes())
+ cmd('git','add','--all');tree=cmd('git','write-tree');env={**os.environ,'GIT_AUTHOR_NAME':'Independent Gate','GIT_AUTHOR_EMAIL':'reviewer@invalid','GIT_COMMITTER_NAME':'Independent Gate','GIT_COMMITTER_EMAIL':'reviewer@invalid'};badhead=cmd('git','commit-tree',tree,'-p',head,'-m','Disposable whitespace attack fixture',env=env);cmd('git','checkout','--quiet','--detach',badhead)
+ cmd('git','config','core.whitespace','-blank-at-eol,-blank-at-eof,-space-before-tab')
+ actual=subprocess.run([node,str(checker),'--trusted-manifest',str(trusted)],cwd=c,env={**os.environ,'PAC_EXPECTED_COMMIT':badhead,'GIT_ATTR_SOURCE':'nonexistent-attacker-attributes'},capture_output=True,text=True)
+ assert actual.returncode!=0
+ assert 'unexpected or suppressed whitespace diagnostic' in actual.stderr
+ assert 'lib/roadmap/epic-contract.ts' in actual.stderr
+ result=dict(name='actual seventh whitespace diagnostic rejected despite coordinated manifest/commit/frozen-copy and local whitespace/attribute suppression',status='PASS',fixtureOnly=True,baselinePositiveHead=head,maliciousFixtureHead=badhead,rawExit=actual.returncode,diagnostic='unexpected or suppressed whitespace diagnostic')
+ (o/'REAL-WHITESPACE-PROBE-v1.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
+finally:
+ cmd('git','checkout','--quiet','--detach',head);cmd('git','config','--unset','core.whitespace');trusted.write_bytes(tb)

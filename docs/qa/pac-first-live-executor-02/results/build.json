@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "exit_code": 0,
+  "seconds": 86.61,
+  "source_integrity_before_after": true,
+  "build_worker_resource_setting": "2"
+}

@@ -1,0 +1,183 @@
+(node:32121) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG subscription queue request is not approval and grants no capability (1053.712808ms)
+✔ PG approval binds exact read set independently of admitted write scope (713.347753ms)
+✔ PG subscription generic FeaturePlan repository and new baseline need no cancelled target SHA (553.274534ms)
+✔ PG subscription exact Owner approval commits one use, fresh private fence and canonical result (510.285169ms)
+✔ PG consumed approval replay and recreated factory never issue another right (529.145105ms)
+✔ PG concurrent exact approval consumers yield exactly one committed capability (624.41084ms)
+✔ PG current authority revoked after consumption blocks pre-provider fence (354.647838ms)
+✔ PG wrong client/model/context/plan binding deny without consuming approval (515.29769ms)
+✔ PG stale one-shot approval fails closed using factual DB clock (2055.911338ms)
+✔ PG ambiguous subscription evidence blocks redispatch and successor predecessor barrier (552.559222ms)
+✔ PG definitive failure stores exact canonical result and clears predecessor only after terminal capture (448.707182ms)
+✔ PG raw queue approval without typed binding or immutable decision is rejected (308.272104ms)
+✔ PG approval bindings/Owner decisions/captured results cannot be rewritten or deleted (636.274493ms)
+✔ PG malformed result, wrong invocation or self-QA cannot become durable terminal evidence (499.967657ms)
+✔ PG subscription consumption forbids a second paid right for the exact attempt (495.544198ms)
+✔ PG an existing paid right forbids subscription consumption for the exact attempt (446.124053ms)
+✔ PG consume lost COMMIT acknowledgement never issues a capability after restart (519.662431ms)
+✔ PG fence lost COMMIT acknowledgement never issues a capability after restart (482.345434ms)
+(node:32122) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ subscription B3: stores exact manifest and subscription policy without a fictional paid budget (1211.656384ms)
+✔ subscription B3: mismatched contextFingerprint cannot save a coherent attempt (626.860219ms)
+✔ subscription B3: mismatched invocation cannot save a coherent attempt (590.804924ms)
+✔ subscription B3: mismatched profile cannot save a coherent attempt (539.394801ms)
+✔ subscription B3: mismatched accessMode cannot save a coherent attempt (506.658309ms)
+✔ subscription B3: mismatched manifest cannot save a coherent attempt (508.190067ms)
+✔ subscription B3: independently reads durable result, then reuses QA and corrective attempt lifecycle (1394.392789ms)
+✔ subscription B3: ambiguous ledger is not a definitive failure or a retry-ready step (810.395558ms)
+✔ subscription B3 mapped ROOT: actual controller intent, exact Owner queue, one fake Responses call, durable result and unchanged QA flow (1693.437263ms)
+(node:32123) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ nullable approved-pointer fields cannot bypass SQL grouped CHECK via NULL (79.56542ms)
+✔ run JSON missing canonical required identity fields cannot pass CHECK via NULL (148.069666ms)
+✔ recorded operation requires non-NULL evidence fingerprint, not nullable comparison (70.960194ms)
+✔ direct SQL task approved/completed cannot gain authority from fabricated same-tx journal (221.459148ms)
+✔ generic controller Owner approval cannot exist without typed exact binding (14.257651ms)
+✔ M12 pending final Owner gate cannot be bypassed by direct complete command (3876.740833ms)
+✔ M17 stale Owner request after factual task cancellation cannot be approved (2729.361011ms)
+✔ cancelled snapshot with unresolved started exposure blocks overlapping work until historical settlement (1836.234294ms)
+✔ populated0018→0019→0020 preserves legacy tasks/plans plus enrolled roadmap facts without backfill (2676.403633ms)
+(node:32124) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B3 checkpoint B openai: actual durable pipeline to settled result, fresh controller each tick (2683.850669ms)
+✔ B3 checkpoint B anthropic: actual durable pipeline to settled result, fresh controller each tick (1506.066762ms)
+✔ B3 exact tick replay returns historical committed state and never calls executor twice (1349.709901ms)
+✔ B3 Router selection is not start authority and creates zero executor rights (724.381462ms)
+✔ B3 concurrent attempt start: one persisted operation, one fence winner, one provider transmission (1901.370311ms)
+✔ B3 ambiguous transmission cannot be retried by exact replay, new command, restart or executor switch (1803.182954ms)
+✔ B3 missing immutable plan enters Owner planning boundary with zero executor operations (310.300826ms)
+✔ B3 caller cannot choose taskClass/provider/executor or smuggle getter into controller command (149.040458ms)
+✔ B3 C openai: full QA, independent Security, final Owner acceptance, one completion (2705.554721ms)
+✔ B3 C anthropic: full QA, independent Security, final Owner acceptance, one completion (2149.847257ms)
+✔ B3 C corrective openai→anthropic: repair routing, shared authority, full QA/Security rerun (3275.130674ms)
+✔ B3 C corrective anthropic→openai: repair routing, shared authority, full QA/Security rerun (2061.57333ms)
+✔ B3 C repeated failure stops at attempt two; distinct failures stop at maximum three (3503.3324ms)
+✔ B3 C final Owner rejection blocks; technical completion is not acceptance (1382.967268ms)
+✔ B3 C scope expansion creates one Owner gate; hard stop cannot create an overridable gate (3718.532995ms)
+✔ B3 C known session recovery uses retrieval only; crash after fence before identity never regains start (2059.23797ms)
+✔ B3 C exact final gate request and Owner decision races have one factual queue/decision/completion (1486.551453ms)
+✔ B3 C cancellation invalidates pending exact Owner result approval; no stale override (914.298768ms)
+✔ B3 C missing or self-certified QA/Security evidence never advances the execution (1568.412541ms)
+✔ B3 C changed candidate availability after selection blocks actual start (367.264899ms)
+✔ B3 C analysis-only report uses factual report evidence and still requires full gates/Owner acceptance (948.134979ms)
+✔ B3 C analysis correction remains report-only across provider switch while trusted class becomes repair (1276.155138ms)
+✔ B3 C plan waves disjoint nodes coexist; completed nodes never rerun (3461.571864ms)
+✔ B3 C plan waves overlap serializes; completed nodes never rerun (3696.495754ms)
+✔ B3 C same corrective attempt race has one factual attempt transition and no duplicate dispatch (1532.456625ms)
+✔ B3 C final Owner decision racing cancellation never completes a cancelled task (1118.897522ms)
+✔ B3 C only Owner-accepted completion unlocks the next roadmap ProjectTask (1286.132044ms)
+✔ B3 blocked production mode cannot invoke context, prepare, provider or gate ports (264.673078ms)
+✔ B3 approval-request ticks replay their exact immutable state and reject changed revision (1154.773049ms)
+✔ B3 corrective frontier disjoint openai: two factual starts before either terminal outcome, restart one/both and complete (2103.803721ms)
+✔ B3 corrective frontier disjoint anthropic: two factual starts before either terminal outcome, restart one/both and complete (2021.375523ms)
+✔ B3 corrective frontier overlap: second start remains blocked through first implementation and full gates (2029.751133ms)
+✔ B3 corrective frontier concurrent controllers: each disjoint node has one legitimate start and one operation (1895.197487ms)
+(node:32125) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/tests/pg/helpers/live-pg.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B3 PG mapped Run requires exact intent binding, including through legacy authority/start factories (1021.185877ms)
+✔ B3 PG binding pins invocation, target account/model and financial policy before first reservation (687.355467ms)
+✔ B3 PG cancellation before authority registration prevents late registration/reservation (401.294782ms)
+✔ B3 PG cancellation after reservation prevents start and atomically journals revocation (483.556631ms)
+✔ B3 PG cancel/start race x10: cancel wins; no deadlock or duplicate provider right (4569.143464ms)
+✔ B3 PG cancel/start race x10: start wins; no deadlock or duplicate provider right (5605.483612ms)
+✔ B3 PG historical definitive settlement survives cancellation without altering cancelled parent (382.556003ms)
+✔ B3 PG borrowed historical reader reuses one owned transaction/client and exposes no start methods (493.997949ms)
+✔ B3 PG controller terminal transition reuses accepted finance integrity validation (474.442411ms)
+✔ B3 PG controller terminal transition reuses accepted provenance integrity validation (557.299545ms)
+✔ B3 PG controller terminal transition reuses accepted audit integrity validation (541.048793ms)
+(node:32126) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ PG OS process restart: reserve/prepare/start survive separate Node processes; no capability resurrection (8836.101126ms)
+✔ PG restart: durable reservation, preparation and aggregate exposure survive recreation (135.525982ms)
+✔ PG independent connections: same attempt has exactly one committed start; restart cannot reissue (354.252941ms)
+✔ PG factual attempts: changed invocation ID cannot reserve again; legitimate corrective 2/3 can (671.934701ms)
+✔ PG aggregate: ten independent connections cannot race above durable total; policy cannot be replaced (625.14069ms)
+✔ PG concurrency x10: independent sessions commit exactly one start, never a restart/replay capability (2353.593148ms)
+✔ PG double cancel x10: release exactly once, never reopen cancelled attempt (1411.461865ms)
+✔ PG start-vs-cancel x10: one legal outcome, no post-start release (1126.093634ms)
+✔ PG one-way binding: changed context/fingerprint cannot rebind or start (128.640314ms)
+✔ PG binding conflict: changing executor does not create a new factual attempt (122.336685ms)
+✔ PG binding conflict: changing version does not create a new factual attempt (118.908924ms)
+✔ PG binding conflict: changing repository does not create a new factual attempt (125.748927ms)
+✔ PG binding conflict: changing baseline does not create a new factual attempt (122.971416ms)
+✔ PG binding conflict: changing account does not create a new factual attempt (104.069192ms)
+✔ PG binding conflict: changing model does not create a new factual attempt (103.98042ms)
+✔ PG binding conflict: changing mode does not create a new factual attempt (124.170636ms)
+✔ PG binding conflict: changing invocation does not create a new factual attempt (118.041913ms)
+✔ PG workspace/account isolation: foreign tenant cannot inspect, prepare, cancel or commit another tenant's attempt (189.519339ms)
+✔ PG policy/project/tenant revocation is checked inside the start transaction (95.517349ms)
+✔ PG expiry: lock wait does not authorize a reservation expired while waiting; expiry never releases by itself (1245.114291ms)
+✔ PG reconciliation/evidence: sticky unknown state holds full micros; zero/best-effort usage never settles (215.44189ms)
+✔ PG COMMIT ambiguity: acknowledged server commit with lost client acknowledgement returns NO capability; recreate remains fenced (122.947759ms)
+✔ PG corruption: counter drift/impossible state fails closed before start (76.215078ms)
+✔ PG direct writes: constraints/FKs reject invalid shapes, cross-tenant project, duplicate attempt and missing audit (104.020336ms)
+(node:32127) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/ai044-subscription-intent.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ API PG: factual PREPARE/request/approve zero calls; explicit invoke exactly one POST; actual usage settles max reserve (2813.192954ms)
+✔ API PG: REJECT never counts/dispatches and cannot become approved (1180.361008ms)
+✔ API PG: concurrent invoke/double click at most one POST, reconstructed roots cannot redispatch (1406.612598ms)
+✔ API PG: ambiguous provider outcome durably holds full maximum across restart/new command (1557.624216ms)
+✔ API PG: unknown-price denies before any provider/count request (532.793301ms)
+✔ API PG: stale-price denies before any provider/count request (539.292117ms)
+✔ API PG: wrong-model denies before any provider/count request (810.625565ms)
+✔ API PG: low-cost denies before any provider/count request (688.895523ms)
+✔ API PG: context-bound denies before any provider/count request (741.476755ms)
+✔ API PG: wrong-mode denies before any provider/count request (559.983142ms)
+✔ API PG: approved model change cannot reuse an approval (1552.564181ms)
+✔ API PG: approved key change cannot reuse an approval (1029.742503ms)
+✔ API PG: approved limits change cannot reuse an approval (921.24831ms)
+✔ API PG: approved expired change cannot reuse an approval (911.266988ms)
+✔ API PG: approved revoked change cannot reuse an approval (1129.53419ms)
+✔ API PG: approved missing-session change cannot reuse an approval (986.809295ms)
+✔ API PG: approved changed-read-context change cannot reuse an approval (1049.694158ms)
+✔ API PG: daily reservation atomic for two distinct factual tasks in the same workspace (1889.578122ms)
+✔ API PG: native count overflow releases safely before inference; full accounting row is factual zero (829.903662ms)
+✔ API PG: cancel after reservation before fence denies inference, retains unresolved hold (879.900273ms)
+✔ API PG: read-only context cannot become writable; malformed patch is paid canonical failure (915.536348ms)
+✔ API PG: a different task/attempt/payload cannot reuse persisted immutable approval (842.897368ms)
+✔ API PG: direct store cannot approve a changed model/context under the old factual controller binding (729.565147ms)
+✔ API PG: real non-Owner member cannot use an approved Owner selection or read the key (692.863659ms)
+✔ API PG: lost consumed COMMIT acknowledgement never issues provider right or redispatch (961.905516ms)
+✔ API PG: lost started COMMIT acknowledgement never issues provider right or redispatch (1119.126178ms)
+✔ API PG: cancellation after fence permits factual cost settlement, never overwrites cancelled DevelopmentRun (1999.397427ms)
+✔ API PG: non-default actual provider billing tier cannot release the standard-price reservation (1114.823097ms)
+(node:32371) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ synthetic profile resolves exact Git + approved run authority; missing/stale/revoked/path/unknown states deny (3020.288967ms)
+(node:32380) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+lifetime counterexample prevented: activeWorkers never exceeded 1
+✔ lifetime prevents activeWorkers=2 after actual storage lock release; terminal cleanup admits a different run (8625.686918ms)
+✔ two separate Node processes race one durable claim; crash before preparation has no PID/lease takeover (5295.498263ms)
+✔ crash after start intent, unknown outcome, old authority and revoked profile remain blocked (4700.031934ms)
+✔ actual durable provider-start fence wins once; lost acknowledgement holds lifetime until accepted terminal and cleanup (5048.843611ms)
+✔ deleting active audit suffix cannot downgrade enrolled project to previously released worker (2438.373738ms)
+ℹ tests 138
+ℹ suites 0
+ℹ pass 138
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62260.90085

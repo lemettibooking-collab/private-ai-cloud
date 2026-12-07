@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "c716ae5501f62527a60359ed779fc73c4afcb14d82e51f7aa2f8a96fa9338abc"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "c36cb53a6d212251fdb1b602bffa7cfd960286ea114fa341444f0f1fcf5fa27f"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md",
+      "sha256": "3a791918f886234abba02a10774b1143864a8f8c1dc2d4f98f79c786379bff0c"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json",
+      "sha256": "27c7326e6fa205509c4414c622200b2196837ff968806b72783595b1c71f248d"
+    }
+  ]
+}

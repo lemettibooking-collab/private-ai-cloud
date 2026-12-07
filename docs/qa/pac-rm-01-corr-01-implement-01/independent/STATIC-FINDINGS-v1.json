@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root/rm01_source_security",
+  "candidateManifestSha256": "67839d8a3db1a8f85ad991673bb64682ab4b53a8050d22a618fd9dc9042292d4",
+  "sqlSha256": "42021e5dcb77deaf18c9e671ff328eaf485afd31cd0e03dc18f347d0c6047ede",
+  "newSqlProbeOrHarnessAuthored": false,
+  "fullIndependentStandardRegression": "STILL_RUNNING",
+  "findings": [
+    {
+      "id": "IMP-01",
+      "severity": "HIGH",
+      "status": "BLOCKING",
+      "classification": "Static integrity inconsistency; not an executed attack",
+      "path": "db/migrations/0030a_run_attachment_history_integrity.sql",
+      "lines": [19, 20, 64, 65, 106, 108, 109],
+      "finding": "Legacy validation compares link UUID to retained audit entity UUID globally across workspaces. Future link/audit pair guards check history and pair only inside proposed workspace;0010 audit uniqueness is workspace-scoped. A future link can alias a retained foreign audit-only entity UUID while local pair checks pass, producing an inventory the same legacy validator rejects. This violates retained identity/future consistency required by C1/C3.",
+      "recommendedCorrection": "Reject retained attachment audit entity UUID reuse before future link INSERT, preserving server-generated exact Owner replay. Add foreign-audit-only UUID collision regression with RED/GREEN; independently re-gate exact revised source."
+    },
+    {
+      "id": "IMP-02",
+      "severity": "HIGH",
+      "status": "BLOCKING_INDEPENDENT_ACCEPTANCE",
+      "classification": "Mandatory executable proof gaps, not a demonstrated runtime bypass",
+      "paths": ["tests/pg/run-attachment-history-upgrade.test.mts", "tests/pg/run-attachment-history.test.mts", "tests/pg/epic-foundation.test.mts", "tests/pg/deployment-migrations.test.mts"],
+      "finding": "Current populated upgrade uses raw SQL application without tracked pac_schema_migrations history; it does not prove30-row ledger constraint upgrade/receipt preservation or receipted0031 denial. Non-RC tests do not exercise affected membership/task identity UPDATE. Old task-lock barriers do not establish an observed direct-SQL RC guard waiter or attachment versus identity race.",
+      "recommendedCorrection": "Add ordinary regression cases for tracked populated30-row ledger upgrade and receipt immutability, synthetic already-receipted0031 denial without applying0031, non-RC affected membership/identity UPDATE, observed directSQL guard-wait freshness, and attachment/identity race. Run independently on exact final source; retain old suites."
+    }
+  ]
+}

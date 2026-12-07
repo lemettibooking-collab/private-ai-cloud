@@ -1,0 +1,66 @@
+{
+  "verdict": "PASS",
+  "reviewer": "/root/supported_security_regate; independent of implementation and environment preparer",
+  "scope": "Read/write context separation; financial evidence and default-locked real root; separate Owner financial/transmission consent; source preservation. No unavailable standalone G2 specification claimed.",
+  "manifest_sha256": "4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d",
+  "files": 776,
+  "counts": {
+    "unit": {
+      "tests": 28,
+      "pass": 28,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "pg": {
+      "tests": 150,
+      "pass": 150,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "attacks": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "evidence": [
+    {
+      "path": "/private/tmp/pac-02c-supported-20261202/review/unit.log",
+      "sha256": "c27c8d284361c5b46f36ff08746b643390d747aa286a50eb5181ffabd8f44a93",
+      "exit_code": 0,
+      "seconds": 0.63
+    },
+    {
+      "path": "/private/tmp/pac-02c-supported-20261202/review/pg.log",
+      "sha256": "7d6128a80699c66f7fa63ce0c58230544566050ec9c91e3c50e73c9076209e24",
+      "exit_code": 0,
+      "seconds": 285.32
+    },
+    {
+      "path": "/private/tmp/pac-02c-supported-20261202/review/attacks.log",
+      "sha256": "e17a0d7e8655905dbfba1d528f82cc1d2bff58c7ad3d9c81e8633b2d1d2f50fa",
+      "exit_code": 0,
+      "seconds": 0.78
+    }
+  ],
+  "external_harness_sha256": "07db68fbd3eab19209d09df08ccf9c4dfc118b5859da00ce99850908e52a5b08",
+  "initial_harness_result": {
+    "pass": 4,
+    "fail": 1,
+    "cause": "over-specific expected denial reason for stale lower spend observation; corrected external harness to exact per-step reasons and retained maxima, plus positive write-control; candidate tests unchanged"
+  },
+  "unresolved_security_findings": [],
+  "limitations": [
+    "No real provider execution, billing guarantee, runtime activation or Owner acceptance is granted.",
+    "Repository has explicit financial G3 test labels but no standalone G2 specification; factual source boundaries reviewed.",
+    "Late observations after immutable terminal settlement are returned separately and do not rewrite settled results; internal allocation release is not known final billing.",
+    "GET-only recovery was statically checked; this focused dynamic rerun targets context, financial evidence and Owner consent."
+  ]
+}

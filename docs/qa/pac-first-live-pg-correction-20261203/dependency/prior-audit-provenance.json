@@ -1,0 +1,130 @@
+{
+  "baseline": "7a623a53c07bda2b4b15b96bce100fa3382a5d51",
+  "date": "2026-12-02",
+  "node": "24.22.2",
+  "npm": "11.8.0",
+  "source_file_sha256": {
+    "package.json": "e05a832cc0e250759988f4bb863be166c2b896023e7dfb129d29da91e40d4991",
+    "package-lock.json": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988"
+  },
+  "source_files_unchanged": true,
+  "commands": [
+    {
+      "command": "npm audit --package-lock-only --ignore-scripts --json",
+      "environment": "env-i, private HOME/cache, public registry; initial sandbox",
+      "exit": 1,
+      "cause": "ENOTFOUND registry.npmjs.org; runner restriction, not audit finding"
+    },
+    {
+      "command": "npm audit --package-lock-only --ignore-scripts --json",
+      "environment": "env-i, private HOME/cache, public registry; network permission",
+      "exit": 1,
+      "cause": "valid audit report with10 affected packages"
+    },
+    {
+      "command": "npm audit --package-lock-only --omit=dev --ignore-scripts --fetch-retries=0 --fetch-timeout=30000 --json",
+      "environment": "same isolated network-enabled environment",
+      "exit": 0,
+      "cause": "zero production-only findings"
+    }
+  ],
+  "audit_counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 8,
+    "high": 1,
+    "critical": 1,
+    "total": 10
+  },
+  "vulnerable_locked_instances": {
+    "@tailwindcss/postcss": [
+      {
+        "path": "node_modules/@tailwindcss/postcss",
+        "version": "4.3.1",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/eslint-plugin": [
+      {
+        "path": "node_modules/@typescript-eslint/eslint-plugin",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/parser": [
+      {
+        "path": "node_modules/@typescript-eslint/parser",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/type-utils": [
+      {
+        "path": "node_modules/@typescript-eslint/type-utils",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/typescript-estree": [
+      {
+        "path": "node_modules/@typescript-eslint/typescript-estree",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "@typescript-eslint/utils": [
+      {
+        "path": "node_modules/@typescript-eslint/utils",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ],
+    "cross-spawn": [
+      {
+        "path": "node_modules/cross-spawn",
+        "version": "7.0.6",
+        "dev": true
+      }
+    ],
+    "minimatch": [
+      {
+        "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "dev": true
+      }
+    ],
+    "postcss": [
+      {
+        "path": "node_modules/postcss",
+        "version": "8.5.15",
+        "dev": true
+      }
+    ],
+    "typescript-eslint": [
+      {
+        "path": "node_modules/typescript-eslint",
+        "version": "8.62.0",
+        "dev": true
+      }
+    ]
+  },
+  "no_install_fix_or_scripts": true,
+  "no_credentials_read": true,
+  "extra_registry_reads": [
+    {
+      "package": "@tailwindcss/postcss",
+      "version": "4.3.2",
+      "result": "metadata read only; postcss constraint ^8.5.15 allows patched8.5.23+"
+    },
+    {
+      "package": "@typescript-eslint/typescript-estree",
+      "version": "8.72.3",
+      "result": "404, do not claim available"
+    },
+    {
+      "package": "@typescript-eslint/typescript-estree",
+      "version": "8.74.0",
+      "result": "latest metadata read only; minimatch constraint ^11.0.1 permits11.0.8"
+    }
+  ]
+}

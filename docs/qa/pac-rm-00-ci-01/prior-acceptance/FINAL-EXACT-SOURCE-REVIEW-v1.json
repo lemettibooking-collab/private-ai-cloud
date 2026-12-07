@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "review": "PAC-RM-00-ACCEPT-01 final exact documentation source review",
+  "baseline": "cfae4b60c15128fbf654362220eb993f7d0be4fa",
+  "manifestSha256": "233a710c27af01d0709bd46c10a83e635b2ca567838c8fc1ba8a8e241c126aea",
+  "manifestGitBlob": "3782f46b3ac41f8e9bead275060ba318969066b4",
+  "stagedFileCount": 1241,
+  "hashedManifestEntries": 1240,
+  "changedPathModeCount": 37,
+  "unchangedBaselineFileCount": 1204,
+  "allStagedWorktreeBytesEqual": true,
+  "exactChangedManifestMatches": true,
+  "newDeltaDocumentationOnly": true,
+  "allUnchangedBaselineBlobsAndModesPreserved": true,
+  "allSixInputsPreserved": true,
+  "approvedAdrsPreserved": true,
+  "initialIndependentCopiesExact": true,
+  "untrackedFiles": 0,
+  "unstagedChanges": 0,
+  "gzipEvidence": {
+    "typecheck.log.gz": {
+      "decompressedSha256": "4d22560ac1bf57bab827225dbf117c6cd5974c1dfeebbcd0a24f7d650da1b073",
+      "decompressedBytes": 72
+    },
+    "build-permission-retry.log.gz": {
+      "decompressedSha256": "c40282cb62f747fd53541860cc648bae1c1cee149a839f12053e36e4d68feb7b",
+      "decompressedBytes": 3877
+    },
+    "unit-supported.log.gz": {
+      "decompressedSha256": "6f05e94a3942b5793e411a237f6f309c55e5cad6a78c44645b2aca55f5c871f1",
+      "decompressedBytes": 388300
+    },
+    "local-port-tests-retry.log.gz": {
+      "decompressedSha256": "bc1b3c5b48f41e1af323ad68ba6da87a82dc0211417ca59ac57a65701c3c3033",
+      "decompressedBytes": 2661
+    },
+    "build-supported.log.gz": {
+      "decompressedSha256": "5b1905d581406b2d8a56e9610350f75a223c9e6508c901d75c1ec3b96750156b",
+      "decompressedBytes": 3877
+    },
+    "audit-production.stderr.log.gz": {
+      "decompressedSha256": "f997656345c24a0105ac77c1a58c04058a71b42752e70b03743270b122b86f8f",
+      "decompressedBytes": 387
+    },
+    "audit-production-retry.stderr.log.gz": {
+      "decompressedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decompressedBytes": 0
+    },
+    "audit-full.stderr.log.gz": {
+      "decompressedSha256": "f997656345c24a0105ac77c1a58c04058a71b42752e70b03743270b122b86f8f",
+      "decompressedBytes": 387
+    },
+    "audit-production-retry.json.gz": {
+      "decompressedSha256": "efcb1f18640f59dde7b03b4a0bc277a30551d8bd9a8f01716b05531c28b44105",
+      "decompressedBytes": 364
+    },
+    "audit-full-retry.json.gz": {
+      "decompressedSha256": "c586d5b2ea6b61dd2707c7681d6830763d0ed03686efce71d641fe52ad3f1d18",
+      "decompressedBytes": 8061
+    },
+    "audit-production.json.gz": {
+      "decompressedSha256": "abcf9a393d63fc0f7562b87bb163684d54549d4b96c7775e2ebc24f8633e15d6",
+      "decompressedBytes": 202
+    },
+    "audit-full.json.gz": {
+      "decompressedSha256": "abcf9a393d63fc0f7562b87bb163684d54549d4b96c7775e2ebc24f8633e15d6",
+      "decompressedBytes": 202
+    },
+    "build-host.log.gz": {
+      "decompressedSha256": "68d796226206c60976210f3d897338be0f4ffc48b70721bc8af5f306e7210c94",
+      "decompressedBytes": 3877
+    },
+    "audit-full-retry.stderr.log.gz": {
+      "decompressedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decompressedBytes": 0
+    },
+    "unit-host.log.gz": {
+      "decompressedSha256": "97a94d2bcf24c18f024495e243064cf5f1dca5bd2b490f3c0b4654aeb7452e09",
+      "decompressedBytes": 394635
+    },
+    "lint.log.gz": {
+      "decompressedSha256": "f4ac1194ac1c5c7bd6e989d38b4e401dd91172dfd481d85d31317f93751690d9",
+      "decompressedBytes": 274
+    }
+  },
+  "pinnedUnitLog": {
+    "tests": 3731,
+    "pass": 3731,
+    "fail": 0,
+    "skipped": 0
+  },
+  "buildEvidence": "three attempts local worker port binding EPERM",
+  "cachedDiffCheck": {
+    "exit": 2,
+    "flaggedFiles": [
+      "docs/qa/pac-rm-00-gate-01/PROPOSAL-v1.md"
+    ],
+    "note": "Intentional original Markdown hard-break trailing spaces in byte-preserved historical proposal; not concealed or reformatted."
+  },
+  "documentationSecurityVerdict": "PASS",
+  "overallAcceptance": "BLOCKED",
+  "publicationHostedCi": "BLOCKED_UNCHANGED_SOURCE_INVENTORY_AND_DISPOSITION",
+  "commitStatusAtReview": "STAGED_NOT_COMMITTED",
+  "limits": [
+    "No commit, hosted CI, network, SQL or implementation acceptance performed by reviewer",
+    "Report commit statements require actual external commit receipt; review does not certify future commit success"
+  ],
+  "auditComparatorIndependentlyRecomputed": {
+    "disposition": "CONDITIONAL_PASS",
+    "reviewId": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "retainedDevPackageRecords": 10,
+    "productionFindings": 0,
+    "generatedCodeQaAuthorized": false
+  },
+  "auditSignatureNotSourceContextAcceptance": true,
+  "independentlyCalculatedStagedTree": "038632ae7d5df03f36a6fa7ebf045b333a1cf258"
+}

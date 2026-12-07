@@ -1,0 +1,436 @@
+{
+  "workflow_sha256": "3a4052e92f42c32d2037887c5f71af68c3b0b03ba1be21b10bcde7a8cedb9a7c",
+  "pass": 11,
+  "cases": [
+    {
+      "case": "valid",
+      "pass": true,
+      "exit": 0,
+      "receipt": {
+        "files": {
+          "audit-full.json": {
+            "sha256": "2fc0920506da02137b0ff2ac8efa183a38888fcf928c7258942d8a8b9caa1c4d",
+            "bytes": 29
+          },
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "audit-production.status.json": {
+            "sha256": "2994fc8556cd3edf376cf35488e196e8e8f1d37e1b5c7a83a38f0204e60b34cf",
+            "bytes": 42
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [],
+        "audits_started": true,
+        "export_failed": false
+      }
+    },
+    {
+      "case": "partial",
+      "pass": true,
+      "exit": 1,
+      "receipt": {
+        "files": {
+          "audit-full.json": {
+            "sha256": "2fc0920506da02137b0ff2ac8efa183a38888fcf928c7258942d8a8b9caa1c4d",
+            "bytes": 29
+          },
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "audit-production.status.json",
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [],
+        "audits_started": true,
+        "export_failed": true
+      }
+    },
+    {
+      "case": "symlink",
+      "pass": true,
+      "exit": 1,
+      "receipt": {
+        "files": {
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "audit-production.status.json": {
+            "sha256": "2994fc8556cd3edf376cf35488e196e8e8f1d37e1b5c7a83a38f0204e60b34cf",
+            "bytes": 42
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [
+          "audit-full.json"
+        ],
+        "audits_started": true,
+        "export_failed": true
+      }
+    },
+    {
+      "case": "hardlink",
+      "pass": true,
+      "exit": 1,
+      "receipt": {
+        "files": {
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "audit-production.status.json": {
+            "sha256": "2994fc8556cd3edf376cf35488e196e8e8f1d37e1b5c7a83a38f0204e60b34cf",
+            "bytes": 42
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [
+          "audit-full.json"
+        ],
+        "audits_started": true,
+        "export_failed": true
+      }
+    },
+    {
+      "case": "fifo",
+      "pass": true,
+      "exit": 1,
+      "receipt": {
+        "files": {
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "audit-production.status.json": {
+            "sha256": "2994fc8556cd3edf376cf35488e196e8e8f1d37e1b5c7a83a38f0204e60b34cf",
+            "bytes": 42
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [
+          "audit-full.json"
+        ],
+        "audits_started": true,
+        "export_failed": true
+      }
+    },
+    {
+      "case": "oversize",
+      "pass": true,
+      "exit": 1,
+      "receipt": {
+        "files": {
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "audit-production.status.json": {
+            "sha256": "2994fc8556cd3edf376cf35488e196e8e8f1d37e1b5c7a83a38f0204e60b34cf",
+            "bytes": 42
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [
+          "audit-full.json"
+        ],
+        "audits_started": true,
+        "export_failed": true
+      }
+    },
+    {
+      "case": "private-log-excluded",
+      "pass": true,
+      "exit": 0,
+      "receipt": {
+        "files": {
+          "audit-full.json": {
+            "sha256": "2fc0920506da02137b0ff2ac8efa183a38888fcf928c7258942d8a8b9caa1c4d",
+            "bytes": 29
+          },
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "audit-production.status.json": {
+            "sha256": "2994fc8556cd3edf376cf35488e196e8e8f1d37e1b5c7a83a38f0204e60b34cf",
+            "bytes": 42
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [],
+        "audits_started": true,
+        "export_failed": false
+      }
+    },
+    {
+      "case": "no-audits",
+      "pass": true,
+      "exit": 0,
+      "receipt": {
+        "files": {
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "audit-full.json",
+          "audit-full.stderr.log",
+          "audit-full.status.json",
+          "audit-production.json",
+          "audit-production.stderr.log",
+          "audit-production.status.json",
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [],
+        "audits_started": false,
+        "export_failed": false
+      }
+    },
+    {
+      "case": "reader-timeout",
+      "pass": true,
+      "exit": 1,
+      "receipt": {
+        "files": {
+          "audit-full.stderr.log": {
+            "sha256": "c99ad3007de187a269a7c5e5b1f75be55402a0b0e22e5924af04841f070ee3d8",
+            "bytes": 35
+          },
+          "audit-full.status.json": {
+            "sha256": "b6031d86fcf93d3981e3edc467b6a016ba6144c1f6c04070ee8f2035d7e3981e",
+            "bytes": 36
+          },
+          "audit-production.json": {
+            "sha256": "b72e65c2661ea1ba6552bc2d352fd2b7e4f7f2c8ab9723bc448d22642b307d2c",
+            "bytes": 35
+          },
+          "audit-production.stderr.log": {
+            "sha256": "f5e79217ae10666e0d9a51435f690bdcc940438b997b984733c6e0711dbe7227",
+            "bytes": 41
+          },
+          "audit-production.status.json": {
+            "sha256": "2994fc8556cd3edf376cf35488e196e8e8f1d37e1b5c7a83a38f0204e60b34cf",
+            "bytes": 42
+          },
+          "npm-ci.log": {
+            "sha256": "3f009af320061e6398efc50b9d5d2b310c139515c27db2b7ec6adbcbeb319f74",
+            "bytes": 8
+          }
+        },
+        "missing": [
+          "disposition-result.json",
+          "blocked.json",
+          "lint.log",
+          "typecheck.log",
+          "security-boundaries.log",
+          "dependency-security.log",
+          "full-unit.log",
+          "build.log",
+          "full-pg.log"
+        ],
+        "invalid": [
+          "audit-full.json"
+        ],
+        "audits_started": true,
+        "export_failed": true
+      }
+    }
+  ],
+  "jobs_checked": 2,
+  "limitation": "exact exporter code + native file-type checks, current-user reader transport replacing sudo pacverify only; Linux hosted UID separation not run locally"
+}

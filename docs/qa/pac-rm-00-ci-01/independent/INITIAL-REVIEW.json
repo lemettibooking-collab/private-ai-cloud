@@ -1,0 +1,42 @@
+{
+  "review": "PAC-RM-00-CI-01 initial security re-gate",
+  "verdict": "FAIL_PENDING_CORRECTION",
+  "scope": "Initial implementation; final inventory/manifest not yet supplied",
+  "reviewedSha256": {
+    "scripts/verification/roadmap-documentation-source-v1.mjs": "dfc07a1148c42816445b2edd6db4461882e397519d458e8b4cfb74c1e6da9ca3",
+    "scripts/verification/roadmap-documentation-dependency-v1.mjs": "04445de1aa647fa068b8129c1ef719ea9d7a57427c810289b96430065427b67d",
+    ".github/workflows/pac-owner-ui.yml": "f72138b8dc009e69ced10335102f5f93150c0e9c6e221e168516c1f9409607c3",
+    "tests/reconciliation-source-disposition.test.mts": "88c870848cd323b5f57d6e1822425ee6735fb3140772a6cc3b3d4bfb40bf341b",
+    "tests/roadmap-documentation-source.test.mts": "674c64acd179b27a08ebed8c7adf3f9152a74f534a3bf9594ec681df0fc0939e",
+    "docs/qa/pac-rm-00-ci-01/source-disposition-v1.json": "43f51b68e026bd0112ae224270ea1982f0e4d9b92a47b9f84fcc86307a9d16fe"
+  },
+  "focusedSuite": {
+    "pass": 80,
+    "fail": 0,
+    "skipped": 0
+  },
+  "findings": [
+    {
+      "id": "CI-WS-01",
+      "severity": "MEDIUM",
+      "blocking": true,
+      "location": "scripts/verification/roadmap-documentation-source-v1.mjs:22-29",
+      "description": "Git info/global/system attributes can suppress an additional whitespace diagnostic while preserving the six exact expected ones. core.whitespace override alone does not neutralize -whitespace attributes.",
+      "reproduction": "Synthetic Git repository outside source: exact historical proposal plus extra.md trailing whitespace; .git/info/attributes extra.md -whitespace suppresses only extra diagnostic; exported verifyHistoricalWhitespace accepts output.",
+      "requestedCorrection": "Neutralize or fail closed on active info/global/system attributes, including linked gitdir/common-dir resolution; alternatively validate added lines independently of Git whitespace attributes. Add negative test proving original RED and corrected GREEN."
+    }
+  ],
+  "positiveObservations": [
+    "Actual Linux process.platform guard and Date.now validation before/after audits preserved",
+    "Root-freeze includes all three dependency modules and source checker in every hosted job",
+    "New context delegates to exact parent descriptor chain/signature rules",
+    "37 exact approved documentation hashes and bcb commit/tree binding retained",
+    "Historical regression reader overrides only two literal hash-pinned inert fixtures",
+    "Unknown source changes and mode/deletion/rename errors denied by finite descriptor + planned full manifest"
+  ],
+  "limits": [
+    "No final manifest supplied, no final exact-source PASS issued",
+    "No network/provider/production DB/VPS/Git mutation in repository",
+    "All harnesses under /tmp/pac-rm-00-ci-01-independent"
+  ]
+}

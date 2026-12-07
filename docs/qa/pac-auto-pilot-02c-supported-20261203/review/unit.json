@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/executor-independent-context.test.mts",
+    "tests/openai-financial-semantics.test.mts",
+    "tests/controller-financial-risk-consent.test.mts"
+  ],
+  "exit_code": 0,
+  "seconds": 0.63
+}

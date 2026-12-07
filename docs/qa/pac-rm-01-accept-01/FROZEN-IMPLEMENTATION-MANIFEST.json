@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "baseline": "97014df160bd9d387408c8e11f68bcce9328e08e",
+  "branch": "feature/development-agent-module",
+  "workingTreeOnly": true,
+  "files": [
+    {
+      "path": "db/migrations/0030_roadmap_epics.sql",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "7ef1f304b50ffbf4a7205c54da21a2c773b1bf1ddffc8edf77d14ea2e611f6a9",
+      "bytes": 44579
+    },
+    {
+      "path": "docs/qa/pac-rm-01/CHANGED-IMPLEMENTATION-v1.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "e1108657ec38d9f9f8c2516313c17598642f0ac0abbc436af7e7219d5139c6c1",
+      "bytes": 2562
+    },
+    {
+      "path": "docs/qa/pac-rm-01/CHECKS-v1.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "1afa0f6189329f15fbcaa18a0f7803172f9b8849e822de6796513cbf9e633e49",
+      "bytes": 2269
+    },
+    {
+      "path": "docs/qa/pac-rm-01/REPORT-v1.md",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "5be6f68d3efea778f6a5bc75aa1ef59724ee39abedbb818b0d8378da704e8d52",
+      "bytes": 8405
+    },
+    {
+      "path": "docs/qa/pac-rm-01/SOURCE-INTEGRITY-v1.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "04092327020b4fa476b2a436167137314b0744f2e534154bbf30a755c09b28a6",
+      "bytes": 1884
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/CLUSTER-CLEANUP.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "62403aac6d1e3b83cc20de2355f2b73c0302e93b27667695c004004bf7278484",
+      "bytes": 55
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/build-frozen-final.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "e87b04220b7377ce74333244159b57e474c367bb6973712b0690276bda01cc00",
+      "bytes": 1263
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/build.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "5bfb0100aa5dd3571bd21412856c674def14d3875e3c954041ce15bca08edcd4",
+      "bytes": 1264
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/corrections-green.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "6f2dc81ca86b3a2d088ed7961727508addc74cb8e4c0f61b88d46b4a44eb9157",
+      "bytes": 603
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/domain.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "d236e21e272219739bd5a5d9f74bc197731a6b7d2069d9354652ab6a3ac2738b",
+      "bytes": 969
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/lint-frozen-final.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "45016a336cf9e3f1adbf6c85464337b3c94469850b69fb071662c03ebd66d4c9",
+      "bytes": 225
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-expanded.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "89550c98e415a42eace9829549cfde1a01fbd49bec6c0ffd3e0fc9036e638ef9",
+      "bytes": 2140
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-final-epic-green.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "0ef4ab08a08853464ce3e99fce0665d780087c9c33391d27ea0754497a114fe2",
+      "bytes": 1996
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-final-epic.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "8deeb81f79963f006a7e3844f233c4d1618caba2fd7897b1b72483625009913b",
+      "bytes": 2359
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-final-full.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "1abc98f18b9dcffbf87cbe58d11290968186eb4433e936d54a6dbcef1b771daa",
+      "bytes": 36367
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-freeze-epic.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "84c22c16bae4551a12f8289647dad8fd0b31ec1fbf22a44b4affcdf83704e8a2",
+      "bytes": 2025
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-frozen-final.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "4b17b163c7d3debdfb4c099864c0878525d1fb3e8947f0ce07f309c7d0c7b263",
+      "bytes": 2063
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-full.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "724d88b4436a9bd5d892223a91ca55350a7bf6ea5b3d60c77cfc7f1e8eed385a",
+      "bytes": 36475
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-green.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "8c2a89844c8f6effe671bcccbd991e17bb8e654bc21bc217f3727768f2ff1624",
+      "bytes": 1894
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-init.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "558a7014c371345e2909163838ee36380e9d98984417ba3c69095fe3b3f79c45",
+      "bytes": 464
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-initial.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "581dc003208cb3739afa3d2a2d6bf804134a5b6471b4aa499434043f381a7667",
+      "bytes": 902
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-release-candidate.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "1294780e5c55939679aa4c81ff514d1733b635163bb6c1ba68353b267d5ca32d",
+      "bytes": 2065
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-start.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "832ddd3f081a377ef33282d1a5873958de655de6e168f2d235890df2ae8f4b9a",
+      "bytes": 62
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/pg-stop.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "6e4a66decd63b73b127911f41584fa554bbc70d3060c4bc91f65565b8598fef4",
+      "bytes": 68
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/planning-red-confirmed.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "8f6f4344a74d54d9d439ba68cba7307836d97a7707d381aa3f29fe8308e921db",
+      "bytes": 825
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/planning-red.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "59c611b10d412a9aa4fd77d2ad27c55ff94bb0d8ee5e2bf2cde6049c49ee1395",
+      "bytes": 833
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/published-source-boundary.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "a3bfbbfeb6f3762a17a93efa66ce1b2d067cec84de707ea78cd369b2f938192f",
+      "bytes": 540
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/task-identity-red.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "9443e7a8bacafd64ef9991dbcef6b5e7fdbece95093c0fe383fb0efa3f7b4662",
+      "bytes": 885
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/terminal-noop-red.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "4fdd6fce8102c02a250ba414c07caac958cf92d209b12e00c24ad19d87ef3903",
+      "bytes": 827
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/typecheck-frozen-final.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "faddccf51341126e74f35a2da39b1c28b4ee1d9df4b40a38ee12cb008bc04576",
+      "bytes": 90
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/typecheck-initial.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "69f19fb7f2b6235f9bf6d4c22dee6d1eedf962198adc21e9be2976a16c26cd80",
+      "bytes": 206
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/unit-final.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "949aedd06b89fd47732864019daaf034a9f3e8828ee0bd6bd0e8d71808cd61bc",
+      "bytes": 100334
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/unit-freeze-focused.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "da19d3209f56c8bae45a77d952a57f2021142dae612d1d030dfef1311235bad5",
+      "bytes": 2300
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/unit-freeze-full.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "9e1a96189c3a161f4a344006407b603ab656d294f79b81219216088d639c767c",
+      "bytes": 100412
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/unit-frozen-final.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "02cf186200bf8532b121ebf4f5ccc4947329f9a65ced4f6578595382eec8b56c",
+      "bytes": 99950
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/unit-full.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "a6456f6d791c504d4a3d6fd609b960f34213f3e867e4bd0c56a9de4f9499f1b0",
+      "bytes": 100836
+    },
+    {
+      "path": "docs/qa/pac-rm-01/evidence/workspace-digest-red.log.gz",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "e02822482ba42cf3c9dd9b837bf1b92f92c22c8eac0b71333904fdc18ee975ff",
+      "bytes": 846
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/INITIAL-PROBES.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "b85cec2086fcb7e2e7c8c3ee38d27637d57c5d1a698150adb5bdf6d6936e8c00",
+      "bytes": 603
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/INTENT-PROBES.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "68267a6df41709e4d2015e63468340a318f19575c2cadc8495b7ace630bf0e7d",
+      "bytes": 2232
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/ORDINARY-REVIEW-v1.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "ea2b55e46dd95c66e4e22b8c4ac826a14bd8fc2de6bb9d16b7f925032c1a651c",
+      "bytes": 5120
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v2.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "e378030fb38b17c255850dd4b200dbb10a9165fec9d32ccc1c721af984a95450",
+      "bytes": 9727
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v2.md",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "72da29d0657c95edbba858d361332434681f73e5355d7a3460443dd45959b9bd",
+      "bytes": 7787
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v3.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "379ffe3b6880dde8348f0f82ce5a550bd97dc5df3dc4c0027f772e495cf79c0b",
+      "bytes": 4278
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v3.md",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "9c00826034cb55e04901f76e63abafe1f926802f483185855b1bc9aa82e16bcf",
+      "bytes": 5366
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v4.json",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "faeb39115eb65f07d080ee1e9ea187ba49d86972e21a370982c59103909a0e1e",
+      "bytes": 4113
+    },
+    {
+      "path": "docs/qa/pac-rm-01/independent/STATIC-ARCHITECTURE-SECURITY-REVIEW-v4.md",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "9559c0e6d762a6c83c42356eae8087106e9ba7162c3ca591cbb997791d09e220",
+      "bytes": 3816
+    },
+    {
+      "path": "lib/db/roadmap-store.ts",
+      "status": "M",
+      "mode": "100644",
+      "sha256": "adbaf77935fa0e542bcff4a4e4992380c1dab6cc4caeb511d094801cc2ee5b7c",
+      "bytes": 15229
+    },
+    {
+      "path": "lib/roadmap/epic-contract.ts",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "b5bcb7d6a22c8e3bbe642c6082a8fd8d937eeef3aa2b4c6f182495d210726b71",
+      "bytes": 12347
+    },
+    {
+      "path": "lib/roadmap/epic-owner-commands.ts",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "297099d5ba62e9305a0cbbf1eb5e423613fb4e0d088dd8cfaa42d145114fce3d",
+      "bytes": 15886
+    },
+    {
+      "path": "tests/deployment-foundation.test.mts",
+      "status": "M",
+      "mode": "100644",
+      "sha256": "16425f5089ddd12ab7dccf0f3756cbbaabc64ba855fa57ccb5599bcea47ac686",
+      "bytes": 7225
+    },
+    {
+      "path": "tests/deployment-migrations.test.mts",
+      "status": "M",
+      "mode": "100644",
+      "sha256": "ff8a4e8e327a8c5c2db28d9ef72b5a5206c5e0ab8971b4ee12fc95d93b924334",
+      "bytes": 4862
+    },
+    {
+      "path": "tests/epic-contract.test.mts",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "79686e2e03f2f31cc8783caac6ec0006cfd74295fee5340dc6bf99d94adab377",
+      "bytes": 5341
+    },
+    {
+      "path": "tests/owner-task-create.test.mts",
+      "status": "M",
+      "mode": "100644",
+      "sha256": "a2963df7402ea7767b5cd5f877a0567be5269687a062ecb9c4303a48864913c6",
+      "bytes": 22938
+    },
+    {
+      "path": "tests/pg/deployment-migrations.test.mts",
+      "status": "M",
+      "mode": "100644",
+      "sha256": "0ce0efb04e182767a527da8eb1b3ac4047fce801a08b66d69994aa2544be9d5a",
+      "bytes": 9968
+    },
+    {
+      "path": "tests/pg/epic-foundation.test.mts",
+      "status": "A",
+      "mode": "100644",
+      "sha256": "6735651c93d3cc21f355035c34e757a298b8de31a1b1d6d406932b263dd27859",
+      "bytes": 39116
+    },
+    {
+      "path": "tests/pg/executor-provider-constraint.test.mts",
+      "status": "M",
+      "mode": "100644",
+      "sha256": "f83d3645d4bcbaa97cbb5d3ecaa0288d39fde8fa1c95602fdfed5853e1b50c6d",
+      "bytes": 28005
+    },
+    {
+      "path": "tests/pg/executor-provider-identity.test.mts",
+      "status": "M",
+      "mode": "100644",
+      "sha256": "59659f9ade70f291cee0925323d5fa7c2187e82c7eb154f42b0c65706dcdbe0b",
+      "bytes": 37242
+    }
+  ]
+}

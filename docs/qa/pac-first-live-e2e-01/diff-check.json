@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "raw_accepted_patch_preserved": true,
+  "raw_patch_note": "Raw patch context lines and console log progress/blank-line formatting are byte-preserved data; full cached diagnostics retained externally. Exact explicit raw .log/.patch evidence paths are accounted for separately; cached source/CI/all non-raw evidence whitespace must pass."
+}

@@ -1,0 +1,8 @@
+{
+  "exactSingleRawByteReplacement": true,
+  "oldSha256": "79e550f409e37431748c80c76ecfa55a90157a3d1c4445f49834335726d374f0",
+  "newSha256": "97d15937890d7226153449e9a749f98ea6268db0df96533984a4a7264de5d771",
+  "byteLengthDelta": -9,
+  "sameNewlineCount": true,
+  "noOtherByteChange": true
+}

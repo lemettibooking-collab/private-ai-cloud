@@ -1,0 +1,945 @@
+diff --git a/lib/composition/controller-executor.server.ts b/lib/composition/controller-executor.server.ts
+index 7b7bca2..a1c4853 100644
+--- a/lib/composition/controller-executor.server.ts
++++ b/lib/composition/controller-executor.server.ts
+@@ -1,12 +1,16 @@
+ import "server-only";
+ import { auth } from "../auth/next-auth.server";
+ import { createControllerExecutorRuntime } from "./controller-executor";
++import { blockedOpenAIAgentsFinancialStart } from "../executors/openai-agents-financial-semantics";
+ /** Protected deployment construction only. No route, action, env toggle or default grant.
+  * Credentials must be provided by the isolated host, never by checkout/plan/browser input. */
+ export function createAuthenticatedControllerExecutorRuntime(settings: Parameters<typeof createControllerExecutorRuntime>[0],
+   credentials: { credential(): Promise<string> | string; timeoutMs: number }) {
+-  const runtime = createControllerExecutorRuntime(settings, { ...credentials, post: (url, init) => fetch(url, init), get: (url, init) => fetch(url, init) });
++  const runtime = createControllerExecutorRuntime(settings, { ...credentials, // Defense in depth: no real POST binding until a reviewed residual-risk contract exists.
++    post: async () => { throw Error("financial_risk_acceptance_unavailable"); }, get: (url, init) => fetch(url, init) });
+   const call = async (method: Exclude<keyof typeof runtime, "runtimeDispatchAllowed">, input: unknown) => {
++    // Existing transmission booleans/amounts cannot acknowledge unbounded residual billing.
++    if (method === "authorizeTransmission" || method === "advanceExecution") return blockedOpenAIAgentsFinancialStart();
+     try { return await runtime[method](input, await auth()); }
+     catch { return Object.freeze({ status: "blocked" as const, runtimeDispatchAllowed: false as const }); }
+   };
+@@ -14,5 +18,6 @@ export function createAuthenticatedControllerExecutorRuntime(settings: Parameter
+     inspect: (input: unknown) => call("inspect", input), advanceController: (input: unknown) => call("advanceController", input),
+     prepareExecution: (input: unknown) => call("prepareExecution", input), authorizeTransmission: (input: unknown) => call("authorizeTransmission", input),
+     revokeTransmission: (input: unknown) => call("revokeTransmission", input), advanceExecution: (input: unknown) => call("advanceExecution", input),
++    approveFinancialRisk: (input: unknown) => call("approveFinancialRisk", input), revokeFinancialRisk: (input: unknown) => call("revokeFinancialRisk", input),
+     cleanup: (input: unknown) => call("cleanup", input) });
+ }
+diff --git a/lib/composition/controller-executor.ts b/lib/composition/controller-executor.ts
+index 138bb72..286eaaa 100644
+--- a/lib/composition/controller-executor.ts
++++ b/lib/composition/controller-executor.ts
+@@ -7,7 +7,7 @@ import { createDevelopmentController } from "../roadmap/development-controller.t
+ // @ts-expect-error Direct Node TypeScript requires extension.
+ import { captureControllerPreparationGrant, requirePreparation as fact } from "./controller-preparation-grant.ts";
+ // @ts-expect-error Direct Node TypeScript requires extension.
+-import { snapshotProjectSession } from "../projects/project-owner-access.ts";
++import { snapshotProjectSession, lockProjectOwner } from "../projects/project-owner-access.ts";
+ // @ts-expect-error Direct Node TypeScript requires extension.
+ import { exactOwnData, inTransaction } from "../db/executor-start-transaction.ts";
+ // @ts-expect-error Direct Node TypeScript requires extension.
+@@ -34,6 +34,11 @@ import { createOpenAIAgentsReconciler } from "../executors/openai-agents-reconci
+ // @ts-expect-error Direct Node TypeScript requires extension.
+ import { createOpenAIAgentsRetrievalClient } from "../executors/openai-agents-retrieval.ts";
+ import type { ExecutorRetrievalGet } from "../executors/openai-agents-retrieval";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { createControllerFinancialRiskConsent } from "./controller-financial-risk-consent.ts";
++// @ts-expect-error Direct Node TypeScript requires extension.
++import { lockRoadmapProject } from "../db/roadmap-store.ts";
++import type { WorkflowRuntimeSqlClient } from "../db/workflow-runtime-store";
+ type Settings = Parameters<typeof createControllerPreparationRuntime>[0];
+ type IO = { post: ExecutorFetch; get?: ExecutorRetrievalGet; credential(): Promise<string> | string; timeoutMs: number };
+ const blocked = () => Object.freeze({ status: "blocked" as const, runtimeDispatchAllowed: false as const });
+@@ -42,23 +47,35 @@ const key = (stage: string, binding: unknown) => `ce-${stage}-${roadmapFingerpri
+  * grant. IO is the only replaceable test dependency. The original Controller owns its CAS. */
+ export function createControllerExecutorRuntime(settings: Settings, io: IO) {
+   let frame: ControllerPreparedFrame | null = null, preparedSession: string | null = null;
++  let preparedIdentity: ReturnType<typeof snapshotProjectSession> = null;
+   const preparation = createControllerPreparationRuntime(settings, f => { frame = f; });
+   const policy = createOpenAIAgentsRequestPolicy();
+   function current(session: unknown): ControllerPreparedFrame {
+     fact(frame && snapshotProjectSession(session) && preparedSession === roadmapFingerprint(snapshotProjectSession(session)));
+     fact(roadmapFingerprint(captureControllerPreparationGrant(settings.grantSource)) === roadmapFingerprint(frame!.g)); return frame!;
+   }
+-  const makeStore = (f: ControllerPreparedFrame, fence?: object) => createPostgresExecutorStartStore({ database: f.database, tenant: f.tenant,
++  const makeStore = (f: ControllerPreparedFrame, fence?: object, startConsent?: object) => createPostgresExecutorStartStore({ database: f.database, tenant: f.tenant,
+     projectId: f.g.projectId, configuration: f.configuration, target: f.g.target, requestPolicy: policy, financialPolicy: f.g.financialPolicy,
+     authorizeStart: () => roadmapFingerprint(captureControllerPreparationGrant(settings.grantSource)) === roadmapFingerprint(f.g),
+-    controllerBinding: { projectTaskId: f.g.projectTaskId, intentFingerprint: f.intent.intentFingerprint }, ...(fence ? { workerStartFence: fence } : {}) });
++    controllerBinding: { projectTaskId: f.g.projectTaskId, intentFingerprint: f.intent.intentFingerprint }, ...(fence ? { workerStartFence: fence } : {}), ...(startConsent ? { startConsent } : {}) });
+   async function audit(c: Parameters<Parameters<typeof inTransaction>[1]>[0], f: ControllerPreparedFrame, event: string, data: Readonly<Record<string, unknown>>) {
+     const r = await c.query(`insert into audit_events(workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata)
+       select $1,$2,$3,'project',id,$5::jsonb from projects where workspace_id=$1 and project_key=$4 returning id`,
+     [f.tenant.workspaceDatabaseId, f.g.ownerId, event, f.g.projectId, JSON.stringify(data)]); fact(r.rowCount === 1);
+   }
+-  async function approval(f: ControllerPreparedFrame, authorizationId: string, consume: boolean) {
+-    return inTransaction(f.database, async c => {
++  async function requireAuthority(f:ControllerPreparedFrame,c:WorkflowRuntimeSqlClient) {
++      // Existing project SHARE/guard prevents registry UPDATE crossing this checkpoint.
++      const registered = await c.query("select repository_url,repository_revision from projects where workspace_id=$1 and project_key=$2",[f.tenant.workspaceDatabaseId,f.g.projectId]);
++      fact(registered.rowCount === 1 && registered.rows[0].repository_url === f.profile.repositoryUrl && Number(registered.rows[0].repository_revision) === f.profile.repositoryRevision);
++      fact(await lockExecutorControllerBinding(c, f.tenant, f.g.projectId, deriveExecutorAuthorityFacts(f.configuration), f.configuration,
++        { projectTaskId: f.g.projectTaskId, intentFingerprint: f.intent.intentFingerprint },
++        { target: f.g.target, financialPolicy: f.g.financialPolicy, requestPolicy: policy, invocation: f.invocation }));
++      const arow = await lockExecutorAuthority(c, f.tenant.workspaceDatabaseId, f.profile.developmentRunId);
++      fact(arow?.status === "active" && arow.generation === f.profile.authorityGeneration && executorAuthorityMatches(arow, f.g.projectId, deriveExecutorAuthorityFacts(f.configuration)));
++  }
++  async function approval(f: ControllerPreparedFrame, authorizationId: string, consume: boolean | "check", borrowed?: WorkflowRuntimeSqlClient) {
++    const work = async (c: WorkflowRuntimeSqlClient) => {
++      fact(preparedIdentity); await lockProjectOwner(c, f.tenant, f.g.ownerId, preparedIdentity!.pacIdentity); await lockRoadmapProject(c, f.tenant, f.g.projectId);
+       const r = await c.query("select intent_fingerprint,result from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [f.tenant.workspaceDatabaseId, authorizationId]);
+       fact(r.rowCount === 1); const a = r.rows[0].result as Record<string, unknown>;
+       fact(a.status === "transmission_authorized" && a.receiptFingerprint === roadmapFingerprint(f.receipt)
+@@ -72,22 +89,31 @@ export function createControllerExecutorRuntime(settings: Settings, io: IO) {
+       const useKey = key("consume", [f.profile.developmentRunId, f.profile.attemptNumber]);
+       const use = { authorizationId, receiptFingerprint: roadmapFingerprint(f.receipt) };
+       const previous = await c.query("select intent_fingerprint from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [f.tenant.workspaceDatabaseId, useKey]);
+-      if (consume) {
++      if (consume === true) {
+         fact(previous.rowCount === 0); await recordRoadmapOwnerCommand(c, f.tenant, useKey, roadmapFingerprint(use), use);
+         await audit(c, f, "development.transmission_authorization_consumed", use);
++      } else if (consume === "check") { fact(previous.rowCount === 0);
+       } else {
+         fact(previous.rowCount === 1 && previous.rows[0].intent_fingerprint === roadmapFingerprint(use));
+         const pairedUse = await c.query("select metadata from audit_events where workspace_id=$1 and event_type='development.transmission_authorization_consumed' and metadata->>'authorizationId'=$2 limit 2", [f.tenant.workspaceDatabaseId, authorizationId]);
+         fact(pairedUse.rowCount === 1 && roadmapFingerprint(pairedUse.rows[0].metadata) === roadmapFingerprint(use));
+       }
+-      const arow = await lockExecutorAuthority(c, f.tenant.workspaceDatabaseId, f.profile.developmentRunId);
+-      fact(arow?.status === "active" && arow.generation === f.profile.authorityGeneration && executorAuthorityMatches(arow, f.g.projectId, deriveExecutorAuthorityFacts(f.configuration)));
+-      fact(await lockExecutorControllerBinding(c, f.tenant, f.g.projectId, deriveExecutorAuthorityFacts(f.configuration), f.configuration,
+-        { projectTaskId: f.g.projectTaskId, intentFingerprint: f.intent.intentFingerprint },
+-        { target: f.g.target, financialPolicy: f.g.financialPolicy, requestPolicy: policy, invocation: f.invocation }));
++      await requireAuthority(f,c);
+       return true;
+-    });
++    };
++    return borrowed ? work(borrowed) : inTransaction(f.database, work);
+   }
++  async function authenticated(f: ControllerPreparedFrame, session: unknown) {
++    try { fact(current(session) === f);
++      const p = await createTrustedRuntimeProfileResolver({database:settings.database,domainWorkspaceId:settings.domainWorkspaceId,profileSource:{read:()=>{current(session);return f.profile;}}})
++        .resolve({projectId:f.g.projectId,projectTaskId:f.g.projectTaskId,developmentRunId:f.profile.developmentRunId},session);
++      return p.status === "resolved";
++    } catch {return false;}
++  }
++  const risk = (f: ControllerPreparedFrame, session: unknown) => createControllerFinancialRiskConsent(f,()=>authenticated(f,session),{
++    principal:async c=>{current(session);const s=snapshotProjectSession(session);fact(s);await lockProjectOwner(c,f.tenant,f.g.ownerId,s!.pacIdentity);},
++    authority:c=>requireAuthority(f,c)
++  });
+   async function authorized(f: ControllerPreparedFrame, id: string, session: unknown) {
+     try {
+       fact(current(session) === f);
+@@ -99,7 +125,13 @@ export function createControllerExecutorRuntime(settings: Settings, io: IO) {
+   return Object.freeze({ ...preparation, runtimeDispatchAllowed: false as const,
+     async prepareExecution(input: unknown, session: unknown) {
+       const result = await preparation.prepareExecution(input, session);
+-      if (result.status === "pre_transmission_locked") preparedSession = roadmapFingerprint(snapshotProjectSession(session)); return result;
++      if (result.status === "pre_transmission_locked") { preparedIdentity = snapshotProjectSession(session); preparedSession = roadmapFingerprint(preparedIdentity); } return result;
++    },
++    async approveFinancialRisk(input: unknown, session: unknown) {
++      try { return await risk(current(session),session).approve(input); } catch { return blocked(); }
++    },
++    async revokeFinancialRisk(input: unknown, session: unknown) {
++      try { return await risk(current(session),session).revoke(input); } catch { return blocked(); }
+     },
+     async authorizeTransmission(input: unknown, session: unknown) {
+       try {
+@@ -109,6 +141,7 @@ export function createControllerExecutorRuntime(settings: Settings, io: IO) {
+           && r.maximumExposureUsdMicros === f.g.financialPolicy.maximumExposureUsdMicros && r.transmission === true && r.egress === true && Number.isSafeInteger(r.expiresAt));
+         const a = Object.freeze({ ...r, authorizationId: key("approve", r.commandId), ownerId: f.g.ownerId, status: "transmission_authorized" });
+         return await inTransaction(f.database, async c => {
++          fact(preparedIdentity); await lockProjectOwner(c,f.tenant,f.g.ownerId,preparedIdentity!.pacIdentity); await lockRoadmapProject(c,f.tenant,f.g.projectId);
+           const clock = await c.query("select extract(epoch from clock_timestamp())*1000 as now"), now = Number(clock.rows[0].now);
+           fact(Number(r.expiresAt) > now && Number(r.expiresAt) <= now + 60000);
+           const prior = await c.query("select intent_fingerprint from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [f.tenant.workspaceDatabaseId, a.authorizationId]);
+@@ -123,6 +156,7 @@ export function createControllerExecutorRuntime(settings: Settings, io: IO) {
+       try {
+         const f = current(session), r = exactOwnData(input, ["authorizationId"]); fact(r && typeof r.authorizationId === "string" && /^ce-approve-[a-f0-9]{28}$/u.test(r.authorizationId));
+         await inTransaction(f.database, async c => {
++          fact(preparedIdentity); await lockProjectOwner(c,f.tenant,f.g.ownerId,preparedIdentity!.pacIdentity); await lockRoadmapProject(c,f.tenant,f.g.projectId);
+           const commandId = key("revoke", r.authorizationId), prior = await c.query("select 1 from roadmap_owner_commands where workspace_id=$1 and command_id=$2", [f.tenant.workspaceDatabaseId, commandId]);
+           if (!prior.rowCount) { await recordRoadmapOwnerCommand(c, f.tenant, commandId, roadmapFingerprint(r), r); await audit(c, f, "development.transmission_revoked", r); }
+         }); return Object.freeze({ status: "revoked" as const, runtimeDispatchAllowed: false as const });
+@@ -130,26 +164,27 @@ export function createControllerExecutorRuntime(settings: Settings, io: IO) {
+     },
+     async advanceExecution(input: unknown, session: unknown) {
+       try {
+-        const f = current(session), r = exactOwnData(input, ["authorizationId", "command"]); fact(r && typeof r.authorizationId === "string");
++        const f = current(session), r = exactOwnData(input, ["authorizationId", "financialConsentId", "command"]); fact(r && typeof r.authorizationId === "string" && typeof r.financialConsentId === "string");
++        const consent = risk(f,session), financialConsentId = r.financialConsentId as string;
+         const id = r.authorizationId, c = exactOwnData(r.command, ["projectId", "taskId", "commandId", "expectedVersion", "expectedControllerRevision"]);
+         fact(c && c.projectId === f.g.projectId && c.taskId === f.g.projectTaskId);
+         const never = async () => { throw Error("executor_only_gate_unavailable"); };
+         const store = makeStore(f);
+         const controller = createDevelopmentController({ database: f.database, tenant: f.tenant,
+-          repository: { repository: f.configuration.repository, allowedPaths: f.g.writePaths }, routingSource: { read: () => { current(session); return f.g.routing; } },
++          repository: { repository: f.configuration.repository, allowedPaths: f.g.writePaths, readContextPaths: f.g.readPaths }, routingSource: { read: () => { current(session); return f.g.routing; } },
+           contextSource: { prepare: f.context }, executorPort: { mode: "durable_scoped", prepare: never,
+             async start(intent: unknown) {
+               fact(roadmapFingerprint(intent) === roadmapFingerprint(f.intent)); current(session);
+-              await approval(f, id, true);
++              await approval(f, id, "check"); await consent.check(financialConsentId);
+               fact((await store.reserve(f.intent.invocation, { maximumExposureUsdMicros: f.g.financialPolicy.maximumExposureUsdMicros })).verdict === "allow");
+               const bound = await store.bindRequest(f.intent.invocation, f.intent.context); fact(bound.verdict === "allow" && bound.snapshot?.requestFingerprint === f.request.requestFingerprint);
+               const worker = { projectId: f.g.projectId, lifetimeId: f.receipt.lifetimeId, commandId: key("arm", id) };
+               fact((await f.facade.armStart(worker, session)).phase === "start_intent");
+               const fence = await f.facade.createExecutorFence({ ...worker, commandId: key("fence", id) }, session); fact(fence);
+-              const fenced = makeStore(f, fence!); const start = await fenced.commitProviderStart(f.intent.invocation, f.request.requestFingerprint); fact(start.startCapability);
++              const fenced = makeStore(f, fence!, {lock:consent.lock,consume:async (client:WorkflowRuntimeSqlClient)=>{await approval(f,id,true,client);await consent.consume(client,financialConsentId);}}); const start = await fenced.commitProviderStart(f.intent.invocation, f.request.requestFingerprint); fact(start.startCapability);
+               await createDurableOpenAIAgentsTransport({ configuration: f.configuration, invocation: f.intent.invocation, context: f.intent.context, target: f.g.target,
+                 maximumExposureUsdMicros: f.g.financialPolicy.maximumExposureUsdMicros, workspaceIdentity: f.tenant.workspaceDatabaseId, store: fenced, startCapability: start.startCapability,
+-                authorizeTransmission: () => authorized(f, id, session), credential: io.credential, post: io.post, timeoutMs: io.timeoutMs }).transmit();
++                authorizeTransmission: () => authorized(f, id, session), financialRiskBeforePost:()=>consent.beforePost(financialConsentId,c=>approval(f,id,false,c)), credential: io.credential, post: io.post, timeoutMs: io.timeoutMs }).transmit();
+             }, async observe() {
+               const result = await store.inspectOutcome(f.intent.invocation);
+               if (result.snapshot?.state === "settled" && result.normalizedResult) return { status: "settled", normalizedResult: result.normalizedResult };
+diff --git a/lib/composition/controller-preparation.ts b/lib/composition/controller-preparation.ts
+index d332d42..4a13ad1 100644
+--- a/lib/composition/controller-preparation.ts
++++ b/lib/composition/controller-preparation.ts
+@@ -97,7 +97,9 @@ export function createControllerPreparationRuntime(settings: Settings, onPrepare
+     const c = r.configuration as ExecutorAdapterConfiguration, run = c.developmentRun;
+     fact(c.repository.id === g.repository.repositoryId && c.repository.baseline === g.baseline && run.taskId === g.developmentTaskId && run.planId === g.planId
+       && run.admittedAllowedPaths.every(p => g.writePaths.some(grant => repositoryPathContains(grant, p)))
+-      && g.readPaths.every(p => run.admittedAllowedPaths.some(grant => repositoryPathContains(grant, p))));
++      && (Object.hasOwn(c, "readContextPaths")
++        ? roadmapFingerprint(c.readContextPaths) === roadmapFingerprint(g.readPaths)
++        : g.readPaths.every(p => run.admittedAllowedPaths.some(grant => repositoryPathContains(grant, p)))));
+     current(g);
+     for (const path of [g.repository.root, g.repository.commonDirectory]) {
+       const stat = await lstat(path); fact(stat.uid === process.getuid?.() && (stat.mode & 0o077) === 0);
+@@ -112,7 +114,7 @@ export function createControllerPreparationRuntime(settings: Settings, onPrepare
+   }
+   function controller(database: WorkflowRuntimeDatabase, tenant: ResolvedWorkflowRuntimeTenant, g: ControllerPreparationGrant) {
+     const never = async () => { throw Error("preparation_only_external_operation_denied"); };
+-    return createDevelopmentController({ database, tenant, repository: { repository: { id: g.repository.repositoryId, baseline: g.baseline }, allowedPaths: g.writePaths },
++    return createDevelopmentController({ database, tenant, repository: { repository: { id: g.repository.repositoryId, baseline: g.baseline }, allowedPaths: g.writePaths, readContextPaths: g.readPaths },
+       routingSource: Object.freeze({ read: () => { current(g); return g.routing; } }), contextSource: Object.freeze({ prepare: (raw: unknown) => context(raw, g) }),
+       executorPort: Object.freeze({ mode: "preparation_only", prepare(raw: unknown) {
+         const r = exactOwnData(raw, ["configuration", "invocation", "route", "context"]); fact(r); current(g);
+diff --git a/lib/composition/trusted-runtime-profile.ts b/lib/composition/trusted-runtime-profile.ts
+index 78f05a6..d934bfe 100644
+--- a/lib/composition/trusted-runtime-profile.ts
++++ b/lib/composition/trusted-runtime-profile.ts
+@@ -127,8 +127,9 @@ export function createTrustedRuntimeProfileResolver(config: {
+             || p.approvalRequestId !== profile.approvalRequestId || !run || run.run.status !== "implementing" || run.run.currentAttemptNumber !== profile.attemptNumber) throw Error("trusted_profile_unavailable");
+           const intent = s.attempts.find(i => i.developmentRunId === profile.developmentRunId && i.attemptNumber === profile.attemptNumber);
+           if (!intent || intent.intentFingerprint !== profile.intentFingerprint) throw Error("trusted_profile_unavailable");
+-          const c = intent.configuration as { repository: { id: string; baseline: string }; developmentRun: unknown; admission: { plan: unknown } };
+-          if (c.repository.id !== profile.repository.repositoryId || c.repository.baseline !== profile.baseline
++          const c = intent.configuration as { repository: { id: string; baseline: string }; developmentRun: unknown; admission: { plan: unknown }; readContextPaths?: readonly string[] };
++          if ((Object.hasOwn(c, "readContextPaths") && !isDeepStrictEqual(c.readContextPaths, profile.readPaths))
++            || c.repository.id !== profile.repository.repositoryId || c.repository.baseline !== profile.baseline
+             || intent.runRevision !== run.revision || !isDeepStrictEqual(c.developmentRun, run.run) || !isDeepStrictEqual(c.admission.plan, p.plan)
+             || run.run.admittedAllowedPaths.some(path => !profile.writePaths.some(grant => repositoryPathContains(grant, path)))) throw Error("trusted_profile_unavailable");
+           const facts = deriveExecutorAuthorityFacts(c), authority = await lockExecutorAuthority(client, tenant.workspaceDatabaseId, profile.developmentRunId);
+diff --git a/lib/contracts/executor-adapter.ts b/lib/contracts/executor-adapter.ts
+index 2367c90..abbec5b 100644
+--- a/lib/contracts/executor-adapter.ts
++++ b/lib/contracts/executor-adapter.ts
+@@ -14,6 +14,9 @@ import { evaluateDevelopmentTaskAdmission, isSystemForbiddenRepositoryPath, repo
+ // @ts-expect-error Node direct TypeScript requires the runtime extension.
+ import { boundedData, exactRecord, safeRepositoryPath, ensureSafeEvidence, freezeDeep, compare, localHandoffLimits } from "../local-handoff/local-handoff-policy.ts";
+ 
++// @ts-expect-error Node direct TypeScript requires extension.
++import { ai044SubscriptionContextPath } from "../executors/ai044-subscription-context.ts";
++
+ export const executorAdapterLimits = Object.freeze({
+   maxIdLength: 64, maxVersionLength: 32, maxChanges: 64,
+   maxContentBytes: 128 * 1024, maxReportBytes: 16 * 1024,
+@@ -36,6 +39,8 @@ export type ExecutorAdapterConfiguration = Readonly<{
+   identity: ExecutorIdentity; capabilities: ExecutorCapabilities;
+   repository: ExecutorRepositoryRef; admission: DevelopmentTaskAdmissionInput;
+   developmentRun: DevelopmentExecutionRun;
++  /** Optional trusted exact-file input scope. Absence preserves legacy write-bound context. */
++  readContextPaths?: readonly string[];
+ }>;
+ export type ExecutorInvocationInput = Readonly<{
+   schemaVersion: 1; invocationId: string; identity: ExecutorIdentity;
+@@ -45,7 +50,9 @@ export type ExecutorInvocationInput = Readonly<{
+ }>;
+ export type NormalizedExecutorInvocation = ExecutorInvocationInput & Readonly<{
+   task: Pick<DevelopmentTask, "title" | "goal" | "scope" | "nonGoals" | "acceptanceCriteria">;
++  /** Modification authority only; never expanded by readContextPaths. */
+   allowedPaths: readonly string[];
++  readContextPaths?: readonly string[];
+   invocationAuthorized: false;
+ }>;
+ export type ExecutorChange = Readonly<{
+@@ -171,7 +178,14 @@ function invocationAttempt(input: unknown): ExecutorAttemptIdentity {
+  */
+ export function createExecutorAdapterContract(input: unknown): ExecutorAdapterConfigurationDecision {
+   try {
+-    const c = record(boundedData(input), ["identity", "capabilities", "repository", "admission", "developmentRun"], "$", "invalid_configuration");
++    const snapshot = boundedData(input);
++    const explicitReads = !!snapshot && typeof snapshot === "object" && Object.hasOwn(snapshot, "readContextPaths");
++    const c = record(snapshot, ["identity", "capabilities", "repository", "admission", "developmentRun", ...(explicitReads ? ["readContextPaths"] : [])], "$", "invalid_configuration");
++    let readContextPaths: string[] | undefined;
++    if (explicitReads) {
++      if (!Array.isArray(c.readContextPaths) || !c.readContextPaths.length || c.readContextPaths.length > 8 || new Set(c.readContextPaths).size !== c.readContextPaths.length) reject("invalid_configuration", "readContextPaths");
++      readContextPaths = c.readContextPaths.map(ai044SubscriptionContextPath).sort(compare);
++    }
+     const configuredIdentity = identity(c.identity, "identity", "invalid_configuration");
+     const configuredRepository = repository(c.repository, "repository", "invalid_configuration");
+     const caps = record(c.capabilities, ["tasks", "modes", "artifacts"], "capabilities", "invalid_configuration");
+@@ -224,7 +238,7 @@ export function createExecutorAdapterContract(input: unknown): ExecutorAdapterCo
+           attempt: { ...configuredAttempt },
+           capability: r.capability as ExecutorCapability, mode: r.mode as ExecutorExecutionMode,
+           task: { title: taskData.title, goal: taskData.goal, scope: [...taskData.scope], nonGoals: [...taskData.nonGoals], acceptanceCriteria: [...taskData.acceptanceCriteria] },
+-          allowedPaths: [...paths], invocationAuthorized: false,
++          allowedPaths: [...paths], ...(readContextPaths ? { readContextPaths: [...readContextPaths] } : {}), invocationAuthorized: false,
+         });
+         receipts.add(normalizedInvocation);
+         return freezeDeep({ verdict: "allow", reasons: [], invocationAuthorized: false, normalizedInvocation });
+@@ -251,7 +265,7 @@ export function createExecutorAdapterContract(input: unknown): ExecutorAdapterCo
+             let path: string;
+             try { path = safeRepositoryPath(change.path); } catch { return reject("evidence_path_denied", `${p}.path`); }
+             safeEvidence(path, `${p}.path`);
+-            if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !receipt.allowedPaths.some(parent => repositoryPathContains(parent, path))) reject("evidence_path_denied", `${p}.path`);
++            if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !(receipt.readContextPaths ? receipt.allowedPaths.includes(path) : receipt.allowedPaths.some(parent => repositoryPathContains(parent, path)))) reject("evidence_path_denied", `${p}.path`);
+             seen.add(path);
+             if (change.operation === "delete") {
+               if (change.content !== null || change.sha256 !== null) reject("invalid_result", p);
+diff --git a/lib/db/executor-start-store.ts b/lib/db/executor-start-store.ts
+index 93b3588..27358f7 100644
+--- a/lib/db/executor-start-store.ts
++++ b/lib/db/executor-start-store.ts
+@@ -46,6 +46,7 @@ export type DurableExecutorSnapshot = Readonly<{
+   maximumExposureUsdMicros: number; heldExposureUsdMicros: number; providerSpendLimitCents: number;
+   requestFingerprint: string | null; state: DurableExecutorState; reconciliation: string;
+   observedUsage: Readonly<{ inputTokens: number; outputTokens: number; totalTokens: number }> | null;
++  /** Delayed rounded-down provider observation, not an invoice or exact actual cost. */
+   providerConsumedCents: number | null; observedCostUsdMicros: null;
+   createdAt: number; updatedAt: number; expiresAt: number; preparedAt: number | null; startedAt: number | null;
+   terminalResultFingerprint: string | null; settledAt: number | null;
+@@ -117,11 +118,15 @@ export function createExecutorHistoricalOutcomeReader(input: unknown) {
+ function buildExecutorStore(input: unknown) {
+   const fields = ["database", "tenant", "projectId", "configuration", "target", "requestPolicy", "financialPolicy", "authorizeStart"];
+   const c = exactOwnData(input, fields) ?? exactOwnData(input, [...fields, "controllerBinding"])
+-    ?? exactOwnData(input, [...fields, "controllerBinding", "workerStartFence"]);
++    ?? exactOwnData(input, [...fields, "controllerBinding", "workerStartFence"])
++    ?? exactOwnData(input, [...fields, "controllerBinding", "workerStartFence", "startConsent"]);
+   const connect = c && capturedMethod(c.database, "connect");
+   if (!c || !connect || !isResolvedWorkflowRuntimeTenant(c.tenant) || !id(c.projectId) || typeof c.authorizeStart !== "function") throw Error("invalid_durable_executor_configuration");
+   const tenant = c.tenant, workspace = tenant.workspaceDatabaseId, projectId = c.projectId, authorizeStart = c.authorizeStart as () => boolean;
+   const workerStartFence = c.workerStartFence;
++  const consentLock = c.startConsent === undefined ? null : capturedMethod(c.startConsent, "lock");
++  const consentConsume = c.startConsent === undefined ? null : capturedMethod(c.startConsent, "consume");
++  if (c.startConsent !== undefined && (!consentLock || !consentConsume)) throw Error("invalid_durable_executor_configuration");
+   const configuration = freezeDeep(boundedData(c.configuration));
+   const configured = createExecutorAdapterContract(configuration);
+   if (!configured.adapter) throw Error("invalid_durable_executor_configuration");
+@@ -225,6 +230,7 @@ function buildExecutorStore(input: unknown) {
+     try {
+       const work = async (client: WorkflowRuntimeSqlClient) => {
+         if (providerStart && workerStartFence !== undefined && !await validateWorkerStartPrincipal(client, tenant, projectId, workerStartFence)) return denied("recovery_required");
++        if (providerStart && consentLock) await Reflect.apply(consentLock, undefined, [client]);
+         if (!await lockExecutorWorkspaceProject(client, tenant, projectId, active)) return denied();
+         if (active && !await lockExecutorControllerBinding(client, tenant, projectId, authorityFacts, configuration, controllerBinding,
+           { target, financialPolicy: { maximumExposureUsdMicros: maximum, totalExposureUsdMicros: total, reservationTtlMs: ttl }, requestPolicy, invocation: i })) return denied("conflict");
+@@ -322,6 +328,7 @@ function buildExecutorStore(input: unknown) {
+       if (["start_committed", "reconciliation_required", "settled"].includes(row.state as string)) return denied("recovery_required");
+       if (row.state !== "prepared" || row.request_fingerprint !== requestFingerprint || await clock(client) >= numeric(row.expires_ms)) return denied();
+       if (!await workerLifetimeStartPermission(client, workspace, projectId, i, controllerBinding, authority!.generation, workerStartFence)) return denied("recovery_required");
++      if (consentConsume) await Reflect.apply(consentConsume, undefined, [client]);
+       const u = await client.query(`/* executor:start */ update executor_attempt_exposures set state = 'start_committed', reconciliation = 'usage_unknown',
+         started_at = statement_timestamp(), updated_at = statement_timestamp(), event_version = event_version + 1
+         where workspace_id = $1 and development_run_id = $2 and attempt_number = $3 and state = 'prepared'
+@@ -434,11 +441,24 @@ function buildExecutorStore(input: unknown) {
+       if (!validated || validated.normalizedResult.status === "outcome_unknown" || validated.resultFingerprint !== evidence.resultFingerprint) return denied();
+       const previous = snapshot(row, i), usage = evidence.usage ?? previous.observedUsage;
+       const consumed = evidence.providerConsumedCents ?? previous.providerConsumedCents;
++      // SQL terminal settlement forbids over-budget observations. Preserve the fact, not a clamp/zero,
++      // then retain the original internal hold. No reservation or authorization amount is increased.
++      if (consumed !== null && consumed > previous.providerSpendLimitCents) {
++        if (previous.providerConsumedCents === null || consumed > previous.providerConsumedCents) {
++          const observed = await client.query(`/* executor:observe-overrun */ update executor_attempt_exposures
++            set provider_consumed_cents=$4,updated_at=clock_timestamp(),event_version=event_version+1
++            where workspace_id=$1 and development_run_id=$2 and attempt_number=$3 and state in ('start_committed','reconciliation_required')`, [...key(i), consumed]);
++          requireFact(observed.rowCount === 1); const fresh = await read(client, i); requireFact(fresh); await audit(client, i, fresh!, "observe");
++        }
++        if (row.state === "start_committed") await reconcile(client, i);
++        return denied("recovery_required");
++      }
+       if ((usage && previous.observedUsage && (usage.inputTokens < previous.observedUsage.inputTokens || usage.outputTokens < previous.observedUsage.outputTokens))
+-        || (consumed !== null && (consumed > previous.providerSpendLimitCents || (previous.providerConsumedCents !== null && consumed < previous.providerConsumedCents)))) {
++        || (consumed !== null && previous.providerConsumedCents !== null && consumed < previous.providerConsumedCents)) {
+         if (row.state === "start_committed") await reconcile(client, i);
+         return denied("recovery_required");
+       }
++      // Internal terminal-proposal closure ONLY: observedCostUsdMicros stays null, never zero/final billing.
+       // INSERT precedes release. Deferred FKs and aggregate integrity require ALL four facts
+       // at COMMIT. No success/result escapes if the COMMIT acknowledgement is lost.
+       const inserted = await client.query(`/* executor:outcome-insert */ insert into executor_attempt_results
+diff --git a/lib/executors/executor-current-authority.ts b/lib/executors/executor-current-authority.ts
+index 05dad32..a99c013 100644
+--- a/lib/executors/executor-current-authority.ts
++++ b/lib/executors/executor-current-authority.ts
+@@ -68,7 +68,8 @@ export function deriveExecutorAuthorityFacts(input: unknown): ExecutorAuthorityF
+         completedTaskIds: [...c.admission.completedTaskIds as string[]].sort(compare),
+         activeTaskIds: [...c.admission.activeTaskIds as string[]].sort(compare),
+         repositoryAllowlist: [...c.admission.repositoryAllowlist as string[]].sort(compare),
+-        identity: contract.adapter.identity, capabilities: contract.adapter.capabilities, repository: c.repository }),
++        identity: contract.adapter.identity, capabilities: contract.adapter.capabilities, repository: c.repository,
++        ...(Object.hasOwn(c, "readContextPaths") ? { readContextPaths: [...c.readContextPaths!].sort(compare) } : {}) }),
+       // Separate domain: preserve the historical FULL digest above byte-for-byte.
+       // Stable admission excludes only the intentionally replaceable executor declaration.
+       admissionScopeFingerprint: digest({ policy: "development_task_admission_scope_v1", plan: plan.value,
+@@ -76,6 +77,7 @@ export function deriveExecutorAuthorityFacts(input: unknown): ExecutorAuthorityF
+         ownerApprovalSatisfied: admission.ownerApprovalSatisfied, taskOwnerApprovalGranted: c.admission.taskOwnerApprovalGranted,
+         completedTaskIds: [...c.admission.completedTaskIds as string[]].sort(compare),
+         activeTaskIds: [...c.admission.activeTaskIds as string[]].sort(compare),
+-        repositoryAllowlist: [...c.admission.repositoryAllowlist as string[]].sort(compare), repository: c.repository }) });
++        repositoryAllowlist: [...c.admission.repositoryAllowlist as string[]].sort(compare), repository: c.repository,
++        ...(Object.hasOwn(c, "readContextPaths") ? { readContextPaths: [...c.readContextPaths!].sort(compare) } : {}) }) });
+   } catch { throw Error("invalid_executor_authority_configuration"); }
+ }
+diff --git a/lib/executors/executor-provider-request.ts b/lib/executors/executor-provider-request.ts
+index 12cc039..f20894b 100644
+--- a/lib/executors/executor-provider-request.ts
++++ b/lib/executors/executor-provider-request.ts
+@@ -60,7 +60,8 @@ export function prepareExecutorProviderRequest(policy: unknown, invocationInput:
+     // Compatibility allocation for the existing durable schema, not a universal provider hard cap.
+     // A new provider's financial/rounding guarantees need a separately reviewed prerequisite.
+     if (evidence.limitCents !== Math.floor(maximumExposureUsdMicros / 10000) || evidence.enforcement !== "provider_defense_only"
+-      || typeof evidence.inFlightOverrunPossible !== "boolean") return null;
++      || typeof evidence.inFlightOverrunPossible !== "boolean"
++      || (target.providerId === "openai" && evidence.inFlightOverrunPossible !== true)) return null;
+     return freezeDeep({ providerId: p.providerId, target, baseBody: result.baseBody, body: result.body,
+       baseRequestFingerprint: result.baseRequestFingerprint as string, correlationFingerprint: correlation, requestFingerprint: result.requestFingerprint as string,
+       providerBudgetDefenseEvidence: { limitCents: evidence.limitCents as number, enforcement: "provider_defense_only", inFlightOverrunPossible: evidence.inFlightOverrunPossible } });
+diff --git a/lib/executors/openai-agents-executor.ts b/lib/executors/openai-agents-executor.ts
+index d9045ed..9efd449 100644
+--- a/lib/executors/openai-agents-executor.ts
++++ b/lib/executors/openai-agents-executor.ts
+@@ -55,7 +55,8 @@ function failure(i: NormalizedExecutorInvocation, status: "rejected" | "failed"
+ }
+ /** Bounded supported SSE subset, not a copy of the SDK schema or a PAC-owned agent loop. */
+ async function readTurn(response: Response, target: ExecutorTarget, credential: string, signal: AbortSignal, spendLimitCents: number,
+-  observer: ExecutorProviderIdentityObserver | null, correlationFingerprint: string): Promise<{
++  observer: ExecutorProviderIdentityObserver | null, correlationFingerprint: string,
++  observeSpend?: (consumed: number | null) => Promise<void>): Promise<{
+   terminal: "completed" | "failed" | null; answer: string | null; observedUsage: unknown; budgetExceeded: boolean;
+ }> {
+   if (!response.headers.get("content-type")?.startsWith("text/event-stream") || !response.body) invalid();
+@@ -91,7 +92,9 @@ async function readTurn(response: Response, target: ExecutorTarget, credential:
+         || !Array.isArray(s.required_actions) || s.required_actions.length || !Array.isArray(s.vault_ids) || s.vault_ids.length) invalid();
+       const tool = exactRecord(a.tools[0], ["type", "enabled"]); if (tool.type !== "programmatic_tool_calling" || tool.enabled !== false) invalid();
+       if (observer && exactRecord(s.metadata, ["pac_execution"]).pac_execution !== correlationFingerprint) invalid();
+-      sessionId = identifier(s.id); await acknowledge(); return;
++      sessionId = identifier(s.id); await acknowledge();
++      if (observeSpend) await observeSpend(spend.consumed as number | null);
++      return;
+     }
+     if (!sessionId || e.session_id !== sessionId) invalid();
+     const currentTurn = identifier(e.turn_id); if (turnId && turnId !== currentTurn) invalid(); turnId = currentTurn;
+@@ -238,7 +241,7 @@ export function createDurableOpenAIAgentsTransport(input: {
+   configuration: unknown; invocation: unknown; context: unknown; target: ExecutorTarget;
+   maximumExposureUsdMicros: number; workspaceIdentity: string;
+   store: ReturnType<typeof import("../db/executor-start-store").createPostgresExecutorStartStore>;
+-  startCapability: unknown; authorizeTransmission(): Promise<boolean>;
++  startCapability: unknown; authorizeTransmission(): Promise<boolean>; financialRiskBeforePost?(): Promise<boolean>;
+   credential(): Promise<string> | string; post: ExecutorFetch; timeoutMs: number;
+ }) {
+   let used = false;
+@@ -263,11 +266,17 @@ export function createDurableOpenAIAgentsTransport(input: {
+       if (typeof key !== "string" || !/^[a-zA-Z0-9_-]{16,512}$/u.test(key) || request.body.includes(key)) return await unknown();
+       if (!await input.authorizeTransmission() || !await observer.beforeTransmission(request.requestFingerprint)
+         || !await input.authorizeTransmission()) return await unknown();
++      if (input.financialRiskBeforePost && !await input.financialRiskBeforePost()) return await unknown();
+       const work = async () => {
+         const response = await input.post("https://api.openai.com/v1/agents/sessions", { method: "POST", redirect: "error", signal: controller.signal,
+           headers: { "Content-Type": "application/json", Accept: "text/event-stream", "OpenAI-Beta": "agents=v1", Authorization: `Bearer ${key}` }, body: request.body });
+         if (!response.ok || controller.signal.aborted) { void response.body?.cancel().catch(() => {}); return await unknown(); }
+-        const turn = await readTurn(response, input.target, key, controller.signal, request.spendLimitCents, observer, request.correlationFingerprint);
++        const turn = await readTurn(response, input.target, key, controller.signal, request.spendLimitCents, observer, request.correlationFingerprint, async consumed => {
++          if (consumed === null) return; // No usable observation; never substitute zero.
++          const recorded = await input.store.recordEvidence(input.invocation, { usage: null, providerConsumedCents: consumed });
++          if (recorded.verdict !== "allow") invalid();
++          if (consumed > request.spendLimitCents) { await input.store.markReconciliationRequired(input.invocation); invalid(); }
++        });
+         if (controller.signal.aborted || turn.terminal !== "completed" || turn.answer === null || turn.budgetExceeded) return await unknown();
+         const d = adapter.evaluateResult(invocation, openAIAgentsProposal(JSON.parse(turn.answer), invocation));
+         if (d.verdict !== "allow" || !d.normalizedResult || executorCredentialEcho(d.normalizedResult, key)) return await unknown();
+diff --git a/lib/executors/openai-agents-reconciliation.ts b/lib/executors/openai-agents-reconciliation.ts
+index 39904cf..928d1d9 100644
+--- a/lib/executors/openai-agents-reconciliation.ts
++++ b/lib/executors/openai-agents-reconciliation.ts
+@@ -23,16 +23,18 @@ export type ExecutorReconciliationDecision = Readonly<{
+   verdict: "allow" | "deny"; status: "settled" | "idempotent" | "pending_reconciliation" | "recovery_required" | "unavailable";
+   reason: string | null; normalizedResult: NormalizedExecutorResult | null; resultFingerprint: string | null;
+   startCapability: null; providerCapability: null; automaticRetryAllowed: false; providerMutationAllowed: false;
++  financialObservation?: Readonly<{ requestedLimitCents: number; reportedConsumedCents: number | null; actualBillingUsdMicros: null; overRequestedLimit: boolean }>;
+ }>;
+ type Store = ReturnType<typeof createPostgresExecutorStartStore>;
+-const methods = ["inspectProviderIdentity", "recordProviderSession", "recordProviderTurn", "markProviderIdentityUnknown", "recordDefinitiveOutcomeAndSettle"] as const;
++const methods = ["inspectProviderIdentity", "recordProviderSession", "recordProviderTurn", "markProviderIdentityUnknown", "recordDefinitiveOutcomeAndSettle", "recordEvidence", "markReconciliationRequired"] as const;
+ export function blockedExecutorReconciliation(): ExecutorReconciliationDecision {
+   return decision("unavailable", "executor_live_retrieval_blocked");
+ }
+ function decision(status: ExecutorReconciliationDecision["status"], reason: string | null,
+-  normalizedResult: NormalizedExecutorResult | null = null, resultFingerprint: string | null = null): ExecutorReconciliationDecision {
++  normalizedResult: NormalizedExecutorResult | null = null, resultFingerprint: string | null = null, financialObservation?: ExecutorReconciliationDecision["financialObservation"]): ExecutorReconciliationDecision {
+   return freezeDeep({ verdict: normalizedResult ? "allow" : "deny", status, reason, normalizedResult, resultFingerprint,
+-    startCapability: null, providerCapability: null, automaticRetryAllowed: false, providerMutationAllowed: false });
++    startCapability: null, providerCapability: null, automaticRetryAllowed: false, providerMutationAllowed: false,
++    ...(financialObservation ? { financialObservation } : {}) });
+ }
+ /** Exhaust all pages BEFORE using discoveries or output. No partial-page success/absence proof. */
+ async function allPages(get: (after: string | null) => Promise<RetrievalPage>, maxPages: number, maxCount: number) {
+@@ -65,9 +67,10 @@ function createReconciler(input: unknown) {
+   return Object.freeze({ realDispatch: "blocked" as const, realRetrieval: "blocked" as const,
+     async reconcile(rawInput: unknown): Promise<ExecutorReconciliationDecision> {
+       let raw: unknown, inspected = false;
++      let financialObservation: ExecutorReconciliationDecision["financialObservation"];
+       const held = async (status: "pending_reconciliation" | "recovery_required" | "unavailable", reason: string) => {
+         if (inspected) { try { await store.markProviderIdentityUnknown(raw); } catch { /* full hold, no restart */ } }
+-        return decision(status, reason);
++        return decision(status, reason, null, null, financialObservation);
+       };
+       try {
+         raw = freezeDeep(boundedData(rawInput)); const i = adapter.validateInvocation(raw).normalizedInvocation;
+@@ -94,6 +97,19 @@ function createReconciler(input: unknown) {
+         }
+         const session = validateRetrievedSession(await client.retrieveSession(sessionId), sessionId, p.correlationFingerprint, target.modelId, e.providerSpendLimitCents);
+         if (p.sessionId === null && (await store.recordProviderSession(raw, { ...observation, sessionId })).verdict !== "allow") return held("recovery_required", "provider_identity_conflict");
++        const knownConsumed = session.consumed === null ? e.providerConsumedCents ?? null
++          : e.providerConsumedCents == null ? session.consumed : Math.max(session.consumed, e.providerConsumedCents);
++        financialObservation = { requestedLimitCents: e.providerSpendLimitCents, reportedConsumedCents: knownConsumed,
++          actualBillingUsdMicros: null, overRequestedLimit: knownConsumed !== null && knownConsumed > e.providerSpendLimitCents };
++        // Persist known spend before turn scanning/terminality. Never erase prior usage or a larger reading.
++        if (e.state !== "settled" && session.consumed !== null) {
++          const recorded = await store.recordEvidence(raw, { usage: e.observedUsage ?? null, providerConsumedCents: session.consumed });
++          if (recorded.verdict !== "allow") return held("recovery_required", "provider_spend_observation_conflict");
++        }
++        if (financialObservation.overRequestedLimit) {
++          if (e.state !== "settled") await store.markReconciliationRequired(raw);
++          return held("recovery_required", "provider_budget_overrun");
++        }
+         if (session.status === "requires_action") return held("recovery_required", "provider_action_unexpected");
+         if (session.status === "in_progress") return held("pending_reconciliation", "provider_session_running");
+         if (turnId === null) {
+@@ -143,7 +159,7 @@ function createReconciler(input: unknown) {
+         if (!receipt) return held("recovery_required", "executor_evidence_denied");
+         const settled = await store.recordDefinitiveOutcomeAndSettle(raw, p.requestFingerprint, receipt);
+         if (settled.verdict !== "allow" || !settled.normalizedResult || !settled.resultFingerprint || !["settled", "idempotent"].includes(settled.status)) return held("recovery_required", "executor_settlement_unavailable");
+-        return decision(settled.status as "settled" | "idempotent", null, settled.normalizedResult, settled.resultFingerprint);
++        return decision(settled.status as "settled" | "idempotent", null, settled.normalizedResult, settled.resultFingerprint, financialObservation);
+       } catch { return held("unavailable", "executor_retrieval_unavailable"); }
+     },
+   });
+diff --git a/lib/executors/openai-agents-request.ts b/lib/executors/openai-agents-request.ts
+index ee832c4..2a03166 100644
+--- a/lib/executors/openai-agents-request.ts
++++ b/lib/executors/openai-agents-request.ts
+@@ -23,10 +23,11 @@ function safe(text: string): void {
+ function context(input: unknown, i: NormalizedExecutorInvocation) {
+   const c = exactRecord(boundedData(input), ["files"]);
+   if (!Array.isArray(c.files) || c.files.length > 8) invalid();
++  if (i.readContextPaths && (c.files.length !== i.readContextPaths.length || !i.readContextPaths.length || i.readContextPaths.length > 8 || new Set(i.readContextPaths).size !== i.readContextPaths.length)) invalid();
+   let bytes = 0; const seen = new Set<string>();
+   const files = c.files.map(value => {
+     const f = exactRecord(value, ["path", "content"]), path = safeRepositoryPath(f.path);
+-    if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !i.allowedPaths.some(parent => repositoryPathContains(parent, path))
++    if (seen.has(path) || isSystemForbiddenRepositoryPath(path) || !(i.readContextPaths ? i.readContextPaths.includes(path) : i.allowedPaths.some(parent => repositoryPathContains(parent, path)))
+       || typeof f.content !== "string" || Buffer.byteLength(f.content) > 8192) invalid();
+     seen.add(path); bytes += Buffer.byteLength(f.content); if (bytes > 32768) invalid(); safe(f.content);
+     return { path, content: f.content };
+@@ -40,7 +41,7 @@ function construct(invocation: NormalizedExecutorInvocation, contextInput: unkno
+   if (target.providerId !== "openai" || !Number.isSafeInteger(maximumExposureUsdMicros)
+     || maximumExposureUsdMicros < 10000 || maximumExposureUsdMicros > 1000000000) invalid();
+   const payload = { invocationId: i.invocationId, identity: i.identity, planId: i.planId, taskId: i.taskId, repository: i.repository, attempt: i.attempt,
+-    capability: i.capability, mode: i.mode, task: i.task, allowedPaths: i.allowedPaths, context: context(contextInput, i) };
++    capability: i.capability, mode: i.mode, task: i.task, allowedPaths: i.allowedPaths, ...(i.readContextPaths ? { readContextPaths: i.readContextPaths } : {}), context: context(contextInput, i) };
+   const spendLimitCents = Math.floor(maximumExposureUsdMicros / 10000);
+   const base = { agent: { model: target.modelId, instructions, multi_agent: { enabled: false },
+     tools: [{ type: "programmatic_tool_calling", enabled: false }], text: { format: { type: "text" }, verbosity: "low" } },
+@@ -65,6 +66,6 @@ export function createOpenAIAgentsRequestPolicy() {
+     const r = construct(i, context, target, amount, workspace);
+     return { providerId: "openai", target, baseBody: r.baseBody, body: r.body, baseRequestFingerprint: r.baseRequestFingerprint,
+       correlationFingerprint: r.correlationFingerprint, requestFingerprint: r.requestFingerprint,
+-      providerBudgetDefenseEvidence: { limitCents: r.spendLimitCents, enforcement: "provider_defense_only", inFlightOverrunPossible: false } };
++      providerBudgetDefenseEvidence: { limitCents: r.spendLimitCents, enforcement: "provider_defense_only", inFlightOverrunPossible: true } };
+   });
+ }
+diff --git a/lib/executors/openai-agents-retrieval.ts b/lib/executors/openai-agents-retrieval.ts
+index c92b21c..3fdca7e 100644
+--- a/lib/executors/openai-agents-retrieval.ts
++++ b/lib/executors/openai-agents-retrieval.ts
+@@ -80,8 +80,8 @@ export function validateRetrievedSession(input: Record<string, unknown>, expecte
+   if (tool.type !== "programmatic_tool_calling" || tool.enabled !== false || !Array.isArray(s.required_actions) || s.required_actions.length
+     || !Array.isArray(s.vault_ids) || s.vault_ids.length) retrievalInvalid();
+   const spend = exactRecord(s.spend_control, ["limit", "consumed"]);
+-  if (spend.limit !== cap || !natural(spend.limit) || !(spend.consumed === null || natural(spend.consumed))
+-    || (typeof spend.consumed === "number" && spend.consumed > cap)) retrievalInvalid();
++  // A delayed, rounded-down observation may exceed the requested budget. Preserve it; it is not final billing.
++  if (spend.limit !== cap || !natural(spend.limit) || !(spend.consumed === null || natural(spend.consumed))) retrievalInvalid();
+   const created = stamp(s.created_at), active = stamp(s.last_active_at); if (active < created) retrievalInvalid();
+   sessionError(s.error, s.status);
+   retrievalUsage(s.usage);
+diff --git a/lib/roadmap/development-controller-policy.ts b/lib/roadmap/development-controller-policy.ts
+index 8fa7779..e8ba6ab 100644
+--- a/lib/roadmap/development-controller-policy.ts
++++ b/lib/roadmap/development-controller-policy.ts
+@@ -97,4 +97,4 @@ export function controllerIntent(state: DevelopmentControllerState, runId: strin
+   const run = state.runs.find(r => r.run.id === runId)?.run;
+   return run ? state.attempts.find(a => a.developmentRunId === runId && a.attemptNumber === run.currentAttemptNumber) ?? null : null;
+ }
+-export type ControllerRepository = Readonly<{ repository: ExecutorRepositoryRef; allowedPaths: readonly string[] }>;
++export type ControllerRepository = Readonly<{ repository: ExecutorRepositoryRef; allowedPaths: readonly string[]; readContextPaths?: readonly string[] }>;
+diff --git a/lib/roadmap/development-controller.ts b/lib/roadmap/development-controller.ts
+index 11da9b5..a48921e 100644
+--- a/lib/roadmap/development-controller.ts
++++ b/lib/roadmap/development-controller.ts
+@@ -46,7 +46,7 @@ export function createDevelopmentController(raw: unknown) {
+   if (!readRouting || !prepareContext || !prepare || !start || !observe || !reconcile || !quality || !security || !mode || !["internal_fake", "blocked", "preparation_only", "durable_scoped"].includes(mode.mode as string)) throw Error("invalid_development_controller_configuration");
+   const executionMode = mode.mode;
+   const repository = captureRoadmapData(fields.repository) as ControllerRepository;
+-  if (!repository || !exactOwnData(repository, ["repository", "allowedPaths"]) || !Array.isArray(repository.allowedPaths) || repository.allowedPaths.length < 1 || repository.allowedPaths.length > 64) throw Error("invalid_development_controller_configuration");
++  if (!repository || !(exactOwnData(repository, ["repository", "allowedPaths"]) || exactOwnData(repository, ["repository", "allowedPaths", "readContextPaths"])) || !Array.isArray(repository.allowedPaths) || repository.allowedPaths.length < 1 || repository.allowedPaths.length > 64) throw Error("invalid_development_controller_configuration");
+   const store = createDevelopmentControllerStore({ database, tenant });
+   const approvals = createRoadmapApprovalRequests({ database, tenant });
+   const ownerGates = createControllerOwnerGateRequests({ database, tenant });
+@@ -76,7 +76,8 @@ export function createDevelopmentController(raw: unknown) {
+     if (!selectedCandidate) return null;
+     const configuration: ExecutorAdapterConfiguration = { identity: decision.selectedRoute.executor,
+       capabilities: { tasks: selectedCandidate.capabilities, modes: selectedCandidate.modes, artifacts: selectedCandidate.artifacts },
+-      repository: repository.repository, admission: currentAdmission, developmentRun: run };
++      repository: repository.repository, admission: currentAdmission, developmentRun: run,
++      ...(Object.hasOwn(repository, "readContextPaths") ? { readContextPaths: repository.readContextPaths } : {}) };
+     const invocation: ExecutorInvocationInput = { schemaVersion: 1, invocationId: controllerInvocationId(run.id, run.currentAttemptNumber), identity: configuration.identity,
+       planId: run.planId, taskId: run.taskId, repository: repository.repository, capability: analysis ? "repository_analysis" : "coding", mode: analysis ? "analysis_only" : "patch_proposal",
+       attempt: { developmentRunId: run.id, number: run.currentAttemptNumber, kind: run.currentAttemptNumber === 1 ? "initial" : "corrective" } };
+diff --git a/tests/fixtures/controller-preparation.mts b/tests/fixtures/controller-preparation.mts
+index 744e0f6..396c6d6 100644
+--- a/tests/fixtures/controller-preparation.mts
++++ b/tests/fixtures/controller-preparation.mts
+@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
+ import { randomBytes } from "node:crypto";
+ import { execFileSync } from "node:child_process";
+ import { chmod, lstat, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
+-import { join } from "node:path";
++import { join, dirname } from "node:path";
+ import { tmpdir } from "node:os";
+ import type { LiveDatabase } from "../pg/helpers/live-pg";
+ import type { ControllerPreparationGrant } from "../../lib/composition/controller-preparation-grant";
+@@ -19,16 +19,18 @@ const runtime = await import(new URL("../../lib/composition/controller-preparati
+ /** Synthetic authorization in a throwaway DB/repository only. No internal_fake ports,
+  * direct intent/run inserts, manually approved plan status or real external calls.
+  */
+-export async function controllerPreparationFixture(db: LiveDatabase, label: string) {
++export async function controllerPreparationFixture(db: LiveDatabase, label: string, scope?: { readFiles: Readonly<Record<string, string>>; writePaths: readonly string[] }) {
+   const scratch = await realpath(await mkdtemp(join(tmpdir(), "pac-controller-prep-"))), root = join(scratch, "repository");
+   await mkdir(root, { mode: 0o700 });
+   const gitAt = (cwd: string, ...args: string[]) => execFileSync("/usr/bin/git", ["-c", "core.hooksPath=/dev/null", ...args], { cwd, encoding: "utf8",
+     env: { NODE_ENV: "test", PATH: "/usr/bin:/bin", LC_ALL: "C", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null", GIT_TERMINAL_PROMPT: "0" } }).trim();
+   gitAt(root, "init", "--quiet"); await chmod(join(root, ".git"), 0o700);
+-  await mkdir(join(root, "src")); await writeFile(join(root, "src/a.ts"), "export const factualContext = 7;\n");
+-  gitAt(root, "add", "--", "src/a.ts"); gitAt(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@pac.test", "commit", "--quiet", "-m", "synthetic baseline");
++  const readFiles = scope?.readFiles ?? { "src/a.ts": "export const factualContext = 7;\n" };
++  const writePaths = scope?.writePaths ?? ["src/a.ts"];
++  for (const [path, content] of Object.entries(readFiles)) { await mkdir(dirname(join(root, path)), { recursive: true }); await writeFile(join(root, path), content); }
++  gitAt(root, "add", "--", ...Object.keys(readFiles)); gitAt(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@pac.test", "commit", "--quiet", "-m", "synthetic baseline");
+   const baseline = gitAt(root, "rev-parse", "HEAD"), f = await roadmapFixture(db, label), task = await f.task("pilot", "feature", false);
+-  const plan = roadmapPlan(); plan.tasks[0].allowedPaths = ["src/a.ts"];
++  const plan = roadmapPlan(); plan.tasks[0].allowedPaths = [...writePaths];
+   assert.equal((await f.planWriter.saveDraftRevision({ idempotencyKey: `prep-${label}-plan-000`, taskId: task.taskId, plan })).status, "created");
+   const subject = String(BigInt(`0x${randomBytes(6).toString("hex")}`));
+   await db.admin.query("insert into auth_identities(user_id,provider,provider_subject,status) values($1,'github',$2,'active')", [f.ownerId, subject]);
+@@ -41,7 +43,7 @@ export async function controllerPreparationFixture(db: LiveDatabase, label: stri
+   const never = async () => { throw Error("no external port in fixture bootstrap"); };
+   // The original BLOCKED Controller only requests approval; it cannot prepare/execute.
+   const blocked = controllerCore.createDevelopmentController({ database: f.database, tenant: f.tenant,
+-    repository: { repository: { id: "repo-a", baseline }, allowedPaths: ["src/a.ts"] }, routingSource: { read: () => null }, contextSource: { prepare: () => null },
++    repository: { repository: { id: "repo-a", baseline }, allowedPaths: writePaths }, routingSource: { read: () => null }, contextSource: { prepare: () => null },
+     executorPort: { mode: "blocked", prepare: () => null, start: never, observe: never, reconcile: never }, qualityPort: { run: never }, securityPort: { run: never } });
+   let approvalTaskVersion = 0;
+   for (let i = 0; i < 5; i++) {
+@@ -59,7 +61,7 @@ export async function controllerPreparationFixture(db: LiveDatabase, label: stri
+     developmentTaskId: "step-1", planId: approved.planId, planRevision: approved.revision, planFingerprint: approved.executionFingerprint, approvalRequestId: binding.approval_request_id, approvalTaskVersion,
+     repositoryUrl: "https://github.com/pac/example", repositoryRevision: 0, baseline,
+     repository: { workspaceId: f.domain, projectId: "project-a", repositoryId: "repo-a", root, commonDirectory: join(root, ".git"), rootIdentity: await fileIdentity(root), commonIdentity: await fileIdentity(join(root, ".git")), protectedBranches: ["main"] },
+-    readPaths: ["src/a.ts"], writePaths: ["src/a.ts"], routing: { candidates: [candidate()], policy: requirement().policy },
++    readPaths: Object.keys(readFiles), writePaths: [...writePaths], routing: { candidates: [candidate()], policy: requirement().policy },
+     target: { providerId: "openai", modelId: "explicit-test-model", accountId: "account-a" }, financialPolicy: { maximumExposureUsdMicros: 10000, totalExposureUsdMicros: 1000000, reservationTtlMs: 60000 } };
+   const storageDirectory = join(scratch, "records"), sandboxRoot = join(scratch, "worktrees"); await mkdir(storageDirectory, { mode: 0o700 }); await mkdir(sandboxRoot, { mode: 0o700 });
+   let installed: unknown = grant;
+diff --git a/tests/fixtures/controller-recovery.mts b/tests/fixtures/controller-recovery.mts
+index da41b7e..2459a9e 100644
+--- a/tests/fixtures/controller-recovery.mts
++++ b/tests/fixtures/controller-recovery.mts
+@@ -7,6 +7,7 @@ import { controllerPreparationFixture } from "./controller-preparation.mts";
+ import { fakeEvents } from "./executor-provider-identity.mts";
+ // @ts-expect-error Direct Node TypeScript requires extension.
+ import { savedSession, savedTurn, savedPage, savedAnswer } from "./executor-provider-reconciliation.mts";
++const financial = await import(new URL("../../lib/composition/controller-financial-risk-consent.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-financial-risk-consent");
+ const liveCore = await import(new URL("../../lib/composition/controller-executor.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor");
+ const recovery = await import(new URL("../../lib/composition/controller-executor-recovery.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor-recovery");
+ const hash = await import(new URL("../../lib/roadmap/roadmap-contract.ts", import.meta.url).href) as typeof import("../../lib/roadmap/roadmap-contract");
+@@ -34,8 +35,11 @@ export async function controllerRecoveryFixture(db: LiveDatabase, label: string,
+   const expiresAt = Date.now() + (options.shortConsent ? 10000 : 50000);
+   const approved = await runtime.authorizeTransmission({ commandId: "original-transmission", receiptFingerprint: hash.roadmapFingerprint(receipt), requestFingerprint: receipt.requestFingerprint,
+     maximumExposureUsdMicros: 10000, transmission: true, egress: true, expiresAt }, f.session); assert.equal(approved.status, "authorized"); assert.ok("authorizationId" in approved);
++  // Explicit synthetic Owner decision for the NEW original-start contract; GET-only recovery is unchanged.
++  const risk = await runtime.approveFinancialRisk({ commandId:"original-financial-risk",requestFingerprint:receipt.requestFingerprint,expiresAt,acknowledgements:financial.financialRiskAcknowledgements },f.session);
++  assert.equal(risk.status,"approved");assert.ok("consentId" in risk);
+   const state = await runtime.inspect(f.base, f.session); assert.ok("state" in state && state.state);
+-  await runtime.advanceExecution({ authorizationId: approved.authorizationId, command: { ...f.base, commandId: "original-start", expectedVersion: state.state.taskVersion, expectedControllerRevision: state.state.controllerRevision } }, f.session);
++  await runtime.advanceExecution({ authorizationId: approved.authorizationId, financialConsentId:risk.consentId, command: { ...f.base, commandId: "original-start", expectedVersion: state.state.taskVersion, expectedControllerRevision: state.state.controllerRevision } }, f.session);
+   if (!options.unknownIdentity && !options.startLoss) {
+     const known = await db.admin.query("select session_id,turn_id from executor_provider_executions where workspace_id=$1", [f.workspaceId]);
+     assert.equal(known.rowCount, 1, "fixture must start before its consent expires");
+diff --git a/tests/fixtures/executor-provider-reconciliation.mts b/tests/fixtures/executor-provider-reconciliation.mts
+index 8f99ae0..d1db6aa 100644
+--- a/tests/fixtures/executor-provider-reconciliation.mts
++++ b/tests/fixtures/executor-provider-reconciliation.mts
+@@ -70,10 +70,15 @@ export function memoryReconciler(options: { session?: string | null; turn?: stri
+     turnId: options.turn === undefined ? "turn_a" : options.turn, identityState: "turn_observed", recoveryRequired: false, createdAt: 1, updatedAt: 2 };
+   const e = { projectId: "project-a", attempt: i.attempt, identity: i.identity, invocationId: i.invocationId, planId: i.planId, taskId: i.taskId,
+     repository: i.repository, capability: i.capability, mode: i.mode, target: executorTarget(), requestFingerprint: fingerprint,
+-    state: "reconciliation_required", startedAt: 1, providerSpendLimitCents: 1 };
++    state: "reconciliation_required", startedAt: 1, providerSpendLimitCents: 1, providerConsumedCents: null as number | null, observedUsage: null as unknown };
+   const observation = () => ({ verdict: "allow", status: "observed", providerIdentity: structuredClone(p), snapshot: structuredClone(e), startCapability: null, providerCapability: null });
+   const store = {
+     inspectProviderIdentity: async () => observation(),
++    recordEvidence: async (_raw: unknown, input: { usage: unknown; providerConsumedCents: number | null }) => {
++      if (e.providerConsumedCents !== null && (input.providerConsumedCents === null || input.providerConsumedCents < e.providerConsumedCents)) return { verdict: "deny" };
++      e.providerConsumedCents = input.providerConsumedCents; e.observedUsage = input.usage; return { verdict: "allow" };
++    },
++    markReconciliationRequired: async () => ({ verdict: "allow" }),
+     markProviderIdentityUnknown: async () => { marks++; p.recoveryRequired = true; return { verdict: "deny" }; },
+     recordProviderSession: async (_raw: unknown, input: { sessionId: string }) => { p.sessionId = input.sessionId; return observation(); },
+     recordProviderTurn: async (_raw: unknown, input: { turnId: string }) => { p.turnId = input.turnId; return observation(); },
+diff --git a/tests/pg/controller-executor-e2e.test.mts b/tests/pg/controller-executor-e2e.test.mts
+index 4327f87..e4812ed 100644
+--- a/tests/pg/controller-executor-e2e.test.mts
++++ b/tests/pg/controller-executor-e2e.test.mts
+@@ -10,14 +10,18 @@ import { savedSession, savedTurn, savedPage, savedAnswer } from "../fixtures/exe
+ const live = await import(new URL("./helpers/live-pg.ts", import.meta.url).href) as typeof import("./helpers/live-pg");
+ const core = await import(new URL("../../lib/composition/controller-executor.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-executor");
+ const hash = await import(new URL("../../lib/roadmap/roadmap-contract.ts", import.meta.url).href) as typeof import("../../lib/roadmap/roadmap-contract");
++const financial = await import(new URL("../../lib/composition/controller-financial-risk-consent.ts", import.meta.url).href) as typeof import("../../lib/composition/controller-financial-risk-consent");
+ const db = await live.useLiveDatabase("controller_exec_e2e");
+-async function setup(label: string, options: { unknown?: boolean; revokeAtCredential?: boolean; loss?: boolean; reconcile?: boolean; echo?: boolean; timeout?: boolean } = {}) {
++async function setup(label: string, options: { unknown?: boolean; revokeAtCredential?: boolean; loss?: boolean; reconcile?: boolean; echo?: boolean; timeout?: boolean; registryRace?:boolean; riskStartFail?:boolean; riskAckLoss?: "approval" | "start" | "post" } = {}) {
+   const f = await controllerPreparationFixture(db, label.toLowerCase()); let calls = 0, credentials = 0, lost = false, transmittedBody = "", gets = 0;
+-  const database: WorkflowRuntimeDatabase = options.loss ? { async connect() { const c = await f.database.connect(); return {
+-    async query<Row extends Record<string, unknown> = Record<string, unknown>>(sql: string, values?: readonly unknown[]) { const r = await c.query<Row>(sql, values);
++  let riskLossArmed=false,riskLossDone=false,registryChanged=false;
++  const database: WorkflowRuntimeDatabase = options.loss || options.riskAckLoss || options.riskStartFail ? { async connect() { const c = await f.database.connect(); return {
++    async query<Row extends Record<string, unknown> = Record<string, unknown>>(sql: string, values?: readonly unknown[]) { if(options.riskStartFail && sql.includes("executor:start */"))throw Object.assign(Error("synthetic start rollback"),{code:"40001"}); const r = await c.query<Row>(sql, values);
+       if (options.loss && sql.includes("executor:start */")) lost = true;
++      if (!riskLossDone && (options.riskAckLoss === "approval" && sql.includes("development_financial_residual_risk") || options.riskAckLoss === "start" && sql.includes("executor:start */") || options.riskAckLoss === "post" && typeof values?.[1] === "string" && values[1].startsWith("fr-post-"))) riskLossArmed=true;
++      if (sql.replace(/\/\*[\s\S]*?\*\//gu, "").trim().toLowerCase() === "commit" && riskLossArmed && !riskLossDone) {riskLossDone=true;throw Error("synthetic risk lost acknowledgement");}
+       if (sql.replace(/\/\*[\s\S]*?\*\//gu, "").trim().toLowerCase() === "commit" && lost) { lost = false; throw Error("synthetic lost acknowledgement"); } return r; }, release: destroy => c.release(destroy) }; } } : f.database;
+-  const io = { timeoutMs: options.timeout ? 20 : 5000, credential() { credentials++; if (options.revokeAtCredential) f.install(null); return "synthetic-only-never-live-credential"; },
++  const io = { timeoutMs: options.timeout ? 20 : 5000, async credential() { credentials++; if(options.registryRace){await db.admin.query("update projects set repository_revision=repository_revision+1 where workspace_id=$1 and project_key=$2",[f.workspaceId,f.grant.projectId]);registryChanged=true;} if (options.revokeAtCredential) f.install(null); return "synthetic-only-never-live-credential"; },
+     async post(_url: string, init: { body: string }) {
+       calls++; transmittedBody = init.body; if (options.timeout) return new Promise<Response>(() => {}); if (options.unknown) throw Error("synthetic timeout");
+       const events = fakeEvents(`ce-${f.workspaceId}`);
+@@ -42,13 +46,16 @@ async function setup(label: string, options: { unknown?: boolean; revokeAtCreden
+   assert.ok("requestFingerprint" in receipt);
+   const approval = { commandId: "explicit-owner-consent", receiptFingerprint: hash.roadmapFingerprint(receipt), requestFingerprint: receipt.requestFingerprint,
+     maximumExposureUsdMicros: f.grant.financialPolicy.maximumExposureUsdMicros, transmission: true, egress: true, expiresAt: Date.now() + 50000 };
+-  const authorize = async () => { const a = await runtime.authorizeTransmission(approval, f.session); assert.equal(a.status, "authorized"); assert.ok("authorizationId" in a); return a.authorizationId; };
++  let financialConsentId = "missing";
++  const riskApproval = { commandId:"explicit-owner-financial-risk",requestFingerprint:receipt.requestFingerprint,expiresAt:Date.now()+50000,acknowledgements:financial.financialRiskAcknowledgements };
++  const authorizeRisk = async () => { const r=await runtime.approveFinancialRisk(riskApproval,f.session);assert.equal(r.status,"approved");assert.ok("consentId" in r);financialConsentId=r.consentId;return financialConsentId; };
++  const authorize = async () => { await authorizeRisk(); const a = await runtime.authorizeTransmission(approval, f.session); assert.equal(a.status, "authorized"); assert.ok("authorizationId" in a); return a.authorizationId; };
+   async function tick(authorizationId: string, commandId = "actual-controller-start") {
+     const s = await runtime.inspect(f.base, f.session); assert.ok("state" in s && s.state);
+-    return runtime.advanceExecution({ authorizationId, command: { ...f.base, commandId, expectedVersion: s.state.taskVersion, expectedControllerRevision: s.state.controllerRevision } }, f.session);
++    return runtime.advanceExecution({ authorizationId, financialConsentId, command: { ...f.base, commandId, expectedVersion: s.state.taskVersion, expectedControllerRevision: s.state.controllerRevision } }, f.session);
+   }
+   const exposure = async () => (await db.admin.query("select e.state,b.held_exposure_usd_micros::text from executor_attempt_exposures e join executor_exposure_budgets b using(workspace_id) where e.workspace_id=$1", [f.workspaceId])).rows;
+-  return { ...f, runtime, request, receipt, approval, authorize, tick, exposure, io, calls: () => calls, credentials: () => credentials, gets: () => gets };
++  return { ...f, runtime, request, receipt, approval, riskApproval, authorizeRisk, riskId:()=>financialConsentId, registryChanged:()=>registryChanged, authorize, tick, exposure, io, calls: () => calls, credentials: () => credentials, gets: () => gets };
+ }
+ test("original Controller → durable finance/start → production SSE parser/identity → settled result → terminal/cleanup", async () => {
+   const f = await setup("ce-success"); try {
+@@ -127,3 +134,126 @@ test("escaped credential in nested SSE proposal cannot settle or appear in audit
+     assert.ok(!JSON.stringify(rows.rows).includes("synthetic-only-never-live-credential"));
+   } finally { await f.dispose(); }
+ });
++
++for (const kind of ["missing","revoked","request","owner","policy","audit","extra-audit","request-row","decision","journal"] as const) test(`financial risk consent denies ${kind} independently of transmission`,async()=>{
++  const f=await setup(`fr-${kind}`);try {
++    const before=await f.runtime.inspect(f.base,f.session);assert.ok("state" in before&&before.state);
++    const a=await f.runtime.authorizeTransmission(f.approval,f.session);assert.ok("authorizationId" in a);
++    if(kind!=="missing")await f.authorizeRisk();
++    if(kind==="revoked")assert.equal((await f.runtime.revokeFinancialRisk({consentId:f.riskId()},f.session)).status,"revoked");
++    if(kind==="request")assert.equal((await f.runtime.approveFinancialRisk({...f.riskApproval,requestFingerprint:"f".repeat(64)},f.session)).status,"blocked");
++    if(kind==="owner")await db.admin.query("update users set status='disabled' where id=$1",[f.grant.ownerId]);
++    if(kind==="policy")f.install({...f.grant,financialPolicy:{...f.grant.financialPolicy,totalExposureUsdMicros:f.grant.financialPolicy.totalExposureUsdMicros+10000}});
++    if(kind==="audit")await db.admin.query("delete from audit_events where workspace_id=$1 and event_type='development.financial_risk_approved'",[f.workspaceId]);
++    if(kind==="extra-audit")await db.admin.query("insert into audit_events(workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata) select workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata from audit_events where workspace_id=$1 and event_type='development.financial_risk_approved'",[f.workspaceId]);
++    if(kind==="request-row")await db.admin.query("update approval_requests set original_payload='{}'::jsonb where workspace_id=$1 and action_type='development_financial_residual_risk'",[f.workspaceId]);
++    if(kind==="decision")await db.admin.query("update approval_decisions set reason='tampered' where workspace_id=$1 and approval_request_id in(select id from approval_requests where workspace_id=$1 and action_type='development_financial_residual_risk')",[f.workspaceId]);
++    if(kind==="journal")await assert.rejects(db.admin.query("update roadmap_owner_commands set result='{}'::jsonb where workspace_id=$1 and command_id=$2",[f.workspaceId,f.riskId()]));
++    if(kind==="request")await f.runtime.revokeFinancialRisk({consentId:f.riskId()},f.session); // forged request did not replace the exact consent
++    if(kind==="owner")assert.equal((await f.runtime.advanceExecution({authorizationId:a.authorizationId,financialConsentId:f.riskId(),command:{...f.base,commandId:"revoked-owner-start",expectedVersion:before.state.taskVersion,expectedControllerRevision:before.state.controllerRevision}},f.session)).status,"blocked");else await f.tick(a.authorizationId);assert.equal(f.calls(),kind==="journal"?1:0);
++    if(kind!=="journal")assert.equal((await f.exposure()).length,0);
++  }finally{await f.dispose();}
++});
++test("financial exact concurrent approval and duplicate ticks yield one decision and one simulated POST",async()=>{
++ const f=await setup("fr-concurrent");try{
++  const decisions=await Promise.all([f.runtime.approveFinancialRisk(f.riskApproval,f.session),f.runtime.approveFinancialRisk(f.riskApproval,f.session)]);
++  assert.ok(decisions.every(d=>d.status==="approved"));assert.deepEqual(decisions[0],decisions[1]);
++  const id=await f.authorize();await Promise.all([f.tick(id,"risk-race-a"),f.tick(id,"risk-race-b")]);await f.tick(id,"risk-duplicate");assert.equal(f.calls(),1);
++  assert.equal((await db.admin.query("select count(*)::int n from approval_requests where workspace_id=$1 and action_type='development_financial_residual_risk'",[f.workspaceId])).rows[0].n,1);
++  assert.equal((await db.admin.query("select count(*)::int n from roadmap_owner_commands where workspace_id=$1 and command_id like 'fr-consume-%'",[f.workspaceId])).rows[0].n,1);
++  assert.equal((await db.admin.query("select count(*)::int n from roadmap_owner_commands where workspace_id=$1 and command_id like 'fr-post-%'",[f.workspaceId])).rows[0].n,1);
++ }finally{await f.dispose();}
++});
++for(const kind of ["expired","too-long","missing-ack","false-ack","foreign-session"] as const)test(`financial separate Owner decision rejects ${kind}`,async()=>{
++ const f=await setup(`fr-ack-${kind}`);try{
++  const input={...f.riskApproval,...(kind==="expired"?{expiresAt:Date.now()-1}:kind==="too-long"?{expiresAt:Date.now()+120000}:kind==="missing-ack"?{acknowledgements:{}}:kind==="false-ack"?{acknowledgements:{...financial.financialRiskAcknowledgements,actualChargesMayExceedSessionLimit:false}}:{})};
++  assert.equal((await f.runtime.approveFinancialRisk(input,kind==="foreign-session"?{}:f.session)).status,"blocked");assert.equal(f.calls(),0);
++  assert.equal((await db.admin.query("select count(*)::int n from approval_requests where workspace_id=$1 and action_type='development_financial_residual_risk'",[f.workspaceId])).rows[0].n,0);
++ }finally{await f.dispose();}
++});
++
++for(const kind of ["account","model","project"] as const)test(`financial approval cannot transfer to changed ${kind}`,async()=>{
++ const f=await setup(`fr-target-${kind}`);try{const id=await f.authorize();const before=await f.runtime.inspect(f.base,f.session);assert.ok("state" in before&&before.state);
++  f.install({...f.grant,...(kind==="project"?{projectId:"foreign-project"}:{target:{...f.grant.target,...(kind==="account"?{accountId:"foreign-account"}:{modelId:"foreign-model"})}})});
++  assert.equal((await f.runtime.advanceExecution({authorizationId:id,financialConsentId:f.riskId(),command:{...f.base,commandId:"changed-target-start",expectedVersion:before.state.taskVersion,expectedControllerRevision:before.state.controllerRevision}},f.session)).status,"blocked");assert.equal(f.calls(),0);assert.equal((await f.exposure()).length,0);
++ }finally{await f.dispose();}
++});
++test("financial expired recorded consent denies without reservation",async()=>{
++ const f=await setup("fr-expired-recorded");try{
++  const a=await f.runtime.authorizeTransmission(f.approval,f.session);assert.ok("authorizationId" in a);
++  const r=await f.runtime.approveFinancialRisk({...f.riskApproval,expiresAt:Date.now()+1000},f.session);assert.ok("consentId" in r);
++  await new Promise(resolve=>setTimeout(resolve,1100));const state=await f.runtime.inspect(f.base,f.session);assert.ok("state" in state&&state.state);
++  await f.runtime.advanceExecution({authorizationId:a.authorizationId,financialConsentId:r.consentId,command:{...f.base,commandId:"expired-financial-start",expectedVersion:state.state.taskVersion,expectedControllerRevision:state.state.controllerRevision}},f.session);
++  assert.equal(f.calls(),0);assert.equal((await f.exposure()).length,0);
++ }finally{await f.dispose();}
++});
++for(const stage of ["approval","start","post"] as const)test(`financial lost ${stage} ACK survives restart without another decision or POST`,async()=>{
++ const f=await setup(`fr-lost-${stage}`,{riskAckLoss:stage});try{
++  if(stage==="approval")assert.equal((await f.runtime.approveFinancialRisk(f.riskApproval,f.session)).status,"blocked");
++  const id=await f.authorize();await f.tick(id);await f.tick(id,"risk-lost-replay");assert.equal(f.calls(),stage==="approval"?1:0);
++  const restarted=core.createControllerExecutorRuntime(f.settings,f.io);assert.equal((await restarted.advanceExecution({authorizationId:id,financialConsentId:f.riskId(),command:{}},f.session)).status,"blocked");
++  if(stage!=="approval"){const rows=await f.exposure();assert.equal(rows[0].held_exposure_usd_micros,"10000");assert.notEqual(rows[0].state,"settled");}
++  assert.equal((await db.admin.query("select count(*)::int n from approval_requests where workspace_id=$1 and action_type='development_financial_residual_risk'",[f.workspaceId])).rows[0].n,1);
++ }finally{await f.dispose();}
++});
++
++test("financial and transmission consume roll back atomically with failed durable START",async()=>{
++ const f=await setup("fr-start-rollback",{riskStartFail:true});try{const id=await f.authorize();await f.tick(id);assert.equal(f.calls(),0);
++ const r=await db.admin.query("select count(*)::int n from roadmap_owner_commands where workspace_id=$1 and (command_id like 'fr-consume-%' or command_id like 'ce-consume-%' or command_id like 'fr-post-%')",[f.workspaceId]);assert.equal(r.rows[0].n,0);
++ assert.equal((await f.exposure())[0].held_exposure_usd_micros,"10000");
++ }finally{await f.dispose();}
++});
++test("financial revoke queued ahead of START on existing durable project guard wins",async()=>{
++ const f=await setup("fr-revoke-race");let locked=false;try{const id=await f.authorize();
++ await db.admin.query("begin");locked=true;await db.admin.query("select project_key from roadmap_project_guards where workspace_id=$1 and project_key=$2 for update",[f.workspaceId,f.grant.projectId]);
++ const revoking=f.runtime.revokeFinancialRisk({consentId:f.riskId()},f.session);
++ const wait=async(n:number)=>{const end=Date.now()+5000;while(Date.now()<end){await db.admin.query("select pg_stat_clear_snapshot()");const r=await db.admin.query("select count(*)::int n from pg_stat_activity where datname=current_database() and wait_event_type='Lock' and query like '/* roadmap:project-guard */%' ");if(r.rows[0].n>=n)return;await new Promise(r=>setTimeout(r,10));}assert.fail("required operations did not wait on project guard");};
++ await wait(1);const starting=f.tick(id);await wait(2);await db.admin.query("commit");locked=false;
++ assert.equal((await revoking).status,"revoked");await starting;assert.equal(f.calls(),0);assert.equal((await f.exposure()).length,0);
++ }finally{if(locked)await db.admin.query("rollback");await f.dispose();}
++});
++
++test("financial consent never substitutes for missing transmission approval",async()=>{
++ const f=await setup("fr-without-transmission");try{await f.authorizeRisk();await f.tick("missing-transmission");assert.equal(f.calls(),0);assert.equal((await f.exposure()).length,0);}finally{await f.dispose();}
++});
++test("risk-approved fake overrun remains durable and cannot be erased by revocation or cleanup",async()=>{
++ const f=await setup("fr-approved-overrun");try{const original=f.io.post;f.io.post=async(url,init)=>{const r=await original(url,init);return new Response((await r.text()).replace('"consumed":null','"consumed":2'),{headers:{"content-type":"text/event-stream"}});};
++ const id=await f.authorize();await f.tick(id);assert.equal(f.calls(),1);
++ const row=(await db.admin.query("select provider_consumed_cents::int,maximum_exposure_usd_micros::int from executor_attempt_exposures where workspace_id=$1",[f.workspaceId])).rows[0];assert.equal(row.provider_consumed_cents,2);assert.equal(row.maximum_exposure_usd_micros,10000);
++ assert.equal((await f.exposure())[0].held_exposure_usd_micros,"10000");assert.equal((await f.runtime.revokeFinancialRisk({consentId:f.riskId()},f.session)).status,"revoked");
++ await f.tick(id,"risk-overrun-retry");assert.equal(f.calls(),1);assert.equal((await f.runtime.cleanup({},f.session)).status,"blocked");assert.equal((await f.exposure())[0].held_exposure_usd_micros,"10000");
++ }finally{await f.dispose();}
++});
++
++test("financial revocation after durable start but before POST retains exposure and denies transmission",async()=>{
++ const f=await setup("fr-final-fence");try{const id=await f.authorize();const old=f.io.credential;
++ f.io.credential=async()=>{const k=await old();assert.equal((await f.runtime.revokeFinancialRisk({consentId:f.riskId()},f.session)).status,"revoked");return k;};
++ await f.tick(id);assert.equal(f.calls(),0);assert.equal((await f.exposure())[0].held_exposure_usd_micros,"10000");
++ const counts=await db.admin.query("select count(*) filter(where command_id like 'fr-consume-%')::int consumed,count(*) filter(where command_id like 'fr-post-%')::int posted from roadmap_owner_commands where workspace_id=$1",[f.workspaceId]);assert.equal(counts.rows[0].consumed,1);assert.equal(counts.rows[0].posted,0);
++ await f.tick(id,"revoked-after-start-retry");assert.equal(f.calls(),0);assert.equal((await f.runtime.cleanup({},f.session)).status,"blocked");
++ }finally{await f.dispose();}
++});
++
++test("concurrent differing financial decisions cannot create a second consent for one attempt",async()=>{
++ const f=await setup("fr-conflicting-approval");try{
++  const r=await Promise.all([f.runtime.approveFinancialRisk(f.riskApproval,f.session),f.runtime.approveFinancialRisk({...f.riskApproval,commandId:"changed-risk-command"},f.session)]);
++  assert.equal(r.filter(v=>v.status==="approved").length,1);assert.equal(r.filter(v=>v.status==="blocked").length,1);
++  assert.equal((await db.admin.query("select count(*)::int n from approval_requests where workspace_id=$1 and action_type='development_financial_residual_risk'",[f.workspaceId])).rows[0].n,1);assert.equal(f.calls(),0);
++ }finally{await f.dispose();}
++});
++
++test("registered repository revision changed before IO denies transmission",async()=>{
++ const f=await setup("fr-registry-fence",{registryRace:true});try{const id=await f.authorize();await f.tick(id);
++ assert.equal(f.registryChanged(),true,"registry change must actually commit before IO");assert.equal(f.calls(),0);
++ assert.equal((await f.exposure())[0].held_exposure_usd_micros,"10000");
++ const count=await db.admin.query("select count(*)::int n from roadmap_owner_commands where workspace_id=$1 and command_id like 'fr-post-%'",[f.workspaceId]);assert.equal(count.rows[0].n,0);
++ }finally{await f.dispose();}
++});
++
++test("orphan final POST audit is rejected before transmission and preserves unresolved hold",async()=>{
++ const f=await setup("fr-orphan-post-audit");try{const id=await f.authorize();const old=f.io.credential;
++ f.io.credential=async()=>{const key=await old();const inserted=await db.admin.query("insert into audit_events(workspace_id,actor_user_id,event_type,entity_type,entity_id,metadata) select workspace_id,approved_by,'development.financial_risk_post_fenced','approval_request',id,$2::jsonb from approval_requests where workspace_id=$1 and action_type='development_financial_residual_risk'",[f.workspaceId,JSON.stringify({consentId:f.riskId(),forged:true})]);assert.equal(inserted.rowCount,1);return key;};
++ await f.tick(id);assert.equal(f.calls(),0);assert.equal((await f.exposure())[0].held_exposure_usd_micros,"10000");
++ const count=await db.admin.query("select count(*)::int n from roadmap_owner_commands where workspace_id=$1 and command_id like 'fr-post-%'",[f.workspaceId]);assert.equal(count.rows[0].n,0);
++ }finally{await f.dispose();}
++});
+diff --git a/tests/pg/executor-outcome.test.mts b/tests/pg/executor-outcome.test.mts
+index 98b37ed..edbfdc0 100644
+--- a/tests/pg/executor-outcome.test.mts
++++ b/tests/pg/executor-outcome.test.mts
+@@ -316,3 +316,18 @@ test("PG complete outcome suite has no deadlocks and aggregate equals active hel
+   const r = await db.admin.query("select b.held_exposure_usd_micros::text as held,(select coalesce(sum(e.maximum_exposure_usd_micros),0)::text from executor_attempt_exposures e where e.workspace_id=b.workspace_id and e.state not in ('cancelled','settled')) as actual from executor_exposure_budgets b");
+   for (const row of r.rows) assert.equal(row.held, row.actual);
+ });
++
++test("PG terminal overrun is durably observed without result settlement or increasing authorization", async () => {
++  const v = await started("financial-terminal-overrun"), before = await facts("financial-terminal-overrun");
++  const result = await settle(v, "succeeded", undefined, { providerConsumedCents: 2 });
++  assert.equal(result.verdict, "deny");
++  const snapshot = await v.s.inspect(v.raw);
++  assert.equal(snapshot.snapshot?.providerConsumedCents, 2);
++  assert.equal(snapshot.snapshot?.observedCostUsdMicros, null);
++  assert.equal(snapshot.snapshot?.heldExposureUsdMicros, 10000);
++  const f = await facts("financial-terminal-overrun");
++  assert.equal(f.results.length, 0); assert.equal(f.settles, 0); assert.equal(f.held, before.held);
++  const again = await setup("financial-terminal-overrun");
++  assert.equal((await again.s.inspect(again.raw)).snapshot?.providerConsumedCents, 2);
++  assert.equal((await again.s.commitProviderStart(again.raw, v.fp)).startCapability, null);
++});
+diff --git a/tests/pg/executor-provider-reconciliation.test.mts b/tests/pg/executor-provider-reconciliation.test.mts
+index 1c6433a..45cd205 100644
+--- a/tests/pg/executor-provider-reconciliation.test.mts
++++ b/tests/pg/executor-provider-reconciliation.test.mts
+@@ -223,3 +223,29 @@ for (const kind of ["cursor-loop", "missing-cursor", "oversized-cursor", "duplic
+   const d = await f.create().reconcile(f.raw); assertHeld(d); await held(f);
+   assert.doesNotMatch(JSON.stringify(d), /private-input-canary/u); assert.ok(f.state.calls.every(c => c.method === "GET"));
+ });
++
++test("financial G3: above-limit observation survives restart without increasing allocation or another POST", async () => {
++  const f = await started("g3-overrun"); f.state.session.spend_control.consumed = 3; f.state.session.status = "in_progress";
++  const first = await f.create().reconcile(f.raw); assertHeld(first); assert.equal(first.reason, "provider_budget_overrun");
++  let snapshot = (await f.store.inspect(f.raw)).snapshot!; assert.equal(snapshot.providerConsumedCents, 3); assert.equal(snapshot.providerSpendLimitCents, 1);
++  assert.equal(snapshot.maximumExposureUsdMicros, 10000); assert.equal(snapshot.heldExposureUsdMicros, 10000); assert.equal(snapshot.observedCostUsdMicros, null);
++  const restarted = durable.createPostgresExecutorStartStore(f.config); f.state.session.spend_control.consumed = 0;
++  assertHeld(await f.create(restarted).reconcile(f.raw)); snapshot = (await restarted.inspect(f.raw)).snapshot!;
++  assert.equal(snapshot.providerConsumedCents, 3); assert.equal(snapshot.state, "reconciliation_required");
++  assert.equal((await restarted.reserve(f.raw, { maximumExposureUsdMicros: 10000 })).verdict, "deny");
++  assert.equal((await restarted.commitProviderStart(f.raw, f.observation.requestFingerprint)).verdict, "deny");
++  assert.ok(f.state.calls.every(c => c.method === "GET")); await held(f);
++});
++test("financial G3: valid spend observation persists even when subsequent turn evidence is malformed", async () => {
++  const f = await started("g3-cost-before-turn"); f.state.session.spend_control.consumed = 1; f.state.turn.usage.total_tokens++;
++  assertHeld(await f.create().reconcile(f.raw)); const snapshot = (await f.store.inspect(f.raw)).snapshot!;
++  assert.equal(snapshot.providerConsumedCents, 1); assert.equal(snapshot.observedCostUsdMicros, null); await held(f);
++});
++test("financial G3: rounded zero and missing usage never become known zero billing", async () => {
++  const f = await started("g3-rounded-zero"); f.state.session.spend_control.consumed = 0; Object.assign(f.state.turn, { usage: null });
++  assert.equal((await f.create().reconcile(f.raw)).status, "settled"); const closed = await settled(f);
++  assert.equal(closed.snapshot?.providerConsumedCents, 0); assert.equal(closed.snapshot?.observedCostUsdMicros, null);
++  f.state.session.spend_control.consumed = 2;
++  const late = await f.create().reconcile(f.raw); assertHeld(late); assert.equal(late.financialObservation?.reportedConsumedCents, 2);
++  assert.equal(late.financialObservation?.actualBillingUsdMicros, null); assert.equal((await f.store.inspect(f.raw)).snapshot?.maximumExposureUsdMicros, 10000);
++});

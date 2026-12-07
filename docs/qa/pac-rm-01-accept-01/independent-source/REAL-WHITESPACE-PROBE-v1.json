@@ -1,0 +1,9 @@
+{
+  "name": "actual seventh whitespace diagnostic rejected despite coordinated manifest/commit/frozen-copy and local whitespace/attribute suppression",
+  "status": "PASS",
+  "fixtureOnly": true,
+  "baselinePositiveHead": "f8d6257a44251fdc24597bdbc49d637bf23a2b5e",
+  "maliciousFixtureHead": "eb9bf64d9a70dcba8c965ef08d15ea3aa3f97420",
+  "rawExit": 1,
+  "diagnostic": "unexpected or suppressed whitespace diagnostic"
+}

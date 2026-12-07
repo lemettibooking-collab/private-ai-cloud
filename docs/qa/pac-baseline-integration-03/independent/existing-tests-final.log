@@ -1,0 +1,37 @@
+✔ exact reviewed signature is conditional, retaining all ten dev package records and PostCSS restriction (17.356462ms)
+✔ reject actual unsupported context darwin (5.051778ms)
+✔ reject actual unsupported context win32 (3.089535ms)
+✔ reject actual unsupported context unknown (2.784435ms)
+✔ context rejects exact expiry (104.418441ms)
+✔ context rejects expired (3.811338ms)
+✔ context rejects unknown clock (3.76493ms)
+✔ context rejects untrusted source (44.586178ms)
+✔ context rejects changed lock (2.543052ms)
+✔ context rejects changed package (2.952834ms)
+✔ context rejects tampered expected audit (164.778314ms)
+✔ descriptor rejects extended expiry (3.423607ms)
+✔ descriptor rejects widened OS (3.681021ms)
+✔ descriptor rejects QA authority (2.386427ms)
+✔ descriptor rejects unknown descriptor field (69.479354ms)
+✔ descriptor rejects changed source baseline (3.767976ms)
+✔ reject changed or unavailable audit: advisory (12.282349ms)
+✔ reject changed or unavailable audit: range (9.181459ms)
+✔ reject changed or unavailable audit: severity (6.639405ms)
+✔ reject changed or unavailable audit: effects (100.807294ms)
+✔ reject changed or unavailable audit: removed (1.804668ms)
+✔ reject changed or unavailable audit: production (9.708209ms)
+✔ reject changed or unavailable audit: error (0.495423ms)
+✔ reject changed or unavailable audit: shape (0.419358ms)
+✔ reject changed or unavailable audit: counts (0.509603ms)
+✔ raw full/prod bytes and actual status are preserved before invalid reports are evaluated (30.328592ms)
+✔ timeout or transport throw still captures both audits, never changing an error into a clean report (0.60263ms)
+✔ unexpected audit exit code is denied (0.614506ms)
+✔ evidence persistence failure still exposes and collects both reports; gate retains failure (0.387213ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3913.400799

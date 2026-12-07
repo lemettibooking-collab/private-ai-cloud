@@ -1,0 +1,11 @@
+{
+  "test_source_sha256": "02b395b3c6a63d68d92b015796e419f1e85a9d9aa70d9d2e81bec44fdf57a085",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--test-concurrency=1"
+  ],
+  "exit_code": 0,
+  "seconds": 124.15
+}

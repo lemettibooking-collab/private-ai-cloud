@@ -1,0 +1,64 @@
+TAP version 13
+# (node:1329) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/pac-02c-supported-20261202/candidate/lib/contracts/executor-adapter.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/tmp/pac-02c-supported-20261202/candidate/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent G2: mutation of source scope after construction cannot broaden branded writes
+ok 1 - independent G2: mutation of source scope after construction cannot broaden branded writes
+  ---
+  duration_ms: 26.316451
+  type: 'test'
+  ...
+# Subtest: independent G2: canonical context getters cannot execute or introduce an undeclared baseline blob
+ok 2 - independent G2: canonical context getters cannot execute or introduce an undeclared baseline blob
+  ---
+  duration_ms: 3.167535
+  type: 'test'
+  ...
+# Subtest: independent G3: successive 2,5,null,1 observations cannot lower retained overrun or mint start
+not ok 3 - independent G3: successive 2,5,null,1 observations cannot lower retained overrun or mint start
+  ---
+  duration_ms: 39.954828
+  type: 'test'
+  location: '/private/tmp/pac-02c-supported-20261202/review/attacks.mts:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'provider_spend_observation_conflict'
+    - 'provider_budget_overrun'
+                ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'provider_budget_overrun'
+  actual: 'provider_spend_observation_conflict'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pac-02c-supported-20261202/review/attacks.mts:35:53)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: independent Owner: missing authentication rejects financial approve and revoke before any getter/DB
+ok 4 - independent Owner: missing authentication rejects financial approve and revoke before any getter/DB
+  ---
+  duration_ms: 1.700396
+  type: 'test'
+  ...
+# Subtest: independent Owner: scope/model/authority/request changes alter financial binding without changing prior immutable grant
+ok 5 - independent Owner: scope/model/authority/request changes alter financial binding without changing prior immutable grant
+  ---
+  duration_ms: 1.277613
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 585.847847

@@ -1,0 +1,13 @@
+{
+  "base": "30ae94d242411fcba28494c5bf12bc76b3bbfefb",
+  "base_files": 925,
+  "unchanged": 921,
+  "changed": [
+    "Dockerfile",
+    "tests/owner-console-i18n.test.mts",
+    "tests/owner-console-visual.test.mts",
+    "tests/owner-task-create.test.mts"
+  ],
+  "original_controller_executor_financial_auth_migrations_dependencies_unchanged": true,
+  "lockfile_sha256": "666bfa5bd49db20ce06714a07ee3d7ebf4cb9cadd3e38bff817785360d107988"
+}

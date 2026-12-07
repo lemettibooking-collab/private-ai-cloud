@@ -1,0 +1,18 @@
+(node:84125) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-request.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+lifetime counterexample prevented: activeWorkers never exceeded 1
+✔ lifetime prevents activeWorkers=2 after actual storage lock release; terminal cleanup admits a different run (5420.545355ms)
+✔ two separate Node processes race one durable claim; crash before preparation has no PID/lease takeover (3056.667654ms)
+✔ crash after start intent, unknown outcome, old authority and revoked profile remain blocked (3928.131591ms)
+✔ actual durable provider-start fence wins once; lost acknowledgement holds lifetime until accepted terminal and cleanup (7262.036088ms)
+✔ deleting active audit suffix cannot downgrade enrolled project to previously released worker (3364.636943ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25563.331185

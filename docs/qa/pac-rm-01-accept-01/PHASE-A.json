@@ -1,0 +1,10 @@
+{
+  "baseline": "97014df160bd9d387408c8e11f68bcce9328e08e",
+  "candidateManifestSha256": "7a235174e90028507e304cc9f1ae745b1a34d4328df99e5dbc4e005979846a87",
+  "candidateFiles": 57,
+  "unchangedPriorMigrations": 29,
+  "approvedAdrSpecOwnerAndDependenciesUnchanged": true,
+  "allUnmodifiedBaselineBytesAndModesMatch": true,
+  "sourceControlsUnchanged": true,
+  "candidateMatchesPriorReceipt": true
+}

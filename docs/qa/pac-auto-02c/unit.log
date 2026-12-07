@@ -1,0 +1,19 @@
+(node:63032) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/rabota2/Desktop/IT/Private%20AI%20Cloud/private-ai-cloud/lib/executors/openai-agents-retrieval.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production durable transport exists without changing the generic locked transport (1.145372ms)
+✔ production retrieval is GET only, authorized after credential lookup, and branded for exact account (158.673726ms)
+✔ production retrieval denies revoked without exposing credentials (4.470391ms)
+✔ production retrieval denies invalid-credential without exposing credentials (8.043779ms)
+✔ production retrieval denies credential-echo without exposing credentials (2.192043ms)
+✔ production retrieval denies timeout without exposing credentials (13.391848ms)
+✔ decoded nested JSON credential echoes are rejected before saved evidence can be used (11.703302ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1025.021653

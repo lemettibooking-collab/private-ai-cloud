@@ -1,0 +1,25 @@
+{
+  "actionlint": "1.7.12 PASS",
+  "bash_syntax_blocks": 14,
+  "blocks": [
+    "unit_build:Verify exact candidate manifest before execution",
+    "unit_build:Pin npm",
+    "unit_build:Provision unprivileged user and restricted outbound access",
+    "unit_build:Unit lint typecheck and build",
+    "unit_build:Verify source integrity after execution",
+    "unit_build:Remove disposable verification resources",
+    "postgresql:Verify exact candidate manifest before execution",
+    "postgresql:Verify required historical baselines",
+    "postgresql:Pin npm",
+    "postgresql:Provision unprivileged user and restricted outbound access",
+    "postgresql:Provision PostgreSQL16",
+    "postgresql:Full PostgreSQL verification",
+    "postgresql:Verify source integrity after execution",
+    "postgresql:Remove disposable verification resources"
+  ],
+  "corrected_manifest_sha256": "64337e1f5722913ae3521e1dcbb1d0ec8f1e29788e057ddbe9db9f10dbc390ac",
+  "integrity_checkpoints": 6,
+  "historical_manifest_preserved": true,
+  "workflow_sha256": "cc093ab7407d50e545ca21e895e2d3ae02dee25e2542ca32f596d8eeaed882b8",
+  "only_workflow_deltas": "active input manifest filename/hash and admitted publication paths; no job/test/toolchain/egress/deadline changes"
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Only two task-owned disposable clusters",
+  "facts": [
+    {
+      "taskRoot": "/private/tmp/pac-rm-01-corr-01-implement-01",
+      "port": 55681,
+      "initialStatus": 3,
+      "statusAfterStop": 3,
+      "taskOwnedDataDirectoryRemoved": true,
+      "fixtureDatabaseCountBeforeStop": "NOT_QUERIED_AFTER_ENVIRONMENT_FAILURE"
+    },
+    {
+      "taskRoot": "/private/tmp/pac-rm-01-corr-01-implement-01-independent",
+      "port": 55682,
+      "initialStatus": 0,
+      "statusAfterStop": 3,
+      "taskOwnedDataDirectoryRemoved": true,
+      "fixtureDatabaseCountBeforeStop": "NOT_QUERIED_AFTER_ENVIRONMENT_FAILURE"
+    }
+  ],
+  "productionAccess": false
+}

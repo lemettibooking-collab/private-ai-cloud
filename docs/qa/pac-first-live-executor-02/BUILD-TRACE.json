@@ -1,0 +1,6 @@
+{
+  "pilot_route_build_trace": true,
+  "traced_files": 1128,
+  "missing": [],
+  "docker_execution": "NOT_RUN_DAEMON_UNAVAILABLE"
+}

@@ -1,0 +1,195 @@
+{
+  "cases": [
+    {
+      "name": "same committed terminal result",
+      "status": "idempotent",
+      "reason": null,
+      "reads": 2,
+      "settlements": 1,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "real evidence conflict",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 1,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "uncertain store/COMMIT acknowledgement",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 1,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "unexpected evidence exception",
+      "status": "unavailable",
+      "reason": "executor_retrieval_unavailable",
+      "reads": 1,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "fresh read exception",
+      "status": "unavailable",
+      "reason": "executor_retrieval_unavailable",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "fresh read denied",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "fresh nonterminal state",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "fresh missing snapshot",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "fresh identity request mismatch",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "fresh missing provider identity",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "fresh request mismatch",
+      "status": "recovery_required",
+      "reason": "provider_spend_observation_conflict",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "conflicting terminal result",
+      "status": "recovery_required",
+      "reason": "executor_settlement_unavailable",
+      "reads": 2,
+      "settlements": 1,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "conflicting terminal usage",
+      "status": "recovery_required",
+      "reason": "executor_settlement_unavailable",
+      "reads": 2,
+      "settlements": 1,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "conflicting terminal spend",
+      "status": "recovery_required",
+      "reason": "executor_settlement_unavailable",
+      "reads": 2,
+      "settlements": 1,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "provider over-budget",
+      "status": "recovery_required",
+      "reason": "provider_budget_overrun",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "nonterminal session",
+      "status": "pending_reconciliation",
+      "reason": "provider_session_running",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "nonterminal turn",
+      "status": "pending_reconciliation",
+      "reason": "provider_turn_running",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "missing final output",
+      "status": "recovery_required",
+      "reason": "provider_final_output_missing",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "ambiguous duplicate terminal output",
+      "status": "unavailable",
+      "reason": "executor_retrieval_unavailable",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "saved input not original request",
+      "status": "unavailable",
+      "reason": "executor_retrieval_unavailable",
+      "reads": 2,
+      "settlements": 0,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "settlement exception",
+      "status": "unavailable",
+      "reason": "executor_retrieval_unavailable",
+      "reads": 2,
+      "settlements": 1,
+      "evidenceWrites": 1,
+      "result": "PASS"
+    }
+  ],
+  "passed": 21,
+  "total": 21
+}

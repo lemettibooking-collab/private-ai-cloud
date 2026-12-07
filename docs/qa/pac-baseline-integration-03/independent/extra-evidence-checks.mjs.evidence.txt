@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const root='/Users/rabota2/Desktop/IT/Private AI Cloud/private-ai-cloud',out='/private/tmp/PAC-CI-SECURITY-REGATE-03';
+const h=await import(root+'/scripts/verification/dependency-disposition.mjs');const cases=[];
+for(const kind of ['persist','expose','both']){
+ let calls=0,saved=0,shown=0;const r=h.collectAudits(()=>({status:++calls===1?1:0,stdout:'RAW_REVIEW_REPORT',stderr:'public audit stderr'}),()=>{saved++;if(kind==='persist'||kind==='both')throw Error('fake disk');},()=>{shown++;if(kind==='expose'||kind==='both')throw Error('fake output');});
+ assert.equal(calls,2);assert.equal(saved,2);assert.equal(shown,2);assert.equal(r.full.persistenceFailed,kind==='persist'||kind==='both');assert.equal(r.production.exposureFailed,kind==='expose'||kind==='both');cases.push({case:kind+' failure retained, both reports attempted',pass:true});
+}
+const p=spawnSync(process.execPath,[root+'/scripts/verification/dependency-disposition.mjs','--trusted-root','/private/tmp/nonexistent-regate-root','--evidence-dir',out+'/darwin-denied-final'],{encoding:'utf8'});
+assert.equal(process.platform,'darwin');assert.equal(p.status,1);assert.match(p.stderr,/PAC_DEPENDENCY_DISPOSITION_BLOCKED/);assert.equal(JSON.parse(readFileSync(out+'/darwin-denied-final/blocked.json')).disposition,'BLOCKED');cases.push({case:'actual macOS CLI denies before protected root or audit',pass:true});
+writeFileSync(out+'/EXTRA-EVIDENCE-RESULTS.json',JSON.stringify({pass:cases.length,cases,helperSha256:createHash('sha256').update(readFileSync(root+'/scripts/verification/dependency-disposition.mjs')).digest('hex')},null,2)+'\n');console.log('PASS',cases.length);

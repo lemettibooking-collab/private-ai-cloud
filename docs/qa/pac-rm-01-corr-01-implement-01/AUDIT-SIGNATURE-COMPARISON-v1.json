@@ -1,0 +1,31 @@
+{
+  "scope": "AUDIT_SIGNATURE_COMPARISON_ONLY_NOT_SOURCE_OR_LINUX_DISPOSITION_PASS",
+  "executedAt": "2026-12-06T21:43:37.907Z",
+  "expiresAt": "2026-12-13T23:59:59+03:00",
+  "expiryCurrentlyValid": true,
+  "all": {
+    "info": 0,
+    "low": 0,
+    "moderate": 8,
+    "high": 1,
+    "critical": 1,
+    "total": 10
+  },
+  "production": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "comparison": {
+    "disposition": "CONDITIONAL_PASS",
+    "reviewId": "PAC-DEPENDENCY-SECURITY-REVIEW-01",
+    "expiresAt": "2026-12-13T23:59:59+03:00",
+    "retainedDevPackageRecords": 10,
+    "productionFindings": 0,
+    "generatedCodeQaAuthorized": false
+  },
+  "status": "MATCH"
+}

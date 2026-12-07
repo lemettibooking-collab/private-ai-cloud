@@ -1,0 +1,141 @@
+{
+  "task": "PAC-RM-01-CORR-01",
+  "date": "2026-12-06",
+  "timezone": "Europe/Moscow",
+  "reviewer": "/root/rm01_corr_design_review",
+  "independentFromCandidateAuthor": true,
+  "mode": "READ_ONLY_DESIGN_REVIEW",
+  "verdict": "PASS",
+  "finalStatus": "DESIGN PASS",
+  "scope": "DESIGN_ONLY_EXACT_V2_PENDING_OWNER_APPROVAL",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "branch": "feature/development-agent-module",
+  "manifest": {
+    "path": "docs/qa/pac-rm-01-corr-01/DESIGN-MANIFEST-v2.json",
+    "sha256": "f8cd5f0748712e3e25bfdf4432687356d7175698a50e0cc72ed11a4c492940cd"
+  },
+  "reviewedFiles": [
+    {
+      "path": "docs/architecture/pac-rm-01-corr-01-durable-run-attachment-history-adr-v2-candidate.md",
+      "bytes": 13047,
+      "sha256": "140407c20c47970fea49c175875432c1c1dcee7ab8b112aac1df93bf31a67457"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/COMPATIBILITY-ALLOCATION-v2.md",
+      "bytes": 8350,
+      "sha256": "825a6d0150434aae09e8b2703e73f0a5a3b28414f5e4da388d0d8e643f7a120b"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/MIGRATION-SPEC-v2.md",
+      "bytes": 11249,
+      "sha256": "a7425f34d186ae3bcc96a135be579729ef53b8ea2cf5a19b3ef31492392418a7"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/OWNER-DECISIONS-v2.md",
+      "bytes": 2956,
+      "sha256": "adcff000d5c6a61c30f4dd05b59c25b3821a0d624eec3ba771454a6dcce118ec"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/INPUT-SOURCE-MANIFEST-v1.json",
+      "bytes": 2359,
+      "sha256": "cbb35f9112bfde0b851d60794f619591dcdddf55215a884c1d6742c17bb7034b"
+    }
+  ],
+  "criteria": [
+    {
+      "area": "History durability",
+      "assessment": "PASS_DESIGN",
+      "reason": "Immutable current-link facts plus immutable retained attachment audit and OR exclusion prevent current-link loss from restoring pre-work eligibility. No synthetic attachment/history relation required."
+    },
+    {
+      "area": "Legacy compatibility",
+      "assessment": "PASS_DESIGN",
+      "reason": "Link-only and audit-only existing facts preserved; no retrospective audit/Run/link/actor/time fabricated. Malformed, unresolved and contradictory histories fail upgrade atomically. Fully erased prior history explicitly unknowable."
+    },
+    {
+      "area": "Source and target ownership",
+      "assessment": "PASS_DESIGN",
+      "reason": "Existing scoped task/Run composite FKs retained. New links and new audit require exact scoped same-transaction pair and Owner checks. Legacy audit-only claim does not falsely require missing live Run/link. Task identities and cascade erasure protected."
+    },
+    {
+      "area": "Future historical Run ownership",
+      "assessment": "PASS_DESIGN",
+      "reason": "v2 maintains upgrade invariant on future writes: retained workspace/runId claim checked across all projects; different project/task denies. Same-task genuine new current attachment distinguished from historical fabrication and replay."
+    },
+    {
+      "area": "Serialization and transactions",
+      "assessment": "PASS_DESIGN",
+      "reason": "Supported writer uses authority/project/guard/task/Run order; capability fails closed on unmigrated schema. Affected admissions and task identity/delete writes require RC; RR/serializable deny, including invisible-history snapshots. Post-lock procedural reads must be fresh. Raw SQL may abort on deadlock; no universal deadlock-free claim."
+    },
+    {
+      "area": "Direct SQL and immutable evidence",
+      "assessment": "PASS_DESIGN",
+      "reason": "Whole-row UPDATE/DELETE, event-type conversion and BEFORE TRUNCATE/CASCADE coverage specified. Server transaction stamps avoid null legacy provenance forgery; new INSERT-only deferred bidirectional checks avoid retroactively inventing audit for old links. No SECURITY DEFINER/session bypass."
+    },
+    {
+      "area": "Migration allocation and upgrade",
+      "assessment": "PASS_DESIGN_PROPOSAL_ONLY",
+      "reason": "Exact supplemental0030a slot explicitly pending Owner C2. Current reader incompatibility disclosed; future narrowly named reader/test/ledger CHECK exception, strict receipt prefix and exact old checksum protections specified. No borrowing0031-0033, renumbering or blind adoption."
+    },
+    {
+      "area": "Historical closure and authority",
+      "assessment": "PASS_DESIGN",
+      "reason": "No discovered closure/settlement writer removes Run links; factual runtime/status/closure preserved. Raw-DML purge/parent deletion compatibility restriction explicit C1. No Controller/approval/provider/runtime authority added."
+    },
+    {
+      "area": "Frozen source and RM02",
+      "assessment": "PASS_DESIGN",
+      "reason": "Independent rehash verified all53 prior WIP/evidence paths bytes/modes, all12 input source hashes, v1 candidate and accepted tracked sources unchanged except two already frozen canonical docs. RM02 remains blocked and no source allocation/publication approval is inferred."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CORR-DESIGN-01",
+      "severity": "MEDIUM",
+      "status": "CLOSED_IN_V2_AT_DESIGN_LEVEL",
+      "priorReviewJsonSha256": "c95c8940bc2eb817762bfa4a75e8b422f137d712a4ef5f53b0ff5cd299bb0ea5",
+      "resolution": "Future link and audit validation must preserve retained scoped Run ownership, with explicit same-task genuine reattachment/replay semantics, lookup index, negative/concurrency proof and C1 Owner decision."
+    }
+  ],
+  "openBlockingDesignFindings": 0,
+  "ownerDecisions": {
+    "C1": "PENDING retention/isolation/historical ownership",
+    "C2": "PENDING exact0030a allocation/tooling exception",
+    "C3": "PENDING legacy fail-closed and unknown loss policy",
+    "C4": "PENDING separate implementation scope and acceptance gates"
+  },
+  "implementationAuthorized": false,
+  "rm02Status": "BLOCKED_UNTIL_CORRECTIVE_IMPLEMENTATION_AND_INDEPENDENT_ACCEPTANCE",
+  "sqlExecutedInThisReview": false,
+  "newExecutableSecurityProbe": false,
+  "priorReproduction": {
+    "status": "INSPECTED_NOT_REEXECUTED",
+    "path": "docs/qa/pac-rm-02-approval-01/blocked/REPRO-v1.json",
+    "sha256": "4857b63fc9e0f1c7abd1eeacf948a76c49bb148fc31ec31b1ca5c1a6665a8ef8"
+  },
+  "independentlyExecutedChecks": [
+    "SHA256/byte verification of exact5 v2 candidate files and manifest",
+    "SHA256 verification of preserved5 v1 files/manifest",
+    "SHA256 verification of12 bound input source files",
+    "All53 prior frozen WIP/evidence path bytes and modes",
+    "Baseline tracked file git-blob hashes/modes except2 previously frozen canonical docs",
+    "Exact baseline HEAD and existing branch"
+  ],
+  "notExecuted": [
+    "Correction SQL or backend implementation",
+    "New PostgreSQL proof or baseline reproduction rerun",
+    "Full unit/PG16/security suites",
+    "Fresh/upgrade/concurrency/uncertain-COMMIT implementation tests",
+    "Lint/typecheck/build",
+    "CI/source allocation or hosted workflows"
+  ],
+  "repositoryFilesEditedByReviewer": false,
+  "commitOrPush": false,
+  "residualLimits": [
+    "Static design acceptance does not prove trigger SQL/constraint/lock implementation correctness.",
+    "Current reader does not support0030a; Owner sequencing approval and independently reviewed implementation are required.",
+    "No system can reconstruct link and audit already erased without an approved authoritative external source.",
+    "Physical purge and non-RC affected writes are deliberate pending-Owner compatibility restrictions.",
+    "DDL/owner/trigger-disabling role remains outside ordinary DML integrity boundary."
+  ]
+}

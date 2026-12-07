@@ -1,0 +1,42 @@
+{
+  "base": "7a623a53c07bda2b4b15b96bce100fa3382a5d51",
+  "manifest_sha256": "4c93e4e0758816f390448a4a90309232b3ddf05e182d3ef261cf2e6a8f9ac07d",
+  "manifest_entries": 776,
+  "source_files": 775,
+  "input_matched": 776,
+  "accepted_evidence_matched": 52,
+  "accepted_files_matched": 828,
+  "production_changes_relative_to_accepted": 0,
+  "modified_tracked_from_base": [
+    "lib/composition/controller-executor.server.ts",
+    "lib/composition/controller-executor.ts",
+    "lib/composition/controller-preparation.ts",
+    "lib/composition/trusted-runtime-profile.ts",
+    "lib/contracts/executor-adapter.ts",
+    "lib/db/executor-start-store.ts",
+    "lib/executors/executor-current-authority.ts",
+    "lib/executors/executor-provider-request.ts",
+    "lib/executors/openai-agents-executor.ts",
+    "lib/executors/openai-agents-reconciliation.ts",
+    "lib/executors/openai-agents-request.ts",
+    "lib/executors/openai-agents-retrieval.ts",
+    "lib/roadmap/development-controller-policy.ts",
+    "lib/roadmap/development-controller.ts",
+    "tests/fixtures/controller-preparation.mts",
+    "tests/fixtures/controller-recovery.mts",
+    "tests/fixtures/executor-provider-reconciliation.mts",
+    "tests/pg/controller-executor-e2e.test.mts",
+    "tests/pg/executor-outcome.test.mts",
+    "tests/pg/executor-provider-reconciliation.test.mts"
+  ],
+  "new_source_from_accepted": [
+    "lib/composition/controller-financial-risk-consent.ts",
+    "lib/executors/openai-agents-financial-semantics.ts",
+    "tests/controller-financial-risk-consent.test.mts",
+    "tests/executor-independent-context.test.mts",
+    "tests/openai-financial-semantics.test.mts",
+    "tests/pg/independent-context-scope.test.mts"
+  ],
+  "historical_manifests_unchanged": true,
+  "runtimeDispatchAllowed": false
+}

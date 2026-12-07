@@ -1,0 +1,33 @@
+{
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "mode": "CORRECTIVE_DESIGN_ONLY",
+  "ownerDecisions": "C1-C4_PENDING",
+  "supersedesCandidateOnly": "DESIGN-MANIFEST-v1.json preserved unchanged",
+  "files": [
+    {
+      "path": "docs/architecture/pac-rm-01-corr-01-durable-run-attachment-history-adr-v2-candidate.md",
+      "bytes": 13047,
+      "sha256": "140407c20c47970fea49c175875432c1c1dcee7ab8b112aac1df93bf31a67457"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/COMPATIBILITY-ALLOCATION-v2.md",
+      "bytes": 8350,
+      "sha256": "825a6d0150434aae09e8b2703e73f0a5a3b28414f5e4da388d0d8e643f7a120b"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/MIGRATION-SPEC-v2.md",
+      "bytes": 11249,
+      "sha256": "a7425f34d186ae3bcc96a135be579729ef53b8ea2cf5a19b3ef31492392418a7"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/OWNER-DECISIONS-v2.md",
+      "bytes": 2956,
+      "sha256": "adcff000d5c6a61c30f4dd05b59c25b3821a0d624eec3ba771454a6dcce118ec"
+    },
+    {
+      "path": "docs/qa/pac-rm-01-corr-01/INPUT-SOURCE-MANIFEST-v1.json",
+      "bytes": 2359,
+      "sha256": "cbb35f9112bfde0b851d60794f619591dcdddf55215a884c1d6742c17bb7034b"
+    }
+  ]
+}

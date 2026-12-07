@@ -1,0 +1,26 @@
+{
+  "status": "PROPOSED_PUBLICATION_DOCUMENT_PROJECTION_NOT_SOURCE_ALLOCATION",
+  "baseline": "d15e4873d39f4bcc8855c795ebc2b58e7425f99e",
+  "projectionRoot": "/private/tmp/pac-rm-01-corr-01-implement-01/publication-doc-projection",
+  "reason": "Exclude frozen RM02 registration from correction-only publication; retain actual root canonical WIP and original registration receipts unchanged",
+  "files": [
+    {
+      "path": "docs/README.md",
+      "projectedSha256": "28d22814c29a914a3b33b7d56a9f5c4949c9d4521f570763eff4e1ee0c6d6cfe",
+      "preservedRootSha256": "c36cb53a6d212251fdb1b602bffa7cfd960286ea114fa341444f0f1fcf5fa27f"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "projectedSha256": "6fe3b5ca6575b02b55f6e0bb1338c5add1490859aa0e807dac7f2b8d770aee2f",
+      "preservedRootSha256": "c716ae5501f62527a60359ed779fc73c4afcb14d82e51f7aa2f8a96fa9338abc"
+    }
+  ],
+  "requiredFutureIncludedReferences": [
+    "docs/qa/pac-rm-01-corr-01-implement-01/OWNER-APPROVAL-v1.md",
+    "docs/qa/pac-rm-01-corr-01-implement-01/APPROVAL-BINDINGS-v1.json"
+  ],
+  "rootCanonicalOverwritten": false,
+  "rm02WipIncluded": false,
+  "independentSourceAllocation": "NOT_PREPARED",
+  "commitOrPush": false
+}
